@@ -6,7 +6,12 @@ name: Devocional diário
 
 on:
   schedule:
-    - cron: "17 8 * * *" # 05:17 em Brasília
+    # 05:30 em Brasília (UTC-3, sem horário de verão). O GitHub costuma atrasar execuções agendadas por
+    # horas, então há duas tentativas extras: como o gerador ignora o dia que já existe, a primeira que rodar
+    # publica e as outras não fazem nada.
+    - cron: "30 8 * * *"  # 05:30
+    - cron: "30 9 * * *"  # 06:30 (reserva)
+    - cron: "30 11 * * *" # 08:30 (reserva)
   workflow_dispatch:
     inputs:
       date:
@@ -48,7 +53,16 @@ jobs:
           DEVOTIONAL_DATE: ${{ inputs.date }}
         run: |
           test -n "$GEMINI_API_KEY" || { echo "::error::Segredo GEMINI_API_KEY ausente"; exit 1; }
-          node scripts/generate-devotional.mjs $DEVOTIONAL_DATE
+          if [ -n "$DEVOTIONAL_DATE" ]; then
+            node scripts/generate-devotional.mjs "$DEVOTIONAL_DATE"
+          else
+            TODAY=$(TZ=America/Sao_Paulo date +%F)
+            TOMORROW=$(TZ=America/Sao_Paulo date -d "+1 day" +%F)
+            # O de hoje é obrigatório. O de amanhã é gerado com um dia de folga: se o agendamento atrasar
+            # amanhã, o texto já está publicado e ninguém vê o devocional antigo.
+            node scripts/generate-devotional.mjs "$TODAY"
+            node scripts/generate-devotional.mjs "$TOMORROW" || echo "::warning::Não foi possível adiantar o devocional de amanhã."
+          fi
 
       - name: Publicar
         run: |
