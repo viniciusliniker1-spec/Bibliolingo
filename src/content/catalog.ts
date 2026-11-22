@@ -7,6 +7,7 @@ import type {
   Unit
 } from "../types/content";
 import { supplementalSourcesForUnit } from "./editorialSources";
+import { balanceExerciseOptions } from "./optionBalance";
 import { genesisUnit01 } from "./genesis/unit01";
 import { genesisExpandedUnits } from "./genesis/expandedUnits";
 import { genesisPilotStudies } from "./genesis/pilotStudies";
@@ -103,12 +104,12 @@ function enrichUnit(unit: Unit): Unit {
       steps: lesson.steps.map((step) =>
         step.type === "learn"
           ? { ...step, sourceIds: step.sourceIds?.length ? step.sourceIds : defaultSourceIds }
-          : addSpecificOptionFeedback(step)
+          : addSpecificOptionFeedback(balanceExerciseOptions(step))
       )
     })),
     checkpoint: {
       ...unit.checkpoint,
-      exercises: unit.checkpoint.exercises.map(addSpecificOptionFeedback)
+      exercises: unit.checkpoint.exercises.map((exercise) => addSpecificOptionFeedback(balanceExerciseOptions(exercise)))
     }
   };
 }
