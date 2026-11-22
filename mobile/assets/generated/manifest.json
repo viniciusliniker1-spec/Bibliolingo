@@ -658,6 +658,48 @@
     "bytes": 111670
   },
   {
+    "name": "skins/lumi_angel.png",
+    "kind": "skin",
+    "width": 512,
+    "height": 457,
+    "bytes": 96311
+  },
+  {
+    "name": "skins/lumi_artist.png",
+    "kind": "skin",
+    "width": 492,
+    "height": 512,
+    "bytes": 99633
+  },
+  {
+    "name": "skins/lumi_astronaut.png",
+    "kind": "skin",
+    "width": 485,
+    "height": 512,
+    "bytes": 103730
+  },
+  {
+    "name": "skins/lumi_ballerina.png",
+    "kind": "skin",
+    "width": 430,
+    "height": 512,
+    "bytes": 84977
+  },
+  {
+    "name": "skins/lumi_beach.png",
+    "kind": "skin",
+    "width": 512,
+    "height": 484,
+    "bytes": 102403
+  },
+  {
+    "name": "skins/lumi_chef.png",
+    "kind": "skin",
+    "width": 512,
+    "height": 502,
+    "bytes": 97104
+  },
+  {
     "name": "skins/lumi_colossians.png",
     "kind": "skin",
     "width": 491,
@@ -665,11 +707,32 @@
     "bytes": 104448
   },
   {
+    "name": "skins/lumi_cook.png",
+    "kind": "skin",
+    "width": 498,
+    "height": 512,
+    "bytes": 99729
+  },
+  {
+    "name": "skins/lumi_cowboy.png",
+    "kind": "skin",
+    "width": 473,
+    "height": 512,
+    "bytes": 94102
+  },
+  {
     "name": "skins/lumi_daniel.png",
     "kind": "skin",
     "width": 512,
     "height": 442,
     "bytes": 113081
+  },
+  {
+    "name": "skins/lumi_detective.png",
+    "kind": "skin",
+    "width": 504,
+    "height": 512,
+    "bytes": 107716
   },
   {
     "name": "skins/lumi_deuteronomio.png",
@@ -684,6 +747,20 @@
     "width": 442,
     "height": 512,
     "bytes": 87370
+  },
+  {
+    "name": "skins/lumi_egyptian.png",
+    "kind": "skin",
+    "width": 504,
+    "height": 512,
+    "bytes": 111545
+  },
+  {
+    "name": "skins/lumi_elf.png",
+    "kind": "skin",
+    "width": 470,
+    "height": 512,
+    "bytes": 88635
   },
   {
     "name": "skins/lumi_ephesians.png",
@@ -714,11 +791,32 @@
     "bytes": 104488
   },
   {
+    "name": "skins/lumi_fairy.png",
+    "kind": "skin",
+    "width": 491,
+    "height": 512,
+    "bytes": 95873
+  },
+  {
     "name": "skins/lumi_galatians.png",
     "kind": "skin",
     "width": 512,
     "height": 449,
     "bytes": 95233
+  },
+  {
+    "name": "skins/lumi_gamer.png",
+    "kind": "skin",
+    "width": 457,
+    "height": 512,
+    "bytes": 103931
+  },
+  {
+    "name": "skins/lumi_graduate.png",
+    "kind": "skin",
+    "width": 512,
+    "height": 493,
+    "bytes": 100852
   },
   {
     "name": "skins/lumi_habakkuk.png",
@@ -742,6 +840,13 @@
     "bytes": 98807
   },
   {
+    "name": "skins/lumi_hero.png",
+    "kind": "skin",
+    "width": 512,
+    "height": 442,
+    "bytes": 79963
+  },
+  {
     "name": "skins/lumi_hiphop.png",
     "kind": "skin",
     "width": 512,
@@ -754,6 +859,13 @@
     "width": 512,
     "height": 491,
     "bytes": 112954
+  },
+  {
+    "name": "skins/lumi_investigator.png",
+    "kind": "skin",
+    "width": 464,
+    "height": 512,
+    "bytes": 101233
   },
   {
     "name": "skins/lumi_isaiah.png",
@@ -861,6 +973,13 @@
     "bytes": 112387
   },
   {
+    "name": "skins/lumi_mermaid.png",
+    "kind": "skin",
+    "width": 432,
+    "height": 512,
+    "bytes": 83586
+  },
+  {
     "name": "skins/lumi_micah.png",
     "kind": "skin",
     "width": 512,
@@ -889,6 +1008,20 @@
     "bytes": 90194
   },
   {
+    "name": "skins/lumi_ninja.png",
+    "kind": "skin",
+    "width": 512,
+    "height": 508,
+    "bytes": 97135
+  },
+  {
+    "name": "skins/lumi_ninja_master.png",
+    "kind": "skin",
+    "width": 512,
+    "height": 491,
+    "bytes": 82899
+  },
+  {
     "name": "skins/lumi_numeros.png",
     "kind": "skin",
     "width": 445,
@@ -910,6 +1043,13 @@
     "bytes": 86672
   },
   {
+    "name": "skins/lumi_painter.png",
+    "kind": "skin",
+    "width": 484,
+    "height": 512,
+    "bytes": 101721
+  },
+  {
     "name": "skins/lumi_philemon.png",
     "kind": "skin",
     "width": 494,
@@ -922,6 +1062,41 @@
     "width": 398,
     "height": 512,
     "bytes": 92333
+  },
+  {
+    "name": "skins/lumi_photographer.png",
+    "kind": "skin",
+    "width": 474,
+    "height": 512,
+    "bytes": 106381
+  },
+  {
+    "name": "skins/lumi_pilot.png",
+    "kind": "skin",
+    "width": 450,
+    "height": 512,
+    "bytes": 104069
+  },
+  {
+    "name": "skins/lumi_pirate.png",
+    "kind": "skin",
+    "width": 434,
+    "height": 512,
+    "bytes": 100716
+  },
+  {
+    "name": "skins/lumi_popstar.png",
+    "kind": "skin",
+    "width": 461,
+    "height": 512,
+    "bytes": 87579
+  },
+  {
+    "name": "skins/lumi_princess.png",
+    "kind": "skin",
+    "width": 427,
+    "height": 512,
+    "bytes": 95532
   },
   {
     "name": "skins/lumi_proverbs.png",
@@ -938,11 +1113,32 @@
     "bytes": 98637
   },
   {
+    "name": "skins/lumi_punk.png",
+    "kind": "skin",
+    "width": 432,
+    "height": 512,
+    "bytes": 91773
+  },
+  {
+    "name": "skins/lumi_queen.png",
+    "kind": "skin",
+    "width": 410,
+    "height": 512,
+    "bytes": 101347
+  },
+  {
     "name": "skins/lumi_revelation.png",
     "kind": "skin",
     "width": 390,
     "height": 512,
     "bytes": 107018
+  },
+  {
+    "name": "skins/lumi_rocker.png",
+    "kind": "skin",
+    "width": 491,
+    "height": 512,
+    "bytes": 104751
   },
   {
     "name": "skins/lumi_romans.png",
@@ -959,6 +1155,41 @@
     "bytes": 100427
   },
   {
+    "name": "skins/lumi_santa.png",
+    "kind": "skin",
+    "width": 512,
+    "height": 488,
+    "bytes": 91837
+  },
+  {
+    "name": "skins/lumi_scholar.png",
+    "kind": "skin",
+    "width": 430,
+    "height": 512,
+    "bytes": 82241
+  },
+  {
+    "name": "skins/lumi_scientist.png",
+    "kind": "skin",
+    "width": 479,
+    "height": 512,
+    "bytes": 101467
+  },
+  {
+    "name": "skins/lumi_shepherd.png",
+    "kind": "skin",
+    "width": 452,
+    "height": 512,
+    "bytes": 97122
+  },
+  {
+    "name": "skins/lumi_skater.png",
+    "kind": "skin",
+    "width": 481,
+    "height": 512,
+    "bytes": 96279
+  },
+  {
     "name": "skins/lumi_song_of_songs.png",
     "kind": "skin",
     "width": 426,
@@ -966,11 +1197,46 @@
     "bytes": 94272
   },
   {
+    "name": "skins/lumi_striker.png",
+    "kind": "skin",
+    "width": 417,
+    "height": 512,
+    "bytes": 76808
+  },
+  {
     "name": "skins/lumi_titus.png",
     "kind": "skin",
     "width": 506,
     "height": 512,
     "bytes": 99520
+  },
+  {
+    "name": "skins/lumi_traveler.png",
+    "kind": "skin",
+    "width": 423,
+    "height": 512,
+    "bytes": 99650
+  },
+  {
+    "name": "skins/lumi_unicorn.png",
+    "kind": "skin",
+    "width": 470,
+    "height": 512,
+    "bytes": 95581
+  },
+  {
+    "name": "skins/lumi_viking.png",
+    "kind": "skin",
+    "width": 512,
+    "height": 433,
+    "bytes": 102841
+  },
+  {
+    "name": "skins/lumi_winter.png",
+    "kind": "skin",
+    "width": 433,
+    "height": 512,
+    "bytes": 93158
   },
   {
     "name": "skins/lumi_zechariah.png",

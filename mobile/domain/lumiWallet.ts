@@ -8,6 +8,7 @@
  */
 import { isLumiSkinId, lumiRewardValues, type LumiRarity, type LumiSkinId } from "../../src/domain/lumi";
 import { BIBLE_SKINS, bibleSkinById } from "./bibleSkins";
+import { COSTUME_SKINS, costumeRarity } from "./costumeSkins";
 import { isBookComplete, type BookLike } from "./bookCompletion";
 
 export interface LumiPurchase {
@@ -51,6 +52,8 @@ export interface LumiSkinDefinition {
   /** Skin da Bíblia: sem preço, liberada ao concluir o livro (`bookId` é o id do livro na jornada). */
   free?: boolean;
   bookId?: string;
+  /** Fantasia: skin comprada com moedas, listada na aba própria da loja (sem exibir raridade). */
+  costume?: boolean;
 }
 
 export type LumiSkinState = "equipped" | "owned" | "available" | "insufficient" | "locked";
@@ -75,6 +78,14 @@ export const LUMI_SKINS: readonly LumiSkinDefinition[] = [
   { id: "lumi_base", name: "Lumi Original", description: "A companheira original de toda jornada Bibliolingo.", price: 0, rarity: "common" },
   { id: "lumi_oculos", name: "Lumi Intelectual", description: "Óculos para acompanhar estudos e descobertas.", price: 100, rarity: "common" },
   { id: "lumi_hiphop", name: "Lumi Hip-Hop", description: "Uma versão urbana e cheia de personalidade.", price: 250, rarity: "rare" },
+  ...COSTUME_SKINS.map((skin): LumiSkinDefinition => ({
+    id: skin.skinId,
+    name: skin.name,
+    description: skin.description,
+    price: skin.price,
+    rarity: costumeRarity(skin),
+    costume: true
+  })),
   ...BIBLE_SKINS.map((skin): LumiSkinDefinition => ({
     id: skin.skinId,
     name: skin.name,

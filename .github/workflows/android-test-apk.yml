@@ -75,6 +75,8 @@ jobs:
           psql -v ON_ERROR_STOP=1 -f supabase/tests/social_ranking.sql
           psql -v ON_ERROR_STOP=1 -f supabase/migrations/202611210001_lumi_bible_skins.sql
           psql -v ON_ERROR_STOP=1 -f supabase/tests/lumi_bible_skins.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/202611220001_lumi_costume_skins.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/tests/lumi_costume_skins.sql
 
   build-apk:
     needs: lumi-purchase-tests
