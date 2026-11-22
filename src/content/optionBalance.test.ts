@@ -12,12 +12,9 @@ function choiceExercises() {
   );
 }
 
-const isCheckpointId = (id: string) => /-checkpoint-|-cp-/.test(id);
-
 describe("equilíbrio do tamanho das alternativas", () => {
-  const everything = choiceExercises();
-  // Os exercícios de lição já foram equilibrados; os de checkpoint entram na próxima etapa.
-  const all = everything.filter((q) => !isCheckpointId(q.id));
+  const all = choiceExercises();
+  const everything = all;
 
   it("aplica todas as alternativas reescritas ao catálogo", () => {
     const byId = new Map(everything.flatMap((q) => q.options.map((o) => [o.id, o.text] as const)));
@@ -31,20 +28,20 @@ describe("equilíbrio do tamanho das alternativas", () => {
     for (const optionId of Object.keys(OPTION_BALANCE)) expect(correctIds.has(optionId), optionId).toBe(false);
   });
 
-  it("a correta não é muito maior que todas as erradas", () => {
+  it("a correta nunca é mais de 5% maior que a maior alternativa errada", () => {
     const offenders = all.filter((q) => {
       const correct = q.options.find((o) => o.id === q.correct)!.text.length;
       const longestWrong = Math.max(...q.options.filter((o) => o.id !== q.correct).map((o) => o.text.length));
-      return correct >= 1.3 * longestWrong && correct - longestWrong >= 6;
+      return correct > 1.05 * longestWrong;
     });
     expect(offenders.map((q) => q.id)).toEqual([]);
   });
 
-  it("a correta é a mais longa em proporção moderada", () => {
+  it("a correta raramente é a estritamente mais longa", () => {
     const longest = all.filter((q) => {
       const correct = q.options.find((o) => o.id === q.correct)!.text.length;
       return q.options.every((o) => o.id === q.correct || o.text.length < correct);
     });
-    expect(longest.length / all.length).toBeLessThan(0.3);
+    expect(longest.length / all.length).toBeLessThan(0.1);
   });
 });
