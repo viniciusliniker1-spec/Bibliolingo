@@ -100,6 +100,9 @@ const MONTH_THEMES: { title: string; mood: LumiMoodId }[] = [
   { title: "Novembro de gratidão", mood: "amor" }, { title: "Dezembro do Emanuel", mood: "coroa" }
 ];
 
+export const MONTH_TARGET = 20;
+export const MONTH_REWARD = 300;
+
 export function monthlyChallenge({ activity }: Pick<ChallengeProgressInput, "activity">, today = new Date()): MonthlyChallenge {
   const year = today.getFullYear();
   const month = today.getMonth();
@@ -107,6 +110,46 @@ export function monthlyChallenge({ activity }: Pick<ChallengeProgressInput, "act
   let current = 0;
   for (let day = 1; day <= daysInMonth; day += 1) if (studied(activity, toLocalDateKey(new Date(year, month, day)))) current += 1;
   const theme = MONTH_THEMES[month];
-  const target = 20;
-  return { id: `${year}-${String(month + 1).padStart(2, "0")}`, title: theme.title, target, current: Math.min(target, current), daysLeft: daysInMonth - today.getDate(), reward: 300, mood: theme.mood };
+  const target = MONTH_TARGET;
+  return { id: `${year}-${String(month + 1).padStart(2, "0")}`, title: theme.title, target, current: Math.min(target, current), daysLeft: daysInMonth - today.getDate(), reward: MONTH_REWARD, mood: theme.mood };
+}
+
+// ---------- Cartão comemorativo ----------
+export interface ChallengeCardInfo {
+  id: string;
+  kind: "streak" | "month";
+  title: string;
+  /** Número grande do cartão (dias). */
+  days: number;
+  unit: string;
+  reward: number;
+  mood: LumiMoodId;
+  /** Troféu no perfil (só o desafio do mês). */
+  trophy: boolean;
+}
+
+export const streakCardId = (days: number, startedOn: string) => `streak-${days}-${startedOn}`;
+export const monthCardId = (monthId: string) => `month-${monthId}`;
+
+/** Lê o id de um cartão de desafio concluído; undefined se não for um desafio conhecido. */
+export function challengeCardInfo(id: string): ChallengeCardInfo | undefined {
+  const streak = /^streak-(\d+)-(\d{4}-\d{2}-\d{2})$/.exec(id);
+  if (streak) {
+    const tier = STREAK_CHALLENGES.find((item) => item.days === Number(streak[1]));
+    return tier ? { id, kind: "streak", title: tier.title, days: tier.days, unit: "dias seguidos", reward: tier.reward, mood: tier.mood, trophy: false } : undefined;
+  }
+  const month = /^month-(\d{4})-(\d{2})$/.exec(id);
+  if (month) {
+    const index = Number(month[2]) - 1;
+    const theme = MONTH_THEMES[index];
+    return theme ? { id, kind: "month", title: theme.title, days: MONTH_TARGET, unit: "dias de estudo no mês", reward: MONTH_REWARD, mood: theme.mood, trophy: true } : undefined;
+  }
+  return undefined;
+}
+
+export function challengeCaption(info: ChallengeCardInfo, name?: string) {
+  const who = name ? `${name.split(" ")[0]} concluiu` : "Concluí";
+  return info.kind === "streak"
+    ? `${who} o desafio de ${info.days} dias seguidos no Bibliolingo: "${info.title}"! 🔥🐑 Venha estudar a Bíblia com a Lumi também.`
+    : `${who} o desafio do mês no Bibliolingo: "${info.title}", com ${info.days} dias de estudo! 🏆🐑 Venha estudar a Bíblia com a Lumi também.`;
 }

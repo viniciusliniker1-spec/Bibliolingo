@@ -6,7 +6,8 @@ import { GrowBar, Wiggle } from "../motion";
 import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
 import { Image } from "expo-image";
 import { lumiMoodAssets } from "../../assets/lumiMoodAssets";
-import { nextStreakTier, STREAK_CHALLENGES } from "../../domain/challenges";
+import { useRouter } from "expo-router";
+import { monthCardId, nextStreakTier, STREAK_CHALLENGES, streakCardId } from "../../domain/challenges";
 import type { useChallenges } from "../../hooks/useChallenges";
 import { useFeedbackEffects } from "../../hooks/useFeedbackEffects";
 import { useMobileProgress } from "../../providers/MobileProgressProvider";
@@ -31,6 +32,7 @@ export function StreakChallengeCard({ challenges, compact = false }: { challenge
   const palette = usePalette();
   const styles = useThemedStyles(makeStyles);
   const { feedback, toast, show } = useReward();
+  const router = useRouter();
   const { streak } = challenges;
 
   if (!streak) {
@@ -85,7 +87,7 @@ export function StreakChallengeCard({ challenges, compact = false }: { challenge
         </View>
       ) : null}
       {streak.state === "completed" ? (
-        <PushButton accessibilityRole="button" onPress={async () => { feedback("complete"); await challenges.finishStreak(); show(`+${streak.tier.reward} moedas Lumi!${next ? ` Que tal o desafio de ${next.days} dias?` : ""}`); }} style={({ pressed }) => [styles.cta, pressed && styles.pressed]}>
+        <PushButton accessibilityRole="button" onPress={async () => { feedback("complete"); const startedOn = challenges.state.streak?.startedOn; await challenges.finishStreak(); show(`+${streak.tier.reward} moedas Lumi!${next ? ` Que tal o desafio de ${next.days} dias?` : ""}`); if (startedOn) router.push({ pathname: "/challenge-card/[id]", params: { id: streakCardId(streak.tier.days, startedOn) } }); }} style={({ pressed }) => [styles.cta, pressed && styles.pressed]}>
           <Text style={styles.ctaText}>Receber ◆ {streak.tier.reward}</Text>
         </PushButton>
       ) : streak.state === "failed" ? (
@@ -152,6 +154,7 @@ export function QuestsCard({ challenges }: { challenges: Challenges }) {
 export function MonthlyCard({ challenges }: { challenges: Challenges }) {
   const styles = useThemedStyles(makeStyles);
   const { feedback, toast, show } = useReward();
+  const router = useRouter();
   const { month } = challenges;
   const id = `month:${month.id}`;
   const done = month.current >= month.target;
@@ -169,10 +172,17 @@ export function MonthlyCard({ challenges }: { challenges: Challenges }) {
       <View style={styles.track}><GrowBar style={[styles.fill, { width: `${Math.round((month.current / month.target) * 100)}%`, backgroundColor: COIN }]} /></View>
       <Text style={styles.meta}>{month.current} de {month.target} dias · prêmio ◆ {month.reward} e um troféu no perfil</Text>
       {done && !claimed ? (
-        <PushButton accessibilityRole="button" onPress={async () => { feedback("complete"); if (await challenges.claim(id, month.reward)) show(`+${month.reward} moedas Lumi!`); }} style={({ pressed }) => [styles.cta, pressed && styles.pressed]}>
+        <PushButton accessibilityRole="button" onPress={async () => { feedback("complete"); if (await challenges.claim(id, month.reward)) { show(`+${month.reward} moedas Lumi!`); router.push({ pathname: "/challenge-card/[id]", params: { id: monthCardId(month.id) } }); } }} style={({ pressed }) => [styles.cta, pressed && styles.pressed]}>
           <Text style={styles.ctaText}>Receber ◆ {month.reward}</Text>
         </PushButton>
-      ) : claimed ? <Text style={styles.won}>🏆 Desafio do mês concluído!</Text> : null}
+      ) : claimed ? (
+        <>
+          <Text style={styles.won}>🏆 Desafio do mês concluído!</Text>
+          <PushButton accessibilityRole="button" accessibilityLabel="Ver o cartão comemorativo do desafio do mês" onPress={() => router.push({ pathname: "/challenge-card/[id]", params: { id: monthCardId(month.id) } })} style={({ pressed }) => [styles.cta, pressed && styles.pressed]}>
+            <Text style={styles.ctaText}>Ver meu cartão comemorativo</Text>
+          </PushButton>
+        </>
+      ) : null}
       {toast ? <Text style={styles.toast}>{toast}</Text> : null}
     </View>
   );

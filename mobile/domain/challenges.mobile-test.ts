@@ -42,3 +42,29 @@ describe("desafio do mês", () => {
     expect(challenge).toMatchObject({ id: "2026-11", current: 2, target: 20, daysLeft: 25, title: "Novembro de gratidão" });
   });
 });
+
+import { challengeCaption, challengeCardInfo, monthCardId, streakCardId } from "./challenges";
+
+describe("cartão comemorativo de desafio", () => {
+  it("reconhece o desafio de ofensiva concluído", () => {
+    const info = challengeCardInfo(streakCardId(30, "2026-10-20"));
+    expect(info).toMatchObject({ kind: "streak", days: 30, title: "Um mês com a Palavra", reward: 300, trophy: false });
+  });
+
+  it("reconhece o desafio do mês, com troféu", () => {
+    const info = challengeCardInfo(monthCardId("2026-11"));
+    expect(info).toMatchObject({ kind: "month", title: "Novembro de gratidão", days: 20, reward: 300, trophy: true });
+  });
+
+  it("recusa ids inventados", () => {
+    expect(challengeCardInfo("streak-31-2026-10-20")).toBeUndefined();
+    expect(challengeCardInfo("month-2026-13")).toBeUndefined();
+    expect(challengeCardInfo("qualquer-coisa")).toBeUndefined();
+  });
+
+  it("monta a legenda de compartilhar com o primeiro nome", () => {
+    const info = challengeCardInfo(streakCardId(7, "2026-10-01"))!;
+    expect(challengeCaption(info, "Maria Souza")).toContain("Maria concluiu");
+    expect(challengeCaption(info)).toContain("Concluí");
+  });
+});

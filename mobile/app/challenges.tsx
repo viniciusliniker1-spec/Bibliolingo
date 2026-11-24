@@ -3,6 +3,7 @@ import { Stack, useRouter } from "expo-router";
 import { Image } from "expo-image";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { lumiMoodAssets } from "../assets/lumiMoodAssets";
+import { streakCardId } from "../domain/challenges";
 import { MonthlyCard, QuestsCard, StreakChallengeCard } from "../components/challenges/ChallengeCards";
 import { Enter } from "../components/motion";
 import { useChallenges } from "../hooks/useChallenges";
@@ -40,7 +41,10 @@ export default function ChallengesScreen() {
         <View style={styles.card}>
           <Text style={styles.eyebrow}>DESAFIOS CONCLUÍDOS</Text>
           {challenges.state.history.slice().reverse().map((item) => (
-            <Text key={item.startedOn + item.days} style={styles.history}>🔥 {item.days} dias · concluído em {new Date(item.completedOn + "T12:00:00").toLocaleDateString("pt-BR")}</Text>
+            <Pressable key={item.startedOn + item.days} accessibilityRole="button" accessibilityLabel={`Ver o cartão do desafio de ${item.days} dias`} onPress={() => router.push({ pathname: "/challenge-card/[id]", params: { id: streakCardId(item.days, item.startedOn) } })} style={({ pressed }) => [styles.historyRow, pressed && { opacity: 0.8 }]}>
+              <Text style={styles.history}>🔥 {item.days} dias · concluído em {new Date(item.completedOn + "T12:00:00").toLocaleDateString("pt-BR")}</Text>
+              <Text style={styles.historyLink}>Ver cartão</Text>
+            </Pressable>
           ))}
         </View>
       ) : null}
@@ -58,6 +62,8 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   note: { color: p.textMuted, fontSize: 13, lineHeight: 19 },
   card: { gap: 6, padding: 16, borderRadius: 22, backgroundColor: p.card, borderWidth: 1, borderColor: p.line },
   eyebrow: { color: p.accent, fontSize: 11, fontWeight: "900", letterSpacing: 1.2 },
+  historyRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", minHeight: 44, gap: 8 },
+  historyLink: { color: p.accent, fontSize: 13, fontWeight: "900" },
   history: { color: p.text, fontSize: 14, fontWeight: "700" },
   albumRow: { flexDirection: "row", alignItems: "center", gap: 12 },
   albumEmoji: { fontSize: 30 },
