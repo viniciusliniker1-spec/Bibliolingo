@@ -62,3 +62,20 @@ describe("conteúdo enriquecido", () => {
     }
   });
 });
+
+describe("checkpoints conceituais", () => {
+  it("o checkpoint revisa ao menos três conceitos da unidade, todos vindos das lições", () => {
+    for (const [unitId, enrichment] of Object.entries(unitEnrichments)) {
+      const lessonConcepts = new Set(
+        Object.entries(lessonEnrichments)
+          .filter(([lessonId]) => lessonId.startsWith(`${unitId}-l`))
+          .flatMap(([, lesson]) => lesson.questions.map((question) => question.concept))
+      );
+      const concepts = new Set(enrichment.checkpoint.map((question) => question.concept));
+      expect(concepts.size, `${unitId} cobre poucos conceitos`).toBeGreaterThanOrEqual(3);
+      for (const concept of concepts) {
+        expect(lessonConcepts.has(concept), `${unitId}: conceito ${concept} não aparece nas lições`).toBe(true);
+      }
+    }
+  });
+});
