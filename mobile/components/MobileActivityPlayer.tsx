@@ -388,7 +388,7 @@ export function MobileActivityPlayer({ fixedKind }: { fixedKind?: MobileActivity
         </Animated.View>
       ) : null}
 
-      <HeartsGate visible={heartsGateOpen} maxHearts={progress.settings.maxHearts} closeLabel="Sair da lição" onReview={() => { setHeartsGateOpen(false); router.replace("/review"); }} onClose={() => { setHeartsGateOpen(false); router.back(); }} />
+      <HeartsGate visible={heartsGateOpen} maxHearts={progress.settings.maxHearts} closeLabel="Sair da lição" onRecovered={() => setHeartsGateOpen(false)} onReview={() => { setHeartsGateOpen(false); router.replace("/review"); }} onClose={() => { setHeartsGateOpen(false); router.back(); }} />
       <ProfessorNoahModal visible={noahOpen} context={noahContext} contextKey={`${kind}:${activity.id}:${play.id}`} autoQuestion={noahAutoQuestion} onClose={() => setNoahOpen(false)} />
     </View>
   );

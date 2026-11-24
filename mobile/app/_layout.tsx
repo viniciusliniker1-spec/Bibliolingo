@@ -8,6 +8,7 @@ import { DeferredMobileNotificationCoordinator } from "../components/DeferredMob
 import { MotionSettingsSync } from "../components/motion";
 import { AppIconCoordinator } from "../components/AppIconCoordinator";
 import { BibleSkinCoordinator } from "../components/BibleSkinCoordinator";
+import { HeartRegenCoordinator } from "../components/HeartRegenCoordinator";
 import { startSounds } from "../services/sounds";
 import { AppThemeProvider, usePalette } from "../providers/ThemeProvider";
 
@@ -27,6 +28,7 @@ export default function RootLayout() {
           <MotionSettingsSync />
           <AppIconCoordinator />
           <BibleSkinCoordinator />
+          <HeartRegenCoordinator />
           <AppThemeProvider>
           <ThemedStack />
           </AppThemeProvider>
@@ -64,6 +66,7 @@ function ThemedStack() {
             <Stack.Screen name="plans" options={{ title: "Planos de leitura" }} />
             <Stack.Screen name="weekly-summary" options={{ animation: "fade", headerShown: false }} />
             <Stack.Screen name="milestone/[days]" options={{ animation: "fade", headerShown: false, gestureEnabled: false }} />
+            <Stack.Screen name="challenge-card/[id]" options={{ animation: "fade", headerShown: false, gestureEnabled: false }} />
             <Stack.Screen name="devotional-card" options={{ animation: "fade", headerShown: false }} />
             <Stack.Screen name="notification-settings" options={{ title: "Notificações" }} />
             <Stack.Screen name="streak" options={{ title: "Ofensiva" }} />

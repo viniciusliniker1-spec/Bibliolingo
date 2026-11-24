@@ -91,6 +91,8 @@ interface MobileProgressContextValue {
   awardDevotionalXp: () => void;
   archiveReadingPlan: (enrollmentId: string) => void;
   equipLumiSkin: (itemId: string) => boolean;
+  /** Devolve corações pelo relógio de 5 minutos (nunca passa do máximo). */
+  regenerateHearts: (count: number) => void;
 }
 
 const MobileProgressContext = createContext<MobileProgressContextValue | null>(null);
@@ -709,6 +711,14 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
     return true;
   }, []);
 
+  const regenerateHearts = useCallback((count: number) => {
+    if (count <= 0) return;
+    setProgress((current) => {
+      const hearts = Math.min(current.settings.maxHearts, current.hearts + count);
+      return hearts === current.hearts ? current : { ...current, hearts, storageRevision: current.storageRevision + 1 };
+    });
+  }, []);
+
   // Skins compradas no servidor antes da carteira local continuam sendo da pessoa.
   const accountSkinIds = lumiAccount.state.inventory.map((entry) => entry.itemId).sort().join("|");
   const accountEquipped = lumiAccount.state.equipment.find((entry) => entry.category === "skin")?.itemId;
@@ -748,10 +758,11 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
     setReadingStepDone,
     awardDevotionalXp,
     archiveReadingPlan,
-    equipLumiSkin
+    equipLumiSkin,
+    regenerateHearts
   }), [
     progress, hydrated, syncStatus, syncError, metadata.lastSyncedAt, migrationRequired, startActivity, setStepIndex,
-    answerQuestion, completeActivity, syncNow, importLocalProgress, markGreekLexeme, setBibleLocation, saveBibleAnnotation, saveBibleStudyNote, removeBibleStudyNote, updatePreferences, replaceProgress, purchaseLumiSkin, unlockBibleSkins, freezeStreak, equipLumiSkin
+    answerQuestion, completeActivity, syncNow, importLocalProgress, markGreekLexeme, setBibleLocation, saveBibleAnnotation, saveBibleStudyNote, removeBibleStudyNote, updatePreferences, replaceProgress, purchaseLumiSkin, unlockBibleSkins, freezeStreak, equipLumiSkin, regenerateHearts
   ]);
 
   return <MobileProgressContext.Provider value={value}>{children}</MobileProgressContext.Provider>;
