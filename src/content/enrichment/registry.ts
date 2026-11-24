@@ -5,8 +5,9 @@ import { wave1aLessons, wave1aUnits } from "./wave1a";
 import { wave1bLessons, wave1bUnits } from "./wave1b";
 import { wave1cLessons, wave1cUnits } from "./wave1c";
 import { wave2aLessons, wave2aUnits } from "./wave2a";
+import { wave2bLessons, wave2bUnits } from "./wave2b";
 import { ruthLessons, ruthUnits } from "./ruth";
 
 /** Conteúdo enriquecido por lição e por unidade. Livros novos entram aqui. */
-export const lessonEnrichments: Readonly<Record<string, LessonEnrichment>> = { ...ruthLessons, ...genesisLessons1, ...genesisLessons2, ...wave1aLessons, ...wave1bLessons, ...wave1cLessons, ...wave2aLessons };
-export const unitEnrichments: Readonly<Record<string, UnitEnrichment>> = { ...ruthUnits, ...genesisUnits1, ...genesisUnits2, ...wave1aUnits, ...wave1bUnits, ...wave1cUnits, ...wave2aUnits };
+export const lessonEnrichments: Readonly<Record<string, LessonEnrichment>> = { ...ruthLessons, ...genesisLessons1, ...genesisLessons2, ...wave1aLessons, ...wave1bLessons, ...wave1cLessons, ...wave2aLessons, ...wave2bLessons };
+export const unitEnrichments: Readonly<Record<string, UnitEnrichment>> = { ...ruthUnits, ...genesisUnits1, ...genesisUnits2, ...wave1aUnits, ...wave1bUnits, ...wave1cUnits, ...wave2aUnits, ...wave2bUnits };
