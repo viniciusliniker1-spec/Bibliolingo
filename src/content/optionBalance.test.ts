@@ -19,6 +19,8 @@ describe("equilíbrio do tamanho das alternativas", () => {
   it("aplica todas as alternativas reescritas ao catálogo", () => {
     const byId = new Map(everything.flatMap((q) => q.options.map((o) => [o.id, o.text] as const)));
     for (const [optionId, [, balanced]] of Object.entries(OPTION_BALANCE)) {
+      // Perguntas trocadas por conteúdo enriquecido deixam de existir; o ajuste delas fica sem efeito.
+      if (!byId.has(optionId)) continue;
       expect(byId.get(optionId), optionId).toBe(balanced);
     }
   });

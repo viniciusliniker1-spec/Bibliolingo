@@ -1,3 +1,4 @@
+import { lessonEnrichments } from "./enrichment/registry";
 import { describe, expect, it } from "vitest";
 import { books, journeyBooks, orderedActivityIds, orderedLessons } from "./catalog";
 import { NEW_TESTAMENT_SPECS, NEW_TESTAMENT_TARGET_TOTALS } from "./newTestament/books";
@@ -34,7 +35,10 @@ describe("integridade do conteúdo da jornada", () => {
             expect(ids.has(step.id)).toBe(false);
             ids.add(step.id);
             if (step.type !== "learn") {
-              expect(lesson.steps[stepIndex - 1]?.type).toBe("learn");
+              const previous = lesson.steps[stepIndex - 1]?.type;
+              // Lições enriquecidas têm estudo rico: aceitam até duas perguntas seguidas depois de cada texto.
+              const pairedAfterLearn = lessonEnrichments[lesson.id] !== undefined && previous !== "learn" && lesson.steps[stepIndex - 2]?.type === "learn";
+              expect(previous === "learn" || pairedAfterLearn).toBe(true);
               expect(step.objective.length).toBeGreaterThan(10);
               expect(step.explanation.length).toBeGreaterThan(10);
               expect(step.reference.bookId).toBe(book.id);

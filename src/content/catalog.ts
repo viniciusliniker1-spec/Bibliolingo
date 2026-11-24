@@ -8,6 +8,7 @@ import type {
 } from "../types/content";
 import { supplementalSourcesForUnit } from "./editorialSources";
 import { balanceExerciseOptions } from "./optionBalance";
+import { applyLessonEnrichment, applyUnitEnrichment, isEnrichedLesson } from "./enrichment/apply";
 import { genesisUnit01 } from "./genesis/unit01";
 import { genesisExpandedUnits } from "./genesis/expandedUnits";
 import { genesisPilotStudies } from "./genesis/pilotStudies";
@@ -41,8 +42,9 @@ import { lamentationsExpandedUnits, danielExpandedUnits } from "./majorProphets/
 import { hoseaExpandedUnits, joelExpandedUnits, amosExpandedUnits, micahExpandedUnits, zechariahExpandedUnits } from "./minorProphets/expandedUnits";
 
 function addTeachingBeforeEveryQuestion(lesson: Lesson): Lesson {
+  const enriched = isEnrichedLesson(lesson.id);
   const steps = lesson.steps.flatMap((step, index) => {
-    if (step.type === "learn" || index === 0 || lesson.steps[index - 1]?.type === "learn") {
+    if (enriched || step.type === "learn" || index === 0 || lesson.steps[index - 1]?.type === "learn") {
       return [step];
     }
     const guide: LearningStep = {
@@ -89,7 +91,8 @@ function addSpecificOptionFeedback(exercise: Exercise): Exercise {
   };
 }
 
-function enrichUnit(unit: Unit): Unit {
+function enrichUnit(rawUnit: Unit): Unit {
+  const unit = applyUnitEnrichment({ ...rawUnit, lessons: rawUnit.lessons.map(applyLessonEnrichment) });
   const sources = [...unit.sources, ...supplementalSourcesForUnit(unit)].filter(
     (source, index, all) => all.findIndex((candidate) => candidate.id === source.id) === index
   );
