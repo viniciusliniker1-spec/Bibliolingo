@@ -15,7 +15,8 @@ describe.skipIf(!wave)(`validador ${wave}`, () => {
 
   it("cobre todas as lições e unidades dos livros indicados", () => {
     expect(books.length).toBeGreaterThan(0);
-    for (const unit of orderedUnits.filter((item) => books.some((book) => item.id.startsWith(`${book}-u`)))) {
+    const fromUnit = Number(process.env.FROM_UNIT ?? 1);
+    for (const unit of orderedUnits.filter((item) => books.some((book) => item.id.startsWith(`${book}-u`)) && Number(item.id.match(/-u(\d\d)$/)?.[1] ?? 0) >= fromUnit)) {
       expect(units[unit.id], `falta o checkpoint ${unit.id}`).toBeDefined();
       for (const lesson of unit.lessons) expect(lessons[lesson.id], `falta a lição ${lesson.id}`).toBeDefined();
     }

@@ -19,8 +19,13 @@ import { wave3gLessons, wave3gUnits } from "./wave3g";
 import { wave3hLessons, wave3hUnits } from "./wave3h";
 import { wave3iLessons, wave3iUnits } from "./wave3i";
 import { wave3jLessons, wave3jUnits } from "./wave3j";
+import { wave4aLessons, wave4aUnits } from "./wave4a";
+import { wave4bLessons, wave4bUnits } from "./wave4b";
+import { wave4cLessons, wave4cUnits } from "./wave4c";
+import { wave4dLessons, wave4dUnits } from "./wave4d";
+import { wave4eLessons, wave4eUnits } from "./wave4e";
 import { ruthLessons, ruthUnits } from "./ruth";
 
 /** Conteúdo enriquecido por lição e por unidade. Livros novos entram aqui. */
-export const lessonEnrichments: Readonly<Record<string, LessonEnrichment>> = { ...ruthLessons, ...genesisLessons1, ...genesisLessons2, ...wave1aLessons, ...wave1bLessons, ...wave1cLessons, ...wave2aLessons, ...wave2bLessons, ...wave2cLessons, ...wave2dLessons, ...wave2eLessons, ...wave3aLessons, ...wave3bLessons, ...wave3cLessons, ...wave3dLessons, ...wave3eLessons, ...wave3fLessons, ...wave3gLessons, ...wave3hLessons, ...wave3iLessons, ...wave3jLessons };
-export const unitEnrichments: Readonly<Record<string, UnitEnrichment>> = { ...ruthUnits, ...genesisUnits1, ...genesisUnits2, ...wave1aUnits, ...wave1bUnits, ...wave1cUnits, ...wave2aUnits, ...wave2bUnits, ...wave2cUnits, ...wave2dUnits, ...wave2eUnits, ...wave3aUnits, ...wave3bUnits, ...wave3cUnits, ...wave3dUnits, ...wave3eUnits, ...wave3fUnits, ...wave3gUnits, ...wave3hUnits, ...wave3iUnits, ...wave3jUnits };
+export const lessonEnrichments: Readonly<Record<string, LessonEnrichment>> = { ...ruthLessons, ...genesisLessons1, ...genesisLessons2, ...wave1aLessons, ...wave1bLessons, ...wave1cLessons, ...wave2aLessons, ...wave2bLessons, ...wave2cLessons, ...wave2dLessons, ...wave2eLessons, ...wave3aLessons, ...wave3bLessons, ...wave3cLessons, ...wave3dLessons, ...wave3eLessons, ...wave3fLessons, ...wave3gLessons, ...wave3hLessons, ...wave3iLessons, ...wave3jLessons, ...wave4aLessons, ...wave4bLessons, ...wave4cLessons, ...wave4dLessons, ...wave4eLessons };
+export const unitEnrichments: Readonly<Record<string, UnitEnrichment>> = { ...ruthUnits, ...genesisUnits1, ...genesisUnits2, ...wave1aUnits, ...wave1bUnits, ...wave1cUnits, ...wave2aUnits, ...wave2bUnits, ...wave2cUnits, ...wave2dUnits, ...wave2eUnits, ...wave3aUnits, ...wave3bUnits, ...wave3cUnits, ...wave3dUnits, ...wave3eUnits, ...wave3fUnits, ...wave3gUnits, ...wave3hUnits, ...wave3iUnits, ...wave3jUnits, ...wave4aUnits, ...wave4bUnits, ...wave4cUnits, ...wave4dUnits, ...wave4eUnits };
