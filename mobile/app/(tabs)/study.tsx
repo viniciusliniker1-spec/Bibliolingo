@@ -1,4 +1,4 @@
-import { getReviewQueue } from "../../../src/domain/review";
+import { getReviewableQueue } from "../../../src/domain/reviewCatalog";
 import { useCallback, useMemo, useState } from "react";
 import { Enter } from "../../components/motion";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -37,7 +37,7 @@ export default function StudyScreen() {
   const { progress } = useMobileProgress();
   const formationUnlocked = isFormationUnlocked(progress.settings);
   const today = toLocalDateKey(new Date());
-  const due = useMemo(() => getReviewQueue(progress.reviewItems).length, [progress.reviewItems]);
+  const due = useMemo(() => getReviewableQueue(progress.reviewItems).length, [progress.reviewItems]);
   const [memory, setMemory] = useState({ due: 0, total: 0 });
   const [notes, setNotes] = useState(0);
   const planCount = progress.planEnrollments.filter((item) => item.status === "active").length;

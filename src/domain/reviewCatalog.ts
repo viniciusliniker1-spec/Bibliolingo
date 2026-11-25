@@ -8,6 +8,8 @@ import {
 } from "../content/formation/catalog";
 import { greekExerciseById } from "../content/greek/catalog";
 import type { Exercise } from "../types/content";
+import type { ReviewItem } from "../types/progress";
+import { getReviewQueue } from "./review";
 
 // Montado só na primeira vez que uma questão da Formação é procurada: no celular,
 // construir tudo ao abrir a revisão travava a tela por vários segundos.
@@ -39,6 +41,37 @@ export function reviewExerciseForQuestion(questionId: string): Exercise | undefi
     ?? deepenReviewExerciseByQuestionId.get(questionId)
     ?? greekExerciseById.get(questionId)
     ?? formationReviewExerciseById().get(questionId);
+}
+
+// Lições enriquecidas trocaram perguntas antigas por novas. Um item de revisão cuja "pergunta
+// representativa" sumiu continua valendo: o conceito é a memória real, então a revisão usa outra
+// pergunta do mesmo conceito. Sem isso o item contava como pendente mas não abria (e travava os corações).
+let exerciseByConceptIndex: Map<string, Exercise> | undefined;
+function exerciseForConcept(conceptId: string) {
+  if (!exerciseByConceptIndex) {
+    exerciseByConceptIndex = new Map<string, Exercise>();
+    for (const exercise of exerciseById.values()) {
+      if (!exerciseByConceptIndex.has(exercise.conceptId)) exerciseByConceptIndex.set(exercise.conceptId, exercise);
+    }
+  }
+  return exerciseByConceptIndex.get(conceptId);
+}
+// Ids da Bíblia: <livro>-uNN-lNN-...; as outras trilhas têm prefixos próprios (greek-, deepen-, manual-...).
+const BIBLE_QUESTION_ID = /^(?!greek-|deepen-).*-u\d\d-l\d\d-/;
+
+/** Exercício que representa o item de revisão: a pergunta guardada ou, se ela sumiu, outra do mesmo conceito. */
+export function reviewExerciseForItem(item: Pick<ReviewItem, "questionId" | "conceptId">): Exercise | undefined {
+  const direct = exerciseById.get(item.questionId)
+    ?? deepenReviewExerciseByQuestionId.get(item.questionId)
+    ?? greekExerciseById.get(item.questionId);
+  if (direct) return direct;
+  if (BIBLE_QUESTION_ID.test(item.questionId)) return exerciseForConcept(item.conceptId);
+  return formationReviewExerciseById().get(item.questionId);
+}
+
+/** Fila de revisão só com o que dá para abrir agora (o que conta para a tela, o relógio e os corações). */
+export function getReviewableQueue(items: ReviewItem[], today = new Date()): ReviewItem[] {
+  return getReviewQueue(items, today).filter((entry) => Boolean(reviewExerciseForItem(entry)));
 }
 
 export function originalExerciseForQuestion(questionId: string): Exercise | undefined {

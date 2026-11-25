@@ -1,13 +1,13 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { PushButton } from "../../components/PushButton";
 import { GrowBar } from "../../components/motion";
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Image } from "expo-image";
 import { getBookForActivity, orderedLessons } from "../../../src/content/catalog";
-import { reviewExerciseForQuestion } from "../../../src/domain/reviewCatalog";
-import { getReviewQueue, reviewReason, summarizeReviewQueue } from "../../../src/domain/review";
+import { getReviewableQueue, reviewExerciseForItem } from "../../../src/domain/reviewCatalog";
+import { reviewReason, summarizeReviewQueue } from "../../../src/domain/review";
 import type { Exercise } from "../../../src/types/content";
 import { lumiAnimationAssets } from "../../assets/lumiAnimationAssets";
 import { BlocksExercise, ChoiceExercise, FillExercise, type AnswerState } from "../../components/lesson/Exercises";
@@ -35,7 +35,7 @@ export default function ReviewScreen() {
   const styles = useThemedStyles(makeStyles);
   const { progress, answerQuestion } = useMobileProgress();
   const playFeedback = useFeedbackEffects(progress.settings);
-  const queue = useMemo(() => getReviewQueue(progress.reviewItems), [progress.reviewItems]);
+  const queue = useMemo(() => getReviewableQueue(progress.reviewItems), [progress.reviewItems]);
   const summary = useMemo(() => summarizeReviewQueue(queue), [queue]);
   const [sessionIds, setSessionIds] = useState<string[]>([]);
   const [index, setIndex] = useState(0);
@@ -46,20 +46,11 @@ export default function ReviewScreen() {
   const [noahOpen, setNoahOpen] = useState(false);
   const outOfHearts = isOutOfHearts(progress);
   const { nextInMs } = useHeartTimer();
-  // Abre a tela primeiro e só depois monta a lista: localizar as questões pode
-  // carregar catálogos inteiros, e isso não pode segurar o toque do botão.
-  const [ready, setReady] = useState(false);
-  // Não usar InteractionManager aqui: ele espera as animações da tela terminarem, e a Lumi
-  // em loop (dormindo) deixava a tela presa em "Preparando sua revisão…".
-  useEffect(() => {
-    const timer = setTimeout(() => setReady(true), 0);
-    return () => clearTimeout(timer);
-  }, []);
-  const dueIds = useMemo(() => ready ? queue.map((entry) => entry.questionId).filter((id) => Boolean(reviewExerciseForQuestion(id))) : [], [ready, queue]);
+  const dueIds = useMemo(() => queue.map((entry) => entry.questionId), [queue]);
   const currentId = sessionIds[index];
-  const exercise: Exercise | undefined = currentId ? reviewExerciseForQuestion(currentId) : undefined;
   const item = queue.find((candidate) => candidate.questionId === currentId);
-  const lesson = useMemo(() => currentId ? lessonForQuestion(currentId) : undefined, [currentId]);
+  const exercise: Exercise | undefined = item ? reviewExerciseForItem(item) : undefined;
+  const lesson = useMemo(() => exercise ? lessonForQuestion(exercise.id) : undefined, [exercise]);
   const book = lesson ? getBookForActivity(lesson.id) : undefined;
 
   const start = (ids: string[]) => {
@@ -107,9 +98,7 @@ export default function ReviewScreen() {
           <Stat value={summary.overdue} label="atrasadas" />
           <Stat value={summary.weakConcepts} label="reforço" />
         </View>
-        {!ready ? (
-          <View style={styles.empty}><ActivityIndicator color={palette.accent} /><Text style={styles.body}>Preparando sua revisão…</Text></View>
-        ) : dueIds.length ? (
+        {dueIds.length ? (
           <PushButton accessibilityRole="button" onPress={() => start(dueIds)} style={({ pressed }) => [styles.primary, pressed && styles.pressed]}><Icon name="play" size={16} color={palette.ctaText} /><Text style={styles.primaryText}>Começar revisão · até 10</Text></PushButton>
         ) : (
           <View style={styles.empty}><Icon name="check" size={28} color={palette.success} strokeWidth={3} /><Text style={styles.cardTitle}>Tudo em dia</Text><Text style={styles.body}>Quando você errar algo ou o Noah notar uma dificuldade, o reforço aparece aqui.</Text></View>

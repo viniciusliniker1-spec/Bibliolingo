@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
-import { getReviewQueue } from "../../src/domain/review";
+import { getReviewableQueue } from "../../src/domain/reviewCatalog";
 import { formatCountdown, hasEnoughReviews } from "../domain/hearts";
 import { useHeartTimer } from "../hooks/useHeartTimer";
 import { useMobileProgress } from "../providers/MobileProgressProvider";
@@ -31,7 +31,7 @@ export function HeartsGate({ visible, maxHearts, onReview, onClose, onRecovered,
   const styles = useThemedStyles(makeStyles);
   const { progress } = useMobileProgress();
   const { nextInMs } = useHeartTimer();
-  const pending = useMemo(() => getReviewQueue(progress.reviewItems).length, [progress.reviewItems]);
+  const pending = useMemo(() => getReviewableQueue(progress.reviewItems).length, [progress.reviewItems]);
   const enough = hasEnoughReviews(pending, 0, maxHearts);
   useEffect(() => {
     if (visible && progress.hearts > 0) (onRecovered ?? onClose)();

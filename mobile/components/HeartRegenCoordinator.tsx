@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { AppState } from "react-native";
-import { getReviewQueue } from "../../src/domain/review";
+import { getReviewableQueue } from "../../src/domain/reviewCatalog";
 import { stepHeartTimer } from "../domain/hearts";
 import { useMobileProgress } from "../providers/MobileProgressProvider";
 import { getHeartTimer, loadHeartTimer, setHeartTimer } from "../services/heartTimerStore";
@@ -25,7 +25,7 @@ export function HeartRegenCoordinator() {
         hearts: state.hearts,
         maxHearts: state.settings.maxHearts,
         enabled: state.settings.heartsEnabled,
-        pendingReviews: getReviewQueue(state.reviewItems).length,
+        pendingReviews: getReviewableQueue(state.reviewItems).length,
         timer: getHeartTimer(),
         now: Date.now()
       });
@@ -46,7 +46,7 @@ export function HeartRegenCoordinator() {
       hearts: state.hearts,
       maxHearts: state.settings.maxHearts,
       enabled: state.settings.heartsEnabled,
-      pendingReviews: getReviewQueue(state.reviewItems).length,
+      pendingReviews: getReviewableQueue(state.reviewItems).length,
       timer: getHeartTimer(),
       now: Date.now()
     });
