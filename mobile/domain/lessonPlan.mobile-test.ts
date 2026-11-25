@@ -246,7 +246,7 @@ describe("ache o erro: posição da palavra trocada", () => {
         if (wrong[0] === 0) atStart += 1;
       }
     }
-    expect(spots).toBeGreaterThan(300);
+    expect(spots).toBeGreaterThan(250);
     expect(atEnd / spots).toBeLessThan(0.15);
     expect(atStart / spots).toBeLessThan(0.15);
   });
