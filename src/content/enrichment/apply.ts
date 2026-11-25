@@ -49,7 +49,11 @@ export function applyLessonEnrichment(lesson: Lesson): Lesson {
   );
   // Ritmo: abertura original, e então cada texto de estudo seguido de até duas perguntas
   // (a pergunta original vem primeiro). Sobrando perguntas, vão para o fim.
-  const exercises: Exercise[] = [firstQuestion, ...questions];
+  const wordBlocks = enrichment.keepWordBlocks
+    ? lesson.steps.filter((step): step is Exercise => step.type === "word-blocks" && step !== firstQuestion)
+    : [];
+  // Montar a frase é um formato próprio da jornada: quando mantido, entra no lugar da última pergunta nova (mesmos ids).
+  const exercises: Exercise[] = [firstQuestion, ...questions.slice(0, questions.length - wordBlocks.length), ...wordBlocks];
   const steps: Lesson["steps"] = [opening];
   let next = 0;
   for (const item of learn) {

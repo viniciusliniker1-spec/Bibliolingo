@@ -32,6 +32,8 @@ export interface LessonEnrichment {
   learn: EnrichedLearn[];
   /** Perguntas novas (sem repetir a pergunta original). */
   questions: EnrichedQuestion[];
+  /** Mantém os exercícios de montar a frase da lição original (a última pergunta nova dá lugar a eles). */
+  keepWordBlocks?: boolean;
 }
 
 /** Checkpoint da unidade com perguntas próprias, em vez de repetir as das lições. */
