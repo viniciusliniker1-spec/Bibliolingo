@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { PushButton } from "../../components/PushButton";
 import { GrowBar } from "../../components/motion";
-import { ActivityIndicator, InteractionManager, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Image } from "expo-image";
@@ -49,9 +49,11 @@ export default function ReviewScreen() {
   // Abre a tela primeiro e só depois monta a lista: localizar as questões pode
   // carregar catálogos inteiros, e isso não pode segurar o toque do botão.
   const [ready, setReady] = useState(false);
+  // Não usar InteractionManager aqui: ele espera as animações da tela terminarem, e a Lumi
+  // em loop (dormindo) deixava a tela presa em "Preparando sua revisão…".
   useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(() => setReady(true));
-    return () => task.cancel();
+    const timer = setTimeout(() => setReady(true), 0);
+    return () => clearTimeout(timer);
   }, []);
   const dueIds = useMemo(() => ready ? queue.map((entry) => entry.questionId).filter((id) => Boolean(reviewExerciseForQuestion(id))) : [], [ready, queue]);
   const currentId = sessionIds[index];
