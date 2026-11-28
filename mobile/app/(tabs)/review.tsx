@@ -5,7 +5,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Image } from "expo-image";
-import { getBookForActivity, orderedLessons } from "../../../src/content/catalog";
+import { getBookForActivity, lessonById, lessonIdForExercise } from "../../../src/content/catalog";
 import { getReviewableQueue, reviewExerciseForItem } from "../../../src/domain/reviewCatalog";
 import { reviewReason, summarizeReviewQueue } from "../../../src/domain/review";
 import type { Exercise } from "../../../src/types/content";
@@ -24,7 +24,8 @@ import { usePalette, useThemedStyles } from "../../providers/ThemeProvider";
 import type { Palette } from "../../theme/tokens";
 
 function lessonForQuestion(questionId: string) {
-  return orderedLessons.find((lesson) => lesson.steps.some((step) => step.type !== "learn" && step.id === questionId));
+  const lessonId = lessonIdForExercise(questionId);
+  return lessonId ? lessonById.get(lessonId) : undefined;
 }
 
 export default function ReviewScreen() {

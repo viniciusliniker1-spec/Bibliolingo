@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { exerciseById, lessonById, orderedUnits } from "../catalog";
-import { lessonEnrichments, unitEnrichments } from "./registry";
+import { allLessonEnrichments, allUnitEnrichments } from "./registry";
+const lessonEnrichments = allLessonEnrichments();
+const unitEnrichments = allUnitEnrichments();
 
 const words = (text: string) => text.trim().split(/\s+/).length;
 
@@ -77,5 +79,32 @@ describe("checkpoints conceituais", () => {
         expect(lessonConcepts.has(concept), `${unitId}: conceito ${concept} não aparece nas lições`).toBe(true);
       }
     }
+  });
+});
+
+describe("registro com carga sob demanda", () => {
+  it("o índice gerado cobre todos os arquivos de conteúdo e bate com o que cada um traz", async () => {
+    const { ENRICHMENT_FILES } = await import("./enrichmentFiles.generated");
+    const onDisk = Object.keys(import.meta.glob("./*.ts"))
+      .map((path) => path.replace("./", "").replace(".ts", ""))
+      .filter((name) => /^(genesis\d|ruth|wave\d[a-z])$/.test(name))
+      .sort();
+    expect(Object.keys(ENRICHMENT_FILES).sort(), "rode: node scripts/generate-enrichment-index.mjs").toEqual(onDisk);
+    for (const [file, { index, load }] of Object.entries(ENRICHMENT_FILES)) {
+      const content = load();
+      expect(Object.keys(content.lessons).sort(), `lições de ${file}`).toEqual([...index.lessons].sort());
+      expect(Object.keys(content.units).sort(), `unidades de ${file}`).toEqual([...index.units].sort());
+    }
+  });
+
+  it("os acessores devolvem o mesmo conteúdo que o conjunto completo", async () => {
+    const { getLessonEnrichment, getUnitEnrichment, hasLessonEnrichment } = await import("./registry");
+    for (const [id, enrichment] of Object.entries(lessonEnrichments)) {
+      expect(hasLessonEnrichment(id)).toBe(true);
+      expect(getLessonEnrichment(id)).toBe(enrichment);
+    }
+    for (const [id, enrichment] of Object.entries(unitEnrichments)) expect(getUnitEnrichment(id)).toBe(enrichment);
+    expect(getLessonEnrichment("livro-inexistente-u01-l01")).toBeUndefined();
+    expect(hasLessonEnrichment("livro-inexistente-u01-l01")).toBe(false);
   });
 });

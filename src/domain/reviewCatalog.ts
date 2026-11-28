@@ -1,4 +1,4 @@
-import { exerciseById } from "../content/catalog";
+import { exerciseById, lessonById, lessonIdForExercise } from "../content/catalog";
 import { deepenExerciseById, deepenReviewExerciseByQuestionId } from "../content/deepen/catalog";
 import {
   formationContent,
@@ -47,7 +47,14 @@ export function reviewExerciseForQuestion(questionId: string): Exercise | undefi
 // representativa" sumiu continua valendo: o conceito é a memória real, então a revisão usa outra
 // pergunta do mesmo conceito. Sem isso o item contava como pendente mas não abria (e travava os corações).
 let exerciseByConceptIndex: Map<string, Exercise> | undefined;
-function exerciseForConcept(conceptId: string) {
+function exerciseForConcept(conceptId: string, questionId?: string) {
+  // Caminho barato: a pergunta antiga indica a lição; só ela é montada (o índice completo é o último recurso).
+  const lessonId = questionId ? lessonIdForExercise(questionId) : undefined;
+  const lesson = lessonId ? lessonById.get(lessonId) : undefined;
+  if (lesson) {
+    const sameLesson = lesson.steps.find((step) => step.type !== "learn" && step.conceptId === conceptId);
+    if (sameLesson && sameLesson.type !== "learn") return sameLesson;
+  }
   if (!exerciseByConceptIndex) {
     exerciseByConceptIndex = new Map<string, Exercise>();
     for (const exercise of exerciseById.values()) {
@@ -65,7 +72,7 @@ export function reviewExerciseForItem(item: Pick<ReviewItem, "questionId" | "con
     ?? deepenReviewExerciseByQuestionId.get(item.questionId)
     ?? greekExerciseById.get(item.questionId);
   if (direct) return direct;
-  if (BIBLE_QUESTION_ID.test(item.questionId)) return exerciseForConcept(item.conceptId);
+  if (BIBLE_QUESTION_ID.test(item.questionId)) return exerciseForConcept(item.conceptId, item.questionId);
   return formationReviewExerciseById().get(item.questionId);
 }
 

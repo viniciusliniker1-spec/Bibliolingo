@@ -58,17 +58,25 @@ export function BookTrail({ bookId }: Props) {
 
   useLightStatusBar();
 
+  // Diagnóstico na tela: quanto cada etapa levou (aparece só se a trilha demorar a abrir).
+  const mountedAt = useRef(Date.now());
+  const [marks, setMarks] = useState<Record<string, number>>({});
+  const [slow, setSlow] = useState(false);
+  const mark = useCallback((name: string) => setMarks((current) => (name in current ? current : { ...current, [name]: Date.now() - mountedAt.current })), []);
+  useEffect(() => { const timer = setTimeout(() => setSlow(true), 4000); return () => clearTimeout(timer); }, []);
+  useEffect(() => { if (hydrated) mark("progresso"); }, [hydrated, mark]);
+
   // O catálogo é grande: carrega logo depois da primeira renderização para não travar a abertura.
   // Não usar InteractionManager: ele espera as animações terminarem e a trilha ficava presa em "Preparando sua trilha…".
   useEffect(() => {
     let active = true;
     const timer = setTimeout(() => {
       import("../../src/content/catalog")
-        .then((module) => { if (active) setCatalog(module); })
+        .then((module) => { if (active) { setCatalog(module); mark("catálogo"); } })
         .catch((cause) => { if (active) setLoadError(cause instanceof Error ? cause.message : "Não foi possível abrir a trilha."); });
     }, 0);
     return () => { active = false; clearTimeout(timer); };
-  }, []);
+  }, [mark]);
 
   const journeyNextId = useMemo(() => catalog
     ? nextJourneyActivityId(catalog.orderedActivityIds, progress.completedLessonIds, progress.completedCheckpointIds)
@@ -88,6 +96,8 @@ export function BookTrail({ bookId }: Props) {
     mode,
     width
   }) : undefined), [catalog, book, progress.completedLessonIds, progress.completedCheckpointIds, mode, width]);
+
+  useEffect(() => { if (model) mark("trilha"); }, [model, mark]);
 
   const bookComplete = Boolean(model && model.completed === model.total);
   const restingEvent: LumiEvent = model?.current ? (model.current.checkpoint ? "checkpoint" : "idle") : bookComplete ? "concluido" : "idle";
@@ -159,7 +169,7 @@ export function BookTrail({ bookId }: Props) {
   if (!hydrated || !model) {
     return (
       <View style={[styles.fill, styles.center, { paddingTop: insets.top }]}>
-        {loadError ? <Text style={styles.loadingText}>{loadError}</Text> : <><ActivityIndicator color={trail.accent} size="large" /><Text style={styles.loadingText}>Preparando sua trilha…</Text></>}
+        {loadError ? <Text style={styles.loadingText}>{loadError}</Text> : <><ActivityIndicator color={trail.accent} size="large" /><Text style={styles.loadingText}>Preparando sua trilha…</Text>{slow ? <Text style={styles.loadingText}>{`Diagnóstico: ${Math.round((Date.now() - mountedAt.current) / 100) / 10}s · ${["progresso", "catálogo", "trilha"].map((name) => `${name} ${name in marks ? `${marks[name]}ms` : "…"}`).join(" · ")}`}</Text> : null}</>}
         {catalog && bookId && !book ? <Pressable accessibilityRole="button" onPress={() => router.back()} style={styles.secondaryButton}><Text style={styles.secondaryText}>Voltar aos livros</Text></Pressable> : null}
       </View>
     );

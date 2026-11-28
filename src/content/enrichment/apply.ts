@@ -1,10 +1,10 @@
 import type { Exercise, Lesson, LearningStep, Unit } from "../../types/content";
 import type { EnrichedQuestion, LessonEnrichment, UnitEnrichment } from "./types";
-import { lessonEnrichments, unitEnrichments } from "./registry";
+import { getLessonEnrichment, getUnitEnrichment, hasLessonEnrichment } from "./registry";
 
 /** Lições que já têm conteúdo enriquecido (não recebem o texto de enchimento antes de cada pergunta). */
 export function isEnrichedLesson(lessonId: string) {
-  return Boolean(lessonEnrichments[lessonId]);
+  return hasLessonEnrichment(lessonId);
 }
 
 function toExercise(question: EnrichedQuestion, id: string, template: Exercise, objective: string): Exercise {
@@ -30,7 +30,7 @@ function toExercise(question: EnrichedQuestion, id: string, template: Exercise, 
  * Não mexe em ids que já existem (o primeiro texto e a primeira pergunta continuam os mesmos).
  */
 export function applyLessonEnrichment(lesson: Lesson): Lesson {
-  const enrichment: LessonEnrichment | undefined = lessonEnrichments[lesson.id];
+  const enrichment: LessonEnrichment | undefined = getLessonEnrichment(lesson.id);
   if (!enrichment) return lesson;
   const opening = lesson.steps.find((step): step is LearningStep => step.type === "learn");
   const firstQuestion = lesson.steps.find((step): step is Exercise => step.type !== "learn");
@@ -67,7 +67,7 @@ export function applyLessonEnrichment(lesson: Lesson): Lesson {
 
 /** Troca as perguntas do checkpoint por perguntas próprias, quando existirem. */
 export function applyUnitEnrichment(unit: Unit): Unit {
-  const enrichment: UnitEnrichment | undefined = unitEnrichments[unit.id];
+  const enrichment: UnitEnrichment | undefined = getUnitEnrichment(unit.id);
   if (!enrichment) return unit;
   const template = unit.checkpoint.exercises[0];
   if (!template) return unit;

@@ -1,31 +1,67 @@
 import type { LessonEnrichment, UnitEnrichment } from "./types";
-import { genesisLessons1, genesisUnits1 } from "./genesis1";
-import { genesisLessons2, genesisUnits2 } from "./genesis2";
-import { wave1aLessons, wave1aUnits } from "./wave1a";
-import { wave1bLessons, wave1bUnits } from "./wave1b";
-import { wave1cLessons, wave1cUnits } from "./wave1c";
-import { wave2aLessons, wave2aUnits } from "./wave2a";
-import { wave2bLessons, wave2bUnits } from "./wave2b";
-import { wave2cLessons, wave2cUnits } from "./wave2c";
-import { wave2dLessons, wave2dUnits } from "./wave2d";
-import { wave2eLessons, wave2eUnits } from "./wave2e";
-import { wave3aLessons, wave3aUnits } from "./wave3a";
-import { wave3bLessons, wave3bUnits } from "./wave3b";
-import { wave3cLessons, wave3cUnits } from "./wave3c";
-import { wave3dLessons, wave3dUnits } from "./wave3d";
-import { wave3eLessons, wave3eUnits } from "./wave3e";
-import { wave3fLessons, wave3fUnits } from "./wave3f";
-import { wave3gLessons, wave3gUnits } from "./wave3g";
-import { wave3hLessons, wave3hUnits } from "./wave3h";
-import { wave3iLessons, wave3iUnits } from "./wave3i";
-import { wave3jLessons, wave3jUnits } from "./wave3j";
-import { wave4aLessons, wave4aUnits } from "./wave4a";
-import { wave4bLessons, wave4bUnits } from "./wave4b";
-import { wave4cLessons, wave4cUnits } from "./wave4c";
-import { wave4dLessons, wave4dUnits } from "./wave4d";
-import { wave4eLessons, wave4eUnits } from "./wave4e";
-import { ruthLessons, ruthUnits } from "./ruth";
+import { ENRICHMENT_FILES } from "./enrichmentFiles.generated";
 
-/** Conteúdo enriquecido por lição e por unidade. Livros novos entram aqui. */
-export const lessonEnrichments: Readonly<Record<string, LessonEnrichment>> = { ...ruthLessons, ...genesisLessons1, ...genesisLessons2, ...wave1aLessons, ...wave1bLessons, ...wave1cLessons, ...wave2aLessons, ...wave2bLessons, ...wave2cLessons, ...wave2dLessons, ...wave2eLessons, ...wave3aLessons, ...wave3bLessons, ...wave3cLessons, ...wave3dLessons, ...wave3eLessons, ...wave3fLessons, ...wave3gLessons, ...wave3hLessons, ...wave3iLessons, ...wave3jLessons, ...wave4aLessons, ...wave4bLessons, ...wave4cLessons, ...wave4dLessons, ...wave4eLessons };
-export const unitEnrichments: Readonly<Record<string, UnitEnrichment>> = { ...ruthUnits, ...genesisUnits1, ...genesisUnits2, ...wave1aUnits, ...wave1bUnits, ...wave1cUnits, ...wave2aUnits, ...wave2bUnits, ...wave2cUnits, ...wave2dUnits, ...wave2eUnits, ...wave3aUnits, ...wave3bUnits, ...wave3cUnits, ...wave3dUnits, ...wave3eUnits, ...wave3fUnits, ...wave3gUnits, ...wave3hUnits, ...wave3iUnits, ...wave3jUnits, ...wave4aUnits, ...wave4bUnits, ...wave4cUnits, ...wave4dUnits, ...wave4eUnits };
+/**
+ * Conteúdo enriquecido por lição e por unidade, com carga sob demanda.
+ *
+ * O texto enriquecido é a maior parte do código do catálogo (mais de 4 MB). Carregar tudo para abrir a trilha
+ * deixava o app parado no celular. Aqui só o índice (ids por arquivo) fica sempre em memória; cada arquivo de
+ * conteúdo só é carregado quando uma lição ou unidade dele é pedida. No app isso depende do `inlineRequires`
+ * do Metro (os imports do arquivo gerado só rodam dentro das funções `load`); na web e nos testes tudo carrega.
+ *
+ * Livros novos: crie o arquivo em `enrichment/` e rode `node scripts/generate-enrichment-index.mjs`.
+ */
+type Loaded = { lessons: Record<string, LessonEnrichment>; units: Record<string, UnitEnrichment> };
+
+let lessonFileById: Map<string, string> | undefined;
+let unitFileById: Map<string, string> | undefined;
+const loaded = new Map<string, Loaded>();
+
+function indexes() {
+  if (!lessonFileById || !unitFileById) {
+    lessonFileById = new Map();
+    unitFileById = new Map();
+    for (const [file, { index }] of Object.entries(ENRICHMENT_FILES)) {
+      for (const id of index.lessons) lessonFileById.set(id, file);
+      for (const id of index.units) unitFileById.set(id, file);
+    }
+  }
+  return { lessonFileById, unitFileById };
+}
+
+function loadFile(file: string): Loaded {
+  let content = loaded.get(file);
+  if (!content) {
+    content = ENRICHMENT_FILES[file].load();
+    loaded.set(file, content);
+  }
+  return content;
+}
+
+export function hasLessonEnrichment(lessonId: string): boolean {
+  return indexes().lessonFileById.has(lessonId);
+}
+
+export function getLessonEnrichment(lessonId: string): LessonEnrichment | undefined {
+  const file = indexes().lessonFileById.get(lessonId);
+  return file ? loadFile(file).lessons[lessonId] : undefined;
+}
+
+export function getUnitEnrichment(unitId: string): UnitEnrichment | undefined {
+  const file = indexes().unitFileById.get(unitId);
+  return file ? loadFile(file).units[unitId] : undefined;
+}
+
+/** Tudo de uma vez (testes e ferramentas); não use no app. */
+export function allLessonEnrichments(): Record<string, LessonEnrichment> {
+  return Object.assign({}, ...Object.keys(ENRICHMENT_FILES).map((file) => loadFile(file).lessons));
+}
+
+export function allUnitEnrichments(): Record<string, UnitEnrichment> {
+  return Object.assign({}, ...Object.keys(ENRICHMENT_FILES).map((file) => loadFile(file).units));
+}
+
+/** Arquivos já carregados (diagnóstico de desempenho). */
+export function loadedEnrichmentFiles(): string[] {
+  return [...loaded.keys()];
+}

@@ -91,29 +91,79 @@ function addSpecificOptionFeedback(exercise: Exercise): Exercise {
   };
 }
 
+// ---------------------------------------------------------------------------------------------
+// Carga sob demanda. O catálogo tem mais de 7 mil exercícios e textos enriquecidos de mais de 4 MB;
+// montar tudo ao abrir o app (ou a trilha) deixava o celular parado. Aqui o cabeçalho de cada lição
+// (id, título, minutos, versão) é montado na hora e os passos / exercícios só quando alguém os lê.
+// Quem lê `lesson.steps` ou `checkpoint.exercises` continua recebendo exatamente o mesmo conteúdo.
+// ---------------------------------------------------------------------------------------------
+const builtExercises = new Map<string, Exercise>();
+let everythingBuilt = false;
+
+function withFeedback(exercise: Exercise): Exercise {
+  return addSpecificOptionFeedback(balanceExerciseOptions(exercise));
+}
+
+function willEnrich(raw: Lesson) {
+  // Mesma condição de applyLessonEnrichment: tem enriquecimento e a lição tem texto de abertura e pergunta.
+  return isEnrichedLesson(raw.id) && raw.steps.some((step) => step.type === "learn") && raw.steps.some((step) => step.type !== "learn");
+}
+
+function buildLessonSteps(raw: Lesson, defaultSourceIds: string[]): Lesson["steps"] {
+  const lesson = addTeachingBeforeEveryQuestion(applyLessonEnrichment(raw));
+  return lesson.steps.map((step) =>
+    step.type === "learn"
+      ? { ...step, sourceIds: step.sourceIds?.length ? step.sourceIds : defaultSourceIds }
+      : withFeedback(step)
+  );
+}
+
+function lazyLesson(raw: Lesson, defaultSourceIds: string[]): Lesson {
+  const lesson: Lesson = {
+    ...raw,
+    study: raw.study ?? genesisPilotStudies[raw.id],
+    contentVersion: Math.max(3, raw.contentVersion),
+    estimatedMinutes: Math.max(8, willEnrich(raw) ? Math.max(raw.estimatedMinutes, 12) : raw.estimatedMinutes)
+  };
+  Object.defineProperty(lesson, "steps", {
+    configurable: true,
+    enumerable: true,
+    get() {
+      const steps = buildLessonSteps(raw, defaultSourceIds);
+      Object.defineProperty(lesson, "steps", { value: steps, writable: true, configurable: true, enumerable: true });
+      for (const step of steps) if (step.type !== "learn") builtExercises.set(step.id, step);
+      return steps;
+    }
+  });
+  return lesson;
+}
+
+function lazyCheckpoint(rawUnit: Unit): Checkpoint {
+  const checkpoint: Checkpoint = { ...rawUnit.checkpoint };
+  Object.defineProperty(checkpoint, "exercises", {
+    configurable: true,
+    enumerable: true,
+    get() {
+      const exercises = applyUnitEnrichment(rawUnit).checkpoint.exercises.map(withFeedback);
+      Object.defineProperty(checkpoint, "exercises", { value: exercises, writable: true, configurable: true, enumerable: true });
+      for (const exercise of exercises) builtExercises.set(exercise.id, exercise);
+      return exercises;
+    }
+  });
+  return checkpoint;
+}
+
 function enrichUnit(rawUnit: Unit): Unit {
-  const unit = applyUnitEnrichment({ ...rawUnit, lessons: rawUnit.lessons.map(applyLessonEnrichment) });
-  const sources = [...unit.sources, ...supplementalSourcesForUnit(unit)].filter(
+  const sources = [...rawUnit.sources, ...supplementalSourcesForUnit(rawUnit)].filter(
     (source, index, all) => all.findIndex((candidate) => candidate.id === source.id) === index
   );
   const defaultSourceIds = sources.map((source) => source.id);
   return {
-    ...unit,
-    contentVersion: Math.max(3, unit.contentVersion),
+    ...rawUnit,
+    contentVersion: Math.max(3, rawUnit.contentVersion),
     sources,
-    lessons: unit.lessons.map(addTeachingBeforeEveryQuestion).map((lesson) => ({
-      ...lesson,
-      contentVersion: Math.max(3, lesson.contentVersion),
-      steps: lesson.steps.map((step) =>
-        step.type === "learn"
-          ? { ...step, sourceIds: step.sourceIds?.length ? step.sourceIds : defaultSourceIds }
-          : addSpecificOptionFeedback(balanceExerciseOptions(step))
-      )
-    })),
-    checkpoint: {
-      ...unit.checkpoint,
-      exercises: unit.checkpoint.exercises.map((exercise) => addSpecificOptionFeedback(balanceExerciseOptions(exercise)))
-    }
+    lessons: rawUnit.lessons.map((lesson) => lazyLesson(lesson, defaultSourceIds)),
+    checkpoint: lazyCheckpoint(rawUnit)
   };
 }
 
@@ -199,14 +249,82 @@ export const orderedActivityIds = orderedUnits.flatMap((unit) => [
 
 const checkpoints: Checkpoint[] = orderedUnits.map((unit) => unit.checkpoint);
 const activities = [...orderedLessons, ...checkpoints];
-const exercises = [
-  ...orderedLessons.flatMap((lesson) =>
-    lesson.steps.filter((step): step is Exercise => step.type !== "learn")
-  ),
-  ...checkpoints.flatMap((checkpoint) => checkpoint.exercises)
-];
+const unitById = new Map(orderedUnits.map((unit) => [unit.id, unit] as const));
 
-export const exerciseById = new Map(exercises.map((exercise) => [exercise.id, exercise]));
+/** Id de exercício -> lição ou unidade (checkpoint) a que ele pertence, sem montar nada. */
+function ownerOfExercise(id: string): { lesson: Lesson } | { unit: Unit } | undefined {
+  let candidate = id;
+  for (let strip = 0; strip < 3; strip += 1) {
+    const cut = candidate.lastIndexOf("-");
+    if (cut < 0) break;
+    candidate = candidate.slice(0, cut);
+    const lesson = lessonById.get(candidate);
+    if (lesson) return { lesson };
+  }
+  const marker = id.indexOf("-checkpoint-");
+  const unit = marker > 0 ? unitById.get(id.slice(0, marker)) : undefined;
+  return unit ? { unit } : undefined;
+}
+
+/** Monta tudo (na ordem original) — só para quem precisa percorrer todos os exercícios. */
+function buildEveryExercise() {
+  if (everythingBuilt) return;
+  const ordered = new Map<string, Exercise>();
+  for (const lesson of orderedLessons) {
+    for (const step of lesson.steps) if (step.type !== "learn") ordered.set(step.id, step);
+  }
+  for (const unit of orderedUnits) for (const exercise of unit.checkpoint.exercises) ordered.set(exercise.id, exercise);
+  builtExercises.clear();
+  ordered.forEach((exercise, id) => builtExercises.set(id, exercise));
+  everythingBuilt = true;
+}
+
+class LazyExerciseMap implements ReadonlyMap<string, Exercise> {
+  get(id: string): Exercise | undefined {
+    const known = builtExercises.get(id);
+    if (known || everythingBuilt) return known;
+    const owner = ownerOfExercise(id);
+    if (!owner) return undefined;
+    if ("lesson" in owner) void owner.lesson.steps;
+    else void owner.unit.checkpoint.exercises;
+    return builtExercises.get(id);
+  }
+  has(id: string) {
+    return this.get(id) !== undefined;
+  }
+  get size() {
+    buildEveryExercise();
+    return builtExercises.size;
+  }
+  keys() {
+    buildEveryExercise();
+    return builtExercises.keys();
+  }
+  values() {
+    buildEveryExercise();
+    return builtExercises.values();
+  }
+  entries() {
+    buildEveryExercise();
+    return builtExercises.entries();
+  }
+  forEach(callback: (value: Exercise, key: string, map: ReadonlyMap<string, Exercise>) => void, thisArg?: unknown) {
+    buildEveryExercise();
+    builtExercises.forEach((value, key) => callback.call(thisArg, value, key, this));
+  }
+  [Symbol.iterator]() {
+    buildEveryExercise();
+    return builtExercises[Symbol.iterator]();
+  }
+}
+
+export const exerciseById: ReadonlyMap<string, Exercise> = new LazyExerciseMap();
+/** Id da lição de um exercício (ou da unidade, se for do checkpoint), sem montar conteúdo. */
+export function lessonIdForExercise(exerciseId: string): string | undefined {
+  const owner = ownerOfExercise(exerciseId);
+  return owner && "lesson" in owner ? owner.lesson.id : undefined;
+}
+
 export const lessonById = new Map(orderedLessons.map((lesson) => [lesson.id, lesson]));
 export const unitByActivityId = new Map(
   orderedUnits.flatMap((unit) => [
