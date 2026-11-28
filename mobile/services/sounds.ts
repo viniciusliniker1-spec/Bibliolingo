@@ -1,4 +1,4 @@
-import { AppState, InteractionManager } from "react-native";
+import { AppState } from "react-native";
 import { createAudioPlayer, setAudioModeAsync } from "expo-audio";
 import { createSoundEngine, type FeedbackSound } from "./soundEngine";
 
@@ -30,10 +30,11 @@ let started = false;
 export function startSounds() {
   if (started) return;
   started = true;
-  InteractionManager.runAfterInteractions(() => {
+  // Depois da abertura, sem esperar animações (InteractionManager podia nunca liberar).
+  setTimeout(() => {
     const kinds: FeedbackSound[] = ["select", "correct", "wrong", "start", "complete", "combo1", "match", "checkpoint", "achievement", "combo2", "combo3", "noah"];
     kinds.forEach((kind, index) => setTimeout(() => sounds.preload([kind]), index * 120));
-  });
+  }, 1500);
   AppState.addEventListener("change", (state) => {
     if (state === "active") sounds.onForeground();
     else sounds.onBackground();

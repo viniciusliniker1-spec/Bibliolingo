@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "react";
-import { InteractionManager } from "react-native";
 import { unlockedBibleSkinIds } from "../domain/lumiWallet";
 import { useMobileProgress } from "../providers/MobileProgressProvider";
 
@@ -18,14 +17,15 @@ export function BibleSkinCoordinator() {
     if (!hydrated || lastKey.current === key) return;
     lastKey.current = key;
     let active = true;
-    const task = InteractionManager.runAfterInteractions(() => {
+    // Adia um pouco, sem esperar animações (InteractionManager podia nunca liberar).
+    const timer = setTimeout(() => {
       void import("../../src/content/catalog").then(({ journeyBooks }) => {
         if (!active) return;
         const ids = unlockedBibleSkinIds(journeyBooks, latest.current);
         if (ids.length) unlockBibleSkins(ids);
       }).catch(() => undefined);
-    });
-    return () => { active = false; task.cancel(); };
+    }, 1500);
+    return () => { active = false; clearTimeout(timer); };
   }, [hydrated, key, unlockBibleSkins]);
 
   return null;

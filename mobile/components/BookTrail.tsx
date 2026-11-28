@@ -4,7 +4,7 @@ import { PushButton } from "./PushButton";
 import { GrowBar, PulseHalo } from "./motion";
 import { useChallenges } from "../hooks/useChallenges";
 import { useTourTarget } from "../providers/TourProvider";
-import { ActivityIndicator, Animated, BackHandler, Easing, Image, InteractionManager, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { ActivityIndicator, Animated, BackHandler, Easing, Image, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useLightStatusBar } from "../hooks/useLightStatusBar";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -58,15 +58,16 @@ export function BookTrail({ bookId }: Props) {
 
   useLightStatusBar();
 
-  // O catálogo é grande: carrega depois da primeira renderização para não travar a abertura.
+  // O catálogo é grande: carrega logo depois da primeira renderização para não travar a abertura.
+  // Não usar InteractionManager: ele espera as animações terminarem e a trilha ficava presa em "Preparando sua trilha…".
   useEffect(() => {
     let active = true;
-    const task = InteractionManager.runAfterInteractions(() => {
+    const timer = setTimeout(() => {
       import("../../src/content/catalog")
         .then((module) => { if (active) setCatalog(module); })
         .catch((cause) => { if (active) setLoadError(cause instanceof Error ? cause.message : "Não foi possível abrir a trilha."); });
-    });
-    return () => { active = false; task.cancel(); };
+    }, 0);
+    return () => { active = false; clearTimeout(timer); };
   }, []);
 
   const journeyNextId = useMemo(() => catalog
