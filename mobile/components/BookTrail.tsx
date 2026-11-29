@@ -1,3 +1,4 @@
+import Constants from "expo-constants";
 import { StreakSaverCard } from "./StreakSaverCard";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PushButton } from "./PushButton";
@@ -63,7 +64,8 @@ export function BookTrail({ bookId }: Props) {
   const [marks, setMarks] = useState<Record<string, number>>({});
   const [slow, setSlow] = useState(false);
   const mark = useCallback((name: string) => setMarks((current) => (name in current ? current : { ...current, [name]: Date.now() - mountedAt.current })), []);
-  useEffect(() => { const timer = setTimeout(() => setSlow(true), 4000); return () => clearTimeout(timer); }, []);
+  useEffect(() => { const timer = setTimeout(() => setSlow(true), 1500); return () => clearTimeout(timer); }, []);
+  useEffect(() => { if (!auth.loading) mark("conta"); }, [auth.loading, mark]);
   useEffect(() => { if (hydrated) mark("progresso"); }, [hydrated, mark]);
 
   // O catálogo é grande: carrega logo depois da primeira renderização para não travar a abertura.
@@ -169,7 +171,7 @@ export function BookTrail({ bookId }: Props) {
   if (!hydrated || !model) {
     return (
       <View style={[styles.fill, styles.center, { paddingTop: insets.top }]}>
-        {loadError ? <Text style={styles.loadingText}>{loadError}</Text> : <><ActivityIndicator color={trail.accent} size="large" /><Text style={styles.loadingText}>Preparando sua trilha…</Text>{slow ? <Text style={styles.loadingText}>{`Diagnóstico: ${Math.round((Date.now() - mountedAt.current) / 100) / 10}s · ${["progresso", "catálogo", "trilha"].map((name) => `${name} ${name in marks ? `${marks[name]}ms` : "…"}`).join(" · ")}`}</Text> : null}</>}
+        {loadError ? <Text style={styles.loadingText}>{loadError}</Text> : <><ActivityIndicator color={trail.accent} size="large" /><Text style={styles.loadingText}>Preparando sua trilha…</Text>{slow ? <Text style={styles.loadingText}>{`Diagnóstico v${Constants.nativeAppVersion ?? Constants.expoConfig?.version ?? "?"}: ${Math.round((Date.now() - mountedAt.current) / 100) / 10}s · tentativas ${progress.attempts.length} · ${["conta", "progresso", "catálogo", "trilha"].map((name) => `${name} ${name in marks ? `${marks[name]}ms` : "…"}`).join(" · ")}`}</Text> : null}</>}
         {catalog && bookId && !book ? <Pressable accessibilityRole="button" onPress={() => router.back()} style={styles.secondaryButton}><Text style={styles.secondaryText}>Voltar aos livros</Text></Pressable> : null}
       </View>
     );
