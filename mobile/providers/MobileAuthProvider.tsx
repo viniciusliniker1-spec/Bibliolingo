@@ -193,10 +193,17 @@ export function MobileAuthProvider({ children }: PropsWithChildren) {
           pendingSession.current = undefined;
           setBiometricLocked(false);
         }
-      } else {
+      } else if (stored) {
+        // O app abre com a sessão guardada, sem esperar a rede: a conferência com o servidor
+        // (até 20 s em conexão ruim) deixava a trilha em "Preparando…". Ela roda logo depois,
+        // e uma sessão recusada pelo servidor continua sendo encerrada, só que sem travar a abertura.
+        setSessionState(stored);
+        setGuestModeState(false);
+        setLoading(false);
         const next = await refreshIfNeeded(stored);
         if (!active || sessionVersion.current !== restoringVersion) return;
         await setSession(next);
+        return;
       }
       setGuestModeState(!stored && storedGuest === "true");
       setLoading(false);
