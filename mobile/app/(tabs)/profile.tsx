@@ -130,7 +130,6 @@ export default function ProfileScreen() {
               })}
             </View>
           </View>
-          <SwitchRow icon="heart" title="Usar corações" value={progress.settings.heartsEnabled} onChange={(value) => api.updatePreferences({}, { heartsEnabled: value })} />
           <SwitchRow icon="play" title="Sons" value={Boolean(progress.settings.soundEnabled)} onChange={(value) => api.updatePreferences({}, { soundEnabled: value })} />
           <SwitchRow icon="memory" title="Vibração" value={Boolean(progress.settings.hapticsEnabled)} onChange={(value) => api.updatePreferences({}, { hapticsEnabled: value })} />
           <SwitchRow icon="settings" title="Reduzir movimento" value={Boolean(progress.settings.reduceMotionEnabled)} onChange={(value) => api.updatePreferences({}, { reduceMotionEnabled: value })} />

@@ -627,7 +627,7 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
   }, []);
 
   const updatePreferences = useCallback((profile: Partial<UserProfile>, settings: Partial<UserSettings> = {}) => {
-    setProgress((current) => ({ ...current, profile: { ...current.profile, ...profile }, settings: { ...current.settings, ...settings }, storageRevision: current.storageRevision + 1 }));
+    setProgress((current) => ({ ...current, profile: { ...current.profile, ...profile }, settings: { ...current.settings, ...settings, heartsEnabled: true }, storageRevision: current.storageRevision + 1 }));
   }, []);
 
   const replaceProgress = useCallback((next: MobileProgress) => {

@@ -63,7 +63,6 @@ type Action =
   | { type: "UPSERT_BIBLE_ANNOTATION"; annotation: BibleAnnotation }
   | { type: "UPSERT_BIBLE_STUDY_NOTE"; note: BibleStudyNote }
   | { type: "REMOVE_BIBLE_STUDY_NOTE"; noteId: string }
-  | { type: "TOGGLE_HEARTS"; enabled: boolean }
   | { type: "TOGGLE_SOUND"; enabled: boolean }
   | { type: "TOGGLE_HAPTICS"; enabled: boolean }
   | { type: "SET_DAILY_REMINDER"; enabled: boolean; time: string }
@@ -326,13 +325,6 @@ export function appReducer(state: AppState, action: Action): AppState {
       return finalize({
         ...state,
         bibleStudyNotes: state.bibleStudyNotes.filter((note) => note.id !== action.noteId)
-      });
-
-    case "TOGGLE_HEARTS":
-      return finalize({
-        ...state,
-        settings: { ...state.settings, heartsEnabled: action.enabled },
-        hearts: action.enabled ? Math.max(1, state.hearts) : state.settings.maxHearts
       });
 
     case "TOGGLE_SOUND":

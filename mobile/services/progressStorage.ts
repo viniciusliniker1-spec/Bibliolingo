@@ -13,7 +13,7 @@ function active(value:unknown):ActiveLessonSession|undefined{if(!value||typeof v
  const answers=s.answers&&typeof s.answers==="object"?Object.fromEntries(Object.entries(s.answers).filter((e):e is [string,boolean]=>typeof e[1]==="boolean")):{};return {...s,answers} as ActiveLessonSession;}
 export function normalizeProgress(value:unknown):MobileProgress{const fallback=createInitialProgress();if(!value||typeof value!=="object")return fallback;const c=value as Partial<MobileProgress>;
  if(c.schemaVersion!==1||typeof c.xp!=="number"||typeof c.streak!=="number"||typeof c.bestStreak!=="number"||!strings(c.completedLessonIds)||!strings(c.completedCheckpointIds)||!strings(c.perfectLessonIds)||!strings(c.incorrectQuestionIds))return fallback;
- return {...fallback,...c,profile:{...fallback.profile,...c.profile},settings:{...fallback.settings,...c.settings},hearts:typeof c.hearts==="number"?c.hearts:fallback.hearts,
+ return {...fallback,...c,profile:{...fallback.profile,...c.profile},settings:{...fallback.settings,...c.settings,heartsEnabled:true},hearts:typeof c.hearts==="number"?c.hearts:fallback.hearts,
  attempts:Array.isArray(c.attempts)?c.attempts:[],earnedAchievementIds:strings(c.earnedAchievementIds)?c.earnedAchievementIds:[],activity:c.activity&&typeof c.activity==="object"?c.activity:{},
  promptsGenerated:c.promptsGenerated&&typeof c.promptsGenerated==="object"?c.promptsGenerated:{},bibleAnnotations:c.bibleAnnotations&&typeof c.bibleAnnotations==="object"?c.bibleAnnotations:{},bibleStudyNotes:Array.isArray(c.bibleStudyNotes)?c.bibleStudyNotes:[],
  learnedGreekLexemeIds:strings(c.learnedGreekLexemeIds)?c.learnedGreekLexemeIds:[],greekSkills:c.greekSkills&&typeof c.greekSkills==="object"?c.greekSkills:{},

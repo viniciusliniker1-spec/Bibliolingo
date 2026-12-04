@@ -39,7 +39,7 @@ export function migrateState(raw: unknown): AppState | undefined {
     schemaVersion: 8,
     contentVersion: Math.max(candidate.contentVersion ?? 1, CONTENT_VERSION),
     profile: { ...initialState.profile, ...candidate.profile },
-    settings: { ...initialState.settings, ...candidate.settings },
+    settings: { ...initialState.settings, ...candidate.settings, heartsEnabled: true },
     bibleAnnotations: validAnnotations(candidate.bibleAnnotations),
     bibleStudyNotes: Array.isArray(candidate.bibleStudyNotes) ? candidate.bibleStudyNotes : [],
     bibleLocation: validLocation(candidate.bibleLocation),
