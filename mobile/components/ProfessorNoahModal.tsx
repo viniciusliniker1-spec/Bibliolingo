@@ -33,6 +33,8 @@ interface ProfessorNoahModalProps {
   context: NoahContext;
   contextKey: string;
   autoQuestion?: string;
+  /** Tipo da pergunta enviada sozinha (padrão: erro). */
+  autoMode?: NoahSuggestion["mode"];
   onClose: () => void;
 }
 
@@ -43,7 +45,7 @@ function createId() {
 }
 
 /** Professor Noah: conversa em tela cheia, com atalhos do momento e respostas formatadas. */
-export function ProfessorNoahModal({ visible, context, contextKey, autoQuestion, onClose }: ProfessorNoahModalProps) {
+export function ProfessorNoahModal({ visible, context, contextKey, autoQuestion, autoMode = "error", onClose }: ProfessorNoahModalProps) {
   const insets = useSafeAreaInsets();
   const palette = usePalette();
   const styles = useThemedStyles(makeStyles);
@@ -111,8 +113,8 @@ export function ProfessorNoahModal({ visible, context, contextKey, autoQuestion,
   useEffect(() => {
     if (!visible || !autoQuestion || autoSentRef.current === contextKey) return;
     autoSentRef.current = contextKey;
-    void send(autoQuestion, "error");
-  }, [autoQuestion, contextKey, send, visible]);
+    void send(autoQuestion, autoMode);
+  }, [autoMode, autoQuestion, contextKey, send, visible]);
 
   const ask = (suggestion: NoahSuggestion) => void send(suggestion.question, suggestion.mode);
   const reset = () => { void clearNoahThread(contextKey); setMessages([]); setError(undefined); setLastFailed(undefined); };

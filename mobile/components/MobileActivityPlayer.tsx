@@ -75,6 +75,7 @@ export function MobileActivityPlayer({ fixedKind }: { fixedKind?: MobileActivity
   const [maxCombo, setMaxCombo] = useState(0);
   const [noahOpen, setNoahOpen] = useState(false);
   const [noahAutoQuestion, setNoahAutoQuestion] = useState<string>();
+  const [noahAutoMode, setNoahAutoMode] = useState<"error" | "explain">("error");
   const [sourcesOpen, setSourcesOpen] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
   const [heartsGateOpen, setHeartsGateOpen] = useState(false);
@@ -226,7 +227,7 @@ export function MobileActivityPlayer({ fixedKind }: { fixedKind?: MobileActivity
     if (!reference) return;
     router.push({ pathname: "/(tabs)/bible", params: { osis: reference.bookId, chapter: String(reference.startChapter), verse: reference.startVerse ? String(reference.startVerse) : undefined, returnActivityId: activity.id, returnKind: kind, returnJourneyMode: params.journeyMode, returnJourneyBookId: params.journeyBookId, readerMode } });
   };
-  const openNoah = (autoQuestion?: string) => { setNoahAutoQuestion(autoQuestion); setNoahOpen(true); };
+  const openNoah = (autoQuestion?: string, autoMode: "error" | "explain" = "error") => { setNoahAutoQuestion(autoQuestion); setNoahAutoMode(autoMode); setNoahOpen(true); };
 
   const answerState: AnswerState = feedback ? (feedback.correct ? "correct" : "wrong") : "idle";
   const choose = (ids: string[]) => { if (feedback) return; playFeedback("select"); setSelectedIds(ids); };
@@ -378,7 +379,7 @@ export function MobileActivityPlayer({ fixedKind }: { fixedKind?: MobileActivity
           </View>
           <Text style={styles.sheetText} numberOfLines={6}>{feedback.explanation}</Text>
           <View style={styles.row}>
-            <Pressable accessibilityRole="button" onPress={() => openNoah(feedback.correct ? undefined : "Explique por que minha resposta está errada usando a correção editorial e o fundamento bíblico.")} style={styles.sheetSecondary}>
+            <Pressable accessibilityRole="button" onPress={() => feedback.correct ? openNoah("Explique por que minha resposta está certa usando a correção editorial e o fundamento bíblico.", "explain") : openNoah("Explique por que minha resposta está errada usando a correção editorial e o fundamento bíblico.")} style={styles.sheetSecondary}>
               <Text style={[styles.sheetSecondaryText, { color: feedback.correct ? palette.success : palette.error }]}>{feedback.correct ? "Por quê?" : "Entender"}</Text>
             </Pressable>
             <PushButton accessibilityRole="button" onPress={moveToNext} style={({ pressed }) => [styles.primary, styles.flex, { backgroundColor: feedback.correct ? palette.cta : palette.error, borderBottomColor: feedback.correct ? palette.ctaShadow : "#8f2238" }, pressed && styles.primaryPressed]}>
@@ -389,7 +390,7 @@ export function MobileActivityPlayer({ fixedKind }: { fixedKind?: MobileActivity
       ) : null}
 
       <HeartsGate visible={heartsGateOpen} maxHearts={progress.settings.maxHearts} closeLabel="Sair da lição" onRecovered={() => setHeartsGateOpen(false)} onReview={() => { setHeartsGateOpen(false); router.replace("/review"); }} onClose={() => { setHeartsGateOpen(false); router.back(); }} />
-      <ProfessorNoahModal visible={noahOpen} context={noahContext} contextKey={`${kind}:${activity.id}:${play.id}`} autoQuestion={noahAutoQuestion} onClose={() => setNoahOpen(false)} />
+      <ProfessorNoahModal visible={noahOpen} context={noahContext} contextKey={`${kind}:${activity.id}:${play.id}`} autoQuestion={noahAutoQuestion} autoMode={noahAutoMode} onClose={() => setNoahOpen(false)} />
     </View>
   );
 }
