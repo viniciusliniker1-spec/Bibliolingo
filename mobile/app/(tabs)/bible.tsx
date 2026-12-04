@@ -161,8 +161,10 @@ export default function BibleScreen() {
   const returnToLesson = () => {
     if (!params.returnActivityId) return;
     const common = { activityId: params.returnActivityId, journeyMode: params.returnJourneyMode, journeyBookId: params.returnJourneyBookId };
-    if (params.returnKind && params.returnKind !== "bible") router.replace({ pathname: "/activity/[kind]/[activityId]", params: { ...common, kind: params.returnKind } });
-    else router.replace({ pathname: "/lesson/[activityId]", params: common });
+    // Volta para a lição que ficou aberta por baixo (mesmo passo); só abre outra se ela não existir mais.
+    // Com replace, a lição antiga continuava viva na pilha e reaparecia depois ("fez a lição de novo").
+    if (params.returnKind && params.returnKind !== "bible") router.dismissTo({ pathname: "/activity/[kind]/[activityId]", params: { ...common, kind: params.returnKind } });
+    else router.dismissTo({ pathname: "/lesson/[activityId]", params: common });
   };
   const showOriginal = async () => {
     if (!selected) return;

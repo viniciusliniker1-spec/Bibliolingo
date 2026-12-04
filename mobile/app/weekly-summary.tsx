@@ -22,7 +22,7 @@ export default function WeeklySummaryScreen() {
       filename="bibliolingo-semana"
       cardLabel={`Resumo da semana: ${summary.activeDays} de 7 dias, ${summary.lessons} etapas, ${summary.xp} XP`}
       renderCard={(width, ref) => <WeeklySummaryCard ref={ref} width={width} summary={summary} name={name} dateLabel={dateLabel} />}
-      secondary={{ label: "Estudar agora", onPress: () => router.replace("/") }}
+      secondary={{ label: "Estudar agora", onPress: () => router.dismissTo("/(tabs)") }}
       onClose={() => router.back()}
       closeLabel="Voltar"
     />

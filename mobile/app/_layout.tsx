@@ -54,7 +54,7 @@ function ThemedStack() {
             }}
           >
             <Stack.Screen name="index" options={{ headerShown: false }} />
-            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+            <Stack.Screen name="(tabs)" options={{ headerShown: false, freezeOnBlur: true }} />
             <Stack.Screen name="book/[bookId]" options={{ headerShown: false }} />
             <Stack.Screen name="lesson/[activityId]" options={{ animation: "slide_from_bottom", headerShown: false, gestureEnabled: false }} />
             <Stack.Screen name="activity/[kind]/[activityId]" options={{ animation: "slide_from_bottom", headerShown: false, gestureEnabled: false }} />

@@ -39,7 +39,7 @@ export default function MilestoneScreen() {
       filename={`bibliolingo-${days}-dias`}
       cardLabel={`Cartão de marco: ${days} dias seguidos de estudo`}
       renderCard={(width, ref) => <MilestoneCard ref={ref} width={width} days={days} name={name} xp={progress.xp} dateLabel={dateLabel} />}
-      onClose={() => router.replace("/")}
+      onClose={() => router.dismissTo("/(tabs)")}
       closeLabel="Continuar"
       overlay={<LessonConfetti active />}
     />

@@ -29,6 +29,8 @@ import { devotionalDateKey } from "../domain/devotional";
 import { loadDevotionalState } from "../services/devotional";
 
 type Catalog = typeof import("../../src/content/catalog");
+/** Catálogo já carregado nesta sessão: a trilha volta a abrir na hora, sem "Preparando…". */
+let loadedCatalog: Catalog | undefined;
 
 /** A saudação de boas-vindas acontece uma vez por abertura do app. */
 let greetedThisSession = false;
@@ -46,7 +48,7 @@ export function BookTrail({ bookId }: Props) {
   const { width } = useWindowDimensions();
   const auth = useMobileAuth();
   const { progress, hydrated } = useMobileProgress();
-  const [catalog, setCatalog] = useState<Catalog>();
+  const [catalog, setCatalog] = useState<Catalog | undefined>(loadedCatalog);
   const [loadError, setLoadError] = useState("");
   const [mode, setMode] = useState<TrailMode>("canonical");
   const [sheetId, setSheetId] = useState<string>();
@@ -71,10 +73,11 @@ export function BookTrail({ bookId }: Props) {
   // O catálogo é grande: carrega logo depois da primeira renderização para não travar a abertura.
   // Não usar InteractionManager: ele espera as animações terminarem e a trilha ficava presa em "Preparando sua trilha…".
   useEffect(() => {
+    if (loadedCatalog) { mark("catálogo"); return; }
     let active = true;
     const timer = setTimeout(() => {
       import("../../src/content/catalog")
-        .then((module) => { if (active) { setCatalog(module); mark("catálogo"); } })
+        .then((module) => { loadedCatalog = module; if (active) { setCatalog(module); mark("catálogo"); } })
         .catch((cause) => { if (active) setLoadError(cause instanceof Error ? cause.message : "Não foi possível abrir a trilha."); });
     }, 0);
     return () => { active = false; clearTimeout(timer); };

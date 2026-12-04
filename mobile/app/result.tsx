@@ -148,7 +148,7 @@ export default function ResultScreen() {
           <Icon name={celebration || milestone ? "trophy" : "play"} size={18} color={palette.ctaText} />
           <Text style={styles.primaryText}>{celebration ? "Ver minha conquista" : milestone ? "Ver meu marco" : hasNext ? "Próxima lição" : passed ? "Revisar de novo" : "Tentar novamente"}</Text>
         </PushButton>
-        <Pressable accessibilityRole="button" onPress={() => router.replace(kind === "bible" ? "/" : mobileHubRoute(kind))} style={styles.secondary}>
+        <Pressable accessibilityRole="button" onPress={() => router.dismissTo(kind === "bible" ? "/(tabs)" : mobileHubRoute(kind))} style={styles.secondary}>
           <Text style={styles.secondaryText}>Voltar à trilha</Text>
         </Pressable>
       </View>

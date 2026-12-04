@@ -115,7 +115,7 @@ export default function BookCompleteScreen() {
     return (
       <View style={[styles.root, styles.center, { paddingTop: insets.top }]}>
         <Text style={styles.title}>Livro não encontrado</Text>
-        <Pressable accessibilityRole="button" onPress={() => router.replace("/")} style={styles.link}><Text style={styles.linkText}>Voltar à trilha</Text></Pressable>
+        <Pressable accessibilityRole="button" onPress={() => router.dismissTo("/(tabs)")} style={styles.link}><Text style={styles.linkText}>Voltar à trilha</Text></Pressable>
       </View>
     );
   }
@@ -169,13 +169,13 @@ export default function BookCompleteScreen() {
               <Icon name="chevronRight" size={17} color={palette.accent} />
             </Pressable>
           ) : (
-            <Pressable accessibilityRole="button" onPress={() => router.replace("/")} style={[styles.ghost, styles.ghostStrong]}>
+            <Pressable accessibilityRole="button" onPress={() => router.dismissTo("/(tabs)")} style={[styles.ghost, styles.ghostStrong]}>
               <Text style={styles.ghostStrongText}>Voltar à trilha</Text>
             </Pressable>
           )}
         </View>
         {next ? (
-          <Pressable accessibilityRole="button" onPress={() => router.replace("/")} style={styles.link}><Text style={styles.linkText}>Agora não</Text></Pressable>
+          <Pressable accessibilityRole="button" onPress={() => router.dismissTo("/(tabs)")} style={styles.link}><Text style={styles.linkText}>Agora não</Text></Pressable>
         ) : null}
       </View>
       <LessonConfetti active />
