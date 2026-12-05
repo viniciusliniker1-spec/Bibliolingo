@@ -23,6 +23,7 @@ import type {
   AppState,
   BibleAnnotation,
   BibleLocation,
+  BibleStudyNote,
   JourneyStudyMode,
   KnowledgeLevel,
   StudyGoal
@@ -60,7 +61,8 @@ type Action =
   | { type: "MARK_GREEK_LEXEME"; lexemeId: string }
   | { type: "SET_BIBLE_LOCATION"; location: BibleLocation }
   | { type: "UPSERT_BIBLE_ANNOTATION"; annotation: BibleAnnotation }
-  | { type: "TOGGLE_HEARTS"; enabled: boolean }
+  | { type: "UPSERT_BIBLE_STUDY_NOTE"; note: BibleStudyNote }
+  | { type: "REMOVE_BIBLE_STUDY_NOTE"; noteId: string }
   | { type: "TOGGLE_SOUND"; enabled: boolean }
   | { type: "TOGGLE_HAPTICS"; enabled: boolean }
   | { type: "SET_DAILY_REMINDER"; enabled: boolean; time: string }
@@ -302,7 +304,7 @@ export function appReducer(state: AppState, action: Action): AppState {
 
     case "UPSERT_BIBLE_ANNOTATION": {
       const annotations = { ...state.bibleAnnotations };
-      if (!action.annotation.bookmarked && !action.annotation.note.trim()) {
+      if (!action.annotation.bookmarked && !action.annotation.highlightColor && !action.annotation.note.trim()) {
         delete annotations[action.annotation.id];
       } else {
         annotations[action.annotation.id] = action.annotation;
@@ -310,11 +312,19 @@ export function appReducer(state: AppState, action: Action): AppState {
       return finalize({ ...state, bibleAnnotations: annotations });
     }
 
-    case "TOGGLE_HEARTS":
+    case "UPSERT_BIBLE_STUDY_NOTE":
       return finalize({
         ...state,
-        settings: { ...state.settings, heartsEnabled: action.enabled },
-        hearts: action.enabled ? Math.max(1, state.hearts) : state.settings.maxHearts
+        bibleStudyNotes: [
+          ...state.bibleStudyNotes.filter((note) => note.id !== action.note.id),
+          action.note
+        ]
+      });
+
+    case "REMOVE_BIBLE_STUDY_NOTE":
+      return finalize({
+        ...state,
+        bibleStudyNotes: state.bibleStudyNotes.filter((note) => note.id !== action.noteId)
       });
 
     case "TOGGLE_SOUND":

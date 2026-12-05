@@ -124,7 +124,8 @@ export function registerReviewResult(
     stabilityDays,
     difficultyScore,
     retrievability: input.correct ? 1 : 0,
-    repetitions: (previous?.repetitions ?? 0) + (input.correct ? 1 : 0),
+    // Um erro recomeça a contagem: são os acertos seguidos depois do último erro que tiram o item da fila.
+    repetitions: input.correct ? (previous?.repetitions ?? 0) + 1 : 0,
     attempts: (previous?.attempts ?? 0) + 1,
     scheduledDays
   };
@@ -142,11 +143,24 @@ export function reviewPriority(item: ReviewItem, today = new Date()): number {
     + Math.round((normalized.difficultyScore ?? 5) * 2);
 }
 
+/**
+ * A revisão é só do que a pessoa errou e do que virou dificuldade recorrente (o reforço que o Noah aponta).
+ * Quem acerta de primeira não volta para a fila. Um erro sai da fila depois de 2 acertos seguidos na revisão;
+ * dificuldade recorrente (2+ erros ou conceito difícil) pede 3 acertos seguidos.
+ */
+export function needsFocusedReview(item: ReviewItem): boolean {
+  const normalized = normalizeReviewItem(item);
+  if (normalized.lapses <= 0) return false;
+  if (normalized.lastResult === "incorrect") return true;
+  const recurring = normalized.lapses >= 2 || (normalized.difficultyScore ?? 5) >= 7;
+  return (normalized.repetitions ?? 0) < (recurring ? 3 : 2);
+}
+
 /** Uma entrada por conceito; itens futuros permanecem salvos, mas não entram na fila de hoje. */
 export function getReviewQueue(items: ReviewItem[], today = new Date()): ReviewItem[] {
   const key = toLocalDateKey(today);
   const byConcept = new Map<string, ReviewItem>();
-  items.map(normalizeReviewItem).filter((item) => item.dueDate <= key).forEach((item) => {
+  items.map(normalizeReviewItem).filter((item) => item.dueDate <= key && needsFocusedReview(item)).forEach((item) => {
     const current = byConcept.get(item.conceptId);
     if (!current || reviewPriority(item, today) > reviewPriority(current, today)
       || item.lastReviewedAt > current.lastReviewedAt) {
