@@ -5,7 +5,7 @@ OUT=probe-out; mkdir -p $OUT
 adb wait-for-device
 adb install -r app.apk > $OUT/install.txt 2>&1 || { cat $OUT/install.txt; exit 1; }
 adb logcat -c
-adb shell am start -n com.bibliolingo.app/.MainActivity
+adb shell monkey -p com.bibliolingo.app -c android.intent.category.LAUNCHER 1
 tap_text() {
   for i in $(seq 1 30); do
     adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
