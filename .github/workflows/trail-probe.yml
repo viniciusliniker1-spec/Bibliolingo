@@ -1,0 +1,32 @@
+name: Trail Probe (emulador)
+on:
+  push:
+    branches: [feature/bible-study-workspace-v1]
+    paths: [".github/workflows/trail-probe.yml", ".github/scripts/trail-probe.sh"]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar APK
+        run: curl -fsSL -o app.apk "https://github.com/${{ github.repository }}/releases/download/bibliolingo-lumi-store-278/Bibliolingo-release.apk"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Habilitar KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          ram-size: 4096M
+          disable-animations: true
+          script: bash .github/scripts/trail-probe.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trail-probe
+          path: probe-out
