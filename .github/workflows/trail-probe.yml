@@ -6,20 +6,36 @@ on:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 75
+    env:
+      EXPO_PUBLIC_SUPABASE_URL: ${{ vars.EXPO_PUBLIC_SUPABASE_URL }}
+      EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+      EXPO_PUBLIC_AUTH_GOOGLE_ENABLED: "true"
+      EXPO_PUBLIC_AUTH_FACEBOOK_ENABLED: "false"
+      EXPO_PUBLIC_NOAH_API_URL: https://bibliolingo-noah.vinicius-liniker1.workers.dev
     steps:
       - uses: actions/checkout@v4
-      - name: Baixar APK
-        run: curl -fsSL -o app.apk "https://github.com/${{ github.repository }}/releases/download/bibliolingo-lumi-store-278/Bibliolingo-release.apk"
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - name: Compilar APK x86_64 (mesmo código, só para o emulador)
+        working-directory: mobile
+        run: |
+          npm install --prefix .. --no-audit --no-fund
+          npm ci --no-audit --no-fund
+          npx expo prebuild --platform android --clean --no-install
+          cd android
+          printf '\norg.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g\n' >> gradle.properties
+          ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=x86_64
+          cp "$(find app/build/outputs/apk/release -name '*.apk' | head -1)" ../../app.apk
       - name: Habilitar KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 30
+          api-level: 33
           target: google_apis
           arch: x86_64
           ram-size: 4096M
