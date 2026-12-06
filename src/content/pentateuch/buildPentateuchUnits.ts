@@ -90,7 +90,7 @@ export function buildPentateuchUnits(
         reference,
         conceptId: item.concept[0],
         difficulty,
-        objective: "Compreender " + item.concept[1].toLocaleLowerCase("pt-BR")
+        objective: "Compreender " + item.concept[1].toLowerCase()
       };
       const secondLearning: LearningStep = {
         id: id + "-s02",

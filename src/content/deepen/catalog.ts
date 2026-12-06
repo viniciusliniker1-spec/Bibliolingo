@@ -270,7 +270,7 @@ export const deepenReviewExerciseByQuestionId = new Map(
         "Nova formulação — considerando " +
         exercise.reference.label +
         ", " +
-        exercise.prompt.charAt(0).toLocaleLowerCase("pt-BR") +
+        exercise.prompt.charAt(0).toLowerCase() +
         exercise.prompt.slice(1)
     } satisfies Exercise
   ])

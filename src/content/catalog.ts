@@ -55,7 +55,7 @@ function addTeachingBeforeEveryQuestion(lesson: Lesson): Lesson {
         "Retome " +
         step.reference.label +
         " e observe como o texto desenvolve este objetivo: " +
-        step.objective.charAt(0).toLocaleLowerCase("pt-BR") +
+        step.objective.charAt(0).toLowerCase() +
         step.objective.slice(1) +
         ". Considere quem age, o que é afirmado explicitamente e qual conclusão realmente nasce da passagem.",
       layer: "biblical-text",

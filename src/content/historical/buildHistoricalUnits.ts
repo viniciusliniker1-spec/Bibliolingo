@@ -49,7 +49,7 @@ export function buildHistoricalUnits(bookId: string, bookTitle: string, seeds: H
         reference: ref,
         conceptId: seed.concept[0],
         difficulty,
-        objective: "Compreender " + seed.concept[1].toLocaleLowerCase("pt-BR")
+        objective: "Compreender " + seed.concept[1].toLowerCase()
       };
       const [before, fillCorrect, after, fd1, fd2, fd3, fillExplanation] = seed.fill;
       const fillId = id + "-q02";
