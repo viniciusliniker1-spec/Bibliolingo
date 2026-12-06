@@ -20,7 +20,7 @@ for m in re.finditer(r'<node [^>]*>',x):
 PY
 )
     if [ -n "$b" ]; then adb shell input tap $b; echo "tapped $1 at $b"; return 0; fi
-    sleep 2
+    adb shell input swipe 160 560 160 120 300; sleep 2
   done
   echo "not found: $1"; return 1
 }
