@@ -47,7 +47,7 @@ export function BookTrail({ bookId }: Props) {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const auth = useMobileAuth();
-  const { progress, hydrated } = useMobileProgress();
+  const { progress, hydrated, pendingSyncEvents } = useMobileProgress();
   const [catalog, setCatalog] = useState<Catalog | undefined>(loadedCatalog);
   const [loadError, setLoadError] = useState("");
   const [mode, setMode] = useState<TrailMode>("canonical");
@@ -174,7 +174,7 @@ export function BookTrail({ bookId }: Props) {
   if (!hydrated || !model) {
     return (
       <View style={[styles.fill, styles.center, { paddingTop: insets.top }]}>
-        {loadError ? <Text style={styles.loadingText}>{loadError}</Text> : <><ActivityIndicator color={trail.accent} size="large" /><Text style={styles.loadingText}>Preparando sua trilha…</Text>{slow ? <Text style={styles.loadingText}>{`Diagnóstico v${Constants.nativeAppVersion ?? Constants.expoConfig?.version ?? "?"}: ${Math.round((Date.now() - mountedAt.current) / 100) / 10}s · tentativas ${progress.attempts.length} · ${["conta", "progresso", "catálogo", "trilha"].map((name) => `${name} ${name in marks ? `${marks[name]}ms` : "…"}`).join(" · ")}`}</Text> : null}</>}
+        {loadError ? <Text style={styles.loadingText}>{loadError}</Text> : <><ActivityIndicator color={trail.accent} size="large" /><Text style={styles.loadingText}>Preparando sua trilha…</Text>{slow ? <Text style={styles.loadingText}>{`Diagnóstico v${Constants.nativeAppVersion ?? Constants.expoConfig?.version ?? "?"}: ${Math.round((Date.now() - mountedAt.current) / 100) / 10}s · tentativas ${progress.attempts.length} · fila ${pendingSyncEvents} · ${["conta", "progresso", "catálogo", "trilha"].map((name) => `${name} ${name in marks ? `${marks[name]}ms` : "…"}`).join(" · ")}`}</Text> : null}</>}
         {catalog && bookId && !book ? <Pressable accessibilityRole="button" onPress={() => router.back()} style={styles.secondaryButton}><Text style={styles.secondaryText}>Voltar aos livros</Text></Pressable> : null}
       </View>
     );

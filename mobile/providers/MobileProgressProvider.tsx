@@ -36,7 +36,7 @@ import {
   flushPendingMobileAccountState,
   queueMobileAccountState
 } from "../services/accountStateRemote";
-import { classifySyncFailure, syncFailureMessage } from "../services/syncCore";
+import { classifySyncFailure, compactPendingEvents, syncFailureMessage } from "../services/syncCore";
 
 import { equipSkin, grantBookSkins, grantShield, grantSticker, importAccountSkins, mergeWallets, purchaseSkin, type PurchaseResult } from "../domain/lumiWallet";
 import type { ChestReward } from "../domain/chestRewards";
@@ -68,6 +68,8 @@ interface MobileProgressContextValue {
     passAccuracy?: number
   ) => CompletionResult;
   syncNow: () => Promise<boolean>;
+  /** Quantos eventos esperam para ser enviados à conta (diagnóstico). */
+  pendingSyncEvents: number;
   importLocalProgress: () => Promise<void>;
   markGreekLexeme: (lexemeId: string) => void;
   setBibleLocation: (location: BibleLocation) => void;
@@ -250,8 +252,12 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
     setAccountStateReady(false);
     void flushProgressSave(previousOwner);
     const startedAt = globalThis.performance?.now?.() ?? Date.now();
-    Promise.all([loadProgress(nextOwner), loadMobileSyncMetadata(nextOwner)]).then(([stored, storedMetadata]) => {
+    Promise.all([loadProgress(nextOwner), loadMobileSyncMetadata(nextOwner)]).then(([stored, loadedMetadata]) => {
       if (!active) return;
+      // Fila de envio que cresceu demais (sincronização que não andava) volta ao tamanho normal logo na abertura.
+      const compacted = compactPendingEvents(loadedMetadata.pendingEvents);
+      const storedMetadata = compacted.length === loadedMetadata.pendingEvents.length ? loadedMetadata : { ...loadedMetadata, pendingEvents: compacted };
+      if (storedMetadata !== loadedMetadata) void saveMobileSyncMetadata(storedMetadata, nextOwner).catch(() => undefined);
       storageOwnerRef.current = nextOwner;
       progressRef.current = stored;
       metadataRef.current = storedMetadata;
@@ -363,7 +369,7 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
       });
       const owner = storageOwnerRef.current;
       const latest = await loadMobileSyncMetadata(owner);
-      const next = { ...latest, pendingEvents: enqueueSyncEvent(latest.pendingEvents, event) };
+      const next = { ...latest, pendingEvents: compactPendingEvents(enqueueSyncEvent(latest.pendingEvents, event)) };
       metadataRef.current = next;
       setMetadata(next);
       await saveMobileSyncMetadata(next, owner);
@@ -753,6 +759,7 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
     purchaseLumiSkin,
     unlockBibleSkins,
     freezeStreak,
+    pendingSyncEvents: metadata.pendingEvents.length,
     grantChestReward,
     startReadingPlan,
     setReadingStepDone,
