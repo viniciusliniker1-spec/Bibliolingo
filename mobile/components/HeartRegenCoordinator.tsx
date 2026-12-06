@@ -1,3 +1,4 @@
+import { probeTime } from "../services/startupProbe";
 import { useEffect, useRef } from "react";
 import { AppState } from "react-native";
 import { getReviewableQueue } from "../../src/domain/reviewCatalog";
@@ -25,7 +26,7 @@ export function HeartRegenCoordinator() {
         hearts: state.hearts,
         maxHearts: state.settings.maxHearts,
         enabled: state.settings.heartsEnabled,
-        pendingReviews: getReviewableQueue(state.reviewItems).length,
+        pendingReviews: probeTime("corações: fila de revisão", () => getReviewableQueue(state.reviewItems).length),
         timer: getHeartTimer(),
         now: Date.now()
       });
@@ -46,7 +47,7 @@ export function HeartRegenCoordinator() {
       hearts: state.hearts,
       maxHearts: state.settings.maxHearts,
       enabled: state.settings.heartsEnabled,
-      pendingReviews: getReviewableQueue(state.reviewItems).length,
+      pendingReviews: probeTime("corações: fila de revisão", () => getReviewableQueue(state.reviewItems).length),
       timer: getHeartTimer(),
       now: Date.now()
     });

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useFocusEffect } from "expo-router";
+import { probeTime } from "../services/startupProbe";
 import { toLocalDateKey } from "../../src/domain/streak";
 import { ALL_QUESTS_BONUS, dailyQuests, monthlyChallenge, streakChallengeStatus } from "../domain/challenges";
 import { useMobileLumi } from "../providers/MobileLumiProvider";
@@ -18,7 +19,7 @@ export function useChallenges() {
   useFocusEffect(reload);
 
   const input = useMemo(() => ({ activity: progress.activity, attempts: progress.attempts, dailyGoal: progress.profile.dailyGoal }), [progress.activity, progress.attempts, progress.profile.dailyGoal]);
-  const quests = useMemo(() => dailyQuests(input), [input]);
+  const quests = useMemo(() => probeTime("missões do dia", () => dailyQuests(input)), [input]);
   const month = useMemo(() => monthlyChallenge(input), [input]);
   const streak = useMemo(() => (state.streak ? streakChallengeStatus(state.streak, progress.activity) : undefined), [state.streak, progress.activity]);
   const today = toLocalDateKey(new Date());

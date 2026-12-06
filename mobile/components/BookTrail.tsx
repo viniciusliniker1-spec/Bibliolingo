@@ -1,4 +1,5 @@
 import Constants from "expo-constants";
+import { probeMark, probeTime, probeTrailReady } from "../services/startupProbe";
 import { StreakRescueModal, StreakSaverCard } from "./StreakSaverCard";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PushButton } from "./PushButton";
@@ -60,12 +61,13 @@ export function BookTrail({ bookId }: Props) {
   const touch = useCallback(() => setActivityKey((key) => key + 1), []);
 
   useLightStatusBar();
+  probeMark("trilha: tela montada");
 
   // Diagnóstico na tela: quanto cada etapa levou (aparece só se a trilha demorar a abrir).
   const mountedAt = useRef(Date.now());
   const [marks, setMarks] = useState<Record<string, number>>({});
   const [slow, setSlow] = useState(false);
-  const mark = useCallback((name: string) => setMarks((current) => (name in current ? current : { ...current, [name]: Date.now() - mountedAt.current })), []);
+  const mark = useCallback((name: string) => { probeMark(`trilha: ${name}`); if (name === "trilha") probeTrailReady(); setMarks((current) => (name in current ? current : { ...current, [name]: Date.now() - mountedAt.current })); }, []);
   useEffect(() => { const timer = setTimeout(() => setSlow(true), 1500); return () => clearTimeout(timer); }, []);
   useEffect(() => { if (!auth.loading) mark("conta"); }, [auth.loading, mark]);
   useEffect(() => { if (hydrated) mark("progresso"); }, [hydrated, mark]);
@@ -76,6 +78,7 @@ export function BookTrail({ bookId }: Props) {
     if (loadedCatalog) { mark("catálogo"); return; }
     let active = true;
     const timer = setTimeout(() => {
+      probeMark("trilha: pedindo catálogo");
       import("../../src/content/catalog")
         .then((module) => { loadedCatalog = module; if (active) { setCatalog(module); mark("catálogo"); } })
         .catch((cause) => { if (active) setLoadError(cause instanceof Error ? cause.message : "Não foi possível abrir a trilha."); });
@@ -93,14 +96,14 @@ export function BookTrail({ bookId }: Props) {
     return (journeyNextId ? catalog.getBookForActivity(journeyNextId) : undefined) ?? catalog.journeyBooks[0];
   }, [catalog, bookId, journeyNextId]);
 
-  const model = useMemo(() => (catalog && book ? buildTrailModel({
+  const model = useMemo(() => (catalog && book ? probeTime("montar trilha", () => buildTrailModel({
     book,
     orderedActivityIds: catalog.orderedActivityIds,
     completedLessonIds: progress.completedLessonIds,
     completedCheckpointIds: progress.completedCheckpointIds,
     mode,
     width
-  }) : undefined), [catalog, book, progress.completedLessonIds, progress.completedCheckpointIds, mode, width]);
+  })) : undefined), [catalog, book, progress.completedLessonIds, progress.completedCheckpointIds, mode, width]);
 
   useEffect(() => { if (model) mark("trilha"); }, [model, mark]);
 

@@ -3,9 +3,10 @@ import { createInitialProgress } from "../domain/progress";
 import type { ActiveLessonSession, MobileProgress } from "../types/progress";
 import { LatestWriteQueue } from "../domain/latestWriteQueue";
 import { scopedStorageKey, storageClaimKey } from "./accountScope";
+import { probeInfo, probeTime } from "./startupProbe";
 const STORAGE_KEY="@bibliolingo/mobile-progress/v1";
 const progressWrites=new Map<string,LatestWriteQueue<MobileProgress>>();
-function writesFor(userId?:string){const key=scopedStorageKey(STORAGE_KEY,userId);let queue=progressWrites.get(key);if(!queue){queue=new LatestWriteQueue<MobileProgress>((progress)=>AsyncStorage.setItem(key,JSON.stringify(progress)));progressWrites.set(key,queue);}return queue;}
+function writesFor(userId?:string){const key=scopedStorageKey(STORAGE_KEY,userId);let queue=progressWrites.get(key);if(!queue){queue=new LatestWriteQueue<MobileProgress>((progress)=>AsyncStorage.setItem(key,probeTime("gravar progresso",()=>JSON.stringify(progress))));progressWrites.set(key,queue);}return queue;}
 async function readOwnedRaw(userId?:string){const key=scopedStorageKey(STORAGE_KEY,userId);const owned=await AsyncStorage.getItem(key);if(owned||!userId)return owned;const claimedBy=await AsyncStorage.getItem(storageClaimKey(STORAGE_KEY));if(claimedBy&&claimedBy!==userId)return null;const legacy=await AsyncStorage.getItem(STORAGE_KEY);if(!legacy)return null;await AsyncStorage.setItem(key,legacy);await AsyncStorage.setItem(storageClaimKey(STORAGE_KEY),userId);return legacy;}
 const strings=(value:unknown):value is string[]=>Array.isArray(value)&&value.every(item=>typeof item==="string");
 function active(value:unknown):ActiveLessonSession|undefined{if(!value||typeof value!=="object")return;const s=value as Partial<ActiveLessonSession>;
@@ -24,7 +25,7 @@ export function normalizeProgress(value:unknown):MobileProgress{const fallback=c
  lumiWallet:c.lumiWallet&&Array.isArray(c.lumiWallet.purchases)?c.lumiWallet:undefined,
  reviewItems:Array.isArray(c.reviewItems)?c.reviewItems.filter(item=>item&&typeof item.questionId==="string"):[],activeLesson:active(c.activeLesson)};
 }
-export async function loadProgress(userId?:string){const startedAt=globalThis.performance?.now?.()??Date.now();try{const raw=await readOwnedRaw(userId);const readAt=globalThis.performance?.now?.()??Date.now();const result=raw?normalizeProgress(JSON.parse(raw)):createInitialProgress();const finishedAt=globalThis.performance?.now?.()??Date.now();console.info("[BibliolingoPerf] progress_storage_read_ms="+Math.round(readAt-startedAt));console.info("[BibliolingoPerf] progress_parse_normalize_ms="+Math.round(finishedAt-readAt));return result;}catch{console.info("[BibliolingoPerf] progress_hydration_fallback=1");return createInitialProgress();}}
+export async function loadProgress(userId?:string){const startedAt=globalThis.performance?.now?.()??Date.now();try{const raw=await readOwnedRaw(userId);probeInfo("progresso KB",Math.round((raw?.length??0)/1024));const readAt=globalThis.performance?.now?.()??Date.now();const result=raw?probeTime("ler progresso",()=>normalizeProgress(JSON.parse(raw))):createInitialProgress();const finishedAt=globalThis.performance?.now?.()??Date.now();console.info("[BibliolingoPerf] progress_storage_read_ms="+Math.round(readAt-startedAt));console.info("[BibliolingoPerf] progress_parse_normalize_ms="+Math.round(finishedAt-readAt));return result;}catch{console.info("[BibliolingoPerf] progress_hydration_fallback=1");return createInitialProgress();}}
 export function scheduleProgressSave(progress:MobileProgress,userId?:string){writesFor(userId).schedule(progress);}
 export function flushProgressSave(userId?:string){return writesFor(userId).flush();}
 export async function saveProgress(progress:MobileProgress,userId?:string){await writesFor(userId).writeNow(progress);}

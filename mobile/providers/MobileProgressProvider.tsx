@@ -12,6 +12,7 @@ import { AppState } from "react-native";
 import { finishActivity, createLessonSession, recordProgressAnswer } from "../domain/progress";
 import { mergeReviewItems, registerReviewResult } from "../../src/domain/review";
 import { flushProgressSave, loadProgress, scheduleProgressSave } from "../services/progressStorage";
+import { probeInfo, probeMark, probeTime } from "../services/startupProbe";
 import { useMobileAuth } from "./MobileAuthProvider";
 import { useMobileLumi } from "./MobileLumiProvider";
 import {
@@ -255,7 +256,11 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
     Promise.all([loadProgress(nextOwner), loadMobileSyncMetadata(nextOwner)]).then(([stored, loadedMetadata]) => {
       if (!active) return;
       // Fila de envio que cresceu demais (sincronização que não andava) volta ao tamanho normal logo na abertura.
-      const compacted = compactPendingEvents(loadedMetadata.pendingEvents);
+      probeMark("progresso lido");
+      probeInfo("tentativas", stored.attempts.length);
+      probeInfo("revisões", stored.reviewItems.length);
+      probeInfo("eventos na fila", loadedMetadata.pendingEvents.length);
+      const compacted = probeTime("enxugar fila", () => compactPendingEvents(loadedMetadata.pendingEvents));
       const storedMetadata = compacted.length === loadedMetadata.pendingEvents.length ? loadedMetadata : { ...loadedMetadata, pendingEvents: compacted };
       if (storedMetadata !== loadedMetadata) void saveMobileSyncMetadata(storedMetadata, nextOwner).catch(() => undefined);
       storageOwnerRef.current = nextOwner;
@@ -283,12 +288,15 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
     }
     let active = true;
     setAccountStateReady(false);
+    probeMark("conta: pedindo ao servidor");
     void fetchMobileAccountState(session).then((remote) => {
+      probeMark("conta: resposta do servidor");
       if (!active) return;
       if (remote) {
+        probeInfo("tentativas no servidor", remote.progressSnapshot?.attempts?.length ?? 0);
         setProgress((current) => {
           const restored = remote.progressSnapshot
-            ? mergeProgressSnapshots(current, remote.progressSnapshot)
+            ? probeTime("conta: juntar progresso", () => mergeProgressSnapshots(current, remote.progressSnapshot!))
             : current;
           return {
             ...restored,
@@ -388,8 +396,10 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
       await queueChainRef.current;
       await flushPendingMobileAccountState(session);
       const owner = session.user.id;
+      probeMark("sincronização começou");
       let nextMetadata = await loadMobileSyncMetadata(owner);
       for (const event of nextMetadata.pendingEvents) {
+        probeTime("eventos enviados", () => undefined);
         const result = await submitMobileSyncEvent(session, event);
         // Serialize acknowledgement with enqueues and read the latest snapshot:
         // never replace events created while the network request was in flight.
@@ -410,6 +420,7 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
         nextMetadata = await acknowledgement;
       }
       const remote = await fetchMobileRemoteProgress(session);
+      probeMark("sincronização: progresso do servidor");
       const local = projection(progressRef.current);
       remoteXpRef.current = remote.totalXp;
       const result = mergeProgressProjection(local, remote);
@@ -448,6 +459,7 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
       metadataRef.current = nextMetadata;
       setMetadata(nextMetadata);
       setSyncStatus("synced");
+      probeMark("sincronização terminou");
       return true;
     } catch (error) {
       setSyncError(syncFailureMessage(error));

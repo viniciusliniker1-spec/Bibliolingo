@@ -1,3 +1,5 @@
+import { probeSetVersion } from "../services/startupProbe";
+import Constants from "expo-constants";
 import "react-native-gesture-handler";
 import { Stack } from "expo-router";
 import { SafeAreaProvider } from "react-native-safe-area-context";
@@ -13,6 +15,7 @@ import { startSounds } from "../services/sounds";
 import { AppThemeProvider, usePalette } from "../providers/ThemeProvider";
 
 startSounds();
+probeSetVersion(String(Constants.nativeAppVersion ?? Constants.expoConfig?.version ?? "?"));
 
 export const unstable_settings = {
   initialRouteName: "index"

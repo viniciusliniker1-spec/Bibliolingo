@@ -22,6 +22,7 @@ import { isFormationCode, isFormationUnlocked } from "../../domain/accessCodes";
 import { StreakCalendar } from "../../components/StreakCalendar";
 import { StreakChallengeCard } from "../../components/challenges/ChallengeCards";
 import { useChallenges } from "../../hooks/useChallenges";
+import { StartupReportCard } from "../../components/StartupReportCard";
 
 type SheetId = "photo" | "goals" | "account" | "backup" | "login" | "access";
 
@@ -114,6 +115,7 @@ export default function ProfileScreen() {
           <Row icon="bell" title="Lembretes" onPress={() => router.push("/notification-settings")} />
           <Row icon="trail" title="Funil de uso" detail="Seu caminho no app, só neste aparelho" onPress={() => router.push("/diagnostics")} />
         </Section>
+        <StartupReportCard />
 
         <Section title="Experiência">
           <View style={styles.row}>
