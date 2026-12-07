@@ -8,10 +8,14 @@ import { toLocalDateKey } from "../../../src/domain/streak";
 import { BIBLE_TRANSLATION } from "../../../src/services/bible";
 import { LumiCharacter } from "../../components/LumiCharacter";
 import { LumiAnimated } from "../../components/LumiAnimated";
+import { MemoryCollections } from "../../components/memory/MemoryCollections";
+import { ReviewForecast } from "../../components/memory/ReviewForecast";
 import { Icon, type IconName } from "../../components/navigation/Icons";
+import { gradeForTraining } from "../../domain/fsrs";
+import { buildSession, DEFAULT_MEMORY_PREFS, SESSION_LIMITS, type MemoryPrefs } from "../../domain/memorySession";
 import {
   dueLabel, firstLetters, gapIndexes, initialMatches, LADDER, ladderForBox, meaningOptions, nextBox, shuffledChunks,
-  SPARE_MEANINGS, SUGGESTED_VERSES, tokenize, verseChunks, wordBank, 
+  SPARE_MEANINGS, SUGGESTED_VERSES, tokenize, verseChunks, wordBank, type LadderStep,
 } from "../../domain/verseMemory";
 import { useFeedbackEffects } from "../../hooks/useFeedbackEffects";
 import { useLightStatusBar } from "../../hooks/useLightStatusBar";
@@ -20,13 +24,14 @@ import { usePalette, useThemedStyles } from "../../providers/ThemeProvider";
 import { loadCachedBibleBook } from "../../services/bibleStorage";
 import { speak, stopSpeaking } from "../../services/speech";
 import {
-  addVerseMemoryCard, loadMemoryCards, loadWordCards, removeMemoryCard, removeWordCard, reviewWordCard, setMemoryCardLevel,
+  addVerseMemoryCard, loadMemoryCards, loadMemoryPrefs, loadWordCards, recordMemoryReview, removeMemoryCard, removeWordCard, reviewWordCard, saveMemoryPrefs,
   type VerseMemoryCard, type WordMemoryCard
 } from "../../services/studyLibrary";
 import type { Palette } from "../../theme/tokens";
 
-const INTERVAL_DAYS = [0, 1, 3, 7, 14, 30];
 type Tab = "verses" | "words";
+type VersesView = "mine" | "collections";
+type Training = { queue: VerseMemoryCard[]; forcedStep?: LadderStep };
 
 export default function MemoryScreen() {
   useLightStatusBar();
@@ -37,7 +42,11 @@ export default function MemoryScreen() {
   const [tab, setTab] = useState<Tab>("verses");
   const [cards, setCards] = useState<VerseMemoryCard[]>([]);
   const [words, setWords] = useState<WordMemoryCard[]>([]);
-  const [training, setTraining] = useState<VerseMemoryCard[]>();
+  const [training, setTrainingState] = useState<Training>();
+  const [versesView, setVersesView] = useState<VersesView>("mine");
+  const [prefs, setPrefs] = useState<MemoryPrefs>(DEFAULT_MEMORY_PREFS);
+  const [practicing, setPracticing] = useState<string>();
+  const setTraining = (queue: VerseMemoryCard[], forcedStep?: LadderStep) => setTrainingState({ queue, forcedStep });
   const [wordSession, setWordSession] = useState<WordMemoryCard[]>();
   const [adding, setAdding] = useState<string>();
   const [howOpen, setHowOpen] = useState(false);
@@ -45,6 +54,8 @@ export default function MemoryScreen() {
 
   const reload = useCallback(() => { void loadMemoryCards().then(setCards); void loadWordCards().then(setWords); }, []);
   useFocusEffect(reload);
+  useEffect(() => { void loadMemoryPrefs().then(setPrefs); }, []);
+  const updatePrefs = (patch: Partial<MemoryPrefs>) => { const next = { ...prefs, ...patch }; setPrefs(next); void saveMemoryPrefs(next); };
   useEffect(() => () => stopSpeaking(), []);
   const due = useMemo(() => cards.filter((card) => card.dueDate <= today), [cards, today]);
   const dueWords = useMemo(() => words.filter((card) => card.dueDate <= today), [words, today]);
@@ -66,7 +77,7 @@ export default function MemoryScreen() {
     }
   };
 
-  if (training) return <VerseTrainer queue={training} onExit={() => { setTraining(undefined); reload(); }} />;
+  if (training) return <VerseTrainer queue={training.queue} forcedStep={training.forcedStep} onExit={() => { setTrainingState(undefined); reload(); }} />;
   if (wordSession) return <WordTrainer queue={wordSession} pool={words} onExit={() => { setWordSession(undefined); reload(); }} />;
 
   return (
@@ -103,15 +114,46 @@ export default function MemoryScreen() {
             )}
 
             {due.length ? (
-              <Pressable accessibilityRole="button" onPress={() => setTraining(due.slice(0, 5))} style={({ pressed }) => [styles.dueCard, pressed && styles.pressed]}>
+              <Pressable accessibilityRole="button" onPress={() => setTraining(buildSession(due, prefs, today))} style={({ pressed }) => [styles.dueCard, pressed && styles.pressed]}>
                 <View style={styles.flex}>
                   <Text style={styles.eyebrow}>REVISÃO DE HOJE</Text>
                   <Text style={styles.title}>{due.length} {due.length === 1 ? "versículo" : "versículos"} para revisar</Text>
-                  <Text style={styles.muted}>Os degraus que você já domina são pulados.</Text>
+                  <Text style={styles.muted}>Sessão de {buildSession(due, prefs, today).length}. Os degraus que você já domina são pulados.</Text>
                 </View>
                 <View style={styles.playBig}><Icon name="play" size={22} color={palette.ctaText} /></View>
               </Pressable>
             ) : null}
+
+            {due.length > 1 ? (
+              <View style={styles.prefs}>
+                <Text style={styles.prefsLabel}>Versículos por sessão</Text>
+                <View style={styles.chipRow}>
+                  {SESSION_LIMITS.map((limit) => (
+                    <Pressable key={String(limit)} accessibilityRole="button" accessibilityState={{ selected: prefs.limit === limit }} onPress={() => updatePrefs({ limit })} style={[styles.chip, prefs.limit === limit && styles.chipOn]}>
+                      <Text style={[styles.chipText, prefs.limit === limit && styles.chipTextOn]}>{limit === "all" ? "Todos" : limit}</Text>
+                    </Pressable>
+                  ))}
+                </View>
+                <Pressable accessibilityRole="switch" accessibilityState={{ checked: prefs.shuffle }} onPress={() => updatePrefs({ shuffle: !prefs.shuffle })} style={styles.chipRow}>
+                  <Icon name={prefs.shuffle ? "check" : "refresh"} size={16} color={palette.accent} />
+                  <Text style={styles.prefsLabel}>Embaralhar ordem{prefs.shuffle ? " · ligado" : ""}</Text>
+                </Pressable>
+              </View>
+            ) : null}
+
+            <View style={styles.chipRow}>
+              {([["mine", "Meus versículos"], ["collections", "Coleções"]] as const).map(([id, label]) => (
+                <Pressable key={id} accessibilityRole="tab" accessibilityState={{ selected: versesView === id }} onPress={() => setVersesView(id)} style={[styles.chip, versesView === id && styles.chipOn]}>
+                  <Text style={[styles.chipText, versesView === id && styles.chipTextOn]}>{label}</Text>
+                </Pressable>
+              ))}
+            </View>
+
+            {versesView === "collections" ? (
+              <MemoryCollections cards={cards} today={today} onChanged={reload} onTrain={(queue) => setTraining(queue)} />
+            ) : (
+            <>
+            {cards.length ? <ReviewForecast dueDates={cards.map((card) => card.dueDate)} /> : null}
 
             <Text style={styles.section}>Escolha um versículo</Text>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.suggestions}>
@@ -139,11 +181,26 @@ export default function MemoryScreen() {
                   <Pressable accessibilityRole="button" onPress={() => setTraining([card])} style={({ pressed }) => [styles.train, pressed && styles.pressed]}>
                     <Icon name="play" size={14} color={palette.ctaText} /><Text style={styles.trainText}>Treinar</Text>
                   </Pressable>
+                  <Pressable accessibilityRole="button" accessibilityLabel={`Treino livre de ${card.reference}`} onPress={() => setPracticing(practicing === card.id ? undefined : card.id)} style={styles.iconAction}><Icon name="trail" size={18} color={palette.accent} /></Pressable>
                   <Pressable accessibilityRole="button" accessibilityLabel={`Ouvir ${card.reference}`} onPress={() => void speak(card.text, "pt")} style={styles.iconAction}><Icon name="volume" size={18} color={palette.accent} /></Pressable>
                   <Pressable accessibilityRole="button" accessibilityLabel={`Remover ${card.reference}`} onPress={() => void removeMemoryCard(card.id).then(reload)} style={styles.iconAction}><Icon name="close" size={16} color={palette.textMuted} /></Pressable>
                 </View>
+                {practicing === card.id ? (
+                  <View style={styles.practice}>
+                    <Text style={styles.prefsLabel}>Treino livre: escolha o modo. Não muda seu nível nem o agendamento.</Text>
+                    <View style={styles.chipRow}>
+                      {LADDER.map((item) => (
+                        <Pressable key={item.step} accessibilityRole="button" onPress={() => { setPracticing(undefined); setTraining([card], item.step); }} style={styles.chip}>
+                          <Text style={styles.chipText}>{item.label}</Text>
+                        </Pressable>
+                      ))}
+                    </View>
+                  </View>
+                ) : null}
               </View>
             ))}
+            </>
+            )}
           </>
         ) : (
           <>
@@ -159,6 +216,7 @@ export default function MemoryScreen() {
                 <Pressable accessibilityRole="button" onPress={() => router.push("/hebrew/dictionary")} style={styles.secondaryBtn}><Text style={styles.secondaryText}>Léxico hebraico</Text></Pressable>
               </View>
             </View>
+            {words.length ? <ReviewForecast title="Próximas revisões de palavras" dueDates={words.map((word) => word.dueDate)} /> : null}
             {words.map((word) => (
               <View key={word.id} style={styles.wordRow}>
                 <Pressable accessibilityRole="button" accessibilityLabel={`Ouvir ${word.lemma}`} onPress={() => void speak(word.lemma, word.language, word.transliteration)} style={styles.iconAction}><Icon name="volume" size={18} color={palette.accent} /></Pressable>
@@ -191,7 +249,7 @@ function HowStep({ n, icon, text }: { n: number; icon: IconName; text: string })
 
 // ======================= Treino de versículos =======================
 
-function VerseTrainer({ queue, onExit }: { queue: VerseMemoryCard[]; onExit: () => void }) {
+function VerseTrainer({ queue, forcedStep, onExit }: { queue: VerseMemoryCard[]; forcedStep?: LadderStep; onExit: () => void }) {
   const insets = useSafeAreaInsets();
   const palette = usePalette();
   const styles = useThemedStyles(makeStyles);
@@ -199,21 +257,27 @@ function VerseTrainer({ queue, onExit }: { queue: VerseMemoryCard[]; onExit: () 
   const playFeedback = useFeedbackEffects(progress.settings);
   const [cardIndex, setCardIndex] = useState(0);
   const [stepIndex, setStepIndex] = useState(0);
-  const [result, setResult] = useState<{ box: number; mistakes: number }>();
+  const [result, setResult] = useState<{ box: number; mistakes: number; due?: string }>();
   const card = queue[cardIndex];
-  const steps = useMemo(() => (card ? ladderForBox(card.box) : []), [card]);
+  const steps = useMemo(() => (card ? (forcedStep ? [forcedStep] : ladderForBox(card.box)) : []), [card, forcedStep]);
   const step = steps[stepIndex];
   const meta = LADDER.find((item) => item.step === step);
   const words = useMemo(() => (card ? tokenize(card.text).filter((token) => token.word).length : 0), [card]);
 
   useEffect(() => { playFeedback("start"); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const advance = () => { playFeedback("correct"); setStepIndex((value) => value + 1); };
+  const advance = () => {
+    playFeedback("correct");
+    // Treino livre: um único degrau, sem mexer no nível nem na agenda.
+    if (forcedStep) { setResult({ box: card.box, mistakes: 0 }); return; }
+    setStepIndex((value) => value + 1);
+  };
   const finishTyping = async (mistakes: number) => {
+    if (forcedStep) { playFeedback(mistakes === 0 ? "complete" : "wrong"); setResult({ box: card.box, mistakes }); return; }
     const box = nextBox(card.box, mistakes, words);
-    await setMemoryCardLevel(card.id, box);
+    const updated = await recordMemoryReview(card.id, { level: box, grade: gradeForTraining(mistakes, words) });
     playFeedback(box > card.box ? "complete" : "wrong");
-    setResult({ box, mistakes });
+    setResult({ box, mistakes, due: updated?.dueDate });
   };
   const nextCard = () => { setResult(undefined); setStepIndex(0); setCardIndex((value) => value + 1); };
 
@@ -254,7 +318,7 @@ function VerseTrainer({ queue, onExit }: { queue: VerseMemoryCard[]; onExit: () 
         <ScrollView contentContainerStyle={[styles.trainerBody, styles.centerBody]}>
           <LumiCharacter mood={result.box > card.box ? "proud" : "encouragement"} motion={result.box > card.box ? "celebrating" : "encouraging"} style={styles.doneLumi} accessibilityLabel="Lumi" />
           <Text style={styles.titleCenter}>{result.mistakes === 0 ? "De cor e sem erros!" : result.box > card.box ? "Muito bem!" : "Quase lá!"}</Text>
-          <Text style={styles.mutedCenter}>{result.mistakes ? `${result.mistakes} ${result.mistakes === 1 ? "inicial errada" : "iniciais erradas"}. ` : ""}Nível {Math.min(5, result.box)} de 5 · próxima revisão {INTERVAL_DAYS[result.box] === 0 ? "hoje mesmo" : INTERVAL_DAYS[result.box] === 1 ? "amanhã" : `em ${INTERVAL_DAYS[result.box]} dias`}.</Text>
+          <Text style={styles.mutedCenter}>{result.mistakes ? `${result.mistakes} ${result.mistakes === 1 ? "inicial errada" : "iniciais erradas"}. ` : ""}{forcedStep ? "Treino livre: seu nível e a próxima revisão continuam como estavam." : `Nível ${Math.min(5, result.box)} de 5 · próxima revisão ${result.due ? dueLabel(result.due, toLocalDateKey(new Date())).replace("para hoje", "hoje mesmo") : "em breve"}.`}</Text>
           <View style={styles.fullVerse}><Text style={styles.verseText}>{card.text}</Text></View>
           <Pressable accessibilityRole="button" onPress={nextCard} style={styles.primary}><Text style={styles.primaryText}>{cardIndex + 1 < queue.length ? "Próximo versículo" : "Concluir"}</Text></Pressable>
         </ScrollView>
@@ -540,6 +604,14 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   suggestions: { gap: 8 },
   suggestion: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 42, paddingHorizontal: 14, borderRadius: 21, borderWidth: 1.5, borderColor: p.line, backgroundColor: p.card },
   suggestionText: { color: p.text, fontSize: 14, fontWeight: "800" },
+  prefs: { gap: 8, backgroundColor: p.card, borderRadius: 14, borderWidth: 1, borderColor: p.line, padding: 12 },
+  prefsLabel: { color: p.text, fontSize: 13, fontWeight: "700" },
+  chipRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 },
+  chip: { minHeight: 36, paddingHorizontal: 14, borderRadius: 18, borderWidth: 1, borderColor: p.line, alignItems: "center", justifyContent: "center", backgroundColor: p.card },
+  chipOn: { backgroundColor: p.accent, borderColor: p.accent },
+  chipText: { color: p.text, fontSize: 13, fontWeight: "700" },
+  chipTextOn: { color: p.ctaText },
+  practice: { gap: 8, borderTopWidth: 1, borderTopColor: p.line, paddingTop: 10 },
   verseCard: { gap: 8, padding: 14, borderRadius: 20, backgroundColor: p.card, borderWidth: 1, borderColor: p.line },
   verseHead: { flexDirection: "row", alignItems: "center", gap: 8 },
   cardTitle: { flex: 1, color: p.text, fontSize: 17, fontWeight: "900" },
