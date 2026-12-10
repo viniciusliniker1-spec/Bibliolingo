@@ -157,7 +157,7 @@ export const NEW_TESTAMENT_SPECS: NewTestamentBookSpec[] = [
             "title": "Reino presente e consumação",
             "start": 13,
             "end": 13,
-            "teaching": "Joio, mostarda, fermento e rede mostram crescimento discreto, valor incomparável e juízo futuro."
+            "teaching": "O joio e o trigo pedem paciência até a colheita; a mostarda e o fermento mostram crescimento discreto; o tesouro escondido e a pérola, valor incomparável; a rede aponta para o juízo futuro."
           }
         ]
       },
@@ -865,7 +865,7 @@ export const NEW_TESTAMENT_SPECS: NewTestamentBookSpec[] = [
             "title": "Oposição, oração e livramento",
             "start": 12,
             "end": 12,
-            "teaching": "Herodes persegue a igreja, Pedro é libertado e o poder imperial não impede o avanço da Palavra."
+            "teaching": "O rei Herodes (Agripa I), governante local subordinado a Roma, persegue a igreja; Pedro é libertado, e o poder político não impede o avanço da Palavra."
           }
         ]
       },
@@ -1060,7 +1060,7 @@ export const NEW_TESTAMENT_SPECS: NewTestamentBookSpec[] = [
             "title": "A Lei e o conflito humano",
             "start": 7,
             "end": 7,
-            "teaching": "Paulo descreve a bondade da Lei e a incapacidade do pecado humano, preparando o anúncio da vida no Espírito."
+            "teaching": "Paulo descreve a bondade da Lei e a incapacidade humana de cumpri-la sob o domínio do pecado, preparando o anúncio da vida no Espírito."
           },
           {
             "title": "Vida no Espírito e esperança",
@@ -1413,7 +1413,7 @@ export const NEW_TESTAMENT_SPECS: NewTestamentBookSpec[] = [
             "title": "Promessa antes da Lei",
             "start": 3,
             "end": 3,
-            "teaching": "Abraão recebeu a promessa pela fé; a Lei tem papel pedagógico, mas não substitui a promessa."
+            "teaching": "Abraão recebeu a promessa pela fé; a Lei funcionou como tutor, um guardião temporário que conduzia até Cristo, mas não substitui a promessa. Depois que a fé chegou, já não estamos sob o tutor."
           }
         ]
       },
@@ -2330,7 +2330,7 @@ export const NEW_TESTAMENT_SPECS: NewTestamentBookSpec[] = [
             "title": "A verdade que permanece",
             "start": 1,
             "end": 1,
-            "teaching": "O amor da comunidade é inseparável da verdade recebida e compartilhada."
+            "teaching": "O autor se apresenta apenas como “o ancião”, que a tradição identifica com o apóstolo João. Para ele, o amor da comunidade é inseparável da verdade recebida e compartilhada."
           },
           {
             "title": "Andar no mandamento do amor",
@@ -2371,7 +2371,7 @@ export const NEW_TESTAMENT_SPECS: NewTestamentBookSpec[] = [
             "title": "Alegria por andar na verdade",
             "start": 1,
             "end": 1,
-            "teaching": "João celebra uma fidelidade que se torna visível na vida cotidiana de Gaio."
+            "teaching": "O autor, que se apresenta como “o ancião” e é identificado pela tradição com o apóstolo João, celebra uma fidelidade que se torna visível na vida cotidiana de Gaio."
           },
           {
             "title": "Hospitalidade aos missionários",

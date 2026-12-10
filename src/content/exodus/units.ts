@@ -257,7 +257,7 @@ const unitSeeds: UnitSeed[] = [
         teaching: "Moisés pergunta se o povo acreditará, diz ter dificuldade para falar e pede que outro seja enviado. Deus oferece sinais, promete ensinar o que dizer e associa Arão à missão. Moisés então retorna ao Egito.",
         application: "A narrativa leva limitações humanas a sério, mas não permite que elas sejam a palavra final. Deus capacita e também usa parceria; vocação não precisa significar isolamento.",
         keyPoints: ["Deus responde às objeções de Moisés", "Arão participa da missão"],
-        quiz: ["Quem é designado para falar com Moisés diante do povo?", ["Josué", "Arão", "Jetro", "Calebe"], 1, "Arão, irmão de Moisés, torna-se seu porta-voz, enquanto Deus orienta ambos."],
+        quiz: ["Quem é designado para falar ao povo no lugar de Moisés?", ["Josué", "Arão", "Jetro", "Calebe"], 1, "Arão, irmão de Moisés, falará por ele ao povo e lhe servirá de boca (Êxodo 4:16), enquanto Deus orienta ambos."],
         practice: ["blocks", "Monte a resposta do povo à notícia da libertação", ["O povo", "creu", "e adorou", "ao SENHOR"], [1, 3, 0, 2], "Ao saber que Deus visitara os israelitas e vira sua aflição, o povo se inclina e adora."]
       }
     ]
@@ -533,7 +533,7 @@ const unitSeeds: UnitSeed[] = [
         subtitle: "Impaciência e culto fabricado",
         reference: ["Êxodo 32:1–14", 32, 1, 32, 14],
         concept: ["ex-golden-calf", "Idolatria e impaciência"],
-        teaching: "Com a demora de Moisés, o povo pede deuses visíveis. Arão recolhe ouro e fabrica o bezerro, atribuindo ao objeto a libertação do Egito. No monte, Moisés intercede apelando à promessa e ao nome de Deus entre as nações.",
+        teaching: "Com a demora de Moisés, o povo pede deuses visíveis. Arão recolhe o ouro e fabrica o bezerro; o povo atribui ao objeto a libertação do Egito (“estes são teus deuses”), e Arão ergue um altar e proclama “festa ao SENHOR”, misturando o nome de Deus com o culto fabricado. No monte, Moisés intercede apelando à promessa e ao nome de Deus entre as nações.",
         application: "A idolatria reutiliza dons recebidos e reescreve a história da graça para produzir algo controlável. Esperar fielmente faz parte da aliança; pressa religiosa pode fabricar falsos substitutos.",
         keyPoints: ["O ouro da libertação é usado no ídolo", "Moisés intercede pela preservação do povo"],
         quiz: ["O que levou o povo a pedir um objeto de culto?", ["A demora de Moisés no monte", "A falta de ouro", "Uma ordem de Josué", "A chegada de Faraó"], 0, "Êxodo 32:1 liga o pedido à demora percebida e à incerteza sobre Moisés."],
