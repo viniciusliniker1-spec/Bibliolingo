@@ -141,7 +141,7 @@ const seeds: PentateuchUnitSeed[] = [
         subtitle: "Remissão de dívidas e liberdade de servos",
         reference: ["Deuteronômio 15", 15, 1, 15, 23],
         concept: ["deut-open-hand", "Generosidade e libertação econômica"],
-        teaching: "No sétimo ano, dívidas são remitidas e servos hebreus libertados com provisão generosa. A proximidade do ano de remissão não deveria endurecer a mão contra o pobre.",
+        teaching: "A cada sete anos há um ano fixo de remissão, em que dívidas entre irmãos são perdoadas (15:1-2). Já o servo hebreu sai livre no sétimo ano do seu próprio serviço, depois de servir seis anos, e deve ser despedido com provisão generosa (15:12-14). A proximidade do ano de remissão não deveria endurecer a mão contra o pobre.",
         application: "A lei confronta cálculos que usam regras futuras para negar ajuda presente. Pobreza não é ocasião para culpa automática, mas chamado a abrir mão e criar caminhos de liberdade.",
         keyPoints: ["A dívida não deveria se tornar prisão permanente", "O servo liberto recebe recursos para recomeçar"],
         quiz: ["Como o servo deveria ser enviado ao sair livre?", ["De mãos vazias", "Com provisão generosa", "Com nova dívida", "Para outro senhor"], 1, "Deuteronômio 15 manda suprir liberalmente a pessoa libertada."],
