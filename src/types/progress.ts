@@ -146,6 +146,8 @@ export interface BibleStudyNote {
   comments: StudyMarginComment[];
   createdAt: string;
   updatedAt: string;
+  /** Preenchido quando a nota é excluída; a nota some da tela, mas a exclusão sincroniza. */
+  deletedAt?: string;
 }
 
 export interface GreekSkillProgress {

@@ -32,6 +32,7 @@ import {
 } from "../services/syncStorage";
 import type { ActiveLessonSession, CompletionResult, MobileProgress } from "../types/progress";
 import type { BibleAnnotation, BibleLocation, BibleStudyNote, UserProfile, UserSettings } from "../../src/types/progress";
+import { mergeBibleStudyNotes, tombstoneBibleStudyNote } from "../../src/domain/bibleStudyNotes";
 import {
   fetchMobileAccountState,
   flushPendingMobileAccountState,
@@ -166,17 +167,6 @@ function mergeUnique<T>(values: T[]) {
     seen.add(key);
     return true;
   });
-}
-
-function mergeBibleStudyNotes(local: BibleStudyNote[] = [], remote: BibleStudyNote[] = []) {
-  const merged = new Map<string, BibleStudyNote>();
-  for (const note of [...remote, ...local]) {
-    const current = merged.get(note.id);
-    if (!current || current.updatedAt.localeCompare(note.updatedAt) <= 0) merged.set(note.id, note);
-  }
-  return [...merged.values()].sort((left, right) =>
-    Number(right.pinned) - Number(left.pinned) || right.updatedAt.localeCompare(left.updatedAt)
-  );
 }
 
 function mergeProgressSnapshots(local: MobileProgress, remote: MobileProgress): MobileProgress {
@@ -631,7 +621,7 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
   const saveBibleStudyNote = useCallback((note: BibleStudyNote) => {
     setProgress((current) => ({
       ...current,
-      bibleStudyNotes: [note, ...current.bibleStudyNotes.filter((item) => item.id !== note.id)],
+      bibleStudyNotes: [{ ...note, deletedAt: undefined }, ...current.bibleStudyNotes.filter((item) => item.id !== note.id)],
       storageRevision: current.storageRevision + 1
     }));
   }, []);
@@ -639,7 +629,8 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
   const removeBibleStudyNote = useCallback((noteId: string) => {
     setProgress((current) => ({
       ...current,
-      bibleStudyNotes: current.bibleStudyNotes.filter((item) => item.id !== noteId),
+      // Guarda um marcador de exclusão: sem ele, a próxima junção com o servidor traria a nota de volta.
+      bibleStudyNotes: current.bibleStudyNotes.map((item) => item.id === noteId ? tombstoneBibleStudyNote(item) : item),
       storageRevision: current.storageRevision + 1
     }));
   }, []);

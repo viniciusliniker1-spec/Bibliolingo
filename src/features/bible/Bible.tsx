@@ -18,6 +18,7 @@ import { useApp } from "../../state/AppContext";
 import { GREEK_NT_SOURCE, hasGreekNewTestamentBook, loadGreekVerse, type GreekVerseWord } from "../../services/greekNewTestament";
 import type { BibleAnnotation, BibleHighlightColor } from "../../types/progress";
 import { BibleStudyNotebook } from "./BibleStudyNotebook";
+import { visibleBibleStudyNotes } from "../../domain/bibleStudyNotes";
 
 const HIGHLIGHTS: { id: BibleHighlightColor; label: string; color: string }[] = [
   { id: "yellow", label: "Amarelo", color: "#fff0a8" },
@@ -474,7 +475,7 @@ export function Bible() {
         bookName={selectedBook.name}
         chapter={chapterNumber}
         verse={selectedVerse}
-        notes={state.bibleStudyNotes}
+        notes={visibleBibleStudyNotes(state.bibleStudyNotes)}
         onSave={(note) => dispatch({ type: "UPSERT_BIBLE_STUDY_NOTE", note })}
         onRemove={(noteId) => dispatch({ type: "REMOVE_BIBLE_STUDY_NOTE", noteId })}
       />

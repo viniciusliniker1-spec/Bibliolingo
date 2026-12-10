@@ -121,7 +121,7 @@ const stateSchema = z.object({
       id: z.string(), anchorBlockId: z.string().optional(), anchorVerse: z.number().int().positive().optional(),
       body: z.string().max(10000), createdAt: z.string(), updatedAt: z.string()
     })).max(2000),
-    createdAt: z.string(), updatedAt: z.string()
+    createdAt: z.string(), updatedAt: z.string(), deletedAt: z.string().optional()
   })).max(1000).optional(),
   learnedGreekLexemeIds: z.array(z.string()).optional(),
   greekSkills: z.record(z.string(), z.object({ correct: z.number().int().nonnegative(), incorrect: z.number().int().nonnegative(), lastPracticedAt: z.string() })).optional(),
