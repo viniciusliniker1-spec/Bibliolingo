@@ -17,6 +17,7 @@ A Web e o Mobile continuam utilizáveis como visitante, com persistência local.
 - **XP remoto:** calculado pelo backend a partir do resultado validado, não aceito como um incremento arbitrário do cliente.
 - **Conflitos:** conclusões e conquistas são unidas; XP e streak nunca são somados a partir de snapshots. Usa-se a projeção confirmada pelo servidor e preserva-se o maior valor local enquanto há migração pendente.
 - **Migração:** o usuário confirma “Mesclar progresso local”. A importação possui impressão determinística e o servidor aceita a mesma impressão uma única vez.
+- **Regras de XP no servidor** (`202612100001_fix_progress_rules.sql`): 5 XP por resposta correta; bônus de conclusão (lição 20, perfeita +10, checkpoint 50) só na primeira vez que a atividade é concluída; checkpoint aprova com `pass_accuracy` enviado pelo cliente, limitado a 0,75–1,0 (padrão 0,8); os acertos informados são limitados aos `answer.recorded` corretos da sessão; a importação legada concede XP uma única vez por usuário, até 100.000.
 - **Professor Noah:** permanece no Cloudflare Worker e não compartilha chaves ou sessão com o Supabase.
 
 ## 1. Criar o projeto Supabase
@@ -25,7 +26,9 @@ A Web e o Mobile continuam utilizáveis como visitante, com persistência local.
 2. Escolha a região mais próxima dos usuários.
 3. O plano gratuito é suficiente para testes, mas possui cotas e pausa por inatividade; não deve ser tratado como gratuidade ilimitada.
 4. Em **SQL Editor**, execute integralmente:
-   `supabase/migrations/202610160001_auth_sync.sql`.
+   `supabase/migrations/202610160001_auth_sync.sql` e, em seguida, as demais
+   migrations de `supabase/migrations/` em ordem de nome (a última,
+   `202612100001_fix_progress_rules.sql`, redefine `submit_sync_event`).
 5. Confirme no **Table Editor** a existência de:
    `profiles`, `devices`, `sync_events`, `user_stats`, `study_days`,
    `lesson_progress`, `answer_history`, `user_achievements`,
