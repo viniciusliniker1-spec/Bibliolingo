@@ -25,6 +25,18 @@ export interface SyncEvent<TPayload extends Record<string, unknown> = Record<str
   localDate?: string;
   timezone?: string;
   attempts: number;
+  /**
+   * Conta (user id) dona do evento. Ausente em eventos de convidado, que só
+   * ganham dono quando o convidado entra numa conta neste aparelho.
+   */
+  ownerId?: string;
+}
+
+/** Evento recusado de forma definitiva pelo servidor, guardado fora da fila. */
+export interface DeadLetterEvent {
+  event: SyncEvent;
+  reason: string;
+  rejectedAt: string;
 }
 
 export interface SyncCursor {
@@ -37,11 +49,13 @@ export type SyncConnectionState =
   | "synced"
   | "syncing"
   | "offline"
+  | "auth-required"
   | "error";
 
 export interface SyncMetadata {
   cursor: SyncCursor;
   pendingEvents: SyncEvent[];
+  deadLetterEvents?: DeadLetterEvent[];
   status: SyncConnectionState;
   lastError?: string;
 }

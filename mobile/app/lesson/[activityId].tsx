@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import {
@@ -6,6 +6,7 @@ import {
   getBookForActivity,
   getUnitForActivity
 } from "../../../src/content/catalog";
+import { canOpenActivity } from "../../domain/access";
 import type { LessonStep } from "../../../src/types/content";
 import { ExerciseCard } from "../../components/ExerciseCard";
 import { ProfessorNoahModal } from "../../components/ProfessorNoahModal";
@@ -61,9 +62,23 @@ export default function LessonScreen() {
   const [feedback, setFeedback] = useState<{ correct: boolean; explanation: string } | null>(null);
   const [noahOpen, setNoahOpen] = useState(false);
   const [noahAutoQuestion, setNoahAutoQuestion] = useState<string>();
+  // Travas contra toque duplo: cada etapa só é respondida/avançada uma vez,
+  // mesmo que o segundo toque chegue antes de a tela renderizar de novo.
+  const answeredStepRef = useRef<number | null>(null);
+  const advancedStepRef = useRef<number | null>(null);
+
+  // Link direto (bibliolingo://lesson/<id>) não pode abrir atividade bloqueada.
+  const locked = hydrated && Boolean(activityId) && Boolean(activity)
+    && !canOpenActivity(activityId!, progress);
 
   useEffect(() => {
-    if (!hydrated || !activityId) return;
+    if (locked) router.replace("/");
+  }, [locked, router]);
+
+  useEffect(() => {
+    if (!hydrated || !activityId || locked) return;
+    answeredStepRef.current = null;
+    advancedStepRef.current = null;
     const session = startActivity(activityId);
     setStepIndex(session.stepIndex);
     setCorrectCount(session.correct);
@@ -77,9 +92,20 @@ export default function LessonScreen() {
     } else {
       setFeedback(null);
     }
+    // `locked` fica de fora de propósito: concluir a atividade não deve reiniciá-la.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activityId, hydrated, startActivity, steps]);
 
   const step = steps[stepIndex];
+
+  if (locked) {
+    return (
+      <Screen>
+        <Text style={styles.title}>Atividade bloqueada</Text>
+        <Text style={styles.body}>Conclua as atividades anteriores da trilha para liberar esta.</Text>
+      </Screen>
+    );
+  }
 
   if (!activity || !step) {
     return (
@@ -123,6 +149,8 @@ export default function LessonScreen() {
   };
 
   const moveToNext = () => {
+    if (advancedStepRef.current === stepIndex) return;
+    advancedStepRef.current = stepIndex;
     setNoahOpen(false);
     setNoahAutoQuestion(undefined);
     const nextIndex = stepIndex + 1;
@@ -158,6 +186,8 @@ export default function LessonScreen() {
 
   const submitAnswer = () => {
     if (step.type === "learn" || feedback || selectedIds.length === 0) return;
+    if (answeredStepRef.current === stepIndex) return;
+    answeredStepRef.current = stepIndex;
     const correct = isExerciseAnswerCorrect(step, selectedIds);
     const chosenId = selectedIds[0];
     const explanation = step.type !== "word-blocks" && chosenId

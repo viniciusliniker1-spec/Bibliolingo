@@ -7,6 +7,7 @@ import { ProgressBar } from "../../components/ProgressBar";
 import { NoahTutor, type NoahTutorTrigger } from "../noah/NoahTutor";
 import type { NoahContext } from "../../services/noahRemote";
 import { GAMIFICATION } from "../../config/gamification";
+import { completionBonusXp } from "../../domain/gamification";
 import { checkpointPassed } from "../../domain/checkpoint";
 import { buildBibleReaderPath } from "../../domain/bibleNavigation";
 import {
@@ -264,11 +265,15 @@ export function LessonPlayer() {
       ? new Date(state.activeSession.startedAt).getTime()
       : Date.now();
     const durationSeconds = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
-    const bonus = passed
-      ? isCheckpoint
-        ? GAMIFICATION.xp.checkpoint
-        : GAMIFICATION.xp.lesson + (accuracy === 1 ? GAMIFICATION.xp.perfectLesson : 0)
-      : 0;
+    // Bônus só na primeira aprovação da atividade (mesma regra do servidor).
+    const bonus = completionBonusXp({
+      checkpoint: isCheckpoint,
+      passed,
+      perfect: accuracy === 1,
+      alreadyPassed: isCheckpoint
+        ? state.completedCheckpointIds.includes(activityId)
+        : state.completedLessonIds.includes(activityId)
+    });
     const masteredConceptIds = Array.from(
       new Set(exercises.filter((exercise) => answers[exercise.id]).map((exercise) => exercise.conceptId))
     );
@@ -293,7 +298,7 @@ export function LessonPlayer() {
       accuracy,
       correct,
       total,
-      xpEarned: total * GAMIFICATION.xp.exercise + bonus,
+      xpEarned: correct * GAMIFICATION.xp.exercise + bonus,
       durationSeconds,
       isCheckpoint,
       masteredConceptIds,
