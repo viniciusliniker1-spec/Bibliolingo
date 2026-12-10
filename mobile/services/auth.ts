@@ -1,5 +1,6 @@
 import * as SecureStore from "expo-secure-store";
 import { normalizeAccountUsername } from "../../src/auth/accountIdentity";
+import { HttpStatusError } from "../../src/sync/errors";
 
 const SESSION_KEY = "bibliolingo.auth.session.v1";
 
@@ -30,6 +31,7 @@ interface AuthResponse {
   message?: string;
   error_description?: string;
   error?: string;
+  error_code?: string;
 }
 
 export function getMobileAuthConfig() {
@@ -55,7 +57,11 @@ async function request(
   });
   const data = await response.json().catch(() => ({})) as AuthResponse;
   if (!response.ok) {
-    throw new Error(data.error_description ?? data.message ?? data.error ?? "Falha na autenticação.");
+    throw new HttpStatusError(
+      data.error_description ?? data.message ?? data.error ?? "Falha na autenticação.",
+      response.status,
+      data.error_code ?? data.error
+    );
   }
   return data;
 }
@@ -150,8 +156,9 @@ export async function updateMobileProfile(
   const body: Record<string, unknown> = {};
   if (values.password) body.password = values.password;
   if (values.displayName !== undefined || values.username !== undefined || values.avatarUrl !== undefined) {
+    // Só as chaves alteradas: o servidor mescla user_metadata, e reenviar a
+    // cópia local (talvez antiga) sobrescreveria o avatar definido na Web.
     body.data = {
-      ...session.user.user_metadata,
       ...(values.displayName !== undefined ? { display_name: values.displayName.trim() } : {}),
       ...(values.username !== undefined ? { username: normalizeAccountUsername(values.username) } : {}),
       ...(values.avatarUrl !== undefined ? { avatar_url: values.avatarUrl.trim() } : {})

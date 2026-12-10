@@ -121,7 +121,11 @@ export function ProfessorNoahModal({
     >
       <KeyboardAvoidingView
         style={styles.overlay}
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
+        // Android: o modal transparente com statusBarTranslucent não é
+        // redimensionado pelo sistema, então o campo do Noah precisa do
+        // comportamento "height" para não ficar atrás do teclado.
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        keyboardVerticalOffset={0}
       >
         <Pressable
           style={styles.dismissArea}
