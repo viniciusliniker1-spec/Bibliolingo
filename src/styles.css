@@ -1773,6 +1773,14 @@ button.activity-cell:focus-visible { outline: 3px solid var(--ink); outline-offs
 .noah-tutor-window-actions { display: flex; gap: 6px !important; }
 .noah-tutor-window-actions .icon-button { width: 36px; height: 36px; font-size: 1.15rem; }
 .noah-provider { display: block; margin-top: 7px; color: var(--ink-soft); font-size: .68rem; }
+.noah-ai-notice { margin: 0 0 10px; padding: 8px 10px; border-radius: 12px; background: #f4f7fa; border: 1px solid #dce6ed; color: #3d5262; font-size: .74rem; line-height: 1.4; }
+.noah-ai-notice strong { display: block; margin-top: 4px; font-weight: 700; }
+.noah-consent-withdraw { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.noah-consent { display: grid; gap: .6rem; padding: 12px; border-radius: 16px; background: #fff; border: 1px solid #dce6ed; color: #2f4352; font-size: .86rem; line-height: 1.45; overflow-y: auto; }
+.noah-consent h3 { margin: 0; font-size: 1rem; }
+.noah-consent p { margin: 0; }
+.noah-consent-actions { display: grid; gap: 8px; }
+.noah-tutor-message.safety { max-width: 100%; background: #fffaf0; border-color: #f0d9a8; }
 .noah-continue-lesson {
   min-height: 44px; border: 0; border-top: 1px solid var(--line);
   color: var(--aqua-dark); background: white; font: inherit; font-weight: 900; cursor: pointer;
