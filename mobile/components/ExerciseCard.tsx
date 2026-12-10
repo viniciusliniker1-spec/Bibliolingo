@@ -1,4 +1,6 @@
+import { useMemo } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
+import { displayOrderForOptions } from "../../src/lib/shuffle";
 import type { Exercise } from "../../src/types/content";
 import { colors, radius, spacing } from "../theme/tokens";
 
@@ -10,6 +12,13 @@ interface ExerciseCardProps {
 }
 
 export function ExerciseCard({ exercise, selectedIds, onChange, locked = false }: ExerciseCardProps) {
+  // Ordem de exibição embaralhada de forma determinística pelo id da questão
+  // (a mesma do web); a seleção continua guardando o id da alternativa.
+  const displayedOptions = useMemo(
+    () => (exercise.type === "word-blocks" ? [] : displayOrderForOptions(exercise.id, exercise.options)),
+    [exercise]
+  );
+
   if (exercise.type === "word-blocks") {
     const selectedBlocks = selectedIds
       .map((id) => exercise.blocks.find((block) => block.id === id))
@@ -62,9 +71,14 @@ export function ExerciseCard({ exercise, selectedIds, onChange, locked = false }
   return (
     <View style={styles.wrapper}>
       <Text style={styles.prompt}>{prompt}</Text>
-      <View style={styles.options}>
-        {exercise.options.map((option, index) => {
+      <View
+        style={styles.options}
+        accessibilityRole="radiogroup"
+        accessibilityLabel="Alternativas"
+      >
+        {displayedOptions.map((option, index) => {
           const selected = selectedIds[0] === option.id;
+          const letter = String.fromCharCode(65 + index);
           return (
             <Pressable
               key={option.id}
@@ -76,9 +90,10 @@ export function ExerciseCard({ exercise, selectedIds, onChange, locked = false }
                 pressed && !locked && styles.optionPressed
               ]}
               accessibilityRole="radio"
+              accessibilityLabel={`${letter}. ${option.text}`}
               accessibilityState={{ checked: selected, disabled: locked }}
             >
-              <Text style={styles.optionLetter}>{String.fromCharCode(65 + index)}</Text>
+              <Text style={styles.optionLetter} importantForAccessibility="no" accessibilityElementsHidden>{letter}</Text>
               <Text style={[styles.optionText, selected && styles.optionTextSelected]}>{option.text}</Text>
             </Pressable>
           );

@@ -1,8 +1,8 @@
-import { bibleBooks } from "../content/bible/catalog";
+import { findBibleBook } from "../content/bible/catalog";
 import type { BibleReference } from "../types/content";
 
 export function buildBibleReaderPath(reference: BibleReference, returnTo?: string) {
-  const book = bibleBooks.find((item) => item.id === reference.bookId);
+  const book = findBibleBook(reference.bookId);
   if (!book) return undefined;
   const params = new URLSearchParams({
     book: book.osis,

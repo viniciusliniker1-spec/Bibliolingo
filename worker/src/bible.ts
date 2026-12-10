@@ -19,7 +19,7 @@ row("1Tim","1 Timóteo",6,["1Tm","1 Timoteo"]),row("2Tim","2 Timóteo",4,["2Tm",
 row("Jas","Tiago",5,["Tg"]),row("1Pet","1 Pedro",5,["1Pe"]),row("2Pet","2 Pedro",3,["2Pe"]),row("1John","1 João",5,["1Jo","1 Joao"]),row("2John","2 João",1,["2Jo","2 Joao"]),
 row("3John","3 João",1,["3Jo","3 Joao"]),row("Jude","Judas",1,["Jd"]),row("Rev","Apocalipse",22,["Ap"])
 ];
-export const BIBLE_SOURCE={id:"almeida-1819-midvash",title:"Almeida 1819 (Bíblia Livre)",organization:"Midvash Bible Data",revision:"d9fe1779447717bbfcb578e505b893125cad581c",license:"public-domain",metadataUrl:"https://github.com/midvash/bible-data/blob/d9fe1779447717bbfcb578e505b893125cad581c/versions/pt/almeida-livre/metadata.json"} as const;
+export const BIBLE_SOURCE={id:"almeida-1819-midvash",title:"Bíblia Livre (2018)",organization:"Midvash Bible Data",revision:"d9fe1779447717bbfcb578e505b893125cad581c",license:"Creative Commons Atribuição 3.0 Brasil (CC BY 3.0 BR); atualização de Diego Santos, Mario Sérgio e Marco Teles; fonte eBible.org",metadataUrl:"https://ebible.org/porbr2018/"} as const;
 const sourceBase="https://raw.githubusercontent.com/midvash/bible-data/"+BIBLE_SOURCE.revision+"/versions/pt/almeida-livre/books/";const cache=new Map<string,BibleBookData>();export const clearBibleCacheForTests=()=>cache.clear();
 function normalize(value:string){return value.replace(/Jó(?=\\s|$)/giu,"Job").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt-BR")}
 const aliases=BIBLE_BOOKS.flatMap(book=>book.aliases.map(alias=>({alias:normalize(alias),book}))).sort((a,b)=>b.alias.length-a.alias.length);

@@ -4,6 +4,7 @@ import { exerciseAnswerDetails, type ExerciseAnswerDetails } from "../domain/noa
 import { playFeedbackSound } from "../services/feedbackSound";
 import { playHapticFeedback } from "../services/haptics";
 import { webVisualAssets } from "../assets/visualAssets";
+import { displayOrderForOptions } from "../lib/shuffle";
 import type { Exercise } from "../types/content";
 
 interface ExerciseViewProps {
@@ -52,6 +53,13 @@ export function ExerciseView({
     exercise.type !== "word-blocks" && selectedOption
       ? exercise.optionExplanations?.[selectedOption]
       : undefined;
+
+  // Ordem de exibição embaralhada de forma determinística pelo id da questão;
+  // a resposta continua sendo conferida pelo id da alternativa.
+  const displayedOptions = useMemo(
+    () => (exercise.type === "word-blocks" ? [] : displayOrderForOptions(exercise.id, exercise.options)),
+    [exercise]
+  );
 
   useEffect(() => {
     setSelectedOption(undefined);
@@ -147,7 +155,7 @@ export function ExerciseView({
         </>
       ) : (
         <div className="answer-grid" role="group" aria-label="Alternativas">
-          {exercise.options.map((option) => {
+          {displayedOptions.map((option) => {
             const stateClass = optionClass(option.id);
             const isRightAnswer = answered && option.id === exercise.correctOptionId;
             const isWrongSelection = answered && option.id === selectedOption && !isCorrect;

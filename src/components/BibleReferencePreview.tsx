@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { bibleBooks } from "../content/bible/catalog";
+import { findBibleBook } from "../content/bible/catalog";
 import { getBiblePreview, type BiblePreviewVerse } from "../domain/biblePreview";
 import { bibleAnnotationId } from "../domain/bibleReference";
 import {
@@ -24,7 +24,7 @@ export function BibleReferencePreview({
   onClose
 }: BibleReferencePreviewProps) {
   const { state, dispatch } = useApp();
-  const book = bibleBooks.find((item) => item.id === reference.bookId);
+  const book = findBibleBook(reference.bookId);
   const [data, setData] = useState<BibleBookData>();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string>();
