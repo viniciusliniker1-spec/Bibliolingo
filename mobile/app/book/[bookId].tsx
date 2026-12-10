@@ -143,8 +143,9 @@ const styles = StyleSheet.create({
     backgroundColor: colors.navy
   },
   unitNumber: {
-    width: 34,
-    height: 34,
+    minWidth: 34,
+    minHeight: 34,
+    paddingHorizontal: spacing.xs,
     borderRadius: 17,
     alignItems: "center",
     justifyContent: "center",
@@ -190,8 +191,9 @@ const styles = StyleSheet.create({
     backgroundColor: "#e5f7f4"
   },
   node: {
-    width: 52,
-    height: 52,
+    minWidth: 52,
+    minHeight: 52,
+    paddingHorizontal: spacing.xs,
     borderRadius: 26,
     alignItems: "center",
     justifyContent: "center",
@@ -206,7 +208,8 @@ const styles = StyleSheet.create({
   nodeText: {
     color: colors.navy,
     fontWeight: "900",
-    fontSize: 18
+    fontSize: 18,
+    textAlign: "center"
   },
   flex: {
     flex: 1

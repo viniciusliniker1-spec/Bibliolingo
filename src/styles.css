@@ -2090,6 +2090,7 @@ button.activity-cell:focus-visible { outline: 3px solid var(--ink); outline-offs
   filter: drop-shadow(0 14px 20px rgba(20, 63, 68, .16));
 }
 .visual-hero .level-orb { position: relative; z-index: 3; align-self: flex-start; }
+.brand-artwork { display: block; width: auto; height: 38px; max-width: 46vw; object-fit: contain; }
 .nav-artwork { width: 27px; height: 27px; object-fit: contain; display: block; }
 .nav-artwork-wrap { min-width: 30px; min-height: 30px; display: grid; place-items: center; }
 

@@ -93,9 +93,10 @@ const styles = StyleSheet.create({
   },
   celebration: {
     alignSelf: "center",
-    width: 96,
-    height: 96,
-    borderRadius: 48,
+    minWidth: 96,
+    minHeight: 96,
+    padding: spacing.sm,
+    borderRadius: 999,
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: colors.gold
