@@ -1,5 +1,5 @@
 name: Android Test APK
-# Compatibility build: mobile artwork is loaded only after optimization.
+# O app Mobile não importa imagens de design-assets/ (só o app Web usa as artes).
 
 on:
   push:
@@ -54,10 +54,10 @@ jobs:
       - name: Executar testes
         run: npm test
 
-      - name: Otimizar assets para Android
-        run: |
-          npm install --no-save --no-audit --no-fund sharp@0.34.4
-          node scripts/optimize-assets.mjs
+      # Passo "Otimizar assets para Android" removido: chamava
+      # mobile/scripts/optimize-assets.mjs, que não existe mais, e o app Mobile
+      # não importa nenhuma imagem de design-assets/ (nada a otimizar).
+      # As artes do app Web são geradas por scripts/optimize-web-assets.py.
 
       - name: Gerar projeto Android
         run: npx expo prebuild --platform android --clean --no-install

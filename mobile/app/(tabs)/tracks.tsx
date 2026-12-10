@@ -95,9 +95,13 @@ const styles = StyleSheet.create({
     transform: [{ scale: 0.99 }],
     opacity: 0.9
   },
+  // Sem largura/altura fixas: com fonte grande o selo cresce em vez de cortar a sigla.
   badge: {
-    width: 48,
-    height: 48,
+    minWidth: 48,
+    minHeight: 48,
+    maxWidth: 96,
+    paddingHorizontal: spacing.xs,
+    paddingVertical: spacing.xs,
     borderRadius: 24,
     alignItems: "center",
     justifyContent: "center"
@@ -110,7 +114,8 @@ const styles = StyleSheet.create({
   },
   badgeText: {
     color: colors.navy,
-    fontWeight: "900"
+    fontWeight: "900",
+    textAlign: "center"
   },
   bookText: {
     flex: 1

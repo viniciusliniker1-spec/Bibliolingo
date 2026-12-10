@@ -1,7 +1,9 @@
 export const colors = {
   navy: "#10243e",
   teal: "#18a999",
-  tealDark: "#0b7f75",
+  // Texto pequeno precisa de contraste >= 4.5:1 (WCAG AA) também sobre os
+  // fundos claros #eef4f8, #e8f7f4, #e5f7f4 e #d8f2ee: 5.05–5.95:1.
+  tealDark: "#097068",
   background: "#eef4f8",
   surface: "#ffffff",
   gold: "#f2b84b",
@@ -10,7 +12,8 @@ export const colors = {
   success: "#18794e",
   error: "#b4233c",
   text: "#10243e",
-  muted: "#5f7085",
+  // >= 4.5:1 sobre branco, #eef4f8, #d8f2ee e #e8edf1 (4.98–5.87:1).
+  muted: "#56667a",
   border: "#d7e2e9",
   disabled: "#9ba9b6"
 } as const;
