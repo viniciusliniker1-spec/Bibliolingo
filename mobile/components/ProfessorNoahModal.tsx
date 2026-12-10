@@ -204,11 +204,11 @@ export function ProfessorNoahModal({
 
           <View style={styles.quickActions}>
             {context.answerStatus === "unanswered" ? (
-              <Pressable style={styles.quickAction} onPress={askForHint} disabled={sending}>
+              <Pressable style={styles.quickAction} onPress={askForHint} disabled={sending} accessibilityRole="button" accessibilityState={{ disabled: sending }}>
                 <Text style={styles.quickActionText}>Dê uma pista</Text>
               </Pressable>
             ) : null}
-            <Pressable style={styles.quickAction} onPress={askForContext} disabled={sending}>
+            <Pressable style={styles.quickAction} onPress={askForContext} disabled={sending} accessibilityRole="button" accessibilityState={{ disabled: sending }}>
               <Text style={styles.quickActionText}>Mostrar contexto bíblico</Text>
             </Pressable>
           </View>
@@ -395,7 +395,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm
   },
   quickAction: {
-    minHeight: 42,
+    minHeight: 48,
     justifyContent: "center",
     paddingHorizontal: spacing.md,
     borderRadius: radius.full,

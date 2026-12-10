@@ -167,7 +167,8 @@ export function FormationPlayer() {
       checkpoint: isExam,
       perfect: accuracy === 1,
       passed,
-      durationSeconds
+      durationSeconds,
+      passAccuracy: isExam ? formationContent.passAccuracy : undefined
     });
     if (passed && state.settings.soundEnabled) void playFeedbackSound("achievement");
     setSummary({

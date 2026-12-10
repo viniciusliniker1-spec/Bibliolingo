@@ -45,12 +45,10 @@ function allReferences() {
   collectReferences(journeyBooks, "jornada", found);
   collectReferences(greekUnits, "grego", found);
   collectReferences(deepenGenesisUnit, "aprofundar", found);
-  // formationReference só guarda o versículo inicial (abre "2 Timóteo 3:16-17"
-  // em 3:16); aqui conferimos livro, existência e início do trecho.
   for (const lesson of formationContent.lessons) {
     for (const label of lesson.bibleReferences) {
       const reference = formationReference(label);
-      if (reference) found.push({ reference, origin: lesson.id, checkEnd: false });
+      if (reference) found.push({ reference, origin: lesson.id, checkEnd: true });
     }
   }
   const seen = new Set<string>();

@@ -58,6 +58,8 @@ export interface SyncMetadata {
   deadLetterEvents?: DeadLetterEvent[];
   status: SyncConnectionState;
   lastError?: string;
+  /** Quando o progresso local já foi enviado como importação; evita pedir de novo. */
+  legacyImportedAt?: string;
 }
 
 export interface CommonProgressProjection {

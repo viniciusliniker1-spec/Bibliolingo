@@ -39,6 +39,7 @@ export type SyncableAction = {
   difficulty?: "easy" | "medium" | "hard";
   mode?: string;
   checkpoint?: boolean;
+  passAccuracy?: number;
   recommendationId?: string;
   goal?: PersonalGoal | import("../types/progress").StudyGoal;
   enrollment?: PlanEnrollment;
@@ -205,7 +206,10 @@ export function useWebSync(
         void queueEvent(action.checkpoint ? "checkpoint.completed" : "lesson.completed", {
           activity_id: action.lessonId,
           total: answers.length,
-          correct: answers.filter(Boolean).length
+          correct: answers.filter(Boolean).length,
+          ...(action.checkpoint && typeof action.passAccuracy === "number"
+            ? { pass_accuracy: action.passAccuracy }
+            : {})
         });
       }
     }
@@ -384,9 +388,12 @@ export function useWebSync(
           } : current.activeSession
         });
       }
+      // Depois de uma importação, o servidor limita o XP antigo; só volta a
+      // pedir se houver lições concluídas aqui que o servidor não tem.
+      const alreadyImported = Boolean((await readSyncMetadata(owner)).legacyImportedAt);
       setMigrationRequired(
         hasMeaningfulLocalProgress(local)
-        && (local.xp > remote.totalXp || merged.localOnlyCount > 0)
+        && (merged.localOnlyCount > 0 || (!alreadyImported && local.xp > remote.totalXp))
       );
       const nextMetadata = await updateSyncMetadata(owner, (latest) => ({
         ...latest,
@@ -453,6 +460,10 @@ export function useWebSync(
       completed_checkpoint_ids: local.completedCheckpointIds,
       achievement_ids: local.earnedAchievementIds
     });
+    await updateSyncMetadata(ownerRef.current, (latest) => ({
+      ...latest,
+      legacyImportedAt: new Date().toISOString()
+    }));
     setMigrationRequired(false);
   }, [queueEvent]);
 

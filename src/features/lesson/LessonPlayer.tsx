@@ -288,7 +288,8 @@ export function LessonPlayer() {
       checkpoint: isCheckpoint,
       perfect: accuracy === 1,
       passed,
-      durationSeconds
+      durationSeconds,
+      passAccuracy: isCheckpoint ? (activity as Checkpoint).passAccuracy : undefined
     });
     if (passed && state.settings.soundEnabled) {
       void playFeedbackSound("achievement");

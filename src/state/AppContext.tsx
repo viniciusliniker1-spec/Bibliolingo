@@ -61,6 +61,8 @@ type Action =
       perfect: boolean;
       passed: boolean;
       durationSeconds: number;
+      /** Nota mínima do checkpoint, enviada ao servidor para usar o mesmo critério. */
+      passAccuracy?: number;
     }
   | { type: "PROMPT"; promptType: string }
   | { type: "MARK_GREEK_LEXEME"; lexemeId: string }

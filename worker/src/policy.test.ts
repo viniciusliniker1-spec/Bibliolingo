@@ -37,7 +37,7 @@ describe("política pedagógica do Noah", () => {
       expect(prompt).toContain(term);
     }
     expect(prompt).toContain("Romanos 9:24 fala do chamado dentre judeus e gentios");
-    expect(prompt).toContain("Almeida 1819");
+    expect(prompt).toContain("Bíblia Livre");
   });
 
   it("proíbe inventar resposta e páginas", () => {

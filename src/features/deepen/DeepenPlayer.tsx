@@ -139,7 +139,7 @@ export function DeepenPlayer() {
         : state.completedLessonIds.includes(activityId)
     });
     setEarnedBeforeFinish(state.earnedAchievementIds);
-    dispatch({ type: "FINISH", lessonId: activityId, checkpoint: isCheckpoint, perfect: accuracy === 1, passed, durationSeconds });
+    dispatch({ type: "FINISH", lessonId: activityId, checkpoint: isCheckpoint, perfect: accuracy === 1, passed, durationSeconds, passAccuracy: isCheckpoint ? deepenGenesisUnit.checkpoint.passAccuracy : undefined });
     if (passed && state.settings.soundEnabled) void playFeedbackSound("achievement");
     setSummary({
       lessonId: activityId,

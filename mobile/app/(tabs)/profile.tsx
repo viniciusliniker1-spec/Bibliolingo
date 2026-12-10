@@ -130,7 +130,7 @@ function syncLabel(status: string) {
 
 function Field(props: React.ComponentProps<typeof TextInput> & { label: string }) {
   const { label, ...input } = props;
-  return <View style={styles.field}><Text style={styles.label}>{label}</Text><TextInput {...input} style={styles.input} placeholderTextColor={colors.muted} /></View>;
+  return <View style={styles.field}><Text style={styles.label}>{label}</Text><TextInput accessibilityLabel={label} {...input} style={styles.input} placeholderTextColor={colors.muted} /></View>;
 }
 
 function Stat({ value, label }: { value: string; label: string }) {

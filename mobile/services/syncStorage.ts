@@ -18,6 +18,8 @@ export interface MobileSyncMetadata {
   deadLetterEvents?: DeadLetterEvent[];
   lastServerSequence: number;
   lastSyncedAt?: string;
+  /** Quando o progresso local já foi enviado como importação; evita pedir de novo. */
+  legacyImportedAt?: string;
 }
 
 const initial: MobileSyncMetadata = { pendingEvents: [], lastServerSequence: 0 };

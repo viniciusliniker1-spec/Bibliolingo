@@ -9,7 +9,7 @@ Fluxo:
 1. a PWA cria uma sessão anônima curta em `POST /v1/session`;
 2. o token é vinculado, no KV, ao identificador aleatório da instalação por duas horas;
 3. `POST /v1/tutor` valida token, origem, tamanho, enums e contexto;
-4. referências bíblicas são normalizadas e recuperadas da Almeida 1819;
+4. referências bíblicas são normalizadas e recuperadas da Bíblia Livre (2018, CC BY 3.0 BR);
 5. Gemini responde como provedor principal;
 6. somente timeout, limite, indisponibilidade ou erro 5xx permitem retentativa/fallback;
 7. Groq assume como contingência e fica associado à sessão para evitar alternância indiscriminada;

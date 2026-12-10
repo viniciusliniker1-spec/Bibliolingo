@@ -287,9 +287,12 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
           } : current.activeLesson
         }));
       }
+      // Depois de uma importação, o servidor limita o XP antigo; só volta a
+      // pedir se houver lições concluídas aqui que o servidor não tem.
+      const alreadyImported = Boolean((await readMobileSyncMetadata(owner)).legacyImportedAt);
       setMigrationRequired(
         hasMeaningfulLocalProgress(local)
-        && (local.xp > remote.totalXp || result.localOnlyCount > 0)
+        && (result.localOnlyCount > 0 || (!alreadyImported && local.xp > remote.totalXp))
       );
       const latest = await readMobileSyncMetadata(owner);
       if (progressOwnerRef.current === owner) {
@@ -398,7 +401,8 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
     void queueEvent(checkpoint ? "checkpoint.completed" : "lesson.completed", {
       activity_id: activityId,
       total,
-      correct
+      correct,
+      ...(checkpoint && typeof passAccuracy === "number" ? { pass_accuracy: passAccuracy } : {})
     });
     return result;
   }, [commitProgress, queueEvent]);
@@ -416,6 +420,13 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
       completed_checkpoint_ids: local.completedCheckpointIds,
       achievement_ids: local.earnedAchievementIds
     });
+    const importOwner = progressOwnerRef.current;
+    if (importOwner) {
+      await updateMobileSyncMetadata(importOwner, (latest) => ({
+        ...latest,
+        legacyImportedAt: new Date().toISOString()
+      }));
+    }
     setMigrationRequired(false);
   }, [queueEvent]);
 
