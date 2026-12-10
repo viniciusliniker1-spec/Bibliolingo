@@ -1,3 +1,4 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
@@ -33,6 +34,19 @@ interface ProfessorNoahModalProps {
   onClose: () => void;
 }
 
+// Mesmos textos do painel web (src/features/noah/noahConsent.ts).
+const NOAH_AI_NOTICE =
+  "O Professor Noah é uma inteligência artificial e pode errar. Não substitui pastor, aconselhamento nem atendimento profissional. " +
+  "Orientação confessional: wesleyana-nazarena; outras tradições cristãs são apresentadas com respeito.";
+const NOAH_CRISIS_LINE = "Em crise ou perigo: CVV 188 (24 h, cvv.org.br) · SAMU 192 · Polícia 190.";
+const NOAH_CONSENT_PARAGRAPHS = [
+  "Para responder, o Noah envia sua pergunta, o contexto da lição e as últimas mensagens desta conversa ao servidor do Bibliolingo, que as encaminha para processamento pelo Google (Gemini) e, quando ele estiver indisponível, pela Groq.",
+  "Perguntas sobre fé podem revelar sua convicção religiosa, que a LGPD trata como dado pessoal sensível. Não escreva nome, telefone, endereço ou outros dados que identifiquem você ou outras pessoas.",
+  "O servidor do Bibliolingo não guarda o texto das conversas; os provedores de IA o processam segundo as próprias políticas. Você pode retirar este consentimento a qualquer momento no próprio painel do Noah."
+];
+const CONSENT_KEY = "bibliolingo:mobile:noah-consent";
+const CONSENT_VERSION = 1;
+
 function createId() {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 }
@@ -52,6 +66,36 @@ export function ProfessorNoahModal({
   const scrollRef = useRef<ScrollView>(null);
   const sessionIdRef = useRef(createId());
   const autoSentRef = useRef<string | undefined>(undefined);
+  // undefined = carregando; nada é enviado aos provedores antes do aceite.
+  const [consented, setConsented] = useState<boolean>();
+
+  useEffect(() => {
+    let active = true;
+    AsyncStorage.getItem(CONSENT_KEY)
+      .then((raw) => {
+        const parsed = raw ? (JSON.parse(raw) as { version?: number }) : undefined;
+        if (active) setConsented(parsed?.version === CONSENT_VERSION);
+      })
+      .catch(() => {
+        if (active) setConsented(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const acceptConsent = () => {
+    setConsented(true);
+    void AsyncStorage.setItem(
+      CONSENT_KEY,
+      JSON.stringify({ version: CONSENT_VERSION, acceptedAt: new Date().toISOString() })
+    ).catch(() => undefined);
+  };
+
+  const withdrawConsent = () => {
+    setConsented(false);
+    void AsyncStorage.removeItem(CONSENT_KEY).catch(() => undefined);
+  };
 
   useEffect(() => {
     setMessages([]);
@@ -63,7 +107,7 @@ export function ProfessorNoahModal({
 
   const send = useCallback(async (rawQuestion: string, mode: NoahMode = "ask") => {
     const question = rawQuestion.trim();
-    if (!question || sending) return;
+    if (!question || sending || consented !== true) return;
 
     const history = messages.map(({ role, content }) => ({ role, content }));
     const userMessage: Message = { id: createId(), role: "user", content: question };
@@ -89,13 +133,13 @@ export function ProfessorNoahModal({
     } finally {
       setSending(false);
     }
-  }, [context, messages, sending]);
+  }, [consented, context, messages, sending]);
 
   useEffect(() => {
-    if (!visible || !autoQuestion || autoSentRef.current === contextKey) return;
+    if (!visible || !autoQuestion || consented !== true || autoSentRef.current === contextKey) return;
     autoSentRef.current = contextKey;
     void send(autoQuestion, "error");
-  }, [autoQuestion, contextKey, send, visible]);
+  }, [autoQuestion, consented, contextKey, send, visible]);
 
   const askForHint = () => {
     void send(
@@ -136,7 +180,7 @@ export function ProfessorNoahModal({
               <Text style={styles.avatarText}>N</Text>
             </View>
             <View style={styles.headerCopy}>
-              <Text style={styles.eyebrow}>TUTOR BÍBLICO CONTEXTUAL</Text>
+              <Text style={styles.eyebrow}>TUTOR BÍBLICO COM INTELIGÊNCIA ARTIFICIAL</Text>
               <Text style={styles.title}>Professor Noah</Text>
             </View>
             <Pressable
@@ -172,7 +216,25 @@ export function ProfessorNoahModal({
             keyboardShouldPersistTaps="handled"
             onContentSizeChange={() => scrollRef.current?.scrollToEnd({ animated: true })}
           >
-            {messages.length === 0 && !sending ? (
+            <Text style={styles.errorHint} accessibilityRole="text">
+              {NOAH_AI_NOTICE} {NOAH_CRISIS_LINE}
+            </Text>
+            {consented === true ? (
+              <Pressable onPress={withdrawConsent} accessibilityRole="button">
+                <Text style={styles.errorHint}>Retirar consentimento</Text>
+              </Pressable>
+            ) : null}
+            {consented === false ? (
+              <View style={styles.empty}>
+                <Text style={styles.emptyTitle}>Antes da primeira pergunta</Text>
+                {NOAH_CONSENT_PARAGRAPHS.map((paragraph) => (
+                  <Text key={paragraph} style={styles.emptyText}>{paragraph}</Text>
+                ))}
+                <PrimaryButton onPress={acceptConsent}>Concordo e quero usar o Noah</PrimaryButton>
+                <PrimaryButton variant="secondary" onPress={onClose}>Agora não</PrimaryButton>
+              </View>
+            ) : null}
+            {consented === true && messages.length === 0 && !sending ? (
               <View style={styles.empty}>
                 <Text style={styles.emptyTitle}>Como posso ajudar?</Text>
                 <Text style={styles.emptyText}>
@@ -224,7 +286,7 @@ export function ProfessorNoahModal({
               <Text style={styles.counter}>{draft.length}/1200</Text>
               <PrimaryButton
                 onPress={() => void send(draft)}
-                disabled={sending || !draft.trim()}
+                disabled={sending || !draft.trim() || consented !== true}
                 style={styles.sendButton}
               >
                 Enviar

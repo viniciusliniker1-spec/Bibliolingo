@@ -37,9 +37,20 @@ export interface NoahHistoryMessage {
   content: string;
 }
 
+/**
+ * Origem da resposta:
+ * - `ai`: gerada por IA (Gemini ou, em contingência, Groq);
+ * - `local`: resposta determinística verificada, sem IA;
+ * - `fallback`: provedores indisponíveis, só conteúdo da lição, sem IA;
+ * - `safety`: texto fixo de segurança (crise), sem IA;
+ * - `safety-ai`: continuação de conversa de crise gerada por IA com roteiro de segurança.
+ */
+export type NoahResponseKind = "ai" | "local" | "fallback" | "safety" | "safety-ai";
+
 export interface NoahTutorResponse {
   answer: string;
-  provider: "groq" | "gemini" | "verified-local";
+  provider: "groq" | "gemini" | "verified-local" | "safety" | "unknown";
+  kind: NoahResponseKind;
   tokens: number;
   incomplete?: boolean;
   grounding?: { references: string[]; sourceAvailable: boolean };
@@ -138,6 +149,13 @@ async function sessionToken(signal: AbortSignal): Promise<string> {
   return readSession()?.token ?? createSession(signal);
 }
 
+export function normalizeKind(kind: unknown, provider: NoahTutorResponse["provider"]): NoahResponseKind {
+  if (kind === "ai" || kind === "local" || kind === "fallback" || kind === "safety" || kind === "safety-ai") return kind;
+  if (provider === "safety") return "safety";
+  if (provider === "gemini" || provider === "groq") return "ai";
+  return "local";
+}
+
 export function validateNoahQuestion(question: string) {
   const clean = question.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim();
   if (!clean) throw new NoahUnavailableError("Escreva uma pergunta para o Noah.", "empty-question");
@@ -208,11 +226,14 @@ export async function askRemoteNoah(input: {
         response.status
       );
     }
-    const provider =
-      data.provider === "gemini" ? "gemini" : data.provider === "verified-local" ? "verified-local" : "groq";
+    const provider: NoahTutorResponse["provider"] =
+      data.provider === "gemini" || data.provider === "groq" || data.provider === "verified-local" || data.provider === "safety"
+        ? data.provider
+        : "unknown";
     return {
       answer: data.answer,
       provider,
+      kind: normalizeKind(data.kind, provider),
       tokens: Number(data.tokens ?? 0),
       incomplete: Boolean(data.incomplete),
       grounding: data.grounding

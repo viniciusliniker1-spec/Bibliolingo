@@ -65,9 +65,20 @@ Origem de produção: `https://viniciusliniker1-spec.github.io`.
 
 ## Limites e custos
 
-A configuração padrão limita cada instalação+IP a 30 perguntas diárias, cada saída a no máximo 2.400 tokens adaptados à intenção e o projeto a 200.000 tokens por dia. O KV também registra consumo agregado por provedor. Nenhum faturamento é ativado pelo código.
+- Por instalação+IP: `MAX_REQUESTS_PER_DAY` perguntas por dia (padrão 30) e 12 sessões por dia.
+- Por rede (IP; IPv6 agrupado por /64), independente do `installationId`: `MAX_REQUESTS_PER_IP_PER_DAY` (120), `MAX_SESSIONS_PER_IP_PER_DAY` (60) e `MAX_TOKENS_PER_IP_PER_DAY` (padrão: 25% do teto global). Redes compartilhadas (CGNAT, Wi-Fi de igreja ou escola) dividem essas cotas.
+- Tokens: antes de chamar o provedor, o Worker reserva a estimativa (entrada + saída) na cota da rede e na cota global (`GLOBAL_DAILY_TOKEN_LIMIT`) e, depois, troca pelo consumo real; em falha, devolve a reserva. Cada requisição fica limitada a `MAX_TOTAL_TOKENS_PER_REQUEST` (8000) cortando histórico antigo e trechos longos, e a saída a `MAX_TOKENS_PER_REQUEST` (≤ 2400).
+- Contadores: por padrão no KV, que tem consistência eventual e não é transacional. A classe `NoahUsageCounter` (Durable Object) já está no código; quando o binding `USAGE_COUNTER` existe, as reservas passam a ser atômicas. Para ativar, descomente o bloco correspondente em `wrangler.toml`.
+- Cabeçalhos como `Origin`, `x-bibliolingo-client` e `User-Agent` podem ser forjados por qualquer script; servem para CORS e compatibilidade, não como autenticação.
+- Turnstile: com o segredo `TURNSTILE_SECRET`, `POST /v1/session` exige `turnstileToken` válido. Sem o segredo, a verificação é desativada. Os clientes ainda não enviam o token; ative só depois de integrá-los. Atestação do app nativo (Play Integrity) também depende de credenciais do proprietário.
 
-Cloudflare KV tem consistência eventual: os limites reduzem abuso, mas não são transacionais. Autenticação real e Durable Objects serão necessários se houver contas sincronizadas ou escala hostil. As modalidades gratuitas de Gemini, Groq e Cloudflare possuem cotas variáveis e não são promessa de gratuidade ilimitada.
+As modalidades gratuitas de Gemini, Groq e Cloudflare possuem cotas variáveis e não são promessa de gratuidade ilimitada.
+
+## Rota de segurança
+
+Antes de sessão, limites, provedores, Bíblia da lição e contingência local, `src/safety.ts` verifica sinais de risco na pergunta (ideação suicida e autolesão, violência doméstica, abuso de criança ou adolescente, perigo imediato). Nesses casos a resposta é um texto fixo com CVV 188, SAMU 192, Polícia 190, Ligue 180, Disque 100 e Conselho Tutelar, sem passagem bíblica e sem argumentação teológica, marcado com `provider: "safety"` e `kind: "safety"`. As mensagens seguintes da mesma conversa usam um roteiro de apoio sem lição; se a IA falhar, o texto fixo é repetido. Os padrões são heurísticos e não substituem revisão humana.
+
+O campo `kind` de cada resposta indica a origem: `ai`, `local` (determinística, sem IA), `fallback` (provedores indisponíveis, sem IA), `safety` e `safety-ai`.
 
 ## Recuperação e segurança pedagógica
 

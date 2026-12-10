@@ -12,6 +12,7 @@ import {
   recommendedMaxTokens,
   type PolicyInput
 } from "./policy";
+import { buildSafetyFollowUpPrompt, detectRisk, recentRisk, safetyResponse, type SafetyCategory } from "./safety";
 import { applyGroundedSupplements, deterministicBiblicalCorrection } from "./supplements";
 
 export interface Env {
@@ -27,8 +28,37 @@ export interface Env {
   MAX_TOKENS_PER_REQUEST?: string;
   GLOBAL_DAILY_TOKEN_LIMIT?: string;
   REQUEST_TIMEOUT_MS?: string;
+  /** Segredo do Cloudflare Turnstile. Sem ele a verificação é desativada (no-op). */
+  TURNSTILE_SECRET?: string;
+  /** Nome anterior do mesmo segredo, mantido por compatibilidade. */
   TURNSTILE_SECRET_KEY?: string;
+  /** Perguntas por dia por rede (IP; IPv6 agrupado por /64), independente do installationId. */
+  MAX_REQUESTS_PER_IP_PER_DAY?: string;
+  /** Tokens por dia por rede. Padrão: 25% do limite global. */
+  MAX_TOKENS_PER_IP_PER_DAY?: string;
+  /** Sessões emitidas por dia por rede, independente do installationId. */
+  MAX_SESSIONS_PER_IP_PER_DAY?: string;
+  /** Teto estimado (entrada + saída) de uma única requisição. */
+  MAX_TOTAL_TOKENS_PER_REQUEST?: string;
   USAGE: KVNamespace;
+  /** Durable Object opcional para contadores atômicos; sem ele usa-se o KV. */
+  USAGE_COUNTER?: DurableObjectNamespaceLike;
+}
+
+// Tipos mínimos do Durable Object, para não depender de @cloudflare/workers-types.
+export interface DurableObjectNamespaceLike {
+  idFromName(name: string): unknown;
+  get(id: unknown): { fetch(input: string, init?: RequestInit): Promise<Response> };
+}
+interface DurableObjectStateLike {
+  storage: {
+    get<T = unknown>(key: string): Promise<T | undefined>;
+    put(key: string, value: unknown): Promise<void>;
+    deleteAll(): Promise<void>;
+    getAlarm(): Promise<number | null>;
+    setAlarm(time: number): Promise<void>;
+  };
+  blockConcurrencyWhile<T>(callback: () => Promise<T>): Promise<T>;
 }
 
 type Provider = "groq" | "gemini";
@@ -66,6 +96,10 @@ function allowedOrigin(request: Request, env: Env) {
   return allowed.includes(origin) ? origin : "";
 }
 
+// ATENÇÃO: cabeçalhos (Origin, x-bibliolingo-client, User-Agent) são declarados
+// pelo próprio cliente e qualquer script pode forjá-los. Este teste só decide CORS
+// e compatibilidade; nenhum limite depende dele. Atestação real de app nativo
+// (Play Integrity / App Attest) exige credenciais que o proprietário precisa criar.
 function isNativeMobileClient(request: Request) {
   if (request.headers.get("Origin")) return false;
   if (request.headers.get("x-bibliolingo-client") === "mobile-v1") return true;
@@ -180,11 +214,22 @@ export function validate(body: unknown): TutorRequest | undefined {
   };
 }
 
-async function verifyTurnstile(request: Request, env: Env, token?: string) {
-  if (!env.TURNSTILE_SECRET_KEY) return true;
+function turnstileSecret(env: Env) {
+  return env.TURNSTILE_SECRET || env.TURNSTILE_SECRET_KEY || "";
+}
+
+/**
+ * Verifica o token do Cloudflare Turnstile quando TURNSTILE_SECRET está
+ * configurado; sem o segredo é um no-op. Tokens do Turnstile são de uso único,
+ * por isso a verificação acontece na emissão da sessão (válida por 2 h) e não
+ * em cada pergunta.
+ */
+export async function verifyTurnstile(request: Request, env: Env, token?: string) {
+  const secret = turnstileSecret(env);
+  if (!secret) return true;
   if (!token) return false;
   const form = new FormData();
-  form.set("secret", env.TURNSTILE_SECRET_KEY);
+  form.set("secret", secret);
   form.set("response", token);
   form.set("remoteip", request.headers.get("CF-Connecting-IP") ?? "");
   try {
@@ -209,22 +254,174 @@ async function digest(value: string) {
   return [...new Uint8Array(hash)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
+/** IPv4 inteiro; IPv6 agrupado no prefixo /64 (um cliente costuma controlar o /64 inteiro). */
+export function ipBucket(ip: string) {
+  const value = ip.trim().toLowerCase();
+  if (!value.includes(":")) return value || "unknown";
+  const [head, tail = ""] = value.split("::");
+  const left = head ? head.split(":") : [];
+  const right = value.includes("::") && tail ? tail.split(":") : [];
+  const missing = Math.max(0, 8 - left.length - right.length);
+  const groups = value.includes("::") ? [...left, ...Array(missing).fill("0"), ...right] : left;
+  return groups.slice(0, 4).map((group) => group.replace(/^0+(?=.)/, "")).join(":") + "::/64";
+}
+
+const clientIp = (request: Request) => request.headers.get("CF-Connecting-IP") ?? "unknown";
+
+const positive = (value: string | undefined, fallback: number, minimum = 1) => {
+  const parsed = Number(value);
+  return Math.max(minimum, Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : fallback);
+};
+
+export interface CounterCheck {
+  key: string;
+  amount: number;
+  limit: number;
+}
+type ReserveResult = { ok: true } | { ok: false; key: string };
+
+interface CounterStore {
+  reserve(day: string, checks: CounterCheck[]): Promise<ReserveResult>;
+  add(day: string, key: string, delta: number): Promise<void>;
+}
+
+const COUNTER_TTL = 172800;
+const exceeds = (current: number, check: CounterCheck) =>
+  current >= check.limit || current + check.amount > check.limit;
+
+// KV: consistência eventual e leitura-modificação-escrita não atômica. Reduz
+// abuso casual, mas requisições simultâneas podem ultrapassar o limite.
+function kvCounterStore(kv: KVNamespace): CounterStore {
+  return {
+    async reserve(_day, checks) {
+      const values = await Promise.all(checks.map((check) => kv.get(check.key)));
+      const current = values.map((value) => Number(value ?? 0) || 0);
+      const failed = checks.findIndex((check, index) => exceeds(current[index], check));
+      if (failed >= 0) return { ok: false, key: checks[failed].key };
+      await Promise.all(
+        checks.map((check, index) =>
+          check.amount
+            ? kv.put(check.key, String(current[index] + check.amount), { expirationTtl: COUNTER_TTL })
+            : Promise.resolve()
+        )
+      );
+      return { ok: true };
+    },
+    async add(_day, key, delta) {
+      if (!delta) return;
+      const current = Number((await kv.get(key)) ?? 0) || 0;
+      await kv.put(key, String(Math.max(0, current + delta)), { expirationTtl: COUNTER_TTL });
+    }
+  };
+}
+
+// Durable Object: um objeto por dia; todas as verificações de uma reserva são
+// feitas e gravadas de forma atômica dentro dele.
+function durableCounterStore(namespace: DurableObjectNamespaceLike, fallback: CounterStore): CounterStore {
+  const call = async (day: string, path: string, body: unknown) => {
+    const stub = namespace.get(namespace.idFromName("noah-usage:" + day));
+    const response = await stub.fetch("https://noah-usage" + path, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    if (!response.ok) throw new Error("usage-counter-" + response.status);
+    return response.json() as Promise<ReserveResult>;
+  };
+  return {
+    async reserve(day, checks) {
+      try {
+        return await call(day, "/reserve", { checks });
+      } catch {
+        return fallback.reserve(day, checks);
+      }
+    },
+    async add(day, key, delta) {
+      if (!delta) return;
+      try {
+        await call(day, "/add", { key, delta });
+      } catch {
+        await fallback.add(day, key, delta);
+      }
+    }
+  };
+}
+
+export function counterStore(env: Env): CounterStore {
+  const kv = kvCounterStore(env.USAGE);
+  return env.USAGE_COUNTER ? durableCounterStore(env.USAGE_COUNTER, kv) : kv;
+}
+
+/**
+ * Contador atômico opcional. Exportado para o Wrangler; só é usado quando o
+ * binding USAGE_COUNTER existe (ver bloco comentado em wrangler.toml).
+ */
+export class NoahUsageCounter {
+  constructor(private readonly state: DurableObjectStateLike) {}
+
+  async fetch(request: Request): Promise<Response> {
+    const pathname = new URL(request.url).pathname;
+    const body = (await request.json().catch(() => ({}))) as {
+      checks?: CounterCheck[];
+      key?: string;
+      delta?: number;
+    };
+    return this.state.blockConcurrencyWhile(async () => {
+      if ((await this.state.storage.getAlarm()) === null) {
+        await this.state.storage.setAlarm(Date.now() + 3 * 24 * 3600 * 1000);
+      }
+      if (pathname === "/reserve" && Array.isArray(body.checks)) {
+        const checks = body.checks.filter(
+          (check) => typeof check?.key === "string" && Number.isFinite(check.amount) && Number.isFinite(check.limit)
+        );
+        const current: number[] = [];
+        for (const check of checks) current.push(Number((await this.state.storage.get<number>(check.key)) ?? 0));
+        const failed = checks.findIndex((check, index) => exceeds(current[index], check));
+        if (failed >= 0) return Response.json({ ok: false, key: checks[failed].key });
+        for (let index = 0; index < checks.length; index++) {
+          if (checks[index].amount) await this.state.storage.put(checks[index].key, current[index] + checks[index].amount);
+        }
+        return Response.json({ ok: true });
+      }
+      if (pathname === "/add" && typeof body.key === "string" && Number.isFinite(body.delta)) {
+        const current = Number((await this.state.storage.get<number>(body.key)) ?? 0);
+        await this.state.storage.put(body.key, Math.max(0, current + Number(body.delta)));
+        return Response.json({ ok: true });
+      }
+      return Response.json({ error: "invalid" }, { status: 400 });
+    });
+  }
+
+  async alarm() {
+    await this.state.storage.deleteAll();
+  }
+}
+
 async function issueSession(request: Request, env: Env, installationId: string) {
-  const identity = await digest(
-    (request.headers.get("CF-Connecting-IP") ?? "unknown") + ":" + installationId
-  );
-  const issueKey = "session-issue:" + dayKey() + ":" + identity;
-  const issueCount = Number((await env.USAGE.get(issueKey)) ?? 0);
-  if (issueCount >= 12) {
-    return { ok: false as const, status: 429, message: "Muitas sessões iniciadas hoje nesta instalação." };
+  const day = dayKey();
+  const ipHash = await digest(ipBucket(clientIp(request)));
+  const identity = await digest(clientIp(request) + ":" + installationId);
+  const reserved = await counterStore(env).reserve(day, [
+    { key: "session-issue:" + day + ":" + identity, amount: 1, limit: 12 },
+    {
+      key: "session-issue-ip:" + day + ":" + ipHash,
+      amount: 1,
+      limit: positive(env.MAX_SESSIONS_PER_IP_PER_DAY, 60)
+    }
+  ]);
+  if (!reserved.ok) {
+    return {
+      ok: false as const,
+      status: 429,
+      message: reserved.key.startsWith("session-issue-ip:")
+        ? "Muitas sessões do Noah iniciadas hoje nesta rede."
+        : "Muitas sessões iniciadas hoje nesta instalação."
+    };
   }
   const token = crypto.randomUUID() + crypto.randomUUID();
   const tokenHash = await digest(token);
   const installationHash = await digest(installationId);
-  await Promise.all([
-    env.USAGE.put(issueKey, String(issueCount + 1), { expirationTtl: 172800 }),
-    env.USAGE.put("session:" + tokenHash, installationHash, { expirationTtl: 7200 })
-  ]);
+  await env.USAGE.put("session:" + tokenHash, installationHash, { expirationTtl: 7200 });
   return { ok: true as const, token, expiresAt: Date.now() + 7200 * 1000 };
 }
 
@@ -240,29 +437,112 @@ async function authorized(request: Request, env: Env, installationId: string) {
   return stored === installationHash;
 }
 
-export async function reserveUsage(request: Request, env: Env, input: TutorRequest) {
+export function globalTokenLimit(env: Env) {
+  return positive(env.GLOBAL_DAILY_TOKEN_LIMIT, 200000, 1000);
+}
+
+/**
+ * Reserva uso ANTES de chamar o provedor: uma pergunta por instalação+IP, uma
+ * por rede (independente do installationId escolhido pelo cliente) e os tokens
+ * estimados na cota da rede e na cota global. Depois da resposta, `settle`
+ * troca a estimativa pelo consumo real (ou devolve tudo em caso de falha).
+ */
+export async function reserveUsage(request: Request, env: Env, input: TutorRequest, estimatedTokens = 0) {
   const day = dayKey();
-  const identity = await digest(
-    (request.headers.get("CF-Connecting-IP") ?? "unknown") + ":" + input.installationId
-  );
-  const userKey = "user:" + day + ":" + identity;
-  const globalKey = "global:" + day;
-  const [userRaw, globalRaw] = await Promise.all([
-    env.USAGE.get(userKey),
-    env.USAGE.get(globalKey)
+  const store = counterStore(env);
+  const ipHash = await digest(ipBucket(clientIp(request)));
+  const identity = await digest(clientIp(request) + ":" + input.installationId);
+  const globalLimit = globalTokenLimit(env);
+  const tokens = Math.max(0, Math.ceil(estimatedTokens));
+  const keys = {
+    user: "user:" + day + ":" + identity,
+    ip: "ip:" + day + ":" + ipHash,
+    ipTokens: "ip-tokens:" + day + ":" + ipHash,
+    global: "global:" + day
+  };
+  const reserved = await store.reserve(day, [
+    { key: keys.user, amount: 1, limit: positive(env.MAX_REQUESTS_PER_DAY, 30) },
+    { key: keys.ip, amount: 1, limit: positive(env.MAX_REQUESTS_PER_IP_PER_DAY, 120) },
+    {
+      key: keys.ipTokens,
+      amount: tokens,
+      limit: positive(env.MAX_TOKENS_PER_IP_PER_DAY, Math.floor(globalLimit * 0.25), 1000)
+    },
+    { key: keys.global, amount: tokens, limit: globalLimit }
   ]);
-  const userCount = Number(userRaw ?? 0);
-  const globalTokens = Number(globalRaw ?? 0);
-  const requestLimit = Math.max(1, Number(env.MAX_REQUESTS_PER_DAY ?? 30));
-  const tokenLimit = Math.max(1000, Number(env.GLOBAL_DAILY_TOKEN_LIMIT ?? 200000));
-  if (userCount >= requestLimit) {
-    return { ok: false as const, status: 429, message: "Limite diário do Noah atingido nesta instalação." };
+  if (!reserved.ok) {
+    if (reserved.key === keys.global) {
+      return { ok: false as const, status: 503, message: "O limite global diário do Noah foi atingido." };
+    }
+    return {
+      ok: false as const,
+      status: 429,
+      message:
+        reserved.key === keys.user
+          ? "Limite diário do Noah atingido nesta instalação."
+          : "Limite diário do Noah atingido nesta rede."
+    };
   }
-  if (globalTokens >= tokenLimit) {
-    return { ok: false as const, status: 503, message: "O limite global diário do Noah foi atingido." };
+  let settled = false;
+  return {
+    ok: true as const,
+    globalKey: keys.global,
+    reservedTokens: tokens,
+    /** Ajusta a reserva para o consumo real; 0 devolve a reserva inteira. */
+    async settle(actualTokens: number) {
+      if (settled) return;
+      settled = true;
+      const delta = Math.max(0, Math.ceil(actualTokens)) - tokens;
+      await Promise.allSettled([store.add(day, keys.global, delta), store.add(day, keys.ipTokens, delta)]);
+    }
+  };
+}
+
+/** Estimativa conservadora: ~3 caracteres por token em português + saída máxima. */
+export function estimateTokens(system: string, input: Pick<TutorRequest, "question" | "history">, maxOutput: number) {
+  const chars =
+    system.length + input.question.length + (input.history ?? []).reduce((sum, item) => sum + item.content.length, 0);
+  return Math.ceil(chars / 3) + maxOutput;
+}
+
+/**
+ * Mantém cada requisição dentro de MAX_TOTAL_TOKENS_PER_REQUEST: remove o
+ * histórico mais antigo, depois encurta o texto bíblico recuperado e o
+ * conteúdo da lição. Assim poucas requisições não esgotam a cota global.
+ */
+export function fitRequestBudget(
+  input: TutorRequest,
+  grounding: BibleGrounding,
+  maxOutput: number,
+  budget: number,
+  buildPrompt: (input: TutorRequest, grounding: BibleGrounding) => string = systemPrompt
+) {
+  let current = input;
+  let currentGrounding = grounding;
+  const measure = () => estimateTokens(buildPrompt(current, currentGrounding), current, maxOutput);
+  let estimate = measure();
+  while (estimate > budget && current.history?.length) {
+    current = { ...current, history: current.history.slice(2) };
+    estimate = measure();
   }
-  await env.USAGE.put(userKey, String(userCount + 1), { expirationTtl: 172800 });
-  return { ok: true as const, globalKey, globalTokens };
+  if (estimate > budget && currentGrounding.text.length > 2000) {
+    const excess = (estimate - budget) * 3 + 60;
+    currentGrounding = {
+      ...currentGrounding,
+      text: currentGrounding.text.slice(0, Math.max(2000, currentGrounding.text.length - excess)) + "\n[…trecho encurtado]"
+    };
+    estimate = measure();
+  }
+  const content = current.context.content ?? "";
+  if (estimate > budget && content.length > 1000) {
+    const excess = (estimate - budget) * 3 + 60;
+    current = {
+      ...current,
+      context: { ...current.context, content: content.slice(0, Math.max(1000, content.length - excess)) }
+    };
+    estimate = measure();
+  }
+  return { input: current, grounding: currentGrounding, estimate };
 }
 
 export function systemPrompt(
@@ -307,12 +587,12 @@ function responseError(provider: Provider, status: number) {
 async function callGroq(
   env: Env,
   input: TutorRequest,
-  grounding: BibleGrounding,
+  system: string,
   maxTokens: number
 ): Promise<ProviderResult> {
   if (!env.GROQ_API_KEY) throw new ProviderError("provider-not-configured", undefined, true, false);
   const messages = [
-    { role: "system", content: systemPrompt(input, grounding) },
+    { role: "system", content: system },
     ...(input.history ?? []),
     { role: "user", content: input.question }
   ];
@@ -350,7 +630,7 @@ async function callGroq(
 async function callGemini(
   env: Env,
   input: TutorRequest,
-  grounding: BibleGrounding,
+  system: string,
   maxTokens: number
 ): Promise<ProviderResult> {
   if (!env.GEMINI_API_KEY) throw new ProviderError("provider-not-configured", undefined, true, false);
@@ -373,7 +653,7 @@ async function callGemini(
         "x-goog-api-key": env.GEMINI_API_KEY
       },
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: systemPrompt(input, grounding) }] },
+        systemInstruction: { parts: [{ text: system }] },
         contents,
         generationConfig: {
           maxOutputTokens: maxTokens,
@@ -410,10 +690,17 @@ async function affinityKey(input: TutorRequest) {
     : undefined;
 }
 
+/** Teto de saída da requisição: intenção pedagógica limitada por MAX_TOKENS_PER_REQUEST (≤ 2400). */
+export function outputTokenCap(env: Env, input: TutorRequest) {
+  const configured = Math.min(2400, Math.max(100, Number(env.MAX_TOKENS_PER_REQUEST ?? 2400) || 2400));
+  return recommendedMaxTokens(classifyTeachingIntent(input), configured);
+}
+
 export async function answerWithFallback(
   env: Env,
   input: TutorRequest,
-  grounding: BibleGrounding
+  grounding: BibleGrounding,
+  options: { system?: string; maxTokens?: number } = {}
 ) {
   const primary: Provider = env.PRIMARY_PROVIDER === "groq" ? "groq" : "gemini";
   const key = await affinityKey(input);
@@ -422,8 +709,8 @@ export async function answerWithFallback(
   // automática do provedor principal nas mensagens seguintes.
   const first = affinity === primary && configuredProvider(env, affinity) ? affinity : primary;
   const providers: Provider[] = first === "gemini" ? ["gemini", "groq"] : ["groq", "gemini"];
-  const configured = Math.min(2400, Math.max(100, Number(env.MAX_TOKENS_PER_REQUEST ?? 2400)));
-  const maxTokens = recommendedMaxTokens(classifyTeachingIntent(input), configured);
+  const maxTokens = options.maxTokens ?? outputTokenCap(env, input);
+  const system = options.system ?? systemPrompt(input, grounding);
   let lastError: ProviderError = new ProviderError("provider-unavailable", 503);
 
   for (let providerIndex = 0; providerIndex < providers.length; providerIndex++) {
@@ -434,8 +721,8 @@ export async function answerWithFallback(
       try {
         const result =
           provider === "groq"
-            ? await callGroq(env, input, grounding, maxTokens)
-            : await callGemini(env, input, grounding, maxTokens);
+            ? await callGroq(env, input, system, maxTokens)
+            : await callGemini(env, input, system, maxTokens);
         if (key && provider === primary) {
           await env.USAGE.put(key, provider, { expirationTtl: 7200 });
         }
@@ -497,6 +784,47 @@ async function parseSmallJson(request: Request, maxBytes = 16000) {
   }
 }
 
+export function safetyPayload(category: SafetyCategory) {
+  return {
+    answer: safetyResponse(category),
+    provider: "safety",
+    kind: "safety",
+    safety: { category },
+    tokens: 0,
+    incomplete: false,
+    grounding: { references: [], sourceAvailable: false }
+  };
+}
+
+async function safetyFollowUp(request: Request, env: Env, input: TutorRequest, category: SafetyCategory) {
+  const fixed = safetyPayload(category);
+  const maxTokens = 500;
+  const system = buildSafetyFollowUpPrompt(category);
+  const usage = await reserveUsage(request, env, input, estimateTokens(system, input, maxTokens));
+  if (!usage.ok) return fixed;
+  try {
+    const result = await answerWithFallback(env, input, { text: "", references: [], invalid: [], sourceAvailable: false }, {
+      system,
+      maxTokens
+    });
+    await Promise.allSettled([usage.settle(result.tokens), recordProviderUsage(env, result.provider, result.tokens)]);
+    const closing =
+      "\n\n> Se você estiver em perigo agora: **CVV 188** (24 horas, também em cvv.org.br) · **SAMU 192** · **Polícia 190**.";
+    return {
+      answer: result.answer + closing,
+      provider: result.provider,
+      kind: "safety-ai",
+      safety: { category },
+      tokens: result.tokens,
+      incomplete: result.incomplete,
+      grounding: { references: [], sourceAvailable: false }
+    };
+  } catch {
+    await usage.settle(0).catch(() => undefined);
+    return fixed;
+  }
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const origin = allowedOrigin(request, env);
@@ -515,6 +843,9 @@ export default {
         primaryProvider: env.PRIMARY_PROVIDER === "groq" ? "groq" : "gemini",
         geminiConfigured: Boolean(env.GEMINI_API_KEY),
         groqConfigured: Boolean(env.GROQ_API_KEY),
+        turnstileEnabled: Boolean(turnstileSecret(env)),
+        atomicUsageCounter: Boolean(env.USAGE_COUNTER),
+        safetyRoute: true,
         grounding: "almeida-1819"
       });
     }
@@ -524,7 +855,7 @@ export default {
     if (pathname === "/v1/session") {
       let raw: unknown;
       try {
-        raw = await parseSmallJson(request, 2000);
+        raw = await parseSmallJson(request, 4000);
       } catch (error) {
         const status = error instanceof ProviderError ? error.status ?? 400 : 400;
         return json({ error: status === 413 ? "payload-too-large" : "invalid-json" }, status, cors(origin));
@@ -534,6 +865,14 @@ export default {
           ? cleanText((raw as { installationId?: unknown }).installationId, 100)
           : "";
       if (!installationId) return json({ error: "invalid-request" }, 400, cors(origin));
+      const turnstileToken = cleanText((raw as { turnstileToken?: unknown }).turnstileToken, 2048) || undefined;
+      if (!(await verifyTurnstile(request, env, turnstileToken))) {
+        return json(
+          { error: "challenge-failed", message: "Não foi possível confirmar a verificação de segurança." },
+          403,
+          cors(origin)
+        );
+      }
       const session = await issueSession(request, env, installationId);
       return session.ok
         ? json({ token: session.token, expiresAt: session.expiresAt }, 200, cors(origin))
@@ -541,13 +880,6 @@ export default {
     }
 
     if (pathname !== "/v1/tutor") return json({ error: "not-found" }, 404);
-    if (env.AI_ENABLED === "false") {
-      return json(
-        { error: "disabled", message: "O Noah está temporariamente desativado." },
-        503,
-        cors(origin)
-      );
-    }
 
     let raw: unknown;
     try {
@@ -568,70 +900,77 @@ export default {
         cors(origin)
       );
     }
+
+    // ROTA DE SEGURANÇA: antes de sessão, limites, IA, Bíblia da lição e
+    // contingência local. O texto é fixo e não custa tokens.
+    const risk = detectRisk(input.question);
+    if (risk) return json(safetyPayload(risk.category), 200, cors(origin));
+
+    if (env.AI_ENABLED === "false") {
+      return json(
+        { error: "disabled", message: "O Noah está temporariamente desativado." },
+        503,
+        cors(origin)
+      );
+    }
     if (!(await authorized(request, env, input.installationId))) {
       return json({ error: "unauthorized-session", message: "A sessão do Noah expirou." }, 401, cors(origin));
     }
-    if (!(await verifyTurnstile(request, env, input.turnstileToken))) {
-      return json({ error: "challenge-failed" }, 403, cors(origin));
+
+    // Continuação de uma conversa em que o usuário relatou risco: nada de lição
+    // nem passagem bíblica; se a IA não estiver disponível, repete o texto fixo.
+    const earlierRisk = recentRisk(input.history);
+    if (earlierRisk) {
+      return json(await safetyFollowUp(request, env, input, earlierRisk.category), 200, cors(origin));
     }
 
-    const grounding = await retrieveBibleGrounding(input.question, input.context.reference);
+    const intent = classifyTeachingIntent(input);
+    // Conselho de vida não usa a passagem da lição como fundamento automático.
+    const grounding = await retrieveBibleGrounding(
+      input.question,
+      intent === "life-guidance" ? undefined : input.context.reference
+    );
     const groundingResponse = {
       references: grounding.references.map((item) => item.label),
       sourceAvailable: grounding.sourceAvailable
     };
+    const local = (answer: string, groundingInfo = groundingResponse) =>
+      json(
+        { answer, provider: "verified-local", kind: "local", tokens: 0, grounding: groundingInfo },
+        200,
+        cors(origin)
+      );
     const deterministic = invalidQuestionAnswer(grounding);
-    if (deterministic) {
-      return json(
-        { answer: deterministic, provider: "verified-local", tokens: 0, grounding: groundingResponse },
-        200,
-        cors(origin)
-      );
-    }
+    if (deterministic) return local(deterministic);
     const biblicalCorrection = deterministicBiblicalCorrection(input, grounding);
-    if (biblicalCorrection) {
-      return json(
-        { answer: biblicalCorrection, provider: "verified-local", tokens: 0, grounding: groundingResponse },
-        200,
-        cors(origin)
-      );
-    }
+    if (biblicalCorrection) return local(biblicalCorrection);
     const sourceLimitation = deterministicSourceLimitation(input);
-    if (sourceLimitation) {
-      return json(
-        { answer: sourceLimitation, provider: "verified-local", tokens: 0, grounding: { references: [], sourceAvailable: false } },
-        200,
-        cors(origin)
-      );
-    }
+    if (sourceLimitation) return local(sourceLimitation, { references: [], sourceAvailable: false });
     const lexicalAnswer = deterministicLexicalAnswer(input);
-    if (lexicalAnswer) {
-      return json(
-        { answer: lexicalAnswer, provider: "verified-local", tokens: 0, grounding: { references: [], sourceAvailable: false } },
-        200,
-        cors(origin)
-      );
-    }
+    if (lexicalAnswer) return local(lexicalAnswer, { references: [], sourceAvailable: false });
 
-    const usage = await reserveUsage(request, env, input);
+    const maxTokens = outputTokenCap(env, input);
+    const fitted = fitRequestBudget(
+      input,
+      grounding,
+      maxTokens,
+      positive(env.MAX_TOTAL_TOKENS_PER_REQUEST, 8000, 1000)
+    );
+    const usage = await reserveUsage(request, env, fitted.input, fitted.estimate);
     if (!usage.ok) {
       return json({ error: "limit", message: usage.message }, usage.status, cors(origin));
     }
     try {
-      const result = await answerWithFallback(env, input, grounding);
+      const result = await answerWithFallback(env, fitted.input, fitted.grounding, { maxTokens });
       const answer = await appendVerification(result.answer, result.incomplete, input, grounding);
       // Contabilização best-effort: uma falha/limite de escrita do KV não pode
       // descartar uma resposta que já foi gerada.
-      await Promise.allSettled([
-        env.USAGE.put(usage.globalKey, String(usage.globalTokens + result.tokens), {
-          expirationTtl: 172800
-        }),
-        recordProviderUsage(env, result.provider, result.tokens)
-      ]);
+      await Promise.allSettled([usage.settle(result.tokens), recordProviderUsage(env, result.provider, result.tokens)]);
       return json(
         {
           answer,
           provider: result.provider,
+          kind: "ai",
           tokens: result.tokens,
           incomplete: result.incomplete,
           grounding: groundingResponse,
@@ -641,6 +980,7 @@ export default {
         cors(origin)
       );
     } catch {
+      await usage.settle(0).catch(() => undefined);
       const focus = cleanText(input.context.content, 1800) || cleanText(input.context.objective, 700);
       const reference = cleanText(input.context.reference, 160);
       const question = cleanText(input.context.currentQuestion, 500);
@@ -648,7 +988,7 @@ export default {
         ? cleanText(input.context.correctAnswer, 500)
         : "";
       const parts = [
-        "Os modelos online estão temporariamente indisponíveis, então vou usar somente o conteúdo verificado desta aula.",
+        "Os modelos de IA estão temporariamente indisponíveis, então esta resposta não foi gerada por IA: mostro somente o conteúdo verificado desta aula, que pode não responder exatamente à sua pergunta.",
         focus ? "**Ideia central:** " + focus : "**Caminho de estudo:** releia o trecho, identifique o argumento principal e compare-o com o contexto da unidade.",
         reference ? "**Texto para conferir:** " + reference + "." : "",
         question ? "**Questão em foco:** " + question : "",
@@ -659,6 +999,7 @@ export default {
         {
           answer: parts.join("\n\n"),
           provider: "verified-local",
+          kind: "fallback",
           tokens: 0,
           incomplete: false,
           grounding: groundingResponse,
