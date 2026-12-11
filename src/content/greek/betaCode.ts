@@ -5,6 +5,10 @@ const betaLetters: Record<string,string> = {
 const robinsonLetters:Record<string,string>={...betaLetters,c:"χ",x:"ξ",v:"ς"};
 const marks: Record<string,string> = {")":"\u0313","(":"\u0314","/":"\u0301","\\":"\u0300","=":"\u0342","+":"\u0308","|":"\u0345"};
 
+// Sigma no fim da palavra: antes do fim do texto, de espaço ou de pontuação
+// (inclui ano teleia "·" e o ponto de interrogação grego U+037E).
+const FINAL_SIGMA=/σ(?=$|[\s,.;:!?·\u037e\u2019'")\]»…])/g;
+
 export function betaCodeToGreek(value:string){
  const units:string[]=[]; let pending=""; let uppercase=false; let lastWasLetter=false;
  for(const character of value){
@@ -21,7 +25,7 @@ export function betaCodeToGreek(value:string){
   }
   units.push(pending+character); pending=""; uppercase=false; lastWasLetter=false;
  }
- return (units.join("")+pending).normalize("NFC").replace(/σ(?=$|[\\s,.;:!?])/g,"ς");
+ return (units.join("")+pending).normalize("NFC").replace(FINAL_SIGMA,"ς");
 }
 
 export function robinsonCodeToGreek(value:string){

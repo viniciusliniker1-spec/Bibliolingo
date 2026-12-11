@@ -155,10 +155,10 @@ const lessons: DeepenLesson[] = [
   {
     id: "deepen-genesis-u01-l04",
     contentVersion: 1,
-    title: "Comunhão e propósito",
-    subtitle: "Trabalho, limite, parceria e unidade em Gênesis 2",
+    title: "Comunhão e correspondência",
+    subtitle: "Solidão, parceria e unidade em Gênesis 2:18–25",
     estimatedMinutes: 16,
-    objective: "Integrar a vocação no jardim e a comunhão humana sem ultrapassar os limites do texto.",
+    objective: "Interpretar a solidão não boa, a ajuda idônea e a unidade em Gênesis 2:18–25 sem ultrapassar os limites do texto.",
     baseText: communityStudy.baseText,
     blocks: communityStudy.blocks,
     exercises: [
@@ -186,12 +186,12 @@ const lessons: DeepenLesson[] = [
       ),
       question(
         "deepen-genesis-u01-l04-q03",
-        "Como Gênesis 2 relaciona propósito e dependência?",
-        ["O ser humano cria o jardim e define todos os limites", "Deus oferece provisão, confia uma tarefa e estabelece um limite", "Trabalho surge apenas depois da queda", "Descanso elimina a vocação"],
+        "Como Gênesis 2:23 descreve o reconhecimento da mulher?",
+        ["Como alguém de outra espécie, semelhante aos animais nomeados", "Como osso dos ossos e carne da carne do homem, da mesma humanidade", "Como uma serva sem identidade própria", "Como recompensa pelo trabalho no jardim"],
         1,
-        "Provisão, cultivo, cuidado e limite mostram atividade humana real dentro da dependência do Criador.",
-        "deepen-vocation",
-        "Integrar trabalho, provisão e limite",
+        "O poema de reconhecimento destaca mesma humanidade e correspondência; é a resposta à solidão declarada não boa em 2:18.",
+        "deepen-community",
+        "Interpretar o reconhecimento dentro da narrativa",
         "medium",
         communityStudy.baseText
       )
@@ -206,7 +206,7 @@ const checkpointExercises: Exercise[] = [
   question("deepen-genesis-u01-cp-q04", "Quando cristãos divergem sobre os dias, qual procedimento é mais justo?", ["Ocultar as alternativas", "Chamar a própria leitura de tradução direta", "Expor as leituras relevantes, seus argumentos e seus limites", "Eliminar qualquer conclusão possível"], 2, "Comparação justa não apaga convicções, mas identifica argumentos e níveis de certeza.", "deepen-interpretations", "Comparar leituras"),
   question("deepen-genesis-u01-cp-q05", "Qual uso de fonte preserva a distinção entre Bíblia e teologia?", ["Citar a fonte e nomear a conclusão como interpretação quando for o caso", "Inserir toda conclusão dentro do texto bíblico", "Omitir autoria e localização", "Considerar qualquer link uma licença de reprodução"], 0, "Rastreabilidade e rotulagem impedem que interpretação denominacional seja apresentada como tradução.", "deepen-sources", "Aplicar rastreabilidade"),
   question("deepen-genesis-u01-cp-q06", "Qual conclusão demonstra melhor domínio do estudo?", ["Gênesis 1 deve responder sozinho a toda questão moderna", "O capítulo afirma o governo intencional de Deus e requer cautela em conclusões que ultrapassam seu argumento", "O contexto torna a passagem sem valor atual", "A existência de divergência impede compreender qualquer tema"], 1, "Domínio inclui compreender o argumento e reconhecer honestamente seus limites.", "deepen-synthesis", "Demonstrar domínio integrado"),
-  question("deepen-genesis-u01-cp-q07", "Qual leitura reúne trabalho, descanso e limite em Gênesis 2?", ["São consequências exclusivas do pecado", "Expressam vocação ativa e dependente dentro da provisão de Deus", "O descanso torna o trabalho desnecessário", "O limite nega toda liberdade humana"], 1, "Antes da queda, o texto já reúne tarefa, descanso, abundância e responsabilidade.", "deepen-vocation", "Integrar vocação e dependência", "hard", communityStudy.baseText),
+  question("deepen-genesis-u01-cp-q07", "O que a sequência de Gênesis 2:18–20 mostra antes da formação da mulher?", ["Que os animais supriam a necessidade de companhia", "Que, entre os animais nomeados, não se achou ajuda idônea para o homem", "Que o homem se recusou a nomear os animais", "Que a solidão havia sido declarada boa"], 1, "Deus declara que a solidão não é boa; os animais são nomeados, mas 2:20 conclui que não se achou ajuda idônea, preparando o reconhecimento de 2:23.", "deepen-community", "Acompanhar a sequência narrativa", "hard", communityStudy.baseText),
   question("deepen-genesis-u01-cp-q08", "Qual afirmação trata com maior responsabilidade a unidade de Gênesis 2:24?", ["A unidade apaga a dignidade pessoal", "A união permite ignorar violência", "A passagem celebra vínculo profundo, mas aplicações pastorais devem proteger dignidade e verdade", "O versículo resolve sozinho todo debate contemporâneo"], 2, "A aplicação responsável preserva a força da unidade sem usar o texto para encobrir abuso ou eliminar pessoalidade.", "deepen-relational-method", "Aplicar unidade com responsabilidade", "hard", communityStudy.baseText)
 ];
 

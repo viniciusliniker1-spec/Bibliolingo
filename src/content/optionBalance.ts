@@ -12,6 +12,9 @@ import type { Exercise } from "../types/content";
  * continuam intactos.
  */
 export const OPTION_BALANCE: Readonly<Record<string, readonly [original: string, balanced: string]>> = {
+  "1-samuel-u01-l02-q01-a2": ["A Deus", "Ao próprio Deus"],
+  "1-samuel-u01-l02-q01-a3": ["A Samuel", "Ao menino Samuel"],
+  "1-samuel-u01-l02-q01-a4": ["A Eli", "Ao sacerdote Eli"],
   "genesis-u05-l01-q01-a1": ["Um palácio", "Um palácio real em Hebrom"],
   "genesis-u05-l01-q01-a3": ["Uma torre", "Uma torre de vigia em Berseba"],
   "genesis-u05-l01-q01-a4": ["Um porto", "Um porto comercial perto de Sodoma"],
@@ -1414,7 +1417,7 @@ export const OPTION_BALANCE: Readonly<Record<string, readonly [original: string,
   "ezekiel-u04-l03-q01-a2": ["Bagagem de exílio", "Bagagem de exílio e esperança"],
   "ezekiel-u04-l03-q02-a2": ["Bagagem de exílio", "Bagagem de exílio e esperança"],
   "ezekiel-u04-checkpoint-q03-a2": ["Bagagem de exílio", "Bagagem de exílio e esperança"],
-  "ezekiel-u05-l04-q01-a3": ["A espada e a panela", "A espada, a panela e o fogo"],
+  "ezekiel-u05-l04-q01-a3": ["A espada e o forno", "A espada afiada e o forno de fundição"],
   "ezekiel-u05-l04-q02-a3": ["A espada e a panela", "A espada, a panela e o fogo"],
   "ezekiel-u05-checkpoint-q04-a3": ["A espada e a panela", "A espada, a panela e o fogo"],
   "ezekiel-u06-checkpoint-q01-a2": ["Tiro, navio orgulhoso", "Tiro, o navio orgulhoso do mar"],

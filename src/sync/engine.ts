@@ -73,6 +73,7 @@ export function createSyncEvent<TPayload extends Record<string, unknown>>(input:
   now?: Date;
   localDate?: string;
   timezone?: string;
+  ownerId?: string;
 }): SyncEvent<TPayload> {
   const now = input.now ?? new Date();
   return {
@@ -84,7 +85,8 @@ export function createSyncEvent<TPayload extends Record<string, unknown>>(input:
     createdAt: now.toISOString(),
     localDate: input.localDate,
     timezone: input.timezone,
-    attempts: 0
+    attempts: 0,
+    ...(input.ownerId ? { ownerId: input.ownerId } : {})
   };
 }
 

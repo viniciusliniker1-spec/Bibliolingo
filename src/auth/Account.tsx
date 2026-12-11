@@ -18,6 +18,7 @@ function syncLabel(status: string) {
   if (status === "syncing") return "Sincronizando…";
   if (status === "synced") return "Sincronizado";
   if (status === "offline") return "Aguardando internet";
+  if (status === "auth-required") return "Entre novamente para sincronizar";
   if (status === "error") return "Erro de sincronização";
   return "Somente neste dispositivo";
 }

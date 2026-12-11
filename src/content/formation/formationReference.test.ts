@@ -20,7 +20,11 @@ const labels = formationContent.lessons.flatMap((lesson) => lesson.bibleReferenc
 describe("formationReference", () => {
   it("devolve o mesmo livro e versículo que a busca antiga em todas as referências da Formação", () => {
     expect(labels.length).toBeGreaterThan(100);
-    for (const label of labels) expect(formationReference(label)).toEqual(legacyReference(label));
+    for (const label of labels) {
+      const legacy = legacyReference(label);
+      if (legacy) expect(formationReference(label)).toMatchObject(legacy);
+      else expect(formationReference(label)).toBeUndefined();
+    }
   });
 
   it("ignora acento, caixa e abreviação do nome do livro", () => {

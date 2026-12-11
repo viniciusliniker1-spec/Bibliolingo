@@ -31,12 +31,42 @@ export function getLevelProgress(totalXp: number): LevelProgress {
   };
 }
 
+/**
+ * XP de uma resposta: só respostas corretas valem XP (5 em lição/checkpoint,
+ * 3 em revisão). Mesma regra aplicada pelo servidor.
+ */
+export function answerXp(correct: boolean, mode?: string): number {
+  if (!correct) return 0;
+  return mode === "review" ? GAMIFICATION.xp.reviewCorrect : GAMIFICATION.xp.exercise;
+}
+
+/**
+ * Bônus de conclusão (lição, checkpoint e lição perfeita): só na primeira vez
+ * em que a atividade é aprovada. Repetir uma atividade já aprovada rende
+ * apenas o XP das respostas corretas.
+ */
+export function completionBonusXp(input: {
+  checkpoint: boolean;
+  passed: boolean;
+  perfect: boolean;
+  alreadyPassed: boolean;
+}): number {
+  if (!input.passed || input.alreadyPassed) return 0;
+  if (input.checkpoint) return GAMIFICATION.xp.checkpoint;
+  return GAMIFICATION.xp.lesson + (input.perfect ? GAMIFICATION.xp.perfectLesson : 0);
+}
+
+/** XP total de uma atividade aprovada: respostas corretas + bônus da primeira aprovação. */
 export function calculateLessonXp(
-  answeredExercises: number,
+  correctAnswers: number,
   perfect: boolean,
-  checkpoint = false
+  checkpoint = false,
+  options: { alreadyPassed?: boolean } = {}
 ): number {
-  const exerciseXp = answeredExercises * GAMIFICATION.xp.exercise;
-  if (checkpoint) return exerciseXp + GAMIFICATION.xp.checkpoint;
-  return exerciseXp + GAMIFICATION.xp.lesson + (perfect ? GAMIFICATION.xp.perfectLesson : 0);
+  return correctAnswers * GAMIFICATION.xp.exercise + completionBonusXp({
+    checkpoint,
+    passed: true,
+    perfect,
+    alreadyPassed: Boolean(options.alreadyPassed)
+  });
 }
