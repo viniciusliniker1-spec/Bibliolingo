@@ -15,6 +15,7 @@ import {
   normalizeAccountUsername
 } from "../../../src/auth/accountIdentity";
 import { AuthEntry } from "../../components/AuthEntry";
+import { buildProfileUpdate } from "../../domain/profile";
 import { PrimaryButton } from "../../components/PrimaryButton";
 import { Screen } from "../../components/Screen";
 import { useMobileAuth } from "../../providers/MobileAuthProvider";
@@ -39,6 +40,9 @@ export default function ProfileScreen() {
   if (auth.session) {
     const currentName = auth.session.user.user_metadata?.display_name ?? "Estudante";
     const currentUsername = getAccountUsername(auth.session.user);
+    const currentAvatarUrl = typeof auth.session.user.user_metadata?.avatar_url === "string"
+      ? auth.session.user.user_metadata.avatar_url
+      : "";
     return (
       <Screen>
         <Text style={styles.eyebrow}>MEU PERFIL</Text>
@@ -70,7 +74,7 @@ export default function ProfileScreen() {
           <Field label="Nome" value={name} placeholder={currentName} onChangeText={setName} />
           <Field label="Nome de usuário" value={username} placeholder={currentUsername} onChangeText={(value) => setUsername(value.toLowerCase())} autoCapitalize="none" autoCorrect={false} maxLength={24} />
           <Text style={styles.fieldHelp}>Aparece como @{username || currentUsername}. O login continua sendo feito pelo e-mail.</Text>
-          <Field label="URL do avatar" value={avatarUrl} placeholder="https://…" onChangeText={setAvatarUrl} />
+          <Field label="URL do avatar" value={avatarUrl} placeholder={currentAvatarUrl || "https://…"} onChangeText={setAvatarUrl} autoCapitalize="none" autoCorrect={false} />
           <PrimaryButton disabled={busy} onPress={async () => {
             setBusy(true);
             try {
@@ -80,8 +84,15 @@ export default function ProfileScreen() {
                 setNotice(usernameError);
                 return;
               }
-              await auth.updateProfile({ displayName: name || currentName, username: nextUsername, avatarUrl });
+              await auth.updateProfile(buildProfileUpdate({
+                name,
+                currentName,
+                username: nextUsername,
+                avatarUrl,
+                currentAvatarUrl
+              }));
               setUsername("");
+              setAvatarUrl("");
               setNotice("Perfil atualizado.");
             } catch (error) {
               setNotice(error instanceof Error ? error.message : "Não foi possível atualizar.");
@@ -94,7 +105,7 @@ export default function ProfileScreen() {
         <PrimaryButton variant="secondary" onPress={() => void auth.signOut()}>Sair</PrimaryButton>
         <Pressable accessibilityRole="button" style={styles.link} onPress={() => Alert.alert(
           "Excluir conta",
-          "Os dados online serão excluídos. O progresso local será preservado.",
+          "Os dados online e o progresso desta conta neste aparelho serão excluídos.",
           [
             { text: "Cancelar", style: "cancel" },
             { text: "Excluir", style: "destructive", onPress: () => void auth.deleteAccount() }
@@ -112,13 +123,14 @@ function syncLabel(status: string) {
   if (status === "syncing") return "Sincronizando…";
   if (status === "synced") return "Sincronizado";
   if (status === "offline") return "Aguardando internet";
+  if (status === "auth-required") return "Entre novamente para sincronizar";
   if (status === "error") return "Erro de sincronização";
   return "Somente neste aparelho";
 }
 
 function Field(props: React.ComponentProps<typeof TextInput> & { label: string }) {
   const { label, ...input } = props;
-  return <View style={styles.field}><Text style={styles.label}>{label}</Text><TextInput {...input} style={styles.input} placeholderTextColor={colors.muted} /></View>;
+  return <View style={styles.field}><Text style={styles.label}>{label}</Text><TextInput accessibilityLabel={label} {...input} style={styles.input} placeholderTextColor={colors.muted} /></View>;
 }
 
 function Stat({ value, label }: { value: string; label: string }) {

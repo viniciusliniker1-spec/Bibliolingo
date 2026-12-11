@@ -12,8 +12,31 @@ ALLOWED_ORIGINS = "https://viniciusliniker1-spec.github.io,https://bibliolingo-m
 MAX_REQUESTS_PER_DAY = "30"
 MAX_TOKENS_PER_REQUEST = "2400"
 GLOBAL_DAILY_TOKEN_LIMIT = "200000"
+# Limites por rede (IP; IPv6 agrupado por /64), independentes do installationId.
+MAX_REQUESTS_PER_IP_PER_DAY = "120"
+MAX_SESSIONS_PER_IP_PER_DAY = "60"
+# Teto estimado (entrada + saída) de uma única requisição.
+MAX_TOTAL_TOKENS_PER_REQUEST = "8000"
+# MAX_TOKENS_PER_IP_PER_DAY: se ausente, 25% de GLOBAL_DAILY_TOKEN_LIMIT.
 REQUEST_TIMEOUT_MS = "9000"
 
 [[kv_namespaces]]
 binding = "USAGE"
 id = "__CLOUDFLARE_KV_NAMESPACE_ID__"
+
+# Contador atômico opcional (Durable Object com SQLite). Enquanto este bloco
+# estiver comentado, o Worker usa o KV acima (não transacional).
+# TODO(proprietário): para ativar, descomente as linhas abaixo e publique.
+# A classe NoahUsageCounter já é exportada por src/index.ts.
+# [[durable_objects.bindings]]
+# name = "USAGE_COUNTER"
+# class_name = "NoahUsageCounter"
+#
+# [[migrations]]
+# tag = "v1-usage-counter"
+# new_sqlite_classes = ["NoahUsageCounter"]
+#
+# Turnstile (opcional): crie um widget no painel Cloudflare e publique o
+# segredo com `wrangler secret put TURNSTILE_SECRET`. Com o segredo presente,
+# POST /v1/session passa a exigir `turnstileToken` válido; os clientes web e
+# mobile precisam enviar esse token antes de ativar.

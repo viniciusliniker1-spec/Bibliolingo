@@ -1,6 +1,7 @@
 import rawContent from "./formationData.json";
 import { bibleBooks } from "../bible/catalog";
 import type { BibleReference, Exercise } from "../../types/content";
+import { referenceNumbersFromLabel } from "../bible/referenceLabel";
 import type {
   FormationContent,
   FormationLesson,
@@ -77,10 +78,18 @@ export function formationReference(label: string): BibleReference | undefined {
       .includes(bookName)
   );
   if (!book) return undefined;
+  const startChapter = Number(match[2]);
+  const startVerse = Number(match[3]);
+  // Usa o fim do trecho do rótulo ("2 Timóteo 3:16-17" abre 3:16 a 3:17).
+  const range = referenceNumbersFromLabel(first, book.chapters);
+  const sameStart = range && range.startChapter === startChapter && range.startVerse === startVerse;
   return {
     bookId: book.id,
-    startChapter: Number(match[2]),
-    startVerse: Number(match[3]),
+    startChapter,
+    startVerse,
+    ...(sameStart && range.endVerse !== undefined
+      ? { endChapter: range.endChapter, endVerse: range.endVerse }
+      : {}),
     label
   };
 }

@@ -199,7 +199,8 @@
         "ministerio-07-q1",
         "ministerio-08-q1",
         "ministerio-09-q1",
-        "ministerio-10-q1"
+        "ministerio-10-q1",
+        "ministerio-06-q4"
       ]
     }
   ],
@@ -1004,13 +1005,13 @@
       "minutes": 5,
       "understand": [
         "A fé cristã confessa um só Deus em três pessoas: Pai, Filho e Espírito Santo. Unidade e distinção precisam ser preservadas juntas. Não se trata de três deuses nem de uma pessoa que muda de identidade.",
-        "Em Mateus 28, o batismo relaciona Pai, Filho e Espírito. Na narrativa do batismo de Jesus, o Filho, a voz do Pai e a ação do Espírito aparecem de forma distinta. Esses textos ajudam a compreender a confissão trinitária.",
+        "Em Mateus 28, o batismo relaciona Pai, Filho e Espírito. Na narrativa do batismo de Jesus, o Filho, a voz do Pai e a ação do Espírito aparecem de forma distinta. A bênção de 2 Coríntios 13:14 (13:13 em algumas Bíblias, que numeram os versículos de outro modo) une a graça de Cristo, o amor de Deus e a comunhão do Espírito. Esses textos ajudam a compreender a confissão trinitária.",
         "Evite analogias apresentadas como explicações completas. Água, gelo e vapor podem sugerir que Deus apenas muda de forma. Para ensinar, prefira definir a doutrina e observar os textos. A Trindade não é um enigma exigido para salvar alguém. É a linguagem cristã para confessar quem Deus revela ser."
       ],
       "bibleReferences": [
         "Deuteronômio 6:4",
         "Mateus 28:19",
-        "2 Coríntios 13:13"
+        "2 Coríntios 13:14"
       ],
       "application": "Ao conduzir uma oração, ensine a comunidade a reconhecer a atuação do Pai, do Filho e do Espírito, sem diminuir a divindade de nenhuma pessoa.",
       "confusion": "Dizer que Pai, Filho e Espírito são três partes de Deus. Cada pessoa é plenamente divina.",
@@ -5389,7 +5390,7 @@
       "minutes": 5,
       "understand": [
         "A escuta pastoral começa por compreender a pessoa antes de responder. Faça perguntas claras, evite conclusões precipitadas e não transforme todo relato em uma oportunidade de dar sermão.",
-        "Aconselhamento possui limites. O ministro não precisa assumir competência para resolver qualquer problema. Situações complexas podem exigir profissionais especializados e orientação de instâncias responsáveis. Buscar ajuda adequada não diminui a importância da oração ou do cuidado espiritual.",
+        "Aconselhamento possui limites. O ministro não precisa assumir competência para resolver qualquer problema. Situações complexas podem exigir profissionais especializados e orientação de instâncias responsáveis. Buscar ajuda adequada não diminui a importância da oração ou do cuidado espiritual. Há casos em que o encaminhamento não é opcional: suspeita de violência contra criança ou adolescente deve ser comunicada ao Conselho Tutelar ou à polícia, como explica a lição sobre proteção de vulneráveis.",
         "Converse sobre o propósito do acompanhamento e seus limites. Não prometa resultados que você não controla. Evite relações de dependência pessoal. A pessoa deve ser ajudada a agir com responsabilidade e a participar de uma rede de cuidado. Registre apenas o necessário e proteja informações pessoais."
       ],
       "bibleReferences": [
@@ -5489,20 +5490,22 @@
       "understand": [
         "Informações recebidas no cuidado pastoral precisam ser protegidas. O fato de conhecer uma história não autoriza usá-la em sermões, conversas ou grupos de mensagens. Mesmo sem nome, detalhes podem permitir identificar a pessoa.",
         "Confidencialidade possui limites que devem ser esclarecidos. O Manual trata de situações de ameaça e proteção de pessoas vulneráveis. O ministro precisa conhecer a orientação institucional e os procedimentos aplicáveis ao seu contexto. Não deve prometer segredo absoluto em qualquer circunstância.",
-        "Diante de um relato preocupante, escute com seriedade, preserve a pessoa e procure os canais responsáveis. Evite exposição pública e investigação improvisada. Compartilhe informações apenas com quem precisa delas para atuar, conforme o processo adequado. O cuidado deve priorizar a proteção e não a reputação de quem exerce poder."
+        "Diante de um relato preocupante, escute com seriedade e preserve a pessoa. Evite exposição pública e investigação improvisada. Compartilhe informações apenas com quem precisa delas para atuar. O cuidado deve priorizar a proteção e não a reputação de quem exerce poder. Quando a situação envolve possível crime ou risco a uma criança ou adolescente, os canais responsáveis incluem obrigatoriamente as autoridades públicas, e não apenas as instâncias da igreja.",
+        "Proteção de crianças e adolescentes: a simples suspeita de violência (física, sexual, psicológica ou negligência) deve ser comunicada ao Conselho Tutelar ou à polícia. O Estatuto da Criança e do Adolescente (Lei 8.069/1990, art. 13) determina que casos de suspeita ou confirmação de maus-tratos sejam obrigatoriamente comunicados ao Conselho Tutelar, e a Lei 13.431/2017 estabelece o dever de qualquer pessoa comunicar a violência que conheça ou presencie; a Lei 14.344/2022 (Lei Henry Borel) reforça esse dever nos casos de violência doméstica e familiar. Não é preciso ter provas: avaliar os fatos cabe às autoridades.",
+        "O que fazer: garanta primeiro a segurança da criança; escute com calma, sem pressionar nem repetir perguntas e sem prometer segredo; não investigue por conta própria e não confronte o suspeito, porque isso pode expor a vítima e prejudicar a apuração; registre por escrito, com data, apenas os fatos observados e as palavras ditas; comunique ao Conselho Tutelar ou à polícia; informe também a liderança da igreja, lembrando que conselho, disciplina ou mediação interna não substituem a comunicação legal. Contatos: Polícia 190, SAMU 192, Disque 100 (Direitos Humanos, inclusive violações contra crianças e adolescentes), Ligue 180 (violência contra a mulher) e CVV 188 (apoio emocional e prevenção do suicídio)."
       ],
       "bibleReferences": [
         "Provérbios 11:13",
         "Mateus 18:6",
         "Tiago 1:27"
       ],
-      "application": "Conheça os canais de proteção de sua igreja e esclareça os limites de confidencialidade antes de acompanhar casos sensíveis.",
-      "confusion": "Prometer sigilo absoluto ou expor um relato para obter apoio emocional e atenção pública.",
-      "summary": "Protejo informações pessoais e esclareço os limites da confidencialidade. Em situações de risco e vulnerabilidade, sigo os canais responsáveis para proteger as pessoas.",
+      "application": "Conheça os canais de proteção de sua igreja, tenha à mão o contato do Conselho Tutelar da sua cidade e esclareça os limites de confidencialidade antes de acompanhar casos sensíveis. Diante de suspeita de violência contra criança ou adolescente, comunique ao Conselho Tutelar ou à polícia e informe a liderança.",
+      "confusion": "Prometer sigilo absoluto, expor um relato para obter apoio emocional e atenção pública, ou achar que resolver um caso de violência contra criança apenas dentro da igreja dispensa a comunicação às autoridades.",
+      "summary": "Protejo informações pessoais e esclareço os limites da confidencialidade. Diante de suspeita de violência contra criança ou adolescente, garanto a segurança da vítima, não investigo nem confronto o suspeito, registro os fatos e comunico ao Conselho Tutelar ou à polícia, informando também a liderança.",
       "source": {
         "title": "Manual da Igreja do Nazareno, edição 2023, português do Brasil",
         "url": "https://nazarene.org/pt-br/manual/",
-        "locator": "Localização: Parágrafo 530.17. Referência pastoral, sem roteiro jurídico específico."
+        "locator": "Localização: Parágrafo 530.17. Referência pastoral. Orientação legal: Estatuto da Criança e do Adolescente (Lei 8.069/1990), art. 13; Lei 13.431/2017; Lei 14.344/2022."
       },
       "questions": [
         {
@@ -5558,25 +5561,29 @@
           "lessonId": "ministerio-06"
         },
         {
-          "id": "ministerio-06-q3",
-          "prompt": "O cuidado com vulneráveis deve priorizar a ____.",
-          "type": "fill-choice",
+          "id": "ministerio-06-q4",
+          "prompt": "Uma criança conta algo que leva você a suspeitar de abuso por um adulto da igreja. Qual é a atitude correta?",
+          "type": "multiple-choice",
           "options": [
             {
               "id": "a",
-              "text": "exposição pública"
+              "text": "Conversar primeiro com o suspeito para ouvir a versão dele"
             },
             {
               "id": "b",
-              "text": "proteção"
+              "text": "Resolver só com o conselho da igreja, sem envolver autoridades"
             },
             {
               "id": "c",
-              "text": "reputação do líder"
+              "text": "Comunicar ao Conselho Tutelar ou à polícia, mesmo sendo só suspeita"
+            },
+            {
+              "id": "d",
+              "text": "Esperar ter provas antes de comunicar qualquer pessoa"
             }
           ],
-          "correctOptionId": "b",
-          "explanation": "O objetivo é proteger pessoas e seguir processos responsáveis.",
+          "correctOptionId": "c",
+          "explanation": "O ECA (art. 13) manda comunicar ao Conselho Tutelar a suspeita, e não só a confirmação, de maus-tratos. Confrontar o suspeito pode expor a criança, e instâncias internas não substituem a comunicação legal; a liderança deve ser informada, mas não no lugar das autoridades.",
           "lessonId": "ministerio-06"
         }
       ]
@@ -5589,7 +5596,7 @@
       "understand": [
         "Conflitos precisam ser compreendidos antes de escolher a resposta. Uma diferença de preferência, uma quebra de compromisso e uma situação de abuso não exigem o mesmo procedimento. Identifique o problema e a responsabilidade envolvida.",
         "Correção deve procurar verdade e restauração, com respeito às pessoas. Evite fofoca e exposição desnecessária. Ao mesmo tempo, não use reconciliação como pressão para que alguém permaneça em perigo ou abandone proteção.",
-        "Processos institucionais oferecem responsabilidades e critérios. Um líder não deve agir como investigador, acusador e julgador sem considerar as instâncias previstas. Perdão pode ser buscado enquanto limites e consequências permanecem. A restauração de confiança e de funções exige avaliação, evidências e tempo apropriado."
+        "Processos institucionais oferecem responsabilidades e critérios. Um líder não deve agir como investigador, acusador e julgador sem considerar as instâncias previstas. Quando houver suspeita de crime, especialmente violência contra criança ou adolescente, processos internos não substituem a comunicação ao Conselho Tutelar ou à polícia. Perdão pode ser buscado enquanto limites e consequências permanecem. A restauração de confiança e de funções exige avaliação, evidências e tempo apropriado."
       ],
       "bibleReferences": [
         "Mateus 18:15-17",

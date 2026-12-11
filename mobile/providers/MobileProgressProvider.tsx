@@ -9,8 +9,14 @@ import {
   useState
 } from "react";
 import { AppState } from "react-native";
-import { finishActivity, createLessonSession, recordAnswer } from "../domain/progress";
-import { loadProgress, saveProgress } from "../services/progressStorage";
+import {
+  applyAnswer,
+  createInitialProgress,
+  createLessonSession,
+  finishActivity,
+  resolveOwnerProgress
+} from "../domain/progress";
+import { loadOwnerProgress, saveOwnerProgress } from "../services/progressStorage";
 import { useMobileAuth } from "./MobileAuthProvider";
 import {
   createSyncEvent,
@@ -19,12 +25,23 @@ import {
   mergeProgressProjection,
   progressFingerprint
 } from "../../src/sync/engine";
-import type { CommonProgressProjection, SyncConnectionState, SyncEvent } from "../../src/sync/types";
+import { GAMIFICATION } from "../../src/config/gamification";
+import { classifySyncFailure } from "../../src/sync/errors";
+import { GUEST_OWNER_KEY, ownerKeyFor, userIdFromOwnerKey } from "../../src/sync/ownership";
+import { drainSyncQueue, SyncAuthError } from "../../src/sync/queue";
+import type {
+  CommonProgressProjection,
+  RemoteProgressProjection,
+  SyncConnectionState,
+  SyncEvent
+} from "../../src/sync/types";
+import type { MobileAuthSession } from "../services/auth";
 import { fetchMobileRemoteProgress, submitMobileSyncEvent } from "../services/syncRemote";
 import {
+  claimGuestMobileSyncQueue,
   getMobileDeviceId,
-  loadMobileSyncMetadata,
-  saveMobileSyncMetadata,
+  readMobileSyncMetadata,
+  updateMobileSyncMetadata,
   type MobileSyncMetadata
 } from "../services/syncStorage";
 import type { ActiveLessonSession, CompletionResult, MobileProgress } from "../types/progress";
@@ -81,43 +98,88 @@ function localDate() {
 }
 
 export function MobileProgressProvider({ children }: PropsWithChildren) {
-  const { session, configured } = useMobileAuth();
+  const { session, configured, refreshSession, loading: authLoading } = useMobileAuth();
+  const ownerKey = ownerKeyFor(session?.user.id);
   const [progress, setProgress] = useState<MobileProgress>(EMPTY_PROGRESS);
-  const [hydrated, setHydrated] = useState(false);
+  /** Dono (conta ou convidado) do progresso carregado. */
+  const [progressOwner, setProgressOwner] = useState<string>();
   const [metadata, setMetadata] = useState<MobileSyncMetadata>({ pendingEvents: [], lastServerSequence: 0 });
-  const [metadataReady, setMetadataReady] = useState(false);
+  const [metadataOwner, setMetadataOwner] = useState<string>();
   const [syncStatus, setSyncStatus] = useState<SyncConnectionState>("local-only");
   const [migrationRequired, setMigrationRequired] = useState(false);
   const progressRef = useRef(progress);
-  const metadataRef = useRef(metadata);
+  const progressOwnerRef = useRef<string | undefined>(undefined);
+  const sessionRef = useRef<MobileAuthSession | undefined>(session);
   const syncing = useRef(false);
+  const rerun = useRef(false);
   const remoteXpRef = useRef(0);
   const queueChainRef = useRef<Promise<void>>(Promise.resolve());
+  const hydrated = !authLoading && progressOwner === ownerKey;
+  const metadataReady = metadataOwner === ownerKey;
 
-  useEffect(() => { progressRef.current = progress; }, [progress]);
-  useEffect(() => { metadataRef.current = metadata; }, [metadata]);
+  useEffect(() => { sessionRef.current = session; }, [session]);
 
-  useEffect(() => {
-    let active = true;
-    Promise.all([loadProgress(), loadMobileSyncMetadata()]).then(([stored, storedMetadata]) => {
-      if (!active) return;
-      setProgress(stored);
-      setMetadata(storedMetadata);
-      setMetadataReady(true);
-      setHydrated(true);
-    });
-    return () => { active = false; };
+  /**
+   * Atualiza o progresso de forma síncrona na ref, para que dois toques
+   * seguidos (antes de a tela renderizar de novo) vejam o estado já alterado.
+   */
+  const commitProgress = useCallback((updater: (current: MobileProgress) => MobileProgress) => {
+    const next = updater(progressRef.current);
+    progressRef.current = next;
+    setProgress(next);
+    return next;
   }, []);
 
+  // Carrega o progresso do dono atual; ao entrar, sair ou trocar de conta,
+  // troca de balde (convidado -> conta mescla; conta -> outra não herda nada).
   useEffect(() => {
-    if (!hydrated) return;
-    saveProgress(progress).catch(() => undefined);
-  }, [hydrated, progress]);
+    if (authLoading) return;
+    const previousOwner = progressOwnerRef.current;
+    if (previousOwner === ownerKey) return;
+    let active = true;
+    resolveOwnerProgress(
+      { previousOwner, nextOwner: ownerKey, current: progressRef.current },
+      {
+        load: loadOwnerProgress,
+        save: saveOwnerProgress,
+        claimGuestQueue: claimGuestMobileSyncQueue,
+        guestOwnerKey: GUEST_OWNER_KEY
+      }
+    )
+      .catch(() => createInitialProgress())
+      .then((next) => {
+        if (!active) return;
+        progressOwnerRef.current = ownerKey;
+        progressRef.current = next;
+        setProgress(next);
+        setProgressOwner(ownerKey);
+      });
+    return () => { active = false; };
+  }, [authLoading, ownerKey]);
+
+  useEffect(() => {
+    if (authLoading) return;
+    let active = true;
+    setMigrationRequired(false);
+    remoteXpRef.current = 0;
+    readMobileSyncMetadata(ownerKey).then((stored) => {
+      if (!active) return;
+      setMetadata(stored);
+      setMetadataOwner(ownerKey);
+    });
+    return () => { active = false; };
+  }, [authLoading, ownerKey, progressOwner]);
+
+  useEffect(() => {
+    if (!hydrated || !progressOwner) return;
+    saveOwnerProgress(progress, progressOwner).catch(() => undefined);
+  }, [hydrated, progress, progressOwner]);
 
   const queueEvent = useCallback((
     eventType: SyncEvent["eventType"],
     payload: Record<string, unknown>
   ) => {
+    const owner = progressOwnerRef.current ?? GUEST_OWNER_KEY;
     const operation = queueChainRef.current.then(async () => {
       const deviceId = await getMobileDeviceId();
       const event = createSyncEvent({
@@ -126,40 +188,79 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
         eventType,
         payload,
         localDate: localDate(),
-        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        ownerId: userIdFromOwnerKey(owner)
       });
-      const latest = await loadMobileSyncMetadata();
-      const next = { ...latest, pendingEvents: enqueueSyncEvent(latest.pendingEvents, event) };
-      metadataRef.current = next;
-      setMetadata(next);
-      await saveMobileSyncMetadata(next);
+      const next = await updateMobileSyncMetadata(owner, (latest) => ({
+        ...latest,
+        pendingEvents: enqueueSyncEvent(latest.pendingEvents, event)
+      }));
+      if (progressOwnerRef.current === owner) setMetadata(next);
     });
     queueChainRef.current = operation.catch(() => undefined);
     return operation;
   }, []);
 
+  const syncNowRef = useRef<() => Promise<void>>(async () => undefined);
+
   const syncNow = useCallback(async () => {
-    if (!session || !configured || !metadataReady || syncing.current) return;
+    const startSession = sessionRef.current;
+    if (!startSession || !configured || !metadataReady || !hydrated) return;
+    const userId = startSession.user.id;
+    const owner = progressOwnerRef.current;
+    if (!owner || userIdFromOwnerKey(owner) !== userId) return;
+    if (syncing.current) {
+      rerun.current = true;
+      return;
+    }
     syncing.current = true;
+    rerun.current = false;
     setSyncStatus("syncing");
+    let activeSession = startSession;
+    let refreshed = false;
+    // Token expirado: renova antes de desistir. Falha de rede na renovação é
+    // lançada e vira "aguardando internet"; recusa definitiva vira "entre de novo".
+    const refreshAuth = async () => {
+      refreshed = true;
+      const next = await refreshSession({ force: true });
+      if (!next || next.user.id !== userId) return false;
+      activeSession = next;
+      sessionRef.current = next;
+      return true;
+    };
     try {
-      let nextMetadata = await loadMobileSyncMetadata();
-      for (const event of nextMetadata.pendingEvents) {
-        const result = await submitMobileSyncEvent(session, event);
-        nextMetadata = {
-          ...nextMetadata,
-          pendingEvents: nextMetadata.pendingEvents.filter((item) => item.eventId !== event.eventId),
-          lastServerSequence: Math.max(nextMetadata.lastServerSequence, Number(result.server_sequence ?? 0)),
-          lastSyncedAt: new Date().toISOString()
-        };
-        await saveMobileSyncMetadata(nextMetadata);
+      // Renova antes de enviar se o token já está para expirar.
+      if (activeSession.expires_at * 1000 - Date.now() < 60_000) {
+        const next = await refreshSession().catch(() => activeSession);
+        if (next && next.user.id === userId) activeSession = next;
       }
-      const remote = await fetchMobileRemoteProgress(session);
+      await drainSyncQueue<MobileSyncMetadata>({
+        ownerId: userId,
+        read: () => readMobileSyncMetadata(owner),
+        update: (mutator) => updateMobileSyncMetadata(owner, mutator),
+        send: (event) => submitMobileSyncEvent(activeSession, event),
+        onSent: (latest, _event, result) => ({
+          ...latest,
+          lastServerSequence: Math.max(latest.lastServerSequence, Number(result.server_sequence ?? 0)),
+          lastSyncedAt: new Date().toISOString()
+        }),
+        refreshAuth
+      });
+      let remote: RemoteProgressProjection;
+      try {
+        remote = await fetchMobileRemoteProgress(activeSession);
+      } catch (error) {
+        if (classifySyncFailure(error) !== "auth") throw error;
+        if (refreshed || !await refreshAuth()) throw new SyncAuthError();
+        remote = await fetchMobileRemoteProgress(activeSession);
+      }
+      // A conta mudou durante a sincronização: o resultado não é deste progresso.
+      if (progressOwnerRef.current !== owner) return;
       const local = projection(progressRef.current);
       remoteXpRef.current = remote.totalXp;
       const result = mergeProgressProjection(local, remote);
       if (result.changed || Boolean(remote.activeSession)) {
-        setProgress((current) => ({
+        commitProgress((current) => ({
           ...current,
           xp: result.merged.xp,
           streak: result.merged.streak,
@@ -180,32 +281,52 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
             answers: remote.activeSession.answers,
             answeredQuestionIds: Object.keys(remote.activeSession.answers),
             correct: Object.values(remote.activeSession.answers).filter(Boolean).length,
-            incorrect: Object.values(remote.activeSession.answers).filter((answer) => !answer).length
+            incorrect: Object.values(remote.activeSession.answers).filter((answer) => !answer).length,
+            // As respostas desta sessão já foram creditadas onde foram dadas.
+            answerXpCredited: Object.values(remote.activeSession.answers).filter(Boolean).length * GAMIFICATION.xp.exercise
           } : current.activeLesson
         }));
       }
+      // Depois de uma importação, o servidor limita o XP antigo; só volta a
+      // pedir se houver lições concluídas aqui que o servidor não tem.
+      const alreadyImported = Boolean((await readMobileSyncMetadata(owner)).legacyImportedAt);
       setMigrationRequired(
         hasMeaningfulLocalProgress(local)
-        && (local.xp > remote.totalXp || result.localOnlyCount > 0)
+        && (result.localOnlyCount > 0 || (!alreadyImported && local.xp > remote.totalXp))
       );
-      metadataRef.current = nextMetadata;
-      setMetadata(nextMetadata);
-      setSyncStatus("synced");
-    } catch {
-      setSyncStatus("offline");
+      const latest = await readMobileSyncMetadata(owner);
+      if (progressOwnerRef.current === owner) {
+        setMetadata(latest);
+        setSyncStatus("synced");
+      }
+    } catch (error) {
+      if (progressOwnerRef.current === owner) {
+        setSyncStatus(error instanceof SyncAuthError
+          ? "auth-required"
+          : classifySyncFailure(error) === "retry" ? "offline" : "error");
+        readMobileSyncMetadata(owner).then((latest) => {
+          if (progressOwnerRef.current === owner) setMetadata(latest);
+        }).catch(() => undefined);
+      }
     } finally {
       syncing.current = false;
+      if (rerun.current) {
+        rerun.current = false;
+        setTimeout(() => void syncNowRef.current(), 0);
+      }
     }
-  }, [configured, metadataReady, session]);
+  }, [commitProgress, configured, hydrated, metadataReady, refreshSession]);
+
+  useEffect(() => { syncNowRef.current = syncNow; }, [syncNow]);
 
   useEffect(() => {
-    if (!session || !metadataReady) {
-      setSyncStatus(session ? "local-only" : "local-only");
+    if (!session || !metadataReady || !hydrated) {
+      setSyncStatus("local-only");
       return;
     }
     const timer = setTimeout(() => void syncNow(), 350);
     return () => clearTimeout(timer);
-  }, [metadata.pendingEvents.length, metadataReady, session, syncNow]);
+  }, [metadata.pendingEvents.length, metadataReady, hydrated, session, syncNow]);
 
   useEffect(() => {
     const subscription = AppState.addEventListener("change", (state) => {
@@ -217,7 +338,7 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
   const startActivity = useCallback((activityId: string) => {
     if (progressRef.current.activeLesson?.activityId === activityId) return progressRef.current.activeLesson;
     const lessonSession = createLessonSession(activityId);
-    setProgress((current) => ({ ...current, activeLesson: lessonSession }));
+    commitProgress((current) => ({ ...current, activeLesson: lessonSession }));
     void queueEvent("active_session.updated", {
       activity_id: activityId,
       step_index: 0,
@@ -225,11 +346,11 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
       answers: {}
     });
     return lessonSession;
-  }, [queueEvent]);
+  }, [commitProgress, queueEvent]);
 
   const setStepIndex = useCallback((stepIndex: number) => {
     const active = progressRef.current.activeLesson;
-    setProgress((current) => current.activeLesson
+    commitProgress((current) => current.activeLesson
       ? { ...current, activeLesson: { ...current.activeLesson, stepIndex } }
       : current);
     if (active) {
@@ -240,32 +361,21 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
         answers: active.answers
       });
     }
-  }, [queueEvent]);
+  }, [commitProgress, queueEvent]);
 
   const answerQuestion = useCallback((questionId: string, correct: boolean) => {
     const active = progressRef.current.activeLesson;
-    setProgress((current) => {
-      if (!current.activeLesson) return current;
-      const activeLesson = recordAnswer(current.activeLesson, questionId, correct);
-      return {
-        ...current,
-        activeLesson,
-        incorrectQuestionIds: correct
-          ? current.incorrectQuestionIds
-          : current.incorrectQuestionIds.includes(questionId)
-            ? current.incorrectQuestionIds
-            : [...current.incorrectQuestionIds, questionId]
-      };
+    const outcome = applyAnswer(progressRef.current, questionId, correct);
+    // Toque repetido na mesma questão: nada muda e nenhum evento é enviado.
+    if (!active || !outcome.recorded) return;
+    commitProgress(() => outcome.progress);
+    void queueEvent("answer.recorded", {
+      lesson_id: active.activityId,
+      question_id: questionId,
+      is_correct: correct,
+      answered_at: new Date().toISOString()
     });
-    if (active) {
-      void queueEvent("answer.recorded", {
-        lesson_id: active.activityId,
-        question_id: questionId,
-        is_correct: correct,
-        answered_at: new Date().toISOString()
-      });
-    }
-  }, [queueEvent]);
+  }, [commitProgress, queueEvent]);
 
   const completeActivity = useCallback((
     activityId: string,
@@ -274,15 +384,28 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
     checkpoint: boolean,
     passAccuracy?: number
   ) => {
-    const result = finishActivity(progressRef.current, activityId, total, correct, checkpoint, passAccuracy);
-    setProgress(result.progress);
+    const current = progressRef.current;
+    // Segundo toque em "Ver resultado": a atividade já foi concluída, não
+    // soma XP nem envia outro evento.
+    if (current.activeLesson?.activityId !== activityId) {
+      const accuracy = correct / Math.max(1, total);
+      return {
+        progress: current,
+        xpEarned: 0,
+        accuracy,
+        passed: !checkpoint || accuracy >= (passAccuracy ?? 0.8)
+      };
+    }
+    const result = finishActivity(current, activityId, total, correct, checkpoint, passAccuracy);
+    commitProgress(() => result.progress);
     void queueEvent(checkpoint ? "checkpoint.completed" : "lesson.completed", {
       activity_id: activityId,
       total,
-      correct
+      correct,
+      ...(checkpoint && typeof passAccuracy === "number" ? { pass_accuracy: passAccuracy } : {})
     });
     return result;
-  }, [queueEvent]);
+  }, [commitProgress, queueEvent]);
 
   const importLocalProgress = useCallback(async () => {
     const local = projection(progressRef.current);
@@ -297,6 +420,13 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
       completed_checkpoint_ids: local.completedCheckpointIds,
       achievement_ids: local.earnedAchievementIds
     });
+    const importOwner = progressOwnerRef.current;
+    if (importOwner) {
+      await updateMobileSyncMetadata(importOwner, (latest) => ({
+        ...latest,
+        legacyImportedAt: new Date().toISOString()
+      }));
+    }
     setMigrationRequired(false);
   }, [queueEvent]);
 

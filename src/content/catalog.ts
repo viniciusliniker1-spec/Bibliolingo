@@ -1,4 +1,5 @@
 import type {
+  BibleReference,
   Book,
   Checkpoint,
   Exercise,
@@ -6,6 +7,9 @@ import type {
   Lesson,
   Unit
 } from "../types/content";
+import { findBibleBook } from "./bible/catalog";
+import { alignReferenceWithLabel } from "./bible/referenceLabel";
+import { applyCrossBookDistractors, registerLessonTitleQuestions } from "./oldTestament/buildExpansionUnits";
 import { genesisUnit01 } from "./genesis/unit01";
 import { genesisExpandedUnits } from "./genesis/expandedUnits";
 import { genesisPilotStudies } from "./genesis/pilotStudies";
@@ -87,7 +91,34 @@ function addSpecificOptionFeedback(exercise: Exercise): Exercise {
   };
 }
 
-function enrichUnit(unit: Unit): Unit {
+// Salmos usa um gerador próprio com o mesmo molde de pergunta por título de lição.
+registerLessonTitleQuestions("psalms", psalmsExpandedUnits);
+
+function alignReference(reference: BibleReference): BibleReference {
+  return alignReferenceWithLabel(reference, findBibleBook(reference.bookId)?.chapters);
+}
+
+/** Garante que cada referência abra o trecho que o rótulo mostra. */
+function alignUnitReferences(unit: Unit): Unit {
+  const alignStep = <T extends { reference?: BibleReference }>(step: T): T =>
+    step.reference ? { ...step, reference: alignReference(step.reference) } : step;
+  return {
+    ...unit,
+    lessons: unit.lessons.map((lesson) => ({
+      ...lesson,
+      references: lesson.references.map(alignReference),
+      study: lesson.study ? { ...lesson.study, baseText: alignReference(lesson.study.baseText) } : lesson.study,
+      steps: lesson.steps.map(alignStep)
+    })),
+    checkpoint: {
+      ...unit.checkpoint,
+      exercises: unit.checkpoint.exercises.map(alignStep)
+    }
+  };
+}
+
+function enrichUnit(rawUnit: Unit): Unit {
+  const unit = applyCrossBookDistractors(alignUnitReferences(rawUnit));
   return {
     ...unit,
     contentVersion: Math.max(2, unit.contentVersion),

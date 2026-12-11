@@ -52,15 +52,45 @@ export function normalizeProgress(value: unknown): MobileProgress {
   };
 }
 
-export async function loadProgress(): Promise<MobileProgress> {
+/** Chave da versão antiga: um único progresso para qualquer pessoa no aparelho. */
+const LEGACY_STORAGE_KEY = STORAGE_KEY;
+const deletedOwners = new Set<string>();
+
+function ownerStorageKey(ownerKey: string) {
+  return `@bibliolingo/mobile-progress/v2/${ownerKey}`;
+}
+
+/**
+ * Progresso local de um dono (conta ou convidado), carimbado com o dono.
+ * Na primeira abertura depois da atualização, o registro antigo é adotado por
+ * quem estiver usando o aparelho.
+ */
+export async function loadOwnerProgress(ownerKey: string): Promise<MobileProgress | undefined> {
+  if (deletedOwners.has(ownerKey)) return undefined;
   try {
-    const raw = await AsyncStorage.getItem(STORAGE_KEY);
-    return raw ? normalizeProgress(JSON.parse(raw)) : createInitialProgress();
+    const raw = await AsyncStorage.getItem(ownerStorageKey(ownerKey));
+    if (raw) {
+      const record = JSON.parse(raw) as { ownerKey?: string; progress?: unknown };
+      return record.ownerKey === ownerKey ? normalizeProgress(record.progress) : undefined;
+    }
+    const legacy = await AsyncStorage.getItem(LEGACY_STORAGE_KEY);
+    if (!legacy) return undefined;
+    const adopted = normalizeProgress(JSON.parse(legacy));
+    await AsyncStorage.setItem(ownerStorageKey(ownerKey), JSON.stringify({ ownerKey, progress: adopted }));
+    await AsyncStorage.removeItem(LEGACY_STORAGE_KEY);
+    return adopted;
   } catch {
-    return createInitialProgress();
+    return undefined;
   }
 }
 
-export async function saveProgress(progress: MobileProgress): Promise<void> {
-  await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+export async function saveOwnerProgress(progress: MobileProgress, ownerKey: string): Promise<void> {
+  if (deletedOwners.has(ownerKey)) return;
+  await AsyncStorage.setItem(ownerStorageKey(ownerKey), JSON.stringify({ ownerKey, progress }));
+}
+
+/** Exclusão de conta: apaga o progresso local dessa conta. */
+export async function deleteOwnerProgress(ownerKey: string): Promise<void> {
+  deletedOwners.add(ownerKey);
+  await AsyncStorage.removeItem(ownerStorageKey(ownerKey));
 }

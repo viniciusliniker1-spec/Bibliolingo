@@ -13,10 +13,15 @@ import {
 import { GAMIFICATION } from "../config/gamification";
 import { initialState } from "./initialState";
 import { evaluateAchievements } from "../domain/achievements";
+import { capAttempts } from "../domain/attempts";
+import { answerXp, completionBonusXp } from "../domain/gamification";
 import { registerReviewResult } from "../domain/review";
 import { toLocalDateKey, updateStreak } from "../domain/streak";
-import { loadState, replaceState, saveState } from "../storage/database";
+import { useAuth } from "../auth/AuthContext";
+import { replaceState, saveState } from "../storage/database";
+import { ownerKeyFor } from "../sync/ownership";
 import { useWebSync } from "../sync/useWebSync";
+import { resolveOwnerState } from "./ownerState";
 import type { SyncConnectionState } from "../sync/types";
 import type { PersonalGoal, PlanChangeEvent, PlanCompletionEvent, PlanEnrollment } from "../domain/studyPlans";
 import type { MissionAssignment, MissionEvent } from "../domain/missions";
@@ -56,6 +61,8 @@ type Action =
       perfect: boolean;
       passed: boolean;
       durationSeconds: number;
+      /** Nota mínima do checkpoint, enviada ao servidor para usar o mesmo critério. */
+      passAccuracy?: number;
     }
   | { type: "PROMPT"; promptType: string }
   | { type: "MARK_GREEK_LEXEME"; lexemeId: string }
@@ -179,12 +186,8 @@ export function appReducer(state: AppState, action: Action): AppState {
         nextReview
       ];
 
-      const xp =
-        action.mode === "review"
-          ? action.correct
-            ? GAMIFICATION.xp.reviewCorrect
-            : 0
-          : GAMIFICATION.xp.exercise;
+      // Só resposta correta rende XP (mesma regra do servidor).
+      const xp = answerXp(action.correct, action.mode);
       const session =
         action.mode === "review" || !state.activeSession
           ? state.activeSession
@@ -220,7 +223,7 @@ export function appReducer(state: AppState, action: Action): AppState {
             Math.max(0, state.hearts - heartsLost + heartsRecovered)
           ),
           reviewItems,
-          attempts: [
+          attempts: capAttempts([
             ...state.attempts,
             {
               id: action.questionId + "-" + now.getTime(),
@@ -232,7 +235,7 @@ export function appReducer(state: AppState, action: Action): AppState {
               answeredAt: now.toISOString(),
               mode: action.mode
             }
-          ]
+          ])
         },
         xp
       );
@@ -240,11 +243,15 @@ export function appReducer(state: AppState, action: Action): AppState {
     }
 
     case "FINISH": {
-      const bonus = action.passed
-        ? action.checkpoint
-          ? GAMIFICATION.xp.checkpoint
-          : GAMIFICATION.xp.lesson + (action.perfect ? GAMIFICATION.xp.perfectLesson : 0)
-        : 0;
+      // Bônus de conclusão só na primeira aprovação; repetir não rende bônus.
+      const bonus = completionBonusXp({
+        checkpoint: action.checkpoint,
+        passed: action.passed,
+        perfect: action.perfect,
+        alreadyPassed: action.checkpoint
+          ? state.completedCheckpointIds.includes(action.lessonId)
+          : state.completedLessonIds.includes(action.lessonId)
+      });
       const completedLessonIds =
         !action.checkpoint && action.passed
           ? [...new Set([...state.completedLessonIds, action.lessonId])]
@@ -393,7 +400,11 @@ export function appReducer(state: AppState, action: Action): AppState {
       return finalize({ ...state, missionEvents: [...state.missionEvents, action.event] });
 
     case "IMPORT":
-      return { ...action.state, storageRevision: action.state.storageRevision + 1 };
+      return {
+        ...action.state,
+        attempts: capAttempts(action.state.attempts),
+        storageRevision: action.state.storageRevision + 1
+      };
   }
 }
 
@@ -412,18 +423,46 @@ interface AppContextValue {
 const AppContext = createContext<AppContextValue | undefined>(undefined);
 
 export function AppProvider({ children }: { children: ReactNode }) {
+  const { session } = useAuth();
+  const ownerKey = ownerKeyFor(session?.user.id);
   const [state, rawDispatch] = useReducer(appReducer, initialState);
   const [ready, setReady] = useState(false);
   const [storageError, setStorageError] = useState<string>();
+  /** Dono (conta ou convidado) do estado atualmente carregado. */
+  const [stateOwnerKey, setStateOwnerKey] = useState<string>();
+  const stateRef = useRef(state);
+  const stateOwnerRef = useRef<string | undefined>(undefined);
+  const pendingSave = useRef<{ ownerKey: string; state: AppState } | null>(null);
 
+  useEffect(() => { stateRef.current = state; }, [state]);
+
+  // Carrega o progresso do dono atual e troca de balde quando a conta muda:
+  // convidado -> conta reivindica o progresso do convidado; troca de conta ou
+  // saída carrega o balde do novo dono, sem herdar o progresso de outra pessoa.
   useEffect(() => {
     let active = true;
-    loadState()
-      .then((stored) => {
-        if (stored && active) rawDispatch({ type: "IMPORT", state: stored });
+    const previousOwner = stateOwnerRef.current;
+    const load = async (): Promise<AppState> => {
+      const unsaved = pendingSave.current;
+      if (unsaved) {
+        pendingSave.current = null;
+        await saveState(unsaved.state, unsaved.ownerKey).catch(() => undefined);
+      }
+      return resolveOwnerState({ previousOwner, nextOwner: ownerKey, current: stateRef.current });
+    };
+    if (previousOwner === ownerKey) return;
+    load()
+      .then((next) => {
+        if (!active) return;
+        stateOwnerRef.current = ownerKey;
+        rawDispatch({ type: "IMPORT", state: next });
+        setStateOwnerKey(ownerKey);
       })
       .catch(() => {
-        if (active) setStorageError("O progresso está apenas nesta sessão. Exporte um backup antes de sair.");
+        if (!active) return;
+        stateOwnerRef.current = ownerKey;
+        setStateOwnerKey(ownerKey);
+        setStorageError("O progresso está apenas nesta sessão. Exporte um backup antes de sair.");
       })
       .finally(() => {
         if (active) setReady(true);
@@ -431,21 +470,21 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return () => {
       active = false;
     };
-  }, []);
+  }, [ownerKey]);
 
-  const pendingSave = useRef<AppState | null>(null);
+  const ownerLoaded = ready && stateOwnerKey === ownerKey;
 
   useEffect(() => {
-    if (!ready) return;
+    if (!ownerLoaded || !stateOwnerKey) return;
     const persist = () => {
       const snapshot = pendingSave.current;
       if (!snapshot) return;
       pendingSave.current = null;
-      saveState(snapshot).catch(() =>
+      saveState(snapshot.state, snapshot.ownerKey).catch(() =>
         setStorageError("Não foi possível salvar agora. Seu estudo continua aberto nesta sessão.")
       );
     };
-    pendingSave.current = state;
+    pendingSave.current = { ownerKey: stateOwnerKey, state };
     const timer = window.setTimeout(persist, 120);
     const flush = () => {
       window.clearTimeout(timer);
@@ -461,12 +500,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
       window.removeEventListener("pagehide", flush);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [state, ready]);
+  }, [state, ownerLoaded, stateOwnerKey]);
 
   const applyRemoteState = useCallback((nextState: AppState) => {
     rawDispatch({ type: "IMPORT", state: nextState });
   }, []);
-  const sync = useWebSync(state, ready, applyRemoteState);
+  const sync = useWebSync(state, ownerLoaded, applyRemoteState, stateOwnerKey ?? ownerKey);
   const dispatch = useCallback<Dispatch<Action>>((action) => {
     sync.recordAction(action);
     rawDispatch(action);
@@ -483,7 +522,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       syncNow: sync.syncNow,
       importLocalProgress: sync.importLocalProgress,
       importProgress: async (nextState) => {
-        await replaceState(nextState);
+        await replaceState(nextState, stateOwnerRef.current ?? ownerKey);
         rawDispatch({ type: "IMPORT", state: nextState });
       }
     }),
@@ -495,7 +534,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       sync.syncStatus,
       sync.migrationRequired,
       sync.syncNow,
-      sync.importLocalProgress
+      sync.importLocalProgress,
+      ownerKey
     ]
   );
 

@@ -4,6 +4,7 @@ import {
   classifyTeachingIntent,
   deterministicLexicalAnswer,
   deterministicSourceLimitation,
+  isRomans9Topic,
   recommendedMaxTokens,
   type PolicyInput
 } from "./policy";
@@ -36,7 +37,7 @@ describe("política pedagógica do Noah", () => {
       expect(prompt).toContain(term);
     }
     expect(prompt).toContain("Romanos 9:24 fala do chamado dentre judeus e gentios");
-    expect(prompt).toContain("Almeida 1819");
+    expect(prompt).toContain("Bíblia Livre");
   });
 
   it("proíbe inventar resposta e páginas", () => {
@@ -78,5 +79,35 @@ describe("política pedagógica do Noah", () => {
     expect(prompt).toContain("ACONSELHAMENTO COTIDIANO");
     expect(prompt).toContain("não diga que Deus revelou");
     expect(prompt).toContain("Não substitua médico");
+  });
+
+  it("aplica o contrato de Romanos 9 só quando a pergunta trata de Romanos 9, eleição ou predestinação", () => {
+    const contract = "ROMANOS 9 — CONTRATO DE COBERTURA";
+    for (const question of ["Explique Romanos 9", "Rm 9:13 ensina ódio de Deus?", "O que é eleição incondicional?", "A Bíblia ensina predestinação?"]) {
+      expect(isRomans9Topic(base(question)), question).toBe(true);
+      expect(buildSystemPrompt(base(question), grounding)).toContain(contract);
+    }
+    for (const question of ["Quem foi Timóteo?", "Explique Gênesis 15:6", "O que é inteira santificação?"]) {
+      expect(isRomans9Topic(base(question)), question).toBe(false);
+      expect(buildSystemPrompt(base(question), grounding)).not.toContain(contract);
+    }
+    expect(buildSystemPrompt(base("Explique melhor"), grounding)).not.toContain("obrigatoriamente");
+    const lessonRomans9 = { ...base("Explique melhor"), context: { area: "bible" as const, title: "Romanos 9", reference: "Romanos 9:1-5" } };
+    expect(isRomans9Topic(lessonRomans9)).toBe(true);
+  });
+
+  it("declara a orientação wesleyana-nazarena em temas debatidos e apresenta outras tradições", () => {
+    const debated = buildSystemPrompt(base("O crente pode perder a salvação?"), grounding);
+    expect(debated).toContain("TRANSPARÊNCIA CONFESSIONAL");
+    expect(debated).toContain("wesleyana-nazarena");
+    const factual = buildSystemPrompt(base("Quem foi Timóteo?"), grounding);
+    expect(factual).not.toContain("TRANSPARÊNCIA CONFESSIONAL");
+    expect(factual).toContain("declarada ao aluno");
+  });
+
+  it("orienta cuidado com recursos brasileiros em tema sensível tratado em abstrato", () => {
+    const prompt = buildSystemPrompt(base("O que a Bíblia diz sobre suicídio?"), grounding);
+    expect(prompt).toContain("TEMA SENSÍVEL");
+    expect(prompt).toContain("CVV 188");
   });
 });

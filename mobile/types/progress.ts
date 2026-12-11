@@ -6,6 +6,8 @@ export interface ActiveLessonSession {
   answeredQuestionIds: string[];
   answers: Record<string, boolean>;
   startedAt: string;
+  /** XP de respostas corretas já somado ao progresso durante esta sessão. */
+  answerXpCredited?: number;
 }
 
 export interface MobileProgress {

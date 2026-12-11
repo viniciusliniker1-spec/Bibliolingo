@@ -4,6 +4,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type PropsWithChildren
 } from "react";
@@ -22,6 +23,10 @@ import {
   updateMobileProfile,
   type MobileAuthSession
 } from "../services/auth";
+import { deleteOwnerProgress } from "../services/progressStorage";
+import { deleteMobileSyncMetadata } from "../services/syncStorage";
+import { isDefinitiveAuthRejection } from "../../src/sync/errors";
+import { ownerKeyFor } from "../../src/sync/ownership";
 
 const GUEST_MODE_KEY = "bibliolingo.auth.guest.v1";
 
@@ -36,6 +41,12 @@ interface MobileAuthValue {
   signUp: (email: string, password: string, name: string) => Promise<"signed-in" | "confirm-email">;
   recover: (email: string) => Promise<void>;
   signOut: () => Promise<void>;
+  /**
+   * Renova o token de acesso. Com `force`, renova mesmo antes do prazo (o
+   * servidor recusou o token). Devolve a sessão nova; devolve undefined (e sai
+   * da conta) só se o servidor recusar o refresh token; falha de rede é lançada.
+   */
+  refreshSession: (options?: { force?: boolean }) => Promise<MobileAuthSession | undefined>;
   updateProfile: (values: { displayName?: string; username?: string; avatarUrl?: string; password?: string }) => Promise<void>;
   deleteAccount: () => Promise<void>;
 }
@@ -61,15 +72,49 @@ export function MobileAuthProvider({ children }: PropsWithChildren) {
     }
   }, []);
 
-  const refreshIfNeeded = useCallback(async (current?: MobileAuthSession) => {
-    if (!current || current.expires_at * 1000 - Date.now() > 90_000) return current;
+  const sessionRef = useRef<MobileAuthSession | undefined>(undefined);
+  useEffect(() => { sessionRef.current = session; }, [session]);
+  const refreshInFlight = useRef<Promise<MobileAuthSession | undefined> | undefined>(undefined);
+
+  /**
+   * Renova a sessão se estiver perto de expirar (ou sempre, com `force`).
+   * Sem internet (ou com o servidor fora do ar) a sessão salva é mantida, para
+   * que abrir o app offline não desconecte a conta; só uma recusa definitiva
+   * do refresh token (400/401) apaga a sessão.
+   */
+  const refreshIfNeeded = useCallback(async (
+    current?: MobileAuthSession,
+    options?: { force?: boolean }
+  ): Promise<MobileAuthSession | undefined> => {
+    if (!current) return current;
+    if (!options?.force && current.expires_at * 1000 - Date.now() > 90_000) return current;
+    if (refreshInFlight.current) return refreshInFlight.current;
+    const operation = (async () => {
+      try {
+        const next = await refreshMobileSession(current.refresh_token);
+        if (sessionRef.current && sessionRef.current.user.id !== current.user.id) return sessionRef.current;
+        sessionRef.current = next;
+        await setSession(next);
+        return next;
+      } catch (error) {
+        if (isDefinitiveAuthRejection(error)) {
+          if (!sessionRef.current || sessionRef.current.refresh_token === current.refresh_token) {
+            sessionRef.current = undefined;
+            await setSession(undefined);
+          }
+          return undefined;
+        }
+        // Falha temporária (rede, 5xx): mantém a sessão. Quem pediu a
+        // renovação forçada recebe o erro para tratá-lo como "sem internet".
+        if (options?.force) throw error;
+        return current;
+      }
+    })();
+    refreshInFlight.current = operation;
     try {
-      const next = await refreshMobileSession(current.refresh_token);
-      await setSession(next);
-      return next;
-    } catch {
-      await setSession(undefined);
-      return undefined;
+      return await operation;
+    } finally {
+      refreshInFlight.current = undefined;
     }
   }, [setSession]);
 
@@ -77,8 +122,10 @@ export function MobileAuthProvider({ children }: PropsWithChildren) {
     let active = true;
     Promise.all([loadSecureSession(), SecureStore.getItemAsync(GUEST_MODE_KEY)])
       .then(async ([stored, storedGuest]) => {
+        sessionRef.current = stored;
         const next = await refreshIfNeeded(stored);
         if (active) {
+          sessionRef.current = next;
           setSessionState(next);
           setGuestModeState(!next && storedGuest === "true");
         }
@@ -119,9 +166,11 @@ export function MobileAuthProvider({ children }: PropsWithChildren) {
     recover: sendMobileRecovery,
     signOut: async () => {
       if (session) await signOutMobile(session);
+      sessionRef.current = undefined;
       await setSession(undefined);
       await setGuestMode(false);
     },
+    refreshSession: (options) => refreshIfNeeded(sessionRef.current, options),
     updateProfile: async (values) => {
       if (!session) throw new Error("Entre na conta para editar o perfil.");
       await setSession(await updateMobileProfile(session, values));
@@ -129,10 +178,17 @@ export function MobileAuthProvider({ children }: PropsWithChildren) {
     deleteAccount: async () => {
       if (!session) throw new Error("Entre na conta para excluir a conta.");
       await deleteMobileAccount(session);
+      // Apaga o progresso e a fila locais desta conta neste aparelho.
+      const ownerKey = ownerKeyFor(session.user.id);
+      await Promise.all([
+        deleteOwnerProgress(ownerKey).catch(() => undefined),
+        deleteMobileSyncMetadata(ownerKey).catch(() => undefined)
+      ]);
+      sessionRef.current = undefined;
       await setSession(undefined);
       await setGuestMode(false);
     }
-  }), [guestMode, loading, session, setGuestMode, setSession]);
+  }), [guestMode, loading, refreshIfNeeded, session, setGuestMode, setSession]);
 
   return <MobileAuthContext.Provider value={value}>{children}</MobileAuthContext.Provider>;
 }

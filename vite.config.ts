@@ -53,6 +53,12 @@ function manualChunks(id: string) {
     if (path.includes("/node_modules/zod/")) return "zod";
     return "vendor";
   }
+  // O léxico grego só é usado pelo Dicionário (rota carregada sob demanda):
+  // sem chunk manual, o Rollup o coloca junto dessa rota e ele sai da abertura.
+  if (/\/src\/content\/greek\/(lexiconData|completeLexicon|search)\.ts$/.test(path)) return undefined;
+  // Os dados da Formação Pastoral (JSON puro, sem imports) mudam em ritmo
+  // diferente das lições: chunk próprio para não invalidar o cache um do outro.
+  if (path.endsWith("/src/content/formation/formationData.json")) return "content-formation";
   // Todo o conteúdo curricular é usado na abertura; isolá-lo permite que
   // alterações de código não invalidem o cache do conteúdo (e vice-versa).
   if (path.includes("/src/content/")) return "content";
@@ -66,6 +72,10 @@ export default defineConfig({
     // O chunk "content" reúne o currículo dos 66 livros (~230 kB gzip) e é
     // necessário na abertura; os demais chunks ficam bem abaixo deste limite.
     chunkSizeWarningLimit: 800,
+    // As imagens WebP pequenas (ícones, medalhas) ficam como arquivos próprios
+    // em vez de base64 dentro do JS principal: o JS não cresce e cada imagem
+    // entra no cache do service worker só quando é exibida.
+    assetsInlineLimit: 0,
     rollupOptions: {
       output: { manualChunks }
     }
