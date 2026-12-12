@@ -20,9 +20,9 @@ const units:ExpansionUnit[]=[
 ]},
 {id:"ezekiel-u05",title:"A cidade chega ao limite",subtitle:"História rebelde e sinais finais em Ezequiel 20–24",chapters:chapterRange(20,24),topics:[
 ["Uma história de rebeliões","Ezequiel 20",20,20,"Do Egito à terra, repetidas infidelidades contrastam com a ação de Deus por seu nome.","Memória honesta reconhece padrões para que não sejam repetidos."],
-["A espada e a panela","Ezequiel 21–22",21,22,"Violência de líderes, sacerdotes e povo transforma Jerusalém em metal a ser provado.","Corrupção sistêmica envolve responsabilidades diferentes e conectadas."],
+["A espada e o forno","Ezequiel 21–22",21,22,"A espada do juízo é desembainhada, e a violência de líderes, sacerdotes e povo transforma Jerusalém em escória lançada ao forno.","Corrupção sistêmica envolve responsabilidades diferentes e conectadas."],
 ["Duas irmãs infiéis","Ezequiel 23",23,23,"Samaria e Jerusalém são retratadas por alegoria sexual severa sobre alianças imperiais.","A imagem exige leitura crítica e nunca deve culpar vítimas de violência sexual."],
-["A morte da esposa do profeta","Ezequiel 24",24,24,"A perda pessoal de Ezequiel torna-se sinal do choque pela queda do templo.","O texto difícil não elimina o luto real do mensageiro."]
+["A morte da esposa do profeta","Ezequiel 24",24,24,"A parábola da panela retrata a cidade sanguinária, e a perda pessoal de Ezequiel torna-se sinal do choque pela queda do templo.","O texto difícil não elimina o luto real do mensageiro."]
 ]},
 {id:"ezekiel-u06",title:"Oráculos contra as nações",subtitle:"Vizinhos, Tiro e Egito em Ezequiel 25–32",chapters:chapterRange(25,32),topics:[
 ["Vizinhos que celebraram a queda","Ezequiel 25",25,25,"Amom, Moabe, Edom e Filístia respondem por desprezo, vingança e oportunismo.","Explorar a calamidade alheia também é violência."],

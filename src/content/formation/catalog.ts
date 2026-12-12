@@ -1,6 +1,7 @@
 import rawContent from "./formationData.json";
 import { bibleBooks } from "../bible/catalog";
 import type { BibleReference, Exercise } from "../../types/content";
+import { referenceNumbersFromLabel } from "../bible/referenceLabel";
 import type {
   FormationContent,
   FormationLesson,
@@ -26,14 +27,35 @@ export const orderedFormationActivityIds = [
   formationContent.finalExam.id
 ];
 
+// No Android, normalize() e toLocaleLowerCase("pt-BR") passam pelo sistema a cada chamada e são
+// centenas de vezes mais lentos que no computador. Texto só com ASCII não tem acento a remover, e
+// toLowerCase() dá o mesmo resultado que toLocaleLowerCase("pt-BR") (só tr/az/lt diferem).
+const ASCII_ONLY = /^[\u0000-\u007f]*$/;
+
 function normalize(value: string) {
-  return value
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLocaleLowerCase("pt-BR")
+  const unaccented = ASCII_ONLY.test(value)
+    ? value
+    : value.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  return unaccented
+    .toLowerCase()
     .replace(/[.ªº]/g, "")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+// Livro por nome/abreviação/id/osis já normalizados, montado uma única vez. O primeiro livro da lista
+// que tem o nome vence, como na busca linear que existia antes (que normalizava os 66 livros por pergunta).
+let bookByNormalizedName: Map<string, (typeof bibleBooks)[number]> | undefined;
+function bookForNormalizedName(name: string) {
+  if (!bookByNormalizedName) {
+    bookByNormalizedName = new Map();
+    for (const item of bibleBooks) {
+      for (const key of [item.name, item.abbreviation, item.id, item.osis].map(normalize)) {
+        if (!bookByNormalizedName.has(key)) bookByNormalizedName.set(key, item);
+      }
+    }
+  }
+  return bookByNormalizedName.get(name);
 }
 
 export function formationActivityTitle(activityId: string): string {
@@ -71,16 +93,20 @@ export function formationReference(label: string): BibleReference | undefined {
   const match = first.match(/^(.+?)\s+(\d+)\s*:\s*(\d+)/);
   if (!match) return undefined;
   const bookName = normalize(match[1]);
-  const book = bibleBooks.find((item) =>
-    [item.name, item.abbreviation, item.id, item.osis]
-      .map(normalize)
-      .includes(bookName)
-  );
+  const book = bookForNormalizedName(bookName);
   if (!book) return undefined;
+  const startChapter = Number(match[2]);
+  const startVerse = Number(match[3]);
+  // Usa o fim do trecho do rótulo ("2 Timóteo 3:16-17" abre 3:16 a 3:17).
+  const range = referenceNumbersFromLabel(first, book.chapters);
+  const sameStart = range && range.startChapter === startChapter && range.startVerse === startVerse;
   return {
     bookId: book.id,
-    startChapter: Number(match[2]),
-    startVerse: Number(match[3]),
+    startChapter,
+    startVerse,
+    ...(sameStart && range.endVerse !== undefined
+      ? { endChapter: range.endChapter, endVerse: range.endVerse }
+      : {}),
     label
   };
 }

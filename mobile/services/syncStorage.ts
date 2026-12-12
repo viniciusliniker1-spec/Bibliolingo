@@ -1,3 +1,4 @@
+import { probeInfo, probeTime } from "./startupProbe";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import type { SyncEvent } from "../../src/sync/types";
 import { scopedStorageKey, storageClaimKey } from "./accountScope";
@@ -29,14 +30,15 @@ async function readOwnedMetadata(userId?: string) {
 export async function loadMobileSyncMetadata(userId?: string): Promise<MobileSyncMetadata> {
   try {
     const raw = await readOwnedMetadata(userId);
-    return raw ? { ...initial, ...JSON.parse(raw) } : { ...initial };
+    probeInfo("fila KB", Math.round((raw?.length ?? 0) / 1024));
+    return raw ? { ...initial, ...probeTime("ler fila", () => JSON.parse(raw)) } : { ...initial };
   } catch {
     return { ...initial };
   }
 }
 
 export async function saveMobileSyncMetadata(value: MobileSyncMetadata, userId?: string) {
-  await AsyncStorage.setItem(scopedStorageKey(METADATA_KEY, userId), JSON.stringify(value));
+  await AsyncStorage.setItem(scopedStorageKey(METADATA_KEY, userId), probeTime("gravar fila", () => JSON.stringify(value)));
 }
 
 export async function getMobileDeviceId() {

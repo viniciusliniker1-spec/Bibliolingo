@@ -1,3 +1,4 @@
+import { HttpStatusError } from "../sync/errors";
 import { normalizeAccountUsername } from "./accountIdentity";
 
 export interface AuthUser {
@@ -27,6 +28,7 @@ interface AuthResponse {
   message?: string;
   error_description?: string;
   error?: string;
+  error_code?: string;
 }
 
 export interface AuthConfiguration {
@@ -55,11 +57,13 @@ export function getWebAuthConfiguration(): AuthConfiguration | undefined {
 async function parseResponse(response: Response): Promise<AuthResponse> {
   const data = await response.json().catch(() => ({})) as AuthResponse;
   if (!response.ok) {
-    throw new Error(
+    throw new HttpStatusError(
       data.error_description
       ?? data.message
       ?? data.error
-      ?? "Não foi possível concluir a autenticação."
+      ?? "Não foi possível concluir a autenticação.",
+      response.status,
+      data.error_code ?? data.error
     );
   }
   return data;

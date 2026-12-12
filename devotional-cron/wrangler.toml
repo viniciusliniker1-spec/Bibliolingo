@@ -1,0 +1,15 @@
+name = "bibliolingo-devotional-cron"
+main = "src/index.ts"
+compatibility_date = "2026-09-01"
+
+# Horários em UTC. 05:30 em Brasília = 08:30 UTC (sem horário de verão).
+# As duas últimas são reservas: se o devocional do dia já existe, elas não fazem nada.
+[triggers]
+crons = ["30 8 * * *", "45 8 * * *", "30 9 * * *"]
+
+[vars]
+GITHUB_REPO = "viniciusliniker1-spec/Bibliolingo"
+WORKFLOW_FILE = "daily-devotional.yml"
+WORKFLOW_REF = "main"
+CONTENT_BRANCH = "feature/bible-study-workspace-v1"
+# Segredo (não vai aqui): GITHUB_TOKEN  ->  npx wrangler secret put GITHUB_TOKEN

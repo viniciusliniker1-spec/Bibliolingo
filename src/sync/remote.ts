@@ -1,4 +1,5 @@
 import type { AuthConfiguration, AuthSession } from "../auth/supabaseAuth";
+import { HttpStatusError } from "./errors";
 import type { RemoteProgressProjection, SyncEvent } from "./types";
 import type { PersonalGoal, PlanChangeEvent, PlanCompletionEvent, PlanEnrollment } from "../domain/studyPlans";
 import type { MissionAssignment, MissionEvent } from "../domain/missions";
@@ -72,9 +73,10 @@ interface ActiveRow {
 }
 
 async function json<T>(response: Response): Promise<T> {
-  const data = await response.json().catch(() => undefined) as T | { message?: string } | undefined;
+  const data = await response.json().catch(() => undefined) as T | { message?: string; code?: string } | undefined;
   if (!response.ok) {
-    throw new Error((data as { message?: string } | undefined)?.message ?? "Falha na sincronização.");
+    const failure = data as { message?: string; code?: string } | undefined;
+    throw new HttpStatusError(failure?.message ?? "Falha na sincronização.", response.status, failure?.code);
   }
   return data as T;
 }

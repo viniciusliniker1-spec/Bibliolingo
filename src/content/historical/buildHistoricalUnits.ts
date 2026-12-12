@@ -49,7 +49,7 @@ export function buildHistoricalUnits(bookId: string, bookTitle: string, seeds: H
         reference: ref,
         conceptId: seed.concept[0],
         difficulty,
-        objective: "Compreender " + seed.concept[1].toLocaleLowerCase("pt-BR")
+        objective: "Compreender " + seed.concept[1].toLowerCase()
       };
       const [before, fillCorrect, after, fd1, fd2, fd3, fillExplanation] = seed.fill;
       const fillId = id + "-q02";
@@ -132,7 +132,7 @@ export function buildHistoricalUnits(bookId: string, bookTitle: string, seeds: H
         id: unitSeed.id + "-biblical-text",
         title: "Livro de " + bookTitle,
         locator: unitSeed.lessons.map((lesson) => lesson.reference[0]).join("; "),
-        license: "Referências ao texto bíblico; leitor usa Almeida 1819 em domínio público",
+        license: "Referências ao texto bíblico; leitor usa a Bíblia Livre (2018), CC BY 3.0 BR",
         status: "catalogued",
         applicableUnitIds: [unitSeed.id]
       }]

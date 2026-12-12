@@ -4,6 +4,7 @@ import { ExerciseView } from "../../components/ExerciseView";
 import { ProgressBar } from "../../components/ProgressBar";
 import { NoahTutor } from "../noah/NoahTutor";
 import { GAMIFICATION } from "../../config/gamification";
+import { completionBonusXp } from "../../domain/gamification";
 import {
   deepenActivity,
   deepenActivityIds,
@@ -128,18 +129,24 @@ export function DeepenPlayer() {
     const passed = !isCheckpoint || accuracy >= deepenGenesisUnit.checkpoint.passAccuracy;
     const startedAt = state.activeSession?.startedAt ? new Date(state.activeSession.startedAt).getTime() : Date.now();
     const durationSeconds = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
-    const bonus = passed
-      ? isCheckpoint ? GAMIFICATION.xp.checkpoint : GAMIFICATION.xp.lesson + (accuracy === 1 ? GAMIFICATION.xp.perfectLesson : 0)
-      : 0;
+    // Bônus só na primeira aprovação da atividade (mesma regra do servidor).
+    const bonus = completionBonusXp({
+      checkpoint: isCheckpoint,
+      passed,
+      perfect: accuracy === 1,
+      alreadyPassed: isCheckpoint
+        ? state.completedCheckpointIds.includes(activityId)
+        : state.completedLessonIds.includes(activityId)
+    });
     setEarnedBeforeFinish(state.earnedAchievementIds);
-    dispatch({ type: "FINISH", lessonId: activityId, checkpoint: isCheckpoint, perfect: accuracy === 1, passed, durationSeconds });
+    dispatch({ type: "FINISH", lessonId: activityId, checkpoint: isCheckpoint, perfect: accuracy === 1, passed, durationSeconds, passAccuracy: isCheckpoint ? deepenGenesisUnit.checkpoint.passAccuracy : undefined });
     if (passed && state.settings.soundEnabled) void playFeedbackSound("achievement");
     setSummary({
       lessonId: activityId,
       accuracy,
       correct,
       total,
-      xpEarned: total * GAMIFICATION.xp.exercise + bonus,
+      xpEarned: correct * GAMIFICATION.xp.exercise + bonus,
       durationSeconds,
       isCheckpoint,
       masteredConceptIds: exercises.filter((exercise) => answers[exercise.id]).map((exercise) => exercise.conceptId),
