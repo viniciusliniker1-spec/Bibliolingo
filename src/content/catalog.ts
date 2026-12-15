@@ -1,4 +1,5 @@
 import type {
+  BibleReference,
   Book,
   Checkpoint,
   Exercise,
@@ -9,6 +10,8 @@ import type {
 import { supplementalSourcesForUnit } from "./editorialSources";
 import { balanceExerciseOptions } from "./optionBalance";
 import { applyLessonEnrichment, applyUnitEnrichment, isEnrichedLesson } from "./enrichment/apply";
+import { findBibleBook } from "./bible/catalog";
+import { alignReferenceWithLabel } from "./bible/referenceLabel";
 import { genesisUnit01 } from "./genesis/unit01";
 import { genesisExpandedUnits } from "./genesis/expandedUnits";
 import { genesisPilotStudies } from "./genesis/pilotStudies";
@@ -100,8 +103,17 @@ function addSpecificOptionFeedback(exercise: Exercise): Exercise {
 const builtExercises = new Map<string, Exercise>();
 let everythingBuilt = false;
 
+function alignReference(reference: BibleReference): BibleReference {
+  return alignReferenceWithLabel(reference, findBibleBook(reference.bookId)?.chapters);
+}
+
+/** Garante que a referência do passo abra o trecho que o rótulo mostra. */
+function alignStep<T extends { reference?: BibleReference }>(step: T): T {
+  return step.reference ? { ...step, reference: alignReference(step.reference) } : step;
+}
+
 function withFeedback(exercise: Exercise): Exercise {
-  return addSpecificOptionFeedback(balanceExerciseOptions(exercise));
+  return addSpecificOptionFeedback(balanceExerciseOptions(alignStep(exercise)));
 }
 
 function willEnrich(raw: Lesson) {
@@ -113,15 +125,20 @@ function buildLessonSteps(raw: Lesson, defaultSourceIds: string[]): Lesson["step
   const lesson = addTeachingBeforeEveryQuestion(applyLessonEnrichment(raw));
   return lesson.steps.map((step) =>
     step.type === "learn"
-      ? { ...step, sourceIds: step.sourceIds?.length ? step.sourceIds : defaultSourceIds }
+      ? alignStep({ ...step, sourceIds: step.sourceIds?.length ? step.sourceIds : defaultSourceIds })
       : withFeedback(step)
   );
+}
+
+function alignStudy(study: Lesson["study"]): Lesson["study"] {
+  return study ? { ...study, baseText: alignReference(study.baseText) } : study;
 }
 
 function lazyLesson(raw: Lesson, defaultSourceIds: string[]): Lesson {
   const lesson: Lesson = {
     ...raw,
-    study: raw.study ?? genesisPilotStudies[raw.id],
+    references: raw.references.map(alignReference),
+    study: alignStudy(raw.study ?? genesisPilotStudies[raw.id]),
     contentVersion: Math.max(3, raw.contentVersion),
     estimatedMinutes: Math.max(8, willEnrich(raw) ? Math.max(raw.estimatedMinutes, 12) : raw.estimatedMinutes)
   };

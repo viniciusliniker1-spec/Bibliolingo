@@ -69,7 +69,10 @@
         "backgroundColor": "#02381b",
         "foregroundImage": "./assets/adaptive-icon.png"
       },
-      "softwareKeyboardLayoutMode": "resize"
+      "softwareKeyboardLayoutMode": "resize",
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
     },
     "ios": {
       "bundleIdentifier": "com.bibliolingo.app",

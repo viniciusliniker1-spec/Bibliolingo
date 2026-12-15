@@ -132,7 +132,7 @@ export function buildHistoricalUnits(bookId: string, bookTitle: string, seeds: H
         id: unitSeed.id + "-biblical-text",
         title: "Livro de " + bookTitle,
         locator: unitSeed.lessons.map((lesson) => lesson.reference[0]).join("; "),
-        license: "Referências ao texto bíblico; leitor usa Almeida 1819 em domínio público",
+        license: "Referências ao texto bíblico; leitor usa a Bíblia Livre (2018), CC BY 3.0 BR",
         status: "catalogued",
         applicableUnitIds: [unitSeed.id]
       }]

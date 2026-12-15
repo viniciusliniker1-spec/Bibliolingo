@@ -72,19 +72,19 @@ const units:PsalmUnit[]=[
 ["O Rei e Sacerdote","Salmos 109–110",109,110,"Um lamento imprecativo entrega acusação a Deus, e o Salmo 110 anuncia governo real e sacerdotal retomado no Novo Testamento.","Textos difíceis exigem contexto; a esperança messiânica não autoriza vingança pessoal."]
 ]],
 ["psalms-u13","Aleluia e Palavra","Salmos 111–120: sabedoria, Páscoa e peregrinação",111,120,[
-["Temor e louvor","Salmos 111–113",111,113,"As obras de Deus conduzem ao temor que inicia a sabedoria, e o Senhor exaltado se inclina para levantar o pobre.","Grandeza divina se revela também em cuidado com quem está no pó."],
+["Temor e louvor","Salmos 111–113",111,113,"As obras de Deus conduzem ao temor que inicia a sabedoria, e o Senhor exaltado se inclina para levantar o pobre. O Salmo 113 abre o chamado Hallel egípcio (Salmos 113–118), cantado na Páscoa e nas grandes festas da tradição judaica.","Grandeza divina se revela também em cuidado com quem está no pó."],
 ["Do êxodo à gratidão","Salmos 114–116",114,116,"O êxodo mostra a criação respondendo ao Libertador; ídolos são impotentes e o orante agradece por livramento pessoal.","O Deus vivo ouve, age e merece amor, ao contrário dos ídolos fabricados."],
 ["A pedra rejeitada","Salmos 117–118",117,118,"O salmo mais curto convoca as nações, e o seguinte celebra amor leal, vitória e a pedra rejeitada tornada principal.","A comunidade cristã lê a pedra e a entrada festiva à luz de Jesus."],
 ["Amor pela instrução","Salmos 119–120",119,120,"O grande poema alfabético celebra a Palavra em aflição; o primeiro cântico de peregrinação pede paz entre pessoas mentirosas.","Amar a Escritura prepara o peregrino para viver com verdade."]
 ]],
-["psalms-u14","Cânticos de peregrinação","Salmos 121–135: subida, comunidade e bênção",121,135,[
+["psalms-u14","Cânticos de peregrinação","Salmos 121–135: cânticos dos degraus (120–134) e louvor no templo",121,135,[
 ["Socorro e alegria de subir","Salmos 121–124",121,124,"O peregrino recebe cuidado no caminho, alegra-se com Jerusalém e reconhece que escapou porque Deus estava com seu povo.","Peregrinação une proteção pessoal, culto comunitário e gratidão."],
 ["Como o monte Sião","Salmos 125–128",125,128,"Confiança, restauração, trabalho e família são apresentados como dons sob o temor do Senhor.","Bênção não é fórmula de prosperidade, mas vida recebida e compartilhada."],
 ["Das profundezas","Salmos 129–132",129,132,"Memórias de opressão levam ao clamor por redenção; humildade e promessa davídica orientam a espera.","Esperar no Senhor combina confissão, quietude e esperança comunitária."],
-["Unidade e louvor","Salmos 133–135",133,135,"A união fraterna é comparada a óleo e orvalho, e os servos do templo convocam Israel ao louvor.","Comunhão é bênção preciosa, não uniformidade imposta."]
+["Unidade e louvor","Salmos 133–135",133,135,"A união fraterna é comparada a óleo e orvalho, e o Salmo 134 encerra os cânticos dos degraus (120–134) com a bênção dos servos do templo; o Salmo 135, já fora dessa coleção, convoca Israel ao louvor.","Comunhão é bênção preciosa, não uniformidade imposta."]
 ]],
-["psalms-u15","Grande aleluia","Salmos 136–150: exílio, confiança e louvor final",136,150,[
-["Seu amor dura para sempre","Salmos 136–139",136,139,"O refrão de amor leal relembra a história; o exílio lamenta Sião, e a oração reconhece que Deus conhece profundamente cada pessoa.","Memória, dor e autoconhecimento podem ser levados ao Deus de amor persistente."],
+["psalms-u15","Amor que dura e aleluia final","Salmos 136–150: exílio, confiança e louvor final",136,150,[
+["Seu amor dura para sempre","Salmos 136–139",136,139,"O refrão de amor leal relembra a história no Salmo 136, chamado Grande Hallel na tradição judaica (às vezes o nome inclui 120–136); o exílio lamenta Sião, e a oração reconhece que Deus conhece profundamente cada pessoa.","Memória, dor e autoconhecimento podem ser levados ao Deus de amor persistente."],
 ["Livra-me do mal","Salmos 140–142",140,142,"Perseguição e isolamento produzem pedidos urgentes para que Deus guarde a fala e ouça quem não encontra refúgio humano.","A oração oferece abrigo sem transformar sofrimento em licença para revidar."],
 ["Ensina-me e sustenta-me","Salmos 143–145",143,145,"O servo pede direção, reconhece a fragilidade humana e chega ao louvor do reino compassivo de Deus.","Dependência diária floresce em testemunho entre gerações."],
 ["Tudo quanto respira","Salmos 146–150",146,150,"Os aleluias finais recusam confiança em príncipes, celebram o Criador que faz justiça e convocam toda a criação ao louvor.","O Saltério termina orientando cada respiração para a adoração."]

@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
 import type { BibleStudyNote, StudyNoteBlock, StudyNoteBlockType } from "../../src/types/progress";
 import { colors, radius, spacing } from "../theme/tokens";
 import { PrimaryButton } from "./PrimaryButton";
+import { shouldAutosaveBibleStudyNote } from "../../src/domain/bibleStudyNotes";
 
 const COMMANDS:{command:string;label:string;type:StudyNoteBlockType}[]=[
  {command:"/texto",label:"Texto",type:"paragraph"},
@@ -41,23 +42,32 @@ export function BibleStudyNotebook({visible,onClose,bookOsis,bookName,chapter,ve
  const [commentBody,setCommentBody]=useState("");
  const [verseCommentBody,setVerseCommentBody]=useState("");
  const [notice,setNotice]=useState("");
+ // Edições ainda não gravadas: são salvas sozinhas ao fechar ou ao trocar de nota.
+ const [dirty,setDirty]=useState(false);
+ const pending=useRef({draft,dirty,saved:false,onSave});
+ pending.current={draft,dirty,saved:notes.some(note=>note.id===draft.id),onSave};
+ // Se o caderno sair da tela (troca de aba ou de capítulo) com edições pendentes, grava antes.
+ useEffect(()=>()=>{const p=pending.current;if(shouldAutosaveBibleStudyNote(p.draft,p.dirty,p.saved)){p.onSave({...p.draft,updatedAt:new Date().toISOString()});pending.current={...p,dirty:false};}},[bookOsis,chapter]);
  const {width}=useWindowDimensions();
  const wide=width>=900;
 
- useEffect(()=>{if(!visible)return;setDraft(chapterNotes[0]??newNote(bookOsis,bookName,chapter,reference));setNotice("");},[visible,bookOsis,bookName,chapter,verse]);
- const touch=(next:BibleStudyNote)=>setDraft({...next,updatedAt:new Date().toISOString()});
+ useEffect(()=>{if(!visible)return;setDraft(chapterNotes[0]??newNote(bookOsis,bookName,chapter,reference));setNotice("");setDirty(false);},[visible,bookOsis,bookName,chapter,verse]);
+ const touch=(next:BibleStudyNote)=>{setDraft({...next,updatedAt:new Date().toISOString()});setDirty(true);};
+ const flush=()=>{if(shouldAutosaveBibleStudyNote(draft,dirty,notes.some(note=>note.id===draft.id)))onSave({...draft,updatedAt:new Date().toISOString()});setDirty(false);pending.current={...pending.current,dirty:false};};
+ const close=()=>{flush();onClose();};
+ const openNote=(note:BibleStudyNote)=>{if(note.id===draft.id)return;flush();setDraft(note);};
  const updateBlock=(blockId:string,content:string)=>touch({...draft,blocks:draft.blocks.map(block=>block.id===blockId?{...block,content,updatedAt:new Date().toISOString()}:block)});
  const addBlock=(type:StudyNoteBlockType)=>{touch({...draft,blocks:[...draft.blocks,newBlock(type,reference)]});setEntry("");};
  const submitEntry=()=>{const value=entry.trim();if(!value)return;const command=COMMANDS.find(item=>item.command===value.toLocaleLowerCase("pt-BR"));if(command){addBlock(command.type);return;}const block={...newBlock("paragraph"),content:value};touch({...draft,blocks:[...draft.blocks,block]});setEntry("");};
  const addComment=(anchorBlockId:string)=>{const body=commentBody.trim();if(!body)return;const now=new Date().toISOString();touch({...draft,comments:[...draft.comments,{id:id("comment"),anchorBlockId,body,createdAt:now,updatedAt:now}]});setCommentBody("");setCommentBlock(undefined);};
  const addVerseComment=()=>{const body=verseCommentBody.trim();if(!body||!verse)return;const now=new Date().toISOString();touch({...draft,comments:[...draft.comments,{id:id("comment"),anchorVerse:verse,body,createdAt:now,updatedAt:now}]});setVerseCommentBody("");};
- const save=()=>{onSave({...draft,updatedAt:new Date().toISOString()});setNotice("Nota salva e preparada para sincronização.");};
- return <Modal visible={visible} transparent={wide} presentationStyle={wide?"overFullScreen":"fullScreen"} animationType="slide" onRequestClose={onClose}>
+ const save=()=>{onSave({...draft,updatedAt:new Date().toISOString()});setDirty(false);setNotice("Nota salva e preparada para sincronização.");};
+ return <Modal visible={visible} transparent={wide} presentationStyle={wide?"overFullScreen":"fullScreen"} animationType="slide" onRequestClose={close}>
   <View style={[styles.modalRoot,wide&&styles.modalRootWide]}>
   <View style={[styles.page,wide&&styles.pageWide]}>
-   <View style={styles.header}><View style={styles.headerText}><Text style={styles.eyebrow}>CADERNO DE ESTUDO</Text><Text style={styles.reference}>{reference}</Text></View><Pressable accessibilityRole="button" onPress={onClose} style={styles.close}><Text style={styles.closeText}>Fechar</Text></Pressable></View>
+   <View style={styles.header}><View style={styles.headerText}><Text style={styles.eyebrow}>CADERNO DE ESTUDO</Text><Text style={styles.reference}>{reference}</Text></View><Pressable accessibilityRole="button" onPress={close} style={styles.close}><Text style={styles.closeText}>Fechar</Text></Pressable></View>
    <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-    {chapterNotes.length?<View style={styles.noteMenu}><Text style={styles.sectionTitle}>Notas deste capítulo</Text><View style={styles.noteChips}>{chapterNotes.map(note=><Pressable accessibilityRole="button" key={note.id} onPress={()=>setDraft(note)} style={[styles.noteChip,note.id===draft.id&&styles.noteChipActive]}><Text style={styles.noteChipText}>{note.pinned?"★ ":""}{note.title}</Text></Pressable>)}</View></View>:null}
+    {chapterNotes.length?<View style={styles.noteMenu}><Text style={styles.sectionTitle}>Notas deste capítulo</Text><View style={styles.noteChips}>{chapterNotes.map(note=><Pressable accessibilityRole="button" key={note.id} onPress={()=>openNote(note)} style={[styles.noteChip,note.id===draft.id&&styles.noteChipActive]}><Text style={styles.noteChipText}>{note.pinned?"★ ":""}{note.title}</Text></Pressable>)}</View></View>:null}
     <View style={styles.titleRow}><TextInput value={draft.title} onChangeText={title=>touch({...draft,title})} placeholder="Título da nota" style={styles.titleInput}/><Pressable accessibilityRole="button" onPress={()=>touch({...draft,pinned:!draft.pinned})} style={[styles.pin,draft.pinned&&styles.pinActive]}><Text style={styles.pinText}>{draft.pinned?"★ Fixada":"☆ Fixar"}</Text></Pressable></View>
     {verse?<View style={styles.verseComments}><Text style={styles.sectionTitle}>Comentários em {reference}</Text>{draft.comments.filter(comment=>comment.anchorVerse===verse).map(comment=><View key={comment.id} style={styles.marginComment}><Text style={styles.marginLabel}>Ancorado ao versículo {verse}</Text><Text style={styles.marginText}>{comment.body}</Text><Pressable accessibilityRole="button" onPress={()=>touch({...draft,comments:draft.comments.filter(item=>item.id!==comment.id)})}><Text style={styles.remove}>Excluir</Text></Pressable></View>)}<TextInput value={verseCommentBody} onChangeText={setVerseCommentBody} multiline placeholder="Escreva um comentário ligado a este versículo" style={styles.commentInput}/><PrimaryButton variant="secondary" onPress={addVerseComment}>Adicionar ao versículo</PrimaryButton></View>:null}
     {draft.blocks.map(block=><View key={block.id} style={styles.block}>
@@ -73,7 +83,7 @@ export function BibleStudyNotebook({visible,onClose,bookOsis,bookName,chapter,ve
     </View>
     {notice?<Text accessibilityLiveRegion="polite" style={styles.notice}>{notice}</Text>:null}
     <PrimaryButton onPress={save}>Salvar nota</PrimaryButton>
-    <PrimaryButton variant="text" onPress={()=>{onRemove(draft.id);setDraft(newNote(bookOsis,bookName,chapter,reference));setNotice("Nota removida.");}}>Excluir nota</PrimaryButton>
+    <PrimaryButton variant="text" onPress={()=>{onRemove(draft.id);setDirty(false);setDraft(newNote(bookOsis,bookName,chapter,reference));setNotice("Nota removida.");}}>Excluir nota</PrimaryButton>
    </ScrollView>
   </View>
   </View>

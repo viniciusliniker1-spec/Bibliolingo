@@ -79,3 +79,25 @@ export const bibleBooks: BibleBookMeta[] = [
 ];
 
 export const bibleBookByOsis = new Map(bibleBooks.map((book) => [book.osis, book]));
+
+/**
+ * Ids usados pelo conteúdo da jornada que diferem do id do leitor. O conteúdo
+ * mantém "song-of-songs" (ids de unidades, checkpoints, conquistas e progresso
+ * salvo dependem dele); o leitor bíblico usa "song".
+ */
+export const bibleBookIdAliases: Readonly<Record<string, string>> = {
+  "song-of-songs": "song"
+};
+
+const bibleBookById = new Map(bibleBooks.map((book) => [book.id, book]));
+
+/** Livro do leitor para um bookId de referência do conteúdo (aceita aliases). */
+export function findBibleBook(bookId: string): BibleBookMeta | undefined {
+  return bibleBookById.get(bookId) ?? bibleBookById.get(bibleBookIdAliases[bookId] ?? "");
+}
+
+/** Outros nomes com que os rótulos do conteúdo citam um livro. */
+export const bibleBookLabelAliases: Readonly<Record<string, string[]>> = {
+  song: ["Cântico", "Cântico dos Cânticos", "Cantares", "Cantares de Salomão"],
+  psalms: ["Salmo"]
+};

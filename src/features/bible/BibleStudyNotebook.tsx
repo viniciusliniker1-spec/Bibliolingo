@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import type { BibleStudyNote, StudyNoteBlock, StudyNoteBlockType } from "../../types/progress";
+import { shouldAutosaveBibleStudyNote } from "../../domain/bibleStudyNotes";
 
 const BLOCKS: { type: StudyNoteBlockType; label: string; command: string }[] = [
   { type: "paragraph", label: "Texto", command: "/texto" },
@@ -42,16 +43,36 @@ export function BibleStudyNotebook({ open, onClose, bookOsis, bookName, chapter,
   const [command, setCommand] = useState("");
   const [verseComment, setVerseComment] = useState("");
   const [notice, setNotice] = useState("");
+  // Edições ainda não gravadas: são salvas sozinhas ao fechar ou ao trocar de nota.
+  const [dirty, setDirty] = useState(false);
+  const pending = useRef({ draft, dirty, saved: false, onSave });
+  pending.current = { draft, dirty, saved: notes.some((note) => note.id === draft.id), onSave };
+  // Se o leitor trocar de capítulo com o caderno aberto, ou a tela sair, grava as edições pendentes antes.
+  useEffect(() => () => {
+    const p = pending.current;
+    if (shouldAutosaveBibleStudyNote(p.draft, p.dirty, p.saved)) {
+      p.onSave({ ...p.draft, updatedAt: new Date().toISOString() });
+      pending.current = { ...p, dirty: false };
+    }
+  }, [bookOsis, chapter]);
   const reference = bookName + " " + chapter + (verse ? ":" + verse : "");
 
   useEffect(() => {
     if (!open) return;
     setDraft(chapterNotes[0] ?? createNote(bookOsis, bookName, chapter));
     setNotice("");
+    setDirty(false);
   }, [open, bookOsis, bookName, chapter, verse]);
 
   if (!open) return null;
-  const touch = (next: BibleStudyNote) => setDraft({ ...next, updatedAt: new Date().toISOString() });
+  const touch = (next: BibleStudyNote) => { setDraft({ ...next, updatedAt: new Date().toISOString() }); setDirty(true); };
+  const flush = () => {
+    if (shouldAutosaveBibleStudyNote(draft, dirty, notes.some((note) => note.id === draft.id))) onSave({ ...draft, updatedAt: new Date().toISOString() });
+    setDirty(false);
+    pending.current = { ...pending.current, dirty: false };
+  };
+  const close = () => { flush(); onClose(); };
+  const openNote = (note: BibleStudyNote) => { if (note.id === draft.id) return; flush(); setDraft(note); };
   const addBlock = (type: StudyNoteBlockType) => {
     touch({ ...draft, blocks: [...draft.blocks, createBlock(type, reference)] });
     setCommand("");
@@ -80,11 +101,11 @@ export function BibleStudyNotebook({ open, onClose, bookOsis, bookName, chapter,
   return <aside className="web-study-notebook" aria-label={"Caderno de estudo de " + reference}>
     <header>
       <div><p className="eyebrow">Caderno de estudo</p><h2>{reference}</h2></div>
-      <button type="button" className="text-button" onClick={onClose}>Fechar</button>
+      <button type="button" className="text-button" onClick={close}>Fechar</button>
     </header>
     <div className="web-study-notebook-scroll">
       {chapterNotes.length > 0 && <nav aria-label="Notas deste capítulo">
-        {chapterNotes.map((note) => <button type="button" key={note.id} className={note.id === draft.id ? "active" : ""} onClick={() => setDraft(note)}>
+        {chapterNotes.map((note) => <button type="button" key={note.id} className={note.id === draft.id ? "active" : ""} onClick={() => openNote(note)}>
           {note.pinned ? "★ " : ""}{note.title}
         </button>)}
       </nav>}
@@ -116,8 +137,8 @@ export function BibleStudyNotebook({ open, onClose, bookOsis, bookName, chapter,
         <button type="submit" className="secondary-button">Adicionar bloco</button>
       </form>
       {notice && <p className="web-note-notice" role="status">{notice}</p>}
-      <button type="button" className="primary-button" onClick={() => { onSave({ ...draft, updatedAt: new Date().toISOString() }); setNotice("Nota salva na conta."); }}>Salvar nota</button>
-      <button type="button" className="text-button danger" onClick={() => { onRemove(draft.id); setDraft(createNote(bookOsis, bookName, chapter)); setNotice("Nota removida."); }}>Excluir nota</button>
+      <button type="button" className="primary-button" onClick={() => { onSave({ ...draft, updatedAt: new Date().toISOString() }); setDirty(false); setNotice("Nota salva na conta."); }}>Salvar nota</button>
+      <button type="button" className="text-button danger" onClick={() => { onRemove(draft.id); setDirty(false); setDraft(createNote(bookOsis, bookName, chapter)); setNotice("Nota removida."); }}>Excluir nota</button>
     </div>
   </aside>;
 }

@@ -10,6 +10,7 @@ import {
 import { isSafeTaskReturnPath } from "../../domain/bibleNavigation";
 import {
   BIBLE_TRANSLATION,
+  LATE_COLOPHON_NOTE,
   loadBibleBook,
   type BibleBookData,
   type BibleVerse
@@ -18,6 +19,7 @@ import { useApp } from "../../state/AppContext";
 import { GREEK_NT_SOURCE, hasGreekNewTestamentBook, loadGreekVerse, type GreekVerseWord } from "../../services/greekNewTestament";
 import type { BibleAnnotation, BibleHighlightColor } from "../../types/progress";
 import { BibleStudyNotebook } from "./BibleStudyNotebook";
+import { visibleBibleStudyNotes } from "../../domain/bibleStudyNotes";
 
 const HIGHLIGHTS: { id: BibleHighlightColor; label: string; color: string }[] = [
   { id: "yellow", label: "Amarelo", color: "#fff0a8" },
@@ -353,9 +355,9 @@ export function Bible() {
         <div>
           <p className="eyebrow">Tradução ativa</p>
           <h2>{BIBLE_TRANSLATION.name}</h2>
-          <p>{BIBLE_TRANSLATION.license} · fonte aberta versionada</p>
+          <p>{BIBLE_TRANSLATION.credit} · {BIBLE_TRANSLATION.license}</p>
         </div>
-        <span className="public-domain-badge">uso livre</span>
+        <span className="public-domain-badge">licença aberta</span>
       </section>
 
       <form className="reference-search" onSubmit={searchReference}>
@@ -474,7 +476,7 @@ export function Bible() {
         bookName={selectedBook.name}
         chapter={chapterNumber}
         verse={selectedVerse}
-        notes={state.bibleStudyNotes}
+        notes={visibleBibleStudyNotes(state.bibleStudyNotes)}
         onSave={(note) => dispatch({ type: "UPSERT_BIBLE_STUDY_NOTE", note })}
         onRemove={(noteId) => dispatch({ type: "REMOVE_BIBLE_STUDY_NOTE", noteId })}
       />
@@ -644,6 +646,13 @@ export function Bible() {
               );
             })}
             {!visibleVerses.length && <div className="empty-card">Nenhum versículo corresponde à busca neste capítulo.</div>}
+            {bookData?.colophon && chapterNumber === bookData.chapters.length && !normalizedQuery && (
+              <aside className="license-note bible-colophon" aria-label="Nota final de manuscritos tardios">
+                <small>
+                  <strong>{LATE_COLOPHON_NOTE}</strong> {bookData.colophon}
+                </small>
+              </aside>
+            )}
           </div>
         )}
       </section>
@@ -660,10 +669,15 @@ export function Bible() {
       <aside className="license-note">
         <strong>Licença e procedência</strong>
         <p>
-          Almeida 1819 em domínio público, fornecida pelo projeto Midvash Bible Data.
+          {BIBLE_TRANSLATION.name}, {BIBLE_TRANSLATION.credit.charAt(0).toLocaleLowerCase("pt-BR") + BIBLE_TRANSLATION.credit.slice(1)}.
+          Texto sob a licença {BIBLE_TRANSLATION.licenseName}; fonte: {BIBLE_TRANSLATION.sourceName}, arquivos
+          distribuídos pelo projeto {BIBLE_TRANSLATION.distributionName}.
+          Notas finais de manuscritos tardios aparecem separadas do texto bíblico.
           Notas, marcações e última leitura ficam salvas localmente e fazem parte do backup do progresso.
         </p>
-        <a href={BIBLE_TRANSLATION.sourceUrl} target="_blank" rel="noreferrer">Consultar fonte e licença</a>
+        <a href={BIBLE_TRANSLATION.sourceUrl} target="_blank" rel="noreferrer">Consultar fonte</a>
+        {" · "}
+        <a href={BIBLE_TRANSLATION.licenseUrl} target="_blank" rel="noreferrer">Ver licença</a>
       </aside>
 
       {notice && (

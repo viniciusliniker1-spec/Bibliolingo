@@ -17,6 +17,50 @@ export interface BibleBookData {
   englishName: string;
   testament: "OT" | "NT";
   chapters: BibleChapter[];
+  /**
+   * Subscrição de manuscritos tardios ("escrita de Laodiceia…") que a fonte
+   * traz dentro do último versículo de 14 epístolas. É retirada do texto
+   * bíblico e exibida à parte, como nota.
+   */
+  colophon?: string;
+}
+
+export const LATE_COLOPHON_NOTE =
+  "Nota final presente em manuscritos tardios; não faz parte do texto bíblico.";
+
+const COLOPHON_AT_END = /\s*(?:\[([^[\]]{15,}?)\]|\(([^()]{15,}?)\))\s*\.?\s*$/u;
+
+/**
+ * Separa a subscrição tardia do fim de um versículo, como em
+ * "…Amém. [A primeira carta a Timóteo foi escrita de Laodiceia…] .".
+ * Só reconhece um bloco final entre colchetes/parênteses que fala de onde a
+ * carta foi escrita; acréscimos do tradutor como "[seja]" ficam intactos.
+ */
+export function splitLateColophon(text: string): { text: string; colophon?: string } {
+  const match = text.match(COLOPHON_AT_END);
+  const content = match?.[1] ?? match?.[2];
+  if (!match || !content || !/\bescrita\b/i.test(content)) return { text };
+  return {
+    text: text.slice(0, match.index).trimEnd(),
+    colophon: content.trim()
+  };
+}
+
+/** Retira a subscrição tardia do último versículo do livro, se houver. */
+export function normalizeBibleBook(data: BibleBookData): BibleBookData {
+  const lastChapter = data.chapters[data.chapters.length - 1];
+  const lastVerse = lastChapter?.verses[lastChapter.verses.length - 1];
+  if (!lastChapter || !lastVerse) return data;
+  const { text, colophon } = splitLateColophon(lastVerse.text);
+  if (!colophon) return data;
+  return {
+    ...data,
+    colophon,
+    chapters: [
+      ...data.chapters.slice(0, -1),
+      { ...lastChapter, verses: [...lastChapter.verses.slice(0, -1), { ...lastVerse, text }] }
+    ]
+  };
 }
 
 export interface BibleTranslation {
@@ -34,13 +78,20 @@ export interface BibleTranslation {
 }
 
 export const BIBLE_TRANSLATION = {
+  // Id técnico mantido: anotações, marcadores, planos e a validação no
+  // Supabase gravam "almeida-1819" como translationId. Não é o nome exibido.
   id: "almeida-1819",
-  shortName: "Almeida 1819",
-  name: "Almeida 1819 (Bíblia Livre)",
+  shortName: "Bíblia Livre",
+  name: "Bíblia Livre (2018)",
   language: "pt",
-  license: "Domínio público",
-  sourceName: "Midvash Bible Data",
-  sourceUrl: "https://github.com/midvash/bible-data",
+  credit: "Atualização de Diego Santos, Mario Sérgio e Marco Teles",
+  license: "CC BY 3.0 BR",
+  licenseName: "Creative Commons Atribuição 3.0 Brasil (CC BY 3.0 BR)",
+  licenseUrl: "https://creativecommons.org/licenses/by/3.0/br/",
+  sourceName: "eBible.org",
+  sourceUrl: "https://ebible.org/porbr2018/",
+  distributionName: "Midvash Bible Data",
+  distributionUrl: "https://github.com/midvash/bible-data",
   sourceRevision: "d9fe1779447717bbfcb578e505b893125cad581c"
 } as const;
 
@@ -52,10 +103,10 @@ export const BIBLE_TRANSLATIONS: readonly BibleTranslation[] = [
     id: BIBLE_TRANSLATION.id,
     shortName: BIBLE_TRANSLATION.shortName,
     name: BIBLE_TRANSLATION.name,
-    style: "Clássica e literal, linguagem tradicional da Almeida.",
+    style: "Clássica e literal, em linguagem tradicional derivada da Almeida.",
     language: "pt",
     license: BIBLE_TRANSLATION.license,
-    attribution: "Almeida 1819 (Bíblia Livre), domínio público.",
+    attribution: "Bíblia Livre (2018), atualização de Diego Santos, Mario Sérgio e Marco Teles, CC BY 3.0 BR.",
     sourceName: BIBLE_TRANSLATION.sourceName,
     sourceUrl: BIBLE_TRANSLATION.sourceUrl,
     booksBaseUrl: "https://raw.githubusercontent.com/midvash/bible-data/" + BIBLE_TRANSLATION.sourceRevision + "/versions/pt/almeida-livre/books/"
@@ -116,6 +167,7 @@ export async function loadBibleBook(
   if (!isBibleBookData(data) || data.book !== book.osis) {
     throw new Error("O arquivo bíblico recebido é inválido.");
   }
-  memoryCache.set(cacheKey, data);
-  return data;
+  const normalized = normalizeBibleBook(data);
+  memoryCache.set(cacheKey, normalized);
+  return normalized;
 }

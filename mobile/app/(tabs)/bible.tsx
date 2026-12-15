@@ -6,6 +6,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { bibleBooks, bibleBookByOsis, type BibleBookMeta } from "../../../src/content/bible/catalog";
 import { bibleAnnotationId, parseBibleReference } from "../../../src/domain/bibleReference";
+import { visibleBibleStudyNotes } from "../../../src/domain/bibleStudyNotes";
 import { crossReferencesForChapter } from "../../../src/content/bible/crossReferences";
 import { explainMorphology, originalLanguageLabel, transliterateOriginal } from "../../../src/domain/originalLanguage";
 import { BIBLE_TRANSLATION, BIBLE_TRANSLATIONS, bibleTranslationById, type BibleBookData, type BibleVerse } from "../../../src/services/bible";
@@ -83,6 +84,7 @@ export default function BibleScreen() {
   const [readerMode, setReaderMode] = useState<ReaderMode>(params.readerMode === "original" || params.readerMode === "interlinear" ? params.readerMode : "portuguese");
   const scrollRef = useRef<ScrollView>(null);
   const annotations = progress.bibleAnnotations;
+  const visibleNotes = useMemo(() => visibleBibleStudyNotes(progress.bibleStudyNotes), [progress.bibleStudyNotes]);
   const book = bibleBookByOsis.get(osis) ?? bibleBooks[0];
   const chapterMap = mapForPassage(book.osis, chapter);
   const translation = bibleTranslationById(translationId);
@@ -382,7 +384,7 @@ export default function BibleScreen() {
         </KeyboardAvoidingView>
       </Modal>
 
-      <BibleStudyNotebook visible={showNotebook} onClose={() => setShowNotebook(false)} bookOsis={book.osis} bookName={book.name} chapter={chapter} verse={selected?.number ?? targetVerse} notes={progress.bibleStudyNotes ?? []} onSave={saveBibleStudyNote} onRemove={removeBibleStudyNote} />
+      <BibleStudyNotebook visible={showNotebook} onClose={() => setShowNotebook(false)} bookOsis={book.osis} bookName={book.name} chapter={chapter} verse={selected?.number ?? targetVerse} notes={visibleNotes} onSave={saveBibleStudyNote} onRemove={removeBibleStudyNote} />
     </View>
   );
 }

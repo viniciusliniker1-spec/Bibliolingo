@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "../auth/AuthContext";
+import type { AuthSession } from "../auth/supabaseAuth";
+import { capAttempts } from "../domain/attempts";
 import { getWebAuthConfiguration } from "../auth/supabaseAuth";
 import { toLocalDateKey } from "../domain/streak";
 import { buildReviewItemsFromHistory, mergeReviewItems } from "../domain/review";
@@ -14,10 +16,14 @@ import {
   mergeProgressProjection,
   progressFingerprint
 } from "./engine";
+import { classifySyncFailure } from "./errors";
+import { userIdFromOwnerKey } from "./ownership";
+import { drainSyncQueue, SyncAuthError } from "./queue";
 import { fetchRemoteProgress, submitEvent } from "./remote";
-import { getWebDeviceId, loadSyncMetadata, saveSyncMetadata } from "./webStorage";
+import { getWebDeviceId, readSyncMetadata, updateSyncMetadata } from "./webStorage";
 import type {
   CommonProgressProjection,
+  RemoteProgressProjection,
   SyncConnectionState,
   SyncEvent,
   SyncMetadata
@@ -33,6 +39,7 @@ export type SyncableAction = {
   difficulty?: "easy" | "medium" | "hard";
   mode?: string;
   checkpoint?: boolean;
+  passAccuracy?: number;
   recommendationId?: string;
   goal?: PersonalGoal | import("../types/progress").StudyGoal;
   enrollment?: PlanEnrollment;
@@ -60,39 +67,54 @@ const EMPTY_METADATA: SyncMetadata = {
   status: "local-only"
 };
 
+/**
+ * @param ownerKey dono do estado carregado em `state` (conta ou convidado).
+ *   Eventos são enfileirados no balde desse dono e só são enviados quando a
+ *   sessão ativa é dessa mesma conta.
+ */
 export function useWebSync(
   state: AppState,
   ready: boolean,
-  applyRemoteState: (state: AppState) => void
+  applyRemoteState: (state: AppState) => void,
+  ownerKey: string
 ) {
-  const { session } = useAuth();
+  const { session, refreshSession } = useAuth();
   const config = getWebAuthConfiguration();
   const [metadata, setMetadata] = useState<SyncMetadata>(EMPTY_METADATA);
-  const [metadataReady, setMetadataReady] = useState(false);
+  const [metadataOwner, setMetadataOwner] = useState<string>();
   const [syncStatus, setSyncStatus] = useState<SyncConnectionState>("local-only");
   const [migrationRequired, setMigrationRequired] = useState(false);
   const stateRef = useRef(state);
+  const ownerRef = useRef(ownerKey);
+  const sessionRef = useRef<AuthSession | undefined>(session);
   const syncingRef = useRef(false);
+  const rerunRef = useRef(false);
   const remoteXpRef = useRef(0);
-  const knownAchievements = useRef<Set<string> | undefined>(undefined);
+  const knownAchievements = useRef<{ owner: string; ids: Set<string> } | undefined>(undefined);
   const queueChainRef = useRef<Promise<void>>(Promise.resolve());
+  const metadataReady = metadataOwner === ownerKey;
 
   useEffect(() => { stateRef.current = state; }, [state]);
+  useEffect(() => { sessionRef.current = session; }, [session]);
 
   useEffect(() => {
+    ownerRef.current = ownerKey;
     let active = true;
-    loadSyncMetadata().then((stored) => {
+    setMigrationRequired(false);
+    remoteXpRef.current = 0;
+    readSyncMetadata(ownerKey).then((stored) => {
       if (!active) return;
       setMetadata(stored);
-      setMetadataReady(true);
+      setMetadataOwner(ownerKey);
     }).catch(() => setSyncStatus("error"));
     return () => { active = false; };
-  }, []);
+  }, [ownerKey]);
 
   const queueEvent = useCallback((
     eventType: SyncEvent["eventType"],
     payload: Record<string, unknown>
   ) => {
+    const owner = ownerRef.current;
     const operation = queueChainRef.current.then(async () => {
       const now = new Date();
       const event = createSyncEvent({
@@ -101,20 +123,19 @@ export function useWebSync(
         eventType,
         payload,
         localDate: toLocalDateKey(now),
-        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        ownerId: userIdFromOwnerKey(owner)
       });
-      const latest = await loadSyncMetadata();
-      const next: SyncMetadata = {
+      const next = await updateSyncMetadata(owner, (latest) => ({
         ...latest,
         pendingEvents: enqueueSyncEvent(latest.pendingEvents, event),
-        status: session ? "syncing" : "local-only"
-      };
-      await saveSyncMetadata(next);
-      setMetadata(next);
+        status: userIdFromOwnerKey(owner) ? "syncing" : "local-only"
+      }));
+      if (ownerRef.current === owner) setMetadata(next);
     });
     queueChainRef.current = operation.catch(() => undefined);
     return operation;
-  }, [session]);
+  }, []);
 
   const recordAction = useCallback((action: SyncableAction) => {
     const current = stateRef.current;
@@ -185,7 +206,10 @@ export function useWebSync(
         void queueEvent(action.checkpoint ? "checkpoint.completed" : "lesson.completed", {
           activity_id: action.lessonId,
           total: answers.length,
-          correct: answers.filter(Boolean).length
+          correct: answers.filter(Boolean).length,
+          ...(action.checkpoint && typeof action.passAccuracy === "number"
+            ? { pass_accuracy: action.passAccuracy }
+            : {})
         });
       }
     }
@@ -193,46 +217,80 @@ export function useWebSync(
 
   useEffect(() => {
     if (!ready) return;
-    if (!knownAchievements.current) {
-      knownAchievements.current = new Set(state.earnedAchievementIds);
+    // Ao trocar de dono, as conquistas do estado recém-carregado são a base,
+    // não conquistas novas.
+    if (!knownAchievements.current || knownAchievements.current.owner !== ownerKey) {
+      knownAchievements.current = { owner: ownerKey, ids: new Set(state.earnedAchievementIds) };
       return;
     }
+    const known = knownAchievements.current.ids;
     state.earnedAchievementIds
-      .filter((id) => !knownAchievements.current?.has(id))
+      .filter((id) => !known.has(id))
       .forEach((achievementId) => {
-        knownAchievements.current?.add(achievementId);
+        known.add(achievementId);
         void queueEvent("achievement.unlocked", { achievement_id: achievementId });
       });
-  }, [queueEvent, ready, state.earnedAchievementIds]);
+  }, [ownerKey, queueEvent, ready, state.earnedAchievementIds]);
 
-  const syncNow = useCallback(async () => {
-    if (!session || !config || !metadataReady || syncingRef.current) return;
+  const syncNow = useCallback(async (): Promise<void> => {
+    const startSession = sessionRef.current ?? session;
+    if (!startSession || !config || !metadataReady || !ready) return;
+    const userId = startSession.user.id;
+    const owner = ownerRef.current;
+    if (userIdFromOwnerKey(owner) !== userId) return;
+    if (syncingRef.current) {
+      rerunRef.current = true;
+      return;
+    }
     if (!navigator.onLine) {
       setSyncStatus("offline");
       return;
     }
     syncingRef.current = true;
+    rerunRef.current = false;
     setSyncStatus("syncing");
+    let activeSession = startSession;
+    let refreshedOnce = false;
+    const refreshAuth = async () => {
+      const next = await refreshSession({ force: true });
+      if (!next || next.user.id !== userId) return false;
+      activeSession = next;
+      return true;
+    };
     try {
-      let nextMetadata = await loadSyncMetadata();
-      for (const event of nextMetadata.pendingEvents) {
-        const confirmation = await submitEvent(config, session, event);
-        nextMetadata = {
-          ...nextMetadata,
+      await drainSyncQueue({
+        ownerId: userId,
+        read: () => readSyncMetadata(owner),
+        update: (mutator) => updateSyncMetadata(owner, mutator),
+        send: (event) => submitEvent(config, activeSession, event),
+        onSent: (latest, _event, confirmation): SyncMetadata => ({
+          ...latest,
           cursor: {
             lastServerSequence: Math.max(
-              nextMetadata.cursor.lastServerSequence,
+              latest.cursor.lastServerSequence,
               Number(confirmation.server_sequence ?? 0)
             ),
             lastSyncedAt: new Date().toISOString()
           },
-          pendingEvents: nextMetadata.pendingEvents.filter((item) => item.eventId !== event.eventId),
           status: "syncing"
-        };
-        await saveSyncMetadata(nextMetadata);
-      }
+        }),
+        refreshAuth: async () => {
+          refreshedOnce = true;
+          return refreshAuth();
+        }
+      });
 
-      const remote = await fetchRemoteProgress(config, session);
+      let remote: RemoteProgressProjection;
+      try {
+        remote = await fetchRemoteProgress(config, activeSession);
+      } catch (error) {
+        if (classifySyncFailure(error) !== "auth" || refreshedOnce || !await refreshAuth()) {
+          throw classifySyncFailure(error) === "auth" ? new SyncAuthError() : error;
+        }
+        remote = await fetchRemoteProgress(config, activeSession);
+      }
+      // A conta mudou durante a sincronização: o resultado é de outra pessoa.
+      if (ownerRef.current !== owner) return;
       remoteXpRef.current = remote.totalXp;
       const current = stateRef.current;
       const local = projection(current);
@@ -250,7 +308,9 @@ export function useWebSync(
       ) || reviewItems.length !== current.reviewItems.length;
       const attemptsById = new Map(current.attempts.map((attempt) => [attempt.id, attempt]));
       for (const attempt of remote.adaptiveAttempts ?? []) attemptsById.set(attempt.id, attempt);
-      const attempts = [...attemptsById.values()].sort((a, b) => a.answeredAt.localeCompare(b.answeredAt));
+      const attempts = capAttempts(
+        [...attemptsById.values()].sort((a, b) => a.answeredAt.localeCompare(b.answeredAt))
+      );
       const ignoredRecommendationIds = [...new Set([
         ...current.ignoredRecommendationIds,
         ...(remote.ignoredRecommendationIds ?? [])
@@ -260,6 +320,7 @@ export function useWebSync(
         ...current.recentRecommendationIds
       ])].slice(-20);
       const adaptiveChanged = attempts.length !== current.attempts.length
+        || attempts.some((attempt, index) => attempt.id !== current.attempts[index]?.id)
         || ignoredRecommendationIds.length !== current.ignoredRecommendationIds.length
         || recentRecommendationIds.join("|") !== current.recentRecommendationIds.join("|");
       const goalsById = new Map(current.personalGoals.map((item) => [item.id, item]));
@@ -327,30 +388,48 @@ export function useWebSync(
           } : current.activeSession
         });
       }
+      // Depois de uma importação, o servidor limita o XP antigo; só volta a
+      // pedir se houver lições concluídas aqui que o servidor não tem.
+      const alreadyImported = Boolean((await readSyncMetadata(owner)).legacyImportedAt);
       setMigrationRequired(
         hasMeaningfulLocalProgress(local)
-        && (local.xp > remote.totalXp || merged.localOnlyCount > 0)
+        && (merged.localOnlyCount > 0 || (!alreadyImported && local.xp > remote.totalXp))
       );
-      nextMetadata = { ...nextMetadata, status: "synced", lastError: undefined };
-      await saveSyncMetadata(nextMetadata);
-      setMetadata(nextMetadata);
-      setSyncStatus("synced");
+      const nextMetadata = await updateSyncMetadata(owner, (latest) => ({
+        ...latest,
+        status: "synced",
+        lastError: undefined
+      }));
+      if (ownerRef.current === owner) {
+        setMetadata(nextMetadata);
+        setSyncStatus("synced");
+      }
     } catch (error) {
-      const next: SyncMetadata = {
-        ...(await loadSyncMetadata()),
-        status: navigator.onLine ? "error" : "offline",
+      const status: SyncConnectionState = error instanceof SyncAuthError
+        ? "auth-required"
+        : navigator.onLine ? "error" : "offline";
+      const next = await updateSyncMetadata(owner, (latest) => ({
+        ...latest,
+        status,
         lastError: error instanceof Error ? error.message : "Falha na sincronização."
-      };
-      await saveSyncMetadata(next);
-      setMetadata(next);
-      setSyncStatus(next.status);
+      })).catch(() => undefined);
+      if (ownerRef.current === owner) {
+        if (next) setMetadata(next);
+        setSyncStatus(status);
+      }
     } finally {
       syncingRef.current = false;
+      if (rerunRef.current) {
+        rerunRef.current = false;
+        window.setTimeout(() => void syncNowRef.current(), 0);
+      }
     }
-  }, [applyRemoteState, config, metadataReady, session]);
+  }, [applyRemoteState, config, metadataReady, ready, refreshSession, session]);
+  const syncNowRef = useRef(syncNow);
+  useEffect(() => { syncNowRef.current = syncNow; }, [syncNow]);
 
   useEffect(() => {
-    if (!session || !metadataReady) {
+    if (!session || !metadataReady || !ready) {
       setSyncStatus("local-only");
       return;
     }
@@ -366,7 +445,7 @@ export function useWebSync(
       window.removeEventListener("online", onOnline);
       document.removeEventListener("visibilitychange", onVisible);
     };
-  }, [metadata.pendingEvents.length, metadataReady, session, syncNow]);
+  }, [metadata.pendingEvents.length, metadataReady, ready, session, syncNow]);
 
   const importLocalProgress = useCallback(async () => {
     const local = projection(stateRef.current);
@@ -381,6 +460,10 @@ export function useWebSync(
       completed_checkpoint_ids: local.completedCheckpointIds,
       achievement_ids: local.earnedAchievementIds
     });
+    await updateSyncMetadata(ownerRef.current, (latest) => ({
+      ...latest,
+      legacyImportedAt: new Date().toISOString()
+    }));
     setMigrationRequired(false);
   }, [queueEvent]);
 
