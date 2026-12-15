@@ -1,10 +1,11 @@
 import { probeTime } from "../services/startupProbe";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { AppState } from "react-native";
 import { getReviewableQueue } from "../../src/domain/reviewCatalog";
 import { stepHeartTimer } from "../domain/hearts";
 import { useMobileProgress } from "../providers/MobileProgressProvider";
-import { getHeartTimer, loadHeartTimer, setHeartTimer } from "../services/heartTimerStore";
+import { armHeartFullNotification } from "../services/heartNotification";
+import { getHeartTimer, loadHeartTimer, setHeartTimer, subscribeHeartTimer } from "../services/heartTimerStore";
 
 // stepHeartTimer só olha as revisões pendentes quando faltam corações; com os corações cheios
 // (ou desligados) a fila nem precisa ser calculada.
@@ -22,6 +23,15 @@ export function HeartRegenCoordinator() {
   const latest = useRef(progress);
   latest.current = progress;
   const loaded = useRef(false);
+  const timer = useSyncExternalStore(subscribeHeartTimer, getHeartTimer, getHeartTimer);
+
+  // Reagenda o aviso "corações encheram" sempre que a contagem ou os corações mudam.
+  useEffect(() => {
+    if (!hydrated) return;
+    void armHeartFullNotification({
+      hearts: progress.hearts, maxHearts: progress.settings.maxHearts, heartsEnabled: progress.settings.heartsEnabled, timer
+    });
+  }, [hydrated, progress.hearts, progress.settings.maxHearts, progress.settings.heartsEnabled, timer]);
 
   useEffect(() => {
     if (!hydrated) return;

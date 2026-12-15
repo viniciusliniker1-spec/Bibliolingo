@@ -38,8 +38,14 @@ describe("relógio dos corações (5 minutos)", () => {
     expect(step({ pendingReviews: 5 })).toEqual({ gained: 0 });
   });
 
-  it("não começa com corações sobrando (só zerando)", () => {
-    expect(step({ hearts: 2 })).toEqual({ gained: 0 });
+  it("corre também com corações sobrando, e para quando enchem", () => {
+    const result = step({ hearts: 1 });
+    expect(result.gained).toBe(0);
+    expect(result.timer).toEqual({ startedAt: 1_000_000 });
+    expect(result.nextInMs).toBe(HEART_REGEN_MS);
+    const later = step({ hearts: 1, timer: { startedAt: 1_000_000 }, now: 1_000_000 + HEART_REGEN_MS });
+    expect(later.gained).toBe(1);
+    expect(later.timer).toEqual({ startedAt: 1_000_000 + HEART_REGEN_MS });
   });
 
   it("devolve 1 coração a cada 5 minutos e segue contando", () => {

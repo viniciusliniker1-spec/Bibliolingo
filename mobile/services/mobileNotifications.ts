@@ -6,6 +6,8 @@ import type { StudyNotificationPreferences } from "../../src/services/notificati
 import type { MobileProgress } from "../types/progress";
 import { planMobileReminders, type ReminderContext } from "../domain/notificationSchedule";
 import { lumiReminder } from "../domain/lumiNotifications";
+import { armHeartFullNotification } from "./heartNotification";
+import { getHeartTimer } from "./heartTimerStore";
 
 const IDS_KEY = "@bibliolingo/scheduled-notifications/v1";
 const CHANNEL_ID = "study-reminders";
@@ -49,6 +51,10 @@ export async function reconcileMobileStudyNotifications(
   options: { requestPermission?: boolean; now?: Date; context?: ReminderContext } = {}
 ) {
   await cancelMobileStudyNotifications();
+  // O cancelamento acima limpa tudo; o aviso dos corações é reagendado logo em seguida.
+  await armHeartFullNotification({
+    hearts: progress.hearts, maxHearts: progress.settings.maxHearts, heartsEnabled: progress.settings.heartsEnabled, timer: getHeartTimer()
+  });
   if (!preferences.enabled) return { status: "disabled" as const, scheduled: 0 };
 
   const allowed = options.requestPermission

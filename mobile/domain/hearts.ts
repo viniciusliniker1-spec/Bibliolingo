@@ -52,11 +52,8 @@ export interface HeartTimerResult {
 export function stepHeartTimer({ hearts, maxHearts, enabled, pendingReviews, timer, now }: HeartTimerInput): HeartTimerResult {
   if (!enabled || hearts >= maxHearts) return { gained: 0 };
   if (hasEnoughReviews(pendingReviews, hearts, maxHearts)) return { gained: 0 };
-  let current = timer;
-  if (!current) {
-    if (hearts > 0) return { gained: 0 };
-    current = { startedAt: now };
-  }
+  // Abaixo do máximo a contagem corre, inclusive com 1 ou 2 corações.
+  let current: HeartTimer = timer ?? { startedAt: now };
   // Relógio do aparelho voltou atrás: recomeça a contagem em vez de travar.
   if (current.startedAt > now) current = { startedAt: now };
   const gained = Math.min(maxHearts - hearts, Math.floor((now - current.startedAt) / HEART_REGEN_MS));
