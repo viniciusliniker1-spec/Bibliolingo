@@ -32,7 +32,6 @@ export interface HeartTimerInput {
   hearts: number;
   maxHearts: number;
   enabled: boolean;
-  pendingReviews: number;
   timer?: HeartTimer;
   now: number;
 }
@@ -46,12 +45,11 @@ export interface HeartTimerResult {
 }
 
 /**
- * Relógio dos corações. Começa quando os corações zeram e só vale se não houver revisões suficientes para
- * enchê-los (senão o caminho é revisar). Depois de iniciado, devolve 1 coração a cada 5 minutos até encher.
+ * Relógio dos corações. Corre sempre que faltam corações, independentemente das revisões disponíveis:
+ * a cada 5 minutos devolve 1 coração, inclusive os que passaram com o app fechado, até encher.
  */
-export function stepHeartTimer({ hearts, maxHearts, enabled, pendingReviews, timer, now }: HeartTimerInput): HeartTimerResult {
+export function stepHeartTimer({ hearts, maxHearts, enabled, timer, now }: HeartTimerInput): HeartTimerResult {
   if (!enabled || hearts >= maxHearts) return { gained: 0 };
-  if (hasEnoughReviews(pendingReviews, hearts, maxHearts)) return { gained: 0 };
   // Abaixo do máximo a contagem corre, inclusive com 1 ou 2 corações.
   let current: HeartTimer = timer ?? { startedAt: now };
   // Relógio do aparelho voltou atrás: recomeça a contagem em vez de travar.

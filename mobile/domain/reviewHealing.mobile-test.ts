@@ -27,9 +27,8 @@ describe("revisão com perguntas que sumiram (conteúdo enriquecido)", () => {
   });
 
   it("sem revisões que dá para abrir, o relógio do coração liga (antes ficava sem contagem)", () => {
-    const pendingReviews = getReviewableQueue([item("genesis-u01-l01-q77-antiga", "conceito-que-nao-existe")]).length;
     const now = Date.now();
-    const result = stepHeartTimer({ hearts: 0, maxHearts: 5, enabled: true, pendingReviews, now });
+    const result = stepHeartTimer({ hearts: 0, maxHearts: 5, enabled: true, now });
     expect(result.timer).toEqual({ startedAt: now });
   });
 });

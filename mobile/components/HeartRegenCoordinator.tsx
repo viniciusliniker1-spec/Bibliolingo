@@ -1,18 +1,9 @@
-import { probeTime } from "../services/startupProbe";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { AppState } from "react-native";
-import { getReviewableQueue } from "../../src/domain/reviewCatalog";
 import { stepHeartTimer } from "../domain/hearts";
 import { useMobileProgress } from "../providers/MobileProgressProvider";
 import { armHeartFullNotification } from "../services/heartNotification";
 import { getHeartTimer, loadHeartTimer, setHeartTimer, subscribeHeartTimer } from "../services/heartTimerStore";
-
-// stepHeartTimer só olha as revisões pendentes quando faltam corações; com os corações cheios
-// (ou desligados) a fila nem precisa ser calculada.
-function pendingReviewsFor(state: { hearts: number; settings: { maxHearts: number; heartsEnabled: boolean }; reviewItems: Parameters<typeof getReviewableQueue>[0] }) {
-  if (!state.settings.heartsEnabled || state.hearts >= state.settings.maxHearts) return 0;
-  return probeTime("corações: fila de revisão", () => getReviewableQueue(state.reviewItems).length);
-}
 
 /**
  * Devolve 1 coração a cada 5 minutos depois que os corações zeram, mas só quando não há revisões
@@ -43,7 +34,6 @@ export function HeartRegenCoordinator() {
         hearts: state.hearts,
         maxHearts: state.settings.maxHearts,
         enabled: state.settings.heartsEnabled,
-        pendingReviews: pendingReviewsFor(state),
         timer: getHeartTimer(),
         now: Date.now()
       });
@@ -64,7 +54,6 @@ export function HeartRegenCoordinator() {
       hearts: state.hearts,
       maxHearts: state.settings.maxHearts,
       enabled: state.settings.heartsEnabled,
-      pendingReviews: pendingReviewsFor(state),
       timer: getHeartTimer(),
       now: Date.now()
     });

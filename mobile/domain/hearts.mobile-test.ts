@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { formatCountdown, HEART_REGEN_MS, hasEnoughReviews, heartsToFull, isOutOfHearts, stepHeartTimer, type HeartsProgress } from "./hearts";
 
 const base = (hearts: number, enabled = true): HeartsProgress => ({ hearts, settings: { heartsEnabled: enabled, maxHearts: 5 }, attempts: [] });
-const step = (over: Partial<Parameters<typeof stepHeartTimer>[0]>) => stepHeartTimer({ hearts: 0, maxHearts: 5, enabled: true, pendingReviews: 0, now: 1_000_000, ...over });
+const step = (over: Partial<Parameters<typeof stepHeartTimer>[0]>) => stepHeartTimer({ hearts: 0, maxHearts: 5, enabled: true, now: 1_000_000, ...over });
 
 describe("corações", () => {
   it("bloqueia só quando acabam, com corações ligados e fora da Formação", () => {
@@ -27,15 +27,17 @@ describe("corações", () => {
 });
 
 describe("relógio dos corações (5 minutos)", () => {
-  it("começa quando os corações zeram e não há revisões suficientes", () => {
-    const result = step({ pendingReviews: 2 });
+  it("começa quando os corações zeram", () => {
+    const result = step({});
     expect(result.gained).toBe(0);
     expect(result.timer).toEqual({ startedAt: 1_000_000 });
     expect(result.nextInMs).toBe(HEART_REGEN_MS);
   });
 
-  it("não corre quando as revisões bastam para encher os corações", () => {
-    expect(step({ pendingReviews: 5 })).toEqual({ gained: 0 });
+  it("corre mesmo com muitas revisões disponíveis", () => {
+    const result = step({ hearts: 1 });
+    expect(result.timer).toEqual({ startedAt: 1_000_000 });
+    expect(result.nextInMs).toBe(HEART_REGEN_MS);
   });
 
   it("corre também com corações sobrando, e para quando enchem", () => {
