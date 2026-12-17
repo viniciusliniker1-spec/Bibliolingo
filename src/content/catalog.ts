@@ -9,6 +9,7 @@ import type {
 } from "../types/content";
 import { supplementalSourcesForUnit } from "./editorialSources";
 import { balanceExerciseOptions } from "./optionBalance";
+import specificObjectivesById from "./objectives/specificObjectives.json";
 import { applyLessonEnrichment, applyUnitEnrichment, isEnrichedLesson } from "./enrichment/apply";
 import { findBibleBook } from "./bible/catalog";
 import { alignReferenceWithLabel } from "./bible/referenceLabel";
@@ -112,8 +113,22 @@ function alignStep<T extends { reference?: BibleReference }>(step: T): T {
   return step.reference ? { ...step, reference: alignReference(step.reference) } : step;
 }
 
+const GENERIC_OBJECTIVES = new Set([
+  "Aprofundar o que foi estudado nesta passagem",
+  "Reunir o que foi estudado na unidade",
+  "Reconstruir uma afirmação central da passagem"
+]);
+const specificObjectives = specificObjectivesById as Record<string, string>;
+
+/** Troca o objetivo genérico por um objetivo específico da pergunta, sem tocar em objetivos já escritos à mão. */
+function withSpecificObjective(exercise: Exercise): Exercise {
+  if (!GENERIC_OBJECTIVES.has(exercise.objective)) return exercise;
+  const specific = specificObjectives[exercise.id];
+  return specific ? { ...exercise, objective: specific } : exercise;
+}
+
 function withFeedback(exercise: Exercise): Exercise {
-  return addSpecificOptionFeedback(balanceExerciseOptions(alignStep(exercise)));
+  return addSpecificOptionFeedback(balanceExerciseOptions(alignStep(withSpecificObjective(exercise))));
 }
 
 function willEnrich(raw: Lesson) {
