@@ -1,3 +1,4 @@
+import { probeInfo, probeTime } from "./startupProbe";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import type { BibleAnnotation, BibleLocation, UserProfile, UserSettings } from "../../src/types/progress";
 import type { MobileProgress } from "../types/progress";
@@ -102,7 +103,9 @@ function pendingKey(userId: string) {
 }
 
 export async function queueMobileAccountState(userId: string, state: MobileAccountState) {
-  await AsyncStorage.setItem(pendingKey(userId), JSON.stringify(state));
+  const raw = probeTime("conta: gravar cópia", () => JSON.stringify(state));
+  probeInfo("cópia da conta KB", Math.round(raw.length / 1024));
+  await AsyncStorage.setItem(pendingKey(userId), raw);
 }
 
 export async function loadPendingMobileAccountState(userId: string) {

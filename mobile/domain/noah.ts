@@ -1,3 +1,4 @@
+import { getReviewQueue } from "../../src/domain/review";
 import type { Exercise } from "../../src/types/content";
 import type { MobileProgress } from "../types/progress";
 
@@ -101,7 +102,7 @@ export function buildMobileLearningProfile(progress: MobileProgress, currentConc
     ? progress.reviewItems.find((item) => item.conceptId === currentConceptId)
     : undefined;
   const parts = [
-    `Revisões pendentes: ${progress.reviewItems.length}.`,
+    `Revisões pendentes: ${getReviewQueue(progress.reviewItems).length}.`,
     `Erros ainda registrados: ${progress.incorrectQuestionIds.length}.`
   ];
   if (current) parts.push(`Conceito atual revisado ${current.lapses} vez(es); último resultado: ${current.lastResult}.`);

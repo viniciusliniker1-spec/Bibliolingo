@@ -14,9 +14,9 @@ export function buildHebrewUnits(seeds:HebrewUnitSeed[]):Unit[]{
   const lessons:Lesson[]=unitSeed.lessons.map((seed,lessonIndex)=>{
    const id=unitSeed.id+"-l"+String(lessonIndex+1).padStart(2,"0"),qid=id+"-q01";
    const [prompt,correct,d1,d2,d3,explanation]=seed.question;
-   const first:MultipleChoiceExercise={id:qid,type:"multiple-choice",prompt,options:options(qid,[correct,d1,d2,d3]),correctOptionId:qid+"-a1",objective:"Reconhecer "+seed.concept[1].toLocaleLowerCase("pt-BR"),explanation,reference:seed.reference,conceptId:seed.concept[0],difficulty};
+   const first:MultipleChoiceExercise={id:qid,type:"multiple-choice",prompt,options:options(qid,[correct,d1,d2,d3]),correctOptionId:qid+"-a1",objective:"Reconhecer "+seed.concept[1].toLowerCase(),explanation,reference:seed.reference,conceptId:seed.concept[0],difficulty};
    const secondId=id+"-q02";const [before,fillCorrect,after,fd1,fd2,fd3,fillExplanation]=seed.fill;
-   const second:Exercise={id:secondId,type:"fill-choice",prompt:"Complete a análise",sentenceBefore:before,sentenceAfter:after,options:options(secondId,[fillCorrect,fd1,fd2,fd3]),correctOptionId:secondId+"-a1",objective:"Aplicar "+seed.concept[1].toLocaleLowerCase("pt-BR"),explanation:fillExplanation,reference:seed.reference,conceptId:seed.concept[0],difficulty};
+   const second:Exercise={id:secondId,type:"fill-choice",prompt:"Complete a análise",sentenceBefore:before,sentenceAfter:after,options:options(secondId,[fillCorrect,fd1,fd2,fd3]),correctOptionId:secondId+"-a1",objective:"Aplicar "+seed.concept[1].toLowerCase(),explanation:fillExplanation,reference:seed.reference,conceptId:seed.concept[0],difficulty};
    return {id,contentVersion:1,title:seed.title,subtitle:seed.subtitle,estimatedMinutes:10,references:[seed.reference],conceptIds:[seed.concept[0]],steps:[
     {id:id+"-s01",type:"learn",title:seed.title,body:seed.teaching,layer:"history",keyPoints:[seed.concept[1],seed.subtitle],reference:seed.reference},
     first,

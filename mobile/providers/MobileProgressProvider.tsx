@@ -12,6 +12,7 @@ import { AppState } from "react-native";
 import { finishActivity, createLessonSession, recordProgressAnswer } from "../domain/progress";
 import { mergeReviewItems, registerReviewResult } from "../../src/domain/review";
 import { flushProgressSave, loadProgress, scheduleProgressSave } from "../services/progressStorage";
+import { probeInfo, probeMark, probeTime } from "../services/startupProbe";
 import { useMobileAuth } from "./MobileAuthProvider";
 import { useMobileLumi } from "./MobileLumiProvider";
 import {
@@ -30,15 +31,22 @@ import {
   type MobileSyncMetadata
 } from "../services/syncStorage";
 import type { ActiveLessonSession, CompletionResult, MobileProgress } from "../types/progress";
-import type { BibleAnnotation, BibleLocation, UserProfile, UserSettings } from "../../src/types/progress";
+import type { BibleAnnotation, BibleLocation, BibleStudyNote, UserProfile, UserSettings } from "../../src/types/progress";
+import { mergeBibleStudyNotes, tombstoneBibleStudyNote } from "../../src/domain/bibleStudyNotes";
 import {
   fetchMobileAccountState,
   flushPendingMobileAccountState,
   queueMobileAccountState
 } from "../services/accountStateRemote";
-import { classifySyncFailure, isRewardableSyncEvent, syncFailureMessage } from "../services/syncCore";
+import { classifySyncFailure, compactPendingEvents, syncFailureMessage } from "../services/syncCore";
 
-import { loadPendingLumiCredits } from "../services/lumiLocalLedger";
+import { equipSkin, grantBookSkins, grantShield, grantSticker, importAccountSkins, mergeWallets, purchaseSkin, type PurchaseResult } from "../domain/lumiWallet";
+import type { ChestReward } from "../domain/chestRewards";
+import { applyFreeze, type FreezeResult } from "../domain/streakFreeze";
+import { archivePlan, setStepDone, startPlan } from "../domain/readingPlans";
+import { awardDevotional } from "../domain/devotional";
+import { withAlbumAchievement } from "../domain/albumAchievement";
+import type { StudyPlanDefinition } from "../../src/domain/studyPlans";
 
 interface MobileProgressContextValue {
   progress: MobileProgress;
@@ -62,12 +70,33 @@ interface MobileProgressContextValue {
     passAccuracy?: number
   ) => CompletionResult;
   syncNow: () => Promise<boolean>;
+  /** Quantos eventos esperam para ser enviados à conta (diagnóstico). */
+  pendingSyncEvents: number;
   importLocalProgress: () => Promise<void>;
   markGreekLexeme: (lexemeId: string) => void;
   setBibleLocation: (location: BibleLocation) => void;
   saveBibleAnnotation: (annotation: BibleAnnotation) => void;
+  saveBibleStudyNote: (note: BibleStudyNote) => void;
+  removeBibleStudyNote: (noteId: string) => void;
   updatePreferences: (profile: Partial<UserProfile>, settings?: Partial<UserSettings>) => void;
   replaceProgress: (progress: MobileProgress) => void;
+  /** Compra uma skin com as moedas calculadas no aparelho (sem servidor). */
+  purchaseLumiSkin: (itemId: string) => PurchaseResult;
+  /** Libera, sem custo, as skins da Bíblia dos livros concluídos. Devolve quantas eram novas. */
+  unlockBibleSkins: (skinIds: string[]) => number;
+  /** Gasta moedas Lumi para salvar 1–2 dias perdidos e manter a ofensiva. */
+  freezeStreak: () => FreezeResult;
+  /** Guarda na carteira os prêmios do baú que não são moedas (escudo e figurinha). */
+  grantChestReward: (reward: ChestReward) => void;
+  /** Planos de leitura guiados. */
+  startReadingPlan: (plan: StudyPlanDefinition) => void;
+  setReadingStepDone: (enrollmentId: string, stepId: string, completed: boolean) => void;
+  /** Concede XP e conta o dia na ofensiva ao concluir o devocional (o chamador garante que é só uma vez por dia). */
+  awardDevotionalXp: () => void;
+  archiveReadingPlan: (enrollmentId: string) => void;
+  equipLumiSkin: (itemId: string) => boolean;
+  /** Devolve corações pelo relógio de 5 minutos (nunca passa do máximo). */
+  regenerateHearts: (count: number) => void;
 }
 
 const MobileProgressContext = createContext<MobileProgressContextValue | null>(null);
@@ -91,6 +120,7 @@ const EMPTY_PROGRESS: MobileProgress = {
   activity: {},
   promptsGenerated: {},
   bibleAnnotations: {},
+  bibleStudyNotes: [],
   greekSkills: {},
   ignoredRecommendationIds: [],
   recentRecommendationIds: [],
@@ -102,13 +132,6 @@ const EMPTY_PROGRESS: MobileProgress = {
   missionEvents: [],
   storageRevision: 0
 };
-
-const BOOK_COMPLETION_ACHIEVEMENTS = new Set([
-  "genesis-complete", "exodus-complete", "leviticus-complete", "numbers-complete", "deuteronomy-complete",
-  "joshua-complete", "judges-complete", "ruth-complete", "first-samuel-complete", "second-samuel-complete",
-  "first-kings-complete", "second-kings-complete", "chronicles-complete", "ezra-nehemiah-complete",
-  "esther-complete", "psalms-complete", "isaiah-complete", "jeremiah-complete", "ezekiel-complete", "daniel-complete"
-]);
 
 function projection(progress: MobileProgress): CommonProgressProjection {
   return {
@@ -173,8 +196,10 @@ function mergeProgressSnapshots(local: MobileProgress, remote: MobileProgress): 
     activity: { ...remote.activity, ...local.activity },
     promptsGenerated: { ...remote.promptsGenerated, ...local.promptsGenerated },
     bibleAnnotations: mergeBibleAnnotations(remote.bibleAnnotations, local.bibleAnnotations),
+    bibleStudyNotes: mergeBibleStudyNotes(local.bibleStudyNotes, remote.bibleStudyNotes),
     greekSkills: { ...remote.greekSkills, ...local.greekSkills },
     activeLesson: local.activeLesson ?? remote.activeLesson,
+    lumiWallet: mergeWallets(local.lumiWallet, remote.lumiWallet),
     storageRevision: Math.max(local.storageRevision, remote.storageRevision) + 1
   };
 }
@@ -187,11 +212,8 @@ function localDate() {
 export function MobileProgressProvider({ children }: PropsWithChildren) {
   const { session, configured, loading: authLoading } = useMobileAuth();
   const accountOwner = session?.user.id;
-  const {
-    refresh: refreshLumi,
-    creditOffline: creditOfflineLumi,
-    settleOfflineCredits: settleOfflineLumi
-  } = useMobileLumi();
+  // A conta ainda informa as skins compradas antes da carteira local.
+  const lumiAccount = useMobileLumi();
   const [progress, setProgress] = useState<MobileProgress>(EMPTY_PROGRESS);
   const [hydrated, setHydrated] = useState(false);
   const [metadata, setMetadata] = useState<MobileSyncMetadata>({ pendingEvents: [], lastServerSequence: 0 });
@@ -221,8 +243,16 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
     setAccountStateReady(false);
     void flushProgressSave(previousOwner);
     const startedAt = globalThis.performance?.now?.() ?? Date.now();
-    Promise.all([loadProgress(nextOwner), loadMobileSyncMetadata(nextOwner)]).then(([stored, storedMetadata]) => {
+    Promise.all([loadProgress(nextOwner), loadMobileSyncMetadata(nextOwner)]).then(([stored, loadedMetadata]) => {
       if (!active) return;
+      // Fila de envio que cresceu demais (sincronização que não andava) volta ao tamanho normal logo na abertura.
+      probeMark("progresso lido");
+      probeInfo("tentativas", stored.attempts.length);
+      probeInfo("revisões", stored.reviewItems.length);
+      probeInfo("eventos na fila", loadedMetadata.pendingEvents.length);
+      const compacted = probeTime("enxugar fila", () => compactPendingEvents(loadedMetadata.pendingEvents));
+      const storedMetadata = compacted.length === loadedMetadata.pendingEvents.length ? loadedMetadata : { ...loadedMetadata, pendingEvents: compacted };
+      if (storedMetadata !== loadedMetadata) void saveMobileSyncMetadata(storedMetadata, nextOwner).catch(() => undefined);
       storageOwnerRef.current = nextOwner;
       progressRef.current = stored;
       metadataRef.current = storedMetadata;
@@ -248,12 +278,15 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
     }
     let active = true;
     setAccountStateReady(false);
+    probeMark("conta: pedindo ao servidor");
     void fetchMobileAccountState(session).then((remote) => {
+      probeMark("conta: resposta do servidor");
       if (!active) return;
       if (remote) {
+        probeInfo("tentativas no servidor", remote.progressSnapshot?.attempts?.length ?? 0);
         setProgress((current) => {
           const restored = remote.progressSnapshot
-            ? mergeProgressSnapshots(current, remote.progressSnapshot)
+            ? probeTime("conta: juntar progresso", () => mergeProgressSnapshots(current, remote.progressSnapshot!))
             : current;
           return {
             ...restored,
@@ -334,7 +367,7 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
       });
       const owner = storageOwnerRef.current;
       const latest = await loadMobileSyncMetadata(owner);
-      const next = { ...latest, pendingEvents: enqueueSyncEvent(latest.pendingEvents, event) };
+      const next = { ...latest, pendingEvents: compactPendingEvents(enqueueSyncEvent(latest.pendingEvents, event)) };
       metadataRef.current = next;
       setMetadata(next);
       await saveMobileSyncMetadata(next, owner);
@@ -352,16 +385,12 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
     try {
       await queueChainRef.current;
       await flushPendingMobileAccountState(session);
-      const pendingCreditSources = Object.keys((await loadPendingLumiCredits(session.user.id)).credits);
       const owner = session.user.id;
+      probeMark("sincronização começou");
       let nextMetadata = await loadMobileSyncMetadata(owner);
-      const hadRewardableEvents = nextMetadata.pendingEvents.some((event) =>
-        isRewardableSyncEvent(event.eventType)
-      );
-      let lumiChanged = false;
       for (const event of nextMetadata.pendingEvents) {
+        probeTime("eventos enviados", () => undefined);
         const result = await submitMobileSyncEvent(session, event);
-        lumiChanged ||= Number(result.lumi_credited ?? 0) > 0;
         // Serialize acknowledgement with enqueues and read the latest snapshot:
         // never replace events created while the network request was in flight.
         const acknowledgement = queueChainRef.current.then(async () => {
@@ -380,11 +409,8 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
         queueChainRef.current = acknowledgement.then(() => undefined, () => undefined);
         nextMetadata = await acknowledgement;
       }
-      if (hadRewardableEvents || lumiChanged) {
-        const confirmed = await refreshLumi();
-        if (confirmed) await settleOfflineLumi(pendingCreditSources);
-      }
       const remote = await fetchMobileRemoteProgress(session);
+      probeMark("sincronização: progresso do servidor");
       const local = projection(progressRef.current);
       remoteXpRef.current = remote.totalXp;
       const result = mergeProgressProjection(local, remote);
@@ -423,6 +449,7 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
       metadataRef.current = nextMetadata;
       setMetadata(nextMetadata);
       setSyncStatus("synced");
+      probeMark("sincronização terminou");
       return true;
     } catch (error) {
       setSyncError(syncFailureMessage(error));
@@ -436,7 +463,7 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
     });
     syncing.current = shared;
     return shared;
-  }, [configured, metadataReady, refreshLumi, session, settleOfflineLumi]);
+  }, [configured, metadataReady, session]);
 
   useEffect(() => {
     if (!session || !metadataReady) {
@@ -556,21 +583,10 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
   ) => {
     const current = progressRef.current;
     const previousAchievementIds = new Set(current.earnedAchievementIds);
-    const completionInstance = current.activeLesson?.startedAt ?? new Date().toISOString();
     const result = finishActivity(current, activityId, total, correct, checkpoint, passAccuracy);
     const newlyUnlocked = result.progress.earnedAchievementIds.filter((id) => !previousAchievementIds.has(id));
     setProgress(result.progress);
     void (async () => {
-      const completionReward = checkpoint ? (result.passed ? 25 : 0) : 5;
-      if (completionReward > 0) {
-        await creditOfflineLumi(`completion:${activityId}:${completionInstance}`, completionReward);
-      }
-      for (const achievementId of newlyUnlocked) {
-        await creditOfflineLumi(`achievement:${achievementId}`, 30);
-        if (BOOK_COMPLETION_ACHIEVEMENTS.has(achievementId)) {
-          await creditOfflineLumi(`book:${achievementId}`, 100);
-        }
-      }
       await queueEvent(checkpoint ? "checkpoint.completed" : "lesson.completed", {
         activity_id: activityId,
         total,
@@ -582,7 +598,7 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
       await syncNow();
     })();
     return result;
-  }, [creditOfflineLumi, queueEvent, syncNow]);
+  }, [queueEvent, syncNow]);
 
   const markGreekLexeme = useCallback((lexemeId: string) => {
     setProgress((current) => current.learnedGreekLexemeIds.includes(lexemeId)
@@ -602,8 +618,25 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
     }));
   }, []);
 
+  const saveBibleStudyNote = useCallback((note: BibleStudyNote) => {
+    setProgress((current) => ({
+      ...current,
+      bibleStudyNotes: [{ ...note, deletedAt: undefined }, ...current.bibleStudyNotes.filter((item) => item.id !== note.id)],
+      storageRevision: current.storageRevision + 1
+    }));
+  }, []);
+
+  const removeBibleStudyNote = useCallback((noteId: string) => {
+    setProgress((current) => ({
+      ...current,
+      // Guarda um marcador de exclusão: sem ele, a próxima junção com o servidor traria a nota de volta.
+      bibleStudyNotes: current.bibleStudyNotes.map((item) => item.id === noteId ? tombstoneBibleStudyNote(item) : item),
+      storageRevision: current.storageRevision + 1
+    }));
+  }, []);
+
   const updatePreferences = useCallback((profile: Partial<UserProfile>, settings: Partial<UserSettings> = {}) => {
-    setProgress((current) => ({ ...current, profile: { ...current.profile, ...profile }, settings: { ...current.settings, ...settings }, storageRevision: current.storageRevision + 1 }));
+    setProgress((current) => ({ ...current, profile: { ...current.profile, ...profile }, settings: { ...current.settings, ...settings, heartsEnabled: true }, storageRevision: current.storageRevision + 1 }));
   }, []);
 
   const replaceProgress = useCallback((next: MobileProgress) => {
@@ -631,6 +664,81 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
     void importLocalProgress();
   }, [importLocalProgress, migrationRequired, session]);
 
+  const purchaseLumiSkin = useCallback((itemId: string): PurchaseResult => {
+    const result = purchaseSkin(progressRef.current, itemId);
+    if (result.ok) setProgress((current) => ({ ...current, lumiWallet: result.wallet, storageRevision: current.storageRevision + 1 }));
+    return result;
+  }, []);
+
+  const unlockBibleSkins = useCallback((skinIds: string[]) => {
+    const wallet = grantBookSkins(progressRef.current.lumiWallet, skinIds);
+    const added = wallet.purchases.length - (progressRef.current.lumiWallet?.purchases.length ?? 0);
+    if (added <= 0) return 0;
+    setProgress((current) => {
+      const next = grantBookSkins(current.lumiWallet, skinIds);
+      return next === current.lumiWallet ? current : { ...current, lumiWallet: next, storageRevision: current.storageRevision + 1 };
+    });
+    return added;
+  }, []);
+
+  const freezeStreak = useCallback((): FreezeResult => {
+    const result = applyFreeze(progressRef.current);
+    if (result.ok) {
+      setProgress((current) => ({ ...current, lumiWallet: result.wallet, lastStudyDate: result.lastStudyDate, storageRevision: current.storageRevision + 1 }));
+    }
+    return result;
+  }, []);
+
+  const startReadingPlan = useCallback((plan: StudyPlanDefinition) => setProgress((current) => startPlan(current, plan)), []);
+  const setReadingStepDone = useCallback((enrollmentId: string, stepId: string, completed: boolean) => setProgress((current) => setStepDone(current, enrollmentId, stepId, completed)), []);
+  const awardDevotionalXp = useCallback(() => setProgress((current) => awardDevotional(current)), []);
+  const archiveReadingPlan = useCallback((enrollmentId: string) => setProgress((current) => archivePlan(current, enrollmentId)), []);
+
+  const grantChestReward = useCallback((reward: ChestReward) => {
+    if (reward.kind === "coins") return;
+    setProgress((current) => withAlbumAchievement({
+      ...current,
+      lumiWallet: reward.kind === "shield" ? grantShield(current.lumiWallet) : grantSticker(current.lumiWallet, reward.id),
+      storageRevision: current.storageRevision + 1
+    }));
+  }, []);
+
+  // Álbum completo por qualquer caminho (inclusive cartas vindas da conta) registra a conquista.
+  const albumStickers = progress.lumiWallet?.stickers;
+  useEffect(() => {
+    if (!hydrated) return;
+    setProgress((current) => {
+      const next = withAlbumAchievement(current);
+      return next === current ? current : { ...next, storageRevision: current.storageRevision + 1 };
+    });
+  }, [hydrated, albumStickers]);
+
+  const equipLumiSkin = useCallback((itemId: string) => {
+    const wallet = equipSkin(progressRef.current.lumiWallet, itemId);
+    if (!wallet) return false;
+    setProgress((current) => ({ ...current, lumiWallet: wallet, storageRevision: current.storageRevision + 1 }));
+    return true;
+  }, []);
+
+  const regenerateHearts = useCallback((count: number) => {
+    if (count <= 0) return;
+    setProgress((current) => {
+      const hearts = Math.min(current.settings.maxHearts, current.hearts + count);
+      return hearts === current.hearts ? current : { ...current, hearts, storageRevision: current.storageRevision + 1 };
+    });
+  }, []);
+
+  // Skins compradas no servidor antes da carteira local continuam sendo da pessoa.
+  const accountSkinIds = lumiAccount.state.inventory.map((entry) => entry.itemId).sort().join("|");
+  const accountEquipped = lumiAccount.state.equipment.find((entry) => entry.category === "skin")?.itemId;
+  useEffect(() => {
+    if (!hydrated || !accountSkinIds) return;
+    setProgress((current) => {
+      const wallet = importAccountSkins(current.lumiWallet, accountSkinIds.split("|"), accountEquipped);
+      return wallet === current.lumiWallet ? current : { ...current, lumiWallet: wallet, storageRevision: current.storageRevision + 1 };
+    });
+  }, [hydrated, accountSkinIds, accountEquipped]);
+
   const value = useMemo(() => ({
     progress,
     hydrated,
@@ -647,11 +755,24 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
     markGreekLexeme,
     setBibleLocation,
     saveBibleAnnotation,
+    saveBibleStudyNote,
+    removeBibleStudyNote,
     updatePreferences,
-    replaceProgress
+    replaceProgress,
+    purchaseLumiSkin,
+    unlockBibleSkins,
+    freezeStreak,
+    pendingSyncEvents: metadata.pendingEvents.length,
+    grantChestReward,
+    startReadingPlan,
+    setReadingStepDone,
+    awardDevotionalXp,
+    archiveReadingPlan,
+    equipLumiSkin,
+    regenerateHearts
   }), [
     progress, hydrated, syncStatus, syncError, metadata.lastSyncedAt, migrationRequired, startActivity, setStepIndex,
-    answerQuestion, completeActivity, syncNow, importLocalProgress, markGreekLexeme, setBibleLocation, saveBibleAnnotation, updatePreferences, replaceProgress
+    answerQuestion, completeActivity, syncNow, importLocalProgress, markGreekLexeme, setBibleLocation, saveBibleAnnotation, saveBibleStudyNote, removeBibleStudyNote, updatePreferences, replaceProgress, purchaseLumiSkin, unlockBibleSkins, freezeStreak, equipLumiSkin, regenerateHearts
   ]);
 
   return <MobileProgressContext.Provider value={value}>{children}</MobileProgressContext.Provider>;

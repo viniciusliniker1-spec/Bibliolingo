@@ -2,7 +2,7 @@ import { journeyBooks } from "../content/catalog";
 import type { ActivityDay, QuestionAttempt, ReviewItem } from "../types/progress";
 import { buildAdaptiveProfile, type AdaptiveActivity, type ConceptLearningState, type LearningStage } from "./adaptive";
 import { missionStatus, type MissionAssignment, type MissionEvent, type MissionEvidence } from "./missions";
-import { summarizeReviewQueue } from "./review";
+import { needsFocusedReview, summarizeReviewQueue } from "./review";
 import {
   addLocalDays,
   latestCompletionMap,
@@ -132,7 +132,7 @@ export function buildLearningDashboard(input:DashboardInput,activities:AdaptiveA
   return {generatedAt:now.toISOString(),empty,totals:{
     lessonsCompleted:unique(input.completedLessonIds).length,checkpointsCompleted:unique(input.completedCheckpointIds).length,
     unitsCompleted,unitsInProgress,tracksCompleted,tracksInProgress,reviewsDue:review.availableToday,reviewsOverdue:review.overdue,
-    reviewsScheduled:input.reviewItems.filter(item=>item.dueDate>today).length,
+    reviewsScheduled:input.reviewItems.filter(item=>item.dueDate>today&&needsFocusedReview(item)).length,
     reviewsCompleted:new Set(input.attempts.filter(item=>item.mode==="review").map(item=>item.id)).size,
     goalsReached,missionsCompleted:completedMissionIds.size,missionsActive:missionStates.filter(item=>activeStatuses.has(item.status)).length,
     plansActive,plansCompleted,overduePlanActivities,chaptersRead:chapterKeys.size,effectiveStudyMinutes,xp:input.xp

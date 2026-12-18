@@ -297,7 +297,7 @@ const seeds: PentateuchUnitSeed[] = [
         subtitle: "Midiã e as tribos a leste do Jordão",
         reference: ["Números 31–32", 31, 1, 32, 42],
         concept: ["num-war-east-tribes", "Guerra antiga e compromisso comunitário"],
-        teaching: "A guerra contra Midiã contém violência difícil e pertence ao cenário de juízo nacional antigo, não a um modelo para a igreja. Rúben, Gade e metade de Manassés pedem terras a leste, mas assumem ajudar as demais tribos antes de se estabelecer.",
+        teaching: "A guerra contra Midiã contém violência difícil e pertence ao cenário de juízo nacional antigo, não a um modelo para a igreja. Rúben e Gade pedem terras a leste do Jordão e se comprometem a ajudar as demais tribos antes de se estabelecer; só na distribuição final Moisés inclui também a meia tribo de Manassés (32:33).",
         application: "Textos de guerra exigem lamento, contexto e proibição de imitação religiosa. Números 32 também ensina que buscar segurança própria não deve abandonar o compromisso com o bem da comunidade.",
         keyPoints: ["A guerra antiga não é missão da igreja", "As tribos orientais prometem ajudar as demais"],
         quiz: ["Que compromisso as tribos orientais assumiram?", ["Voltar ao Egito", "Lutar ao lado das outras tribos antes de se estabelecer", "Abandonar o gado", "Construir outro tabernáculo"], 1, "Elas poderiam receber a terra desde que não desencorajassem nem abandonassem seus irmãos."],

@@ -16,7 +16,7 @@ const units:ExpansionUnit[]=[
 {id:"1-kings-u04",title:"Dois reinos e muitos altares",subtitle:"A divisão e as primeiras dinastias em 1 Reis 12–16",chapters:chapterRange(12,16),topics:[
 ["Conselho rejeitado","1 Reis 12",12,12,"Roboão rejeita o pedido por alívio e escolhe a linguagem dura de seus jovens conselheiros. Jeroboão consolida a ruptura criando centros rivais de culto.","Liderança que não escuta sofrimento pode transformar tensão em divisão."],
 ["O homem de Deus e o altar","1 Reis 13",13,13,"Um profeta confronta o altar de Betel, mas depois desobedece à palavra que recebeu ao aceitar orientação enganosa.","Mensagem verdadeira não torna o mensageiro imune à necessidade de discernimento."],
-["Casas avaliadas","1 Reis 14–15",14,15,"Jeroboão e Roboão são avaliados por infidelidade, enquanto Abias e Asa mostram que reformas podem coexistir com limites.","A história dos reis é medida pela aliança, não apenas por estabilidade política."],
+["Casas avaliadas","1 Reis 14–15",14,15,"Jeroboão e Roboão são avaliados por infidelidade. Abião (chamado Abias em 2 Crônicas) anda em todos os pecados do pai e só é sustentado por amor de Davi; Asa promove reformas reais, embora os altos não sejam tirados.","A história dos reis é medida pela aliança, não apenas por estabilidade política."],
 ["Golpes e a casa de Onri","1 Reis 16",16,16,"Dinastias do Norte mudam por conspirações até Onri estabelecer Samaria e Acabe aprofundar a idolatria com Jezabel.","Trocas de governantes não curam uma cultura que preserva violência e idolatria."]
 ]},
 {id:"1-kings-u05",title:"Elias diante de Acabe",subtitle:"Seca, Carmelo e Horebe em 1 Reis 17–19",chapters:chapterRange(17,19),topics:[

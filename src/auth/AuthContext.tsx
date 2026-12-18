@@ -4,6 +4,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type PropsWithChildren
 } from "react";
@@ -12,6 +13,10 @@ import {
   SupabaseAuthApi,
   type AuthSession
 } from "./supabaseAuth";
+import { isDefinitiveAuthRejection } from "../sync/errors";
+import { ownerKeyFor } from "../sync/ownership";
+import { deleteSyncMetadata } from "../sync/webStorage";
+import { deleteState } from "../storage/database";
 
 const SESSION_KEY = "bibliolingo.auth.session.v1";
 
@@ -24,6 +29,13 @@ interface AuthContextValue {
   signUp: (email: string, password: string, displayName: string) => Promise<"signed-in" | "confirm-email">;
   signIn: (email: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
+  /**
+   * Renova o token. Com `force`, renova mesmo que ainda não esteja perto de
+   * expirar (usado quando o servidor recusou o token). Só descarta a sessão se
+   * o servidor recusar o refresh token (devolve undefined); falha de rede
+   * mantém a sessão (e, com `force`, é lançada para quem chamou).
+   */
+  refreshSession: (options?: { force?: boolean }) => Promise<AuthSession | undefined>;
   sendRecovery: (email: string) => Promise<void>;
   updateProfile: (values: { displayName?: string; username?: string; avatarUrl?: string; password?: string }) => Promise<void>;
   deleteAccount: () => Promise<void>;
@@ -60,15 +72,46 @@ export function AuthProvider({ children }: PropsWithChildren) {
     persistSession(next);
   }, []);
 
-  const refreshIfNeeded = useCallback(async () => {
-    if (!api || !session) return;
-    if (session.expires_at * 1000 - Date.now() > 90_000) return;
+  const sessionRef = useRef(session);
+  useEffect(() => { sessionRef.current = session; }, [session]);
+  const refreshInFlight = useRef<Promise<AuthSession | undefined> | undefined>(undefined);
+
+  const refreshSession = useCallback(async (options?: { force?: boolean }) => {
+    const current = sessionRef.current;
+    if (!api || !current) return current;
+    if (!options?.force && current.expires_at * 1000 - Date.now() > 90_000) return current;
+    if (refreshInFlight.current) return refreshInFlight.current;
+    const operation = (async () => {
+      try {
+        const next = await api.refresh(current.refresh_token);
+        // Outra conta entrou enquanto o refresh acontecia: não sobrescreva.
+        if (sessionRef.current?.user.id !== current.user.id) return sessionRef.current;
+        sessionRef.current = next;
+        setSession(next);
+        return next;
+      } catch (error) {
+        if (isDefinitiveAuthRejection(error) && sessionRef.current?.refresh_token === current.refresh_token) {
+          sessionRef.current = undefined;
+          setSession(undefined);
+          return undefined;
+        }
+        // Sem internet ou servidor indisponível: mantém a sessão e tenta depois.
+        // Na renovação forçada, o erro sobe para ser tratado como falha de rede.
+        if (options?.force) throw error;
+        return current;
+      }
+    })();
+    refreshInFlight.current = operation;
     try {
-      setSession(await api.refresh(session.refresh_token));
-    } catch {
-      setSession(undefined);
+      return await operation;
+    } finally {
+      refreshInFlight.current = undefined;
     }
-  }, [api, session, setSession]);
+  }, [api, setSession]);
+
+  const refreshIfNeeded = useCallback(async () => {
+    await refreshSession().catch(() => undefined);
+  }, [refreshSession]);
 
   useEffect(() => {
     const completeAuthentication = async () => {
@@ -132,9 +175,10 @@ export function AuthProvider({ children }: PropsWithChildren) {
       setSession(await api.signIn(email, password));
     },
     signOut: async () => {
-      if (api && session) await api.signOut(session.access_token);
+      if (api && session) await api.signOut(session.access_token).catch(() => undefined);
       setSession(undefined);
     },
+    refreshSession,
     sendRecovery: async (email) => {
       if (!api) throw new Error("A conta online ainda não foi configurada.");
       await api.sendRecovery(email);
@@ -146,13 +190,19 @@ export function AuthProvider({ children }: PropsWithChildren) {
     deleteAccount: async () => {
       if (!api || !session) throw new Error("Entre na conta para excluí-la.");
       await api.deleteAccount(session.access_token);
+      // Apaga o progresso e a fila locais desta conta neste aparelho.
+      const ownerKey = ownerKeyFor(session.user.id);
+      await Promise.all([
+        deleteState(ownerKey).catch(() => undefined),
+        deleteSyncMetadata(ownerKey).catch(() => undefined)
+      ]);
       setSession(undefined);
     },
     beginOAuth: async (provider) => {
       if (!api) throw new Error("A conta online ainda não foi configurada.");
       window.location.assign(await api.oauthUrl(provider));
     }
-  }), [api, config?.facebookEnabled, config?.googleEnabled, loading, session, setSession]);
+  }), [api, config?.facebookEnabled, config?.googleEnabled, loading, refreshSession, session, setSession]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

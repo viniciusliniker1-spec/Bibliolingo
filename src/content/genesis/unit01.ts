@@ -322,9 +322,9 @@ const lessons: Lesson[] = [
       blocks(
         "genesis-u01-l04-q03",
         "Monte a expressão que resume a união.",
-        ["uma", "os", "carne", "dois", "serão", "só"],
-        [1, 3, 4, 0, 5, 2],
-        "A expressão descreve uma nova unidade de aliança sem apagar a pessoalidade.",
+        ["uma", "carne", "serão", "só"],
+        [2, 0, 3, 1],
+        "Gênesis 2:24 conclui: “e serão uma só carne”. A expressão descreve uma nova unidade de aliança sem apagar a pessoalidade.",
         reference("Gênesis 2:24", 2, 24),
         "covenant",
         "medium",
@@ -362,16 +362,16 @@ const lessons: Lesson[] = [
       learn(
         "genesis-u01-l05-s02",
         "Do desejo ao ato",
-        "A narrativa descreve uma progressão: ver, desejar, tomar e comer. Depois, o casal percebe sua nudez e tenta produzir cobertura para a vergonha.",
+        "A narrativa descreve uma progressão: a mulher vê que a árvore é boa para comer, agradável aos olhos e desejável para obter conhecimento; então toma do fruto, come e dá também ao marido, que come. Depois, o casal percebe sua nudez e tenta produzir cobertura para a vergonha.",
         "biblical-text",
         reference("Gênesis 3:6–7", 3, 6, 7)
       ),
       blocks(
         "genesis-u01-l05-q02",
         "Ordene a progressão narrativa.",
-        ["comeu", "tomou", "viu", "desejou"],
+        ["deu", "comeu", "viu", "tomou"],
         [2, 3, 1, 0],
-        "O texto mostra como a atenção desordenada se transforma em decisão e ação.",
+        "Gênesis 3:6 segue esta ordem: viu, tomou, comeu e deu também ao marido. O olhar que avalia o fruto se transforma em decisão e em ação compartilhada.",
         reference("Gênesis 3:6", 3, 6),
         "sin",
         "hard",

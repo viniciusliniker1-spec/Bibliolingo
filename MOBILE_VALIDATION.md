@@ -4,19 +4,30 @@ Data: 17 de outubro de 2026
 Branch: `feature/bibliolingo-mobile-full-parity`  
 PR: [#43](https://github.com/viniciusliniker1-spec/Bibliolingo/pull/43)
 
-## Pacote de melhorias
+> **Revisão de 10 de dezembro de 2026.** Este registro descrevia o pacote da
+> branch `feature/bibliolingo-mobile-full-parity` (PR #43). Conferido contra o
+> código de `mobile/` no `main`, a maior parte do pacote **não está no `main`**.
+> A lista abaixo indica o estado real de cada item.
 
-- revisão somente para conceitos respondidos incorretamente; acerto na revisão resolve o conceito;
-- o próximo passo e o botão Continuar não forçam revisão de conteúdo dominado;
-- modal do Noah redimensionado com o teclado Android;
-- login/cadastro/recuperação Supabase, OAuth oficial Google/Facebook por navegador e proteção biométrica da sessão;
-- catálogos de Grego/Formação memorizados para reduzir atraso de abertura;
-- grego original restrito ao Novo Testamento com transliteração fonética;
-- sons originais de acerto, erro e conclusão, feedback tátil opcional e confetes;
-- exatamente um lembrete local agendado; agendas antigas são removidas;
-- ícone Android/iOS criado a partir da arte fornecida.
+## Pacote de melhorias — estado no `main`
 
-## Validação automatizada
+| Item | No `main` |
+|---|---|
+| Revisão somente de conceitos errados; acerto na revisão resolve o conceito | **Não existe** (não há tela/rota de Revisão no Mobile) |
+| Próximo passo e Continuar sem forçar revisão | Próximo passo existe; não há fluxo de revisão |
+| Modal do Noah ajustado ao teclado Android | Existe (`KeyboardAvoidingView` em `ProfessorNoahModal`) |
+| Login/cadastro/recuperação Supabase | Existe (e-mail e senha) |
+| OAuth Google/Facebook pelo navegador | **Não existe** |
+| Proteção biométrica da sessão | **Não existe** (sem `expo-local-authentication`) |
+| Catálogos de Grego/Formação memorizados | **Não se aplica**: Grego e Formação não existem no Mobile |
+| Grego original no NT com transliteração | **Não existe** |
+| Sons, feedback tátil e confetes | **Não existem** |
+| Um lembrete local agendado | **Não existe** (sem `expo-notifications`) |
+| Ícone Android/iOS a partir da arte | **Não existe** (`app.json` só define a cor de fundo do ícone adaptativo) |
+
+## Validação automatizada (branch `feature/bibliolingo-mobile-full-parity`)
+
+As execuções abaixo não valem como evidência para o `main`.
 
 Head funcional antes desta atualização documental: `ae3b9d141a7a8936c9932b873cf4863926315520`.
 
@@ -29,17 +40,14 @@ Head funcional antes desta atualização documental: `ae3b9d141a7a8936c9932b873c
 - export/bundle Android: sucesso;
 - Expo SDK mantido em 57.
 
-## Validação externa ainda obrigatória
+## Validação externa ainda obrigatória (código do `main`)
 
-A CI não substitui instalação do novo APK. É necessário validar em Android real:
+A CI não substitui instalação do APK. É necessário validar em Android real:
 
 1. campo do Noah visível com o teclado aberto;
-2. uma lição com erro e outra perfeita, incluindo próximo passo e fila de revisão;
-3. sons, vibração e confetes;
-4. existência de somente um lembrete nas configurações do Android;
-5. ícone na tela inicial;
-6. digital/biometria após ativação no Perfil;
-7. e-mail/senha com o Supabase real;
-8. Google e Facebook somente depois de configurar cada provedor e os redirects.
+2. uma lição com erro e outra perfeita, incluindo próximo passo e resultado;
+3. e-mail/senha com o Supabase real;
+4. sincronização do progresso com a conta (Web ↔ Mobile).
 
-Google/Facebook não são declarados validados enquanto não houver login real com os consoles externos configurados. O novo APK EAS ainda precisa ser gerado a partir deste head; o APK anterior não contém estas alterações.
+Revisão, sons, vibração, confetes, lembretes, ícone, biometria e
+Google/Facebook só entram nesta lista depois de implementados no `main`.
