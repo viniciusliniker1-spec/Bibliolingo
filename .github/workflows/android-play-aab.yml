@@ -1,0 +1,117 @@
+name: Android Play AAB
+# Gera o AAB assinado com a chave de envio (upload key) para a Play Console.
+# Só roda manualmente e exige os quatro secrets da assinatura permanente.
+# O AAB fica como artefato privado do workflow (não vai para release pública).
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_code_offset:
+        description: "Somado ao número da execução para formar o versionCode (use se precisar subir acima de um código já enviado)"
+        required: false
+        default: "0"
+
+concurrency:
+  group: android-play-aab
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build-aab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      EXPO_PUBLIC_SUPABASE_URL: ${{ vars.EXPO_PUBLIC_SUPABASE_URL }}
+      EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+      EXPO_PUBLIC_AUTH_GOOGLE_ENABLED: "true"
+      EXPO_PUBLIC_AUTH_FACEBOOK_ENABLED: "false"
+      EXPO_PUBLIC_NOAH_API_URL: https://bibliolingo-noah.vinicius-liniker1.workers.dev
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Exigir assinatura permanente e configuração do Supabase
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD EXPO_PUBLIC_SUPABASE_URL EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Falta configurar $name no GitHub Actions. O AAB da Play Store não pode usar chave de teste."
+              exit 1
+            fi
+          done
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload.keystore"
+          keytool -list -keystore "$RUNNER_TEMP/upload.keystore" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" >/dev/null
+          echo "Keystore e alias validados."
+
+      - name: Instalar dependências, tipos e testes
+        run: |
+          npm ci --no-audit --no-fund
+          npm run typecheck
+          npm test
+
+      - name: Gerar projeto Android
+        run: npx expo prebuild --platform android --clean --no-install
+
+      - name: Definir versão
+        shell: bash
+        run: |
+          CODE=$(( ${{ github.run_number }} + ${{ inputs.version_code_offset || 0 }} ))
+          sed -i -E "s/versionCode [0-9]+/versionCode ${CODE}/" android/app/build.gradle
+          sed -i -E "s/versionName \"[^\"]+\"/versionName \"0.1.${CODE}\"/" android/app/build.gradle
+          grep -E "versionCode|versionName" android/app/build.gradle
+
+      - name: Compilar AAB
+        run: |
+          chmod +x android/gradlew
+          cd android
+          JVMARGS="org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -XX:+HeapDumpOnOutOfMemoryError"
+          if grep -q '^org.gradle.jvmargs' gradle.properties; then
+            sed -i "s|^org.gradle.jvmargs.*|${JVMARGS}|" gradle.properties
+          else
+            printf '\n%s\n' "${JVMARGS}" >> gradle.properties
+          fi
+          ./gradlew bundleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
+
+      - name: Assinar AAB com a chave de envio
+        shell: bash
+        run: |
+          set -euo pipefail
+          SRC="$(find android/app/build/outputs/bundle/release -maxdepth 1 -name '*.aab' -print -quit)"
+          test -n "$SRC"
+          mkdir -p aab-output
+          cp "$SRC" aab-output/Bibliolingo-release.aab
+          jarsigner -sigalg SHA256withRSA -digestalg SHA-256 \
+            -keystore "$RUNNER_TEMP/upload.keystore" \
+            -storepass "$ANDROID_KEYSTORE_PASSWORD" -keypass "$ANDROID_KEY_PASSWORD" \
+            aab-output/Bibliolingo-release.aab "$ANDROID_KEY_ALIAS"
+          jarsigner -verify aab-output/Bibliolingo-release.aab | head -3
+          sha256sum aab-output/Bibliolingo-release.aab | tee aab-output/Bibliolingo-release.aab.sha256
+          rm -f "$RUNNER_TEMP/upload.keystore"
+
+      - name: Guardar AAB (artefato privado)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bibliolingo-play-aab-${{ github.run_number }}
+          path: |
+            mobile/aab-output/Bibliolingo-release.aab
+            mobile/aab-output/Bibliolingo-release.aab.sha256
+          if-no-files-found: error
+          retention-days: 30
