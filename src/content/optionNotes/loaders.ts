@@ -28,5 +28,20 @@ export const optionNoteLoaders: Record<string, () => Promise<unknown>> = {
   "ezekiel": () => import("./data/ezekiel.json"),
   "daniel": () => import("./data/daniel.json"),
   "hosea": () => import("./data/hosea.json"),
-  "joel": () => import("./data/joel.json")
+  "joel": () => import("./data/joel.json"),
+  "amos": () => import("./data/amos.json"),
+  "obadiah": () => import("./data/obadiah.json"),
+  "jonah": () => import("./data/jonah.json"),
+  "micah": () => import("./data/micah.json"),
+  "nahum": () => import("./data/nahum.json"),
+  "habakkuk": () => import("./data/habakkuk.json"),
+  "zephaniah": () => import("./data/zephaniah.json"),
+  "haggai": () => import("./data/haggai.json"),
+  "zechariah": () => import("./data/zechariah.json"),
+  "malachi": () => import("./data/malachi.json"),
+  "matthew": () => import("./data/matthew.json"),
+  "mark": () => import("./data/mark.json"),
+  "luke": () => import("./data/luke.json"),
+  "john": () => import("./data/john.json"),
+  "acts": () => import("./data/acts.json")
 };

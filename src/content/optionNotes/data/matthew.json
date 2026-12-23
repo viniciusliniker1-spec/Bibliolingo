@@ -1,0 +1,982 @@
+{
+"u01-l01-q01":{
+"a2":"É a ênfase da lição sobre Mateus 1–2.",
+"a3":"É a ênfase de Mateus 3.",
+"a4":"É a ênfase de Mateus 4."
+},
+"u01-l01-e1":{
+"a2":"Moisés e Elias aparecem na transfiguração (Mt 17).",
+"a3":"Quem leva a lista até Adão é Lucas (Lc 3:38).",
+"a4":"Eles estão na lista, mas 1:1 cita Davi e Abraão."
+},
+"u01-l01-e2":{
+"a2":"1:17 fala de história, não de cópia de nomes.",
+"a3":"O texto conta gerações, não anos iguais.",
+"a4":"São três blocos, e só um deles é de reis."
+},
+"u01-l01-e3":{
+"a2":"Raabe já foi citada, e era mulher.",
+"a3":"Moisés não está na genealogia de Mateus.",
+"a4":"A mulher de Abraão era Sara, que não é citada."
+},
+"u01-l01-e4":{
+"a2":"Raabe e Rute eram estrangeiras.",
+"a3":"1:6 cita Urias e deixa o pecado à vista.",
+"a4":"O texto não diz que foram sacerdotisas."
+},
+"u01-l01-e5":{
+"a2":"A lista continua depois do exílio (1:12).",
+"a3":"Jesus nasce em Belém, não na Babilônia.",
+"a4":"Depois do exílio a linha chega até Jesus (1:16)."
+},
+"u01-l02-q01":{
+"a2":"É a ênfase de Mateus 1:1-17.",
+"a3":"É a ênfase de Mateus 3.",
+"a4":"É a ênfase de Mateus 4."
+},
+"u01-l02-e1":{
+"a2":"Ele é filho de Davi, mas 1:21 fala de pecados.",
+"a3":"1:21 fala de pecado, não de Roma.",
+"a4":"O templo de Jerusalém estava de pé nessa época."
+},
+"u01-l02-e2":{
+"a2":"Esse texto é citado em 2:6, sobre Belém.",
+"a3":"Esse texto é citado em 2:15, sobre o Egito.",
+"a4":"Esse texto é citado em 2:18, sobre os meninos mortos."
+},
+"u01-l02-e3":{
+"a2":"2:1 diz Oriente, não deserto.",
+"a3":"O Egito é para onde José foge (2:14).",
+"a4":"2:1 fala do Oriente."
+},
+"u01-l02-e4":{
+"a2":"Eles sabiam o texto, mas não foram a Belém (2:4-6).",
+"a3":"Ele mentiu; queria matar o menino (2:13).",
+"a4":"Os magos buscavam o rei de verdade (2:2)."
+},
+"u01-l02-e5":{
+"a2":"Os magos se guiaram por uma estrela.",
+"a3":"Os sonhos foram diferentes (1:20; 2:12).",
+"a4":"Nenhum deles pediu aprovação aos líderes."
+},
+"u01-l03-q01":{
+"a2":"É a ênfase de Mateus 1:1-17.",
+"a3":"É a ênfase de Mateus 1–2.",
+"a4":"É a ênfase de Mateus 4."
+},
+"u01-l03-e1":{
+"a2":"João fala de mudança de vida, não de guerra.",
+"a3":"João não fala de sacrifícios em 3:2.",
+"a4":"O sábado não é o assunto de João aqui."
+},
+"u01-l03-e2":{
+"a2":"João pede fruto na vida, não sacrifício.",
+"a3":"Ele não pede que deixem o templo.",
+"a4":"Eles confessavam pecados, mas não há lista escrita."
+},
+"u01-l03-e3":{
+"a2":"A chama aparece em Atos 2, no Pentecostes.",
+"a3":"A nuvem aparece na transfiguração (17:5).",
+"a4":"3:16 fala de pomba, não de águia."
+},
+"u01-l03-e4":{
+"a2":"O motivo que ele dá é cumprir a justiça (3:15).",
+"a3":"Jesus não tinha pecado; João até reluta (3:14).",
+"a4":"João se diz menor do que ele (3:11)."
+},
+"u01-l03-e5":{
+"a2":"A voz o chama de Filho amado (3:17).",
+"a3":"O Pai declara quem ele já é (1:23).",
+"a4":"O texto fala do Pai e do Espírito, não de mandar em anjos."
+},
+"u01-l04-q01":{
+"a2":"É a ênfase de Mateus 1:1-17.",
+"a3":"É a ênfase de Mateus 1–2.",
+"a4":"É a ênfase de Mateus 3."
+},
+"u01-l04-e1":{
+"a2":"Ele se recusa a fazer milagre a pedido (4:3-4).",
+"a3":"Ele responde nas três vezes.",
+"a4":"Os anjos vêm só no fim (4:11)."
+},
+"u01-l04-e2":{
+"a2":"O dilúvio não envolve deserto nem tentação.",
+"a3":"O número lembra Moisés, mas o cenário é o deserto e a prova.",
+"a4":"Em Jonas, quarenta dias eram o prazo da cidade."
+},
+"u01-l04-e3":{
+"a2":"Peixes eles já pescavam.",
+"a3":"Jesus fala de gente, não de dinheiro.",
+"a4":"A pérola é de outra parábola (13:45-46)."
+},
+"u01-l04-e4":{
+"a2":"Eram pescadores no trabalho (4:18).",
+"a3":"Ele chamou pescadores comuns.",
+"a4":"Eles deixaram as redes e o seguiram (4:20)."
+},
+"u01-l04-e5":{
+"a2":"É o Salmo 91, que existe.",
+"a3":"O problema é forçar Deus, não falta de proteção.",
+"a4":"Jesus responde sobre tentar a Deus, não sobre o lugar."
+},
+"u01-checkpoint-e1":{
+"a2":"Ele é mais que mestre: é o Rei prometido.",
+"a3":"Quem prepara o caminho é João.",
+"a4":"O reino dele não é político (4:8-10)."
+},
+"u01-checkpoint-e2":{
+"a2":"A lista inclui histórias difíceis (1:3-6).",
+"a3":"Deus usou pessoas com falhas graves.",
+"a4":"Rute e Raabe eram de fora."
+},
+"u01-checkpoint-e3":{
+"a2":"Está em 3:8; a pergunta pede a que distorce.",
+"a3":"Está em 4:4-10; não é a distorção.",
+"a4":"Está em 3:15; a frase está certa."
+},
+"u01-checkpoint-e4":{
+"a2":"As respostas de Jesus vêm de Deuteronômio.",
+"a3":"Gênesis não é citado nas respostas.",
+"a4":"Quem cita um salmo ali é o tentador (4:6)."
+},
+"u02-l01-q01":{
+"a2":"É a ênfase da segunda parte de Mateus 5 (5:17-48).",
+"a3":"É a ênfase de Mateus 6.",
+"a4":"É a ênfase de Mateus 7."
+},
+"u02-l01-e1":{
+"a2":"5:3 fala de quem se vê necessitado.",
+"a3":"5:3 não fala de cumprir detalhes.",
+"a4":"5:3 não fala de cargo no templo."
+},
+"u02-l01-e2":{
+"a2":"Logo depois ele fala de sal e luz (5:13-14).",
+"a3":"5:44 manda orar pelos que perseguem.",
+"a4":"Os profetas também foram perseguidos (5:12)."
+},
+"u02-l01-e3":{
+"a2":"Jesus fala do mundo real, não de ideia.",
+"a3":"O sal vai à mesa, mas 5:13 diz da terra.",
+"a4":"5:14 fala de luz, o oposto da noite."
+},
+"u02-l01-e4":{
+"a2":"A glória vai para o Pai, não para eles.",
+"a3":"6:1 alerta contra querer ser admirado.",
+"a4":"O alvo não é ganhar posição."
+},
+"u02-l01-e5":{
+"a2":"O caráter vem primeiro no sermão.",
+"a3":"Ele fala a todos os discípulos.",
+"a4":"São bênçãos, não uma lista de exigências."
+},
+"u02-l02-q01":{
+"a2":"É a ênfase da primeira parte de Mateus 5 (5:1-16).",
+"a3":"É a ênfase de Mateus 6.",
+"a4":"É a ênfase de Mateus 7."
+},
+"u02-l02-e1":{
+"a2":"5:18 diz que nem um til passará.",
+"a3":"5:21-48 trata de ira, verdade e amor.",
+"a4":"5:17-18 não faz essa divisão."
+},
+"u02-l02-e2":{
+"a2":"5:22 inclui também as palavras de desprezo.",
+"a3":"Jesus não abre essa brecha em 5:22.",
+"a4":"Ele manda buscar a reconciliação (5:23-24)."
+},
+"u02-l02-e3":{
+"a2":"Amar irmãos até os outros fazem (5:46-47).",
+"a3":"O “próximo” já era ensinado; Jesus vai além (5:43).",
+"a4":"O verso fala de quem persegue."
+},
+"u02-l02-e4":{
+"a2":"O motivo é parecer com o Pai, não ganhar algo.",
+"a3":"5:45 fala do Pai que é bom com todos.",
+"a4":"O alvo não é mostrar poder."
+},
+"u02-l02-e5":{
+"a2":"5:17-18 mostra respeito total pela Lei.",
+"a3":"Ele critica as tradições em 15:3.",
+"a4":"Ele fala com autoridade, não deixa à escolha."
+},
+"u02-l03-q01":{
+"a2":"É a ênfase da primeira parte de Mateus 5 (5:1-16).",
+"a3":"É a ênfase da segunda parte de Mateus 5 (5:17-48).",
+"a4":"É a ênfase de Mateus 7."
+},
+"u02-l03-e1":{
+"a2":"Jesus conta com essa prática: “quando orares” (6:5).",
+"a3":"O problema é a plateia, não o grupo.",
+"a4":"O sacerdote não é citado."
+},
+"u02-l03-e2":{
+"a2":"Esse pedido vem depois, em 6:11.",
+"a3":"Esse pedido vem depois, em 6:12.",
+"a4":"Esse pedido fecha a oração, em 6:13."
+},
+"u02-l03-e3":{
+"a2":"Servir o próximo é parte de servir a Deus.",
+"a3":"Amar o irmão não compete com Deus.",
+"a4":"6:24 fala de riqueza, não do templo."
+},
+"u02-l03-e4":{
+"a2":"O alvo é a ansiedade, não o trabalho (6:25).",
+"a3":"O texto não compara pobres e ricos.",
+"a4":"Ele pede confiança, não mendicância."
+},
+"u02-l03-e5":{
+"a2":"Perdoar é resposta, não preço.",
+"a3":"6:12 é pedido de perdão a Deus.",
+"a4":"A própria oração é uma confissão (6:12)."
+},
+"u02-l04-q01":{
+"a2":"É a ênfase da primeira parte de Mateus 5 (5:1-16).",
+"a3":"É a ênfase da segunda parte de Mateus 5 (5:17-48).",
+"a4":"É a ênfase de Mateus 6."
+},
+"u02-l04-e1":{
+"a2":"Depois de tirar a trave, ela pode ajudar (7:5).",
+"a3":"O sacerdote não aparece em 7:3-5.",
+"a4":"O problema é a trave, não o lugar."
+},
+"u02-l04-e2":{
+"a2":"A regra parte do que queremos, não do que recebemos.",
+"a3":"Esse é o grande mandamento (22:37-39).",
+"a4":"7:12 fala de todos, não só de líderes."
+},
+"u02-l04-e3":{
+"a2":"O contraste é com a rocha firme.",
+"a3":"Lama não sustenta casa nenhuma.",
+"a4":"A areia é do homem insensato (7:26)."
+},
+"u02-l04-e4":{
+"a2":"Jesus não fala de dinheiro na parábola.",
+"a3":"As duas enfrentam chuva e rios (7:25,27).",
+"a4":"A tempestade atingiu as duas."
+},
+"u02-l04-e5":{
+"a2":"O título é certo; falta obedecer.",
+"a3":"O problema é não fazer a vontade do Pai (7:21-23).",
+"a4":"7:21 fala de obedecer, não de quantidade."
+},
+"u02-checkpoint-e1":{
+"a2":"Jesus vai ao coração (5:21-28).",
+"a3":"Ele espera que se pratique (7:24).",
+"a4":"O sermão fala do reino de Deus, não de leis civis."
+},
+"u02-checkpoint-e2":{
+"a2":"O problema é buscar aplauso, não ser visto.",
+"a3":"5:16 fala de obras vistas que glorificam o Pai.",
+"a4":"Jesus diz “quando deres esmola” (6:2)."
+},
+"u02-checkpoint-e3":{
+"a2":"Está em 7:5; a pergunta pede a que distorce.",
+"a3":"Está em 7:7-11; não é a distorção.",
+"a4":"Está em 7:24; a frase está certa."
+},
+"u02-checkpoint-e4":{
+"a2":"Amar parentes é o que todos fazem.",
+"a3":"Amar quem nos ama é fácil (5:46).",
+"a4":"5:44 vai além do vizinho: inimigos."
+},
+"u03-l01-q01":{
+"a2":"É a ênfase de Mateus 9:1-17.",
+"a3":"É a ênfase do final de Mateus 9.",
+"a4":"É a ênfase de Mateus 10."
+},
+"u03-l01-e1":{
+"a2":"O sacerdote vem depois da cura (8:4).",
+"a3":"A cura foi na hora (8:3).",
+"a4":"Jesus tocou nele (8:3)."
+},
+"u03-l01-e2":{
+"a2":"Ele era romano; o que se destaca é a fé (8:10).",
+"a3":"Não há oferta no relato.",
+"a4":"A sinagoga aparece em Lucas 7:5, não aqui."
+},
+"u03-l01-e3":{
+"a2":"A cena é no barco: ventos e mar.",
+"a3":"Eles estavam no mar da Galileia.",
+"a4":"O perigo era a água, não o fogo."
+},
+"u03-l01-e4":{
+"a2":"Ele era recebido em casas (8:14-15).",
+"a3":"O texto fala do custo, não de pobreza obrigatória.",
+"a4":"8:20 não manda vender tudo."
+},
+"u03-l01-e5":{
+"a2":"8:17 fala de levar dores, não de culpar doentes.",
+"a3":"8:17 não dá prazo para as curas.",
+"a4":"O texto fala do Servo, não de outros profetas."
+},
+"u03-l02-q01":{
+"a2":"É a ênfase de Mateus 8.",
+"a3":"É a ênfase do final de Mateus 9.",
+"a4":"É a ênfase de Mateus 10."
+},
+"u03-l02-e1":{
+"a2":"Jesus não diz que a doença veio disso.",
+"a3":"Os escribas o acusavam em pensamento (9:3).",
+"a4":"O motivo é mostrar autoridade (9:6)."
+},
+"u03-l02-e2":{
+"a2":"Pescadores eram Pedro, André, Tiago e João.",
+"a3":"9:9 o mostra na coletoria, não na escola.",
+"a4":"Ele cobrava impostos, não era soldado."
+},
+"u03-l02-e3":{
+"a2":"A citação é de Oseias 6:6: sacrifício.",
+"a3":"O jejum vem depois, em 9:14.",
+"a4":"Oseias 6:6 não fala de oração."
+},
+"u03-l02-e4":{
+"a2":"Eles só se achavam sãos.",
+"a3":"Ele comia justamente com os “doentes” (9:10).",
+"a4":"Ele fala de pecadores, não só de doença (9:13)."
+},
+"u03-l02-e5":{
+"a2":"Ele quer conservar os dois (9:17).",
+"a3":"9:15 diz que haverá hora de jejuar.",
+"a4":"O vinho novo pede odres novos."
+},
+"u03-l03-q01":{
+"a2":"É a ênfase de Mateus 8.",
+"a3":"É a ênfase de Mateus 9:1-17.",
+"a4":"É a ênfase de Mateus 10."
+},
+"u03-l03-e1":{
+"a2":"Os três dias sem comer estão em 15:32.",
+"a3":"9:36 não fala de expulsão.",
+"a4":"9:36 não cita os romanos."
+},
+"u03-l03-e2":{
+"a2":"O envio vem em seguida, no capítulo 10.",
+"a3":"Ele manda orar ao Senhor da seara.",
+"a4":"A colheita aqui precisa de pessoas."
+},
+"u03-l03-e3":{
+"a2":"Famintos não faltavam; faltavam trabalhadores.",
+"a3":"Ouvintes havia muitos (9:36).",
+"a4":"Cansadas estavam as multidões, e eram muitas."
+},
+"u03-l03-e4":{
+"a2":"Eles viram e explicaram mal (9:34).",
+"a3":"Essa era a acusação falsa deles.",
+"a4":"O povo se admirou (9:33)."
+},
+"u03-l03-e5":{
+"a2":"A imagem fala de cuidado, não de sacrifício.",
+"a3":"Israel teve reis; o problema eram maus líderes.",
+"a4":"Ezequiel 34 culpa os pastores."
+},
+"u03-l04-q01":{
+"a2":"É a ênfase de Mateus 8.",
+"a3":"É a ênfase de Mateus 9:1-17.",
+"a4":"É a ênfase do final de Mateus 9."
+},
+"u03-l04-e1":{
+"a2":"10:1 fala de autoridade, não de cartas.",
+"a3":"Eles vão sem dinheiro (10:9).",
+"a4":"Eles vão como ovelhas entre lobos (10:16)."
+},
+"u03-l04-e2":{
+"a2":"10:9-10 manda não levar provisão.",
+"a3":"10:9-10 fala de bagagem, não de grupos grandes.",
+"a4":"Eles levam a mensagem na voz (10:7)."
+},
+"u03-l04-e3":{
+"a2":"A raposa é símbolo de esperteza, não de simplicidade.",
+"a3":"10:16 cita pombas, não águias.",
+"a4":"Os lobos são o perigo citado no verso."
+},
+"u03-l04-e4":{
+"a2":"10:17-18 avisa que ela virá.",
+"a3":"A garantia é o cuidado do Pai (10:29).",
+"a4":"10:22 diz que serão odiados."
+},
+"u03-l04-e5":{
+"a2":"10:23 até manda fugir para outra cidade.",
+"a3":"10:31 diz que valem mais que pardais.",
+"a4":"10:39 fala da vida, não de bens."
+},
+"u03-checkpoint-e1":{
+"a2":"Ele cura por compaixão, não para competir.",
+"a3":"Ele envia mensageiros, não soldados.",
+"a4":"A cura é graça; ninguém a comprou."
+},
+"u03-checkpoint-e2":{
+"a2":"Jesus comeu com eles antes de qualquer prova.",
+"a3":"Ele não esperou os fariseus aprovarem (9:11).",
+"a4":"Ele veio chamar pecadores (9:13)."
+},
+"u03-checkpoint-e3":{
+"a2":"Está em 10:29-31; a pergunta pede a que distorce.",
+"a3":"Está em 10:16; não é a distorção.",
+"a4":"Está em 10:32; a frase está certa."
+},
+"u03-checkpoint-e4":{
+"a2":"A imagem fala de quem guia, não da lã.",
+"a3":"Fome não falta; falta quem cuide delas.",
+"a4":"Elas estavam aflitas, não sem medo."
+},
+"u04-l01-q01":{
+"a2":"É a ênfase de Mateus 12.",
+"a3":"É a ênfase do começo de Mateus 13.",
+"a4":"É a ênfase do restante de Mateus 13."
+},
+"u04-l01-e1":{
+"a2":"Ele não chama João de fraco; ele o elogia (11:7-11).",
+"a3":"Herodes não é citado na resposta.",
+"a4":"João continua preso; não há resgate."
+},
+"u04-l01-e2":{
+"a2":"Jesus pergunta isso para negar (11:7).",
+"a3":"João prepara o caminho; o Messias é Jesus.",
+"a4":"11:8 fala de roupas, mas João não é sacerdote ali."
+},
+"u04-l01-e3":{
+"a2":"Ele chama para perto, não abandona.",
+"a3":"Cobrar é o que já pesava neles.",
+"a4":"O convite é de alívio, não de julgamento."
+},
+"u04-l01-e4":{
+"a2":"Ele diz que o jugo é suave (11:30).",
+"a3":"11:29 fala de mansidão, não de erudição.",
+"a4":"“Vinde a mim” é o oposto de distante."
+},
+"u04-l01-e5":{
+"a2":"Os estilos eram opostos (11:18-19).",
+"a3":"Os dois falaram com os líderes.",
+"a4":"Eles tinham a mensagem diante deles e a rejeitaram."
+},
+"u04-l02-q01":{
+"a2":"É a ênfase de Mateus 11.",
+"a3":"É a ênfase do começo de Mateus 13.",
+"a4":"É a ênfase do restante de Mateus 13."
+},
+"u04-l02-e1":{
+"a2":"O maná não é o exemplo de 12:3-4.",
+"a3":"Os corvos de Elias não são citados aqui.",
+"a4":"Jericó não é o exemplo de Jesus."
+},
+"u04-l02-e2":{
+"a2":"Ele ensina o sentido do dia, não o fim dele.",
+"a3":"A mão seca não era risco de morte.",
+"a4":"Ele mostra que eles estavam errados (12:11-12)."
+},
+"u04-l02-e3":{
+"a2":"Elias aparece na transfiguração, não neste sinal.",
+"a3":"Moisés não é citado em 12:39.",
+"a4":"Isaías é citado em 12:17, não como sinal."
+},
+"u04-l02-e4":{
+"a2":"12:40 fala dos três dias na terra.",
+"a3":"12:40 fala da morte e sepultura, não de fuga.",
+"a4":"Os ninivitas é que se levantarão no juízo (12:41)."
+},
+"u04-l02-e5":{
+"a2":"Ele põe a misericórdia primeiro, sem apagar o templo.",
+"a3":"A misericórdia faz parte da própria Lei.",
+"a4":"O erro era a leitura deles, não a Lei."
+},
+"u04-l03-q01":{
+"a2":"É a ênfase de Mateus 11.",
+"a3":"É a ênfase de Mateus 12.",
+"a4":"É a ênfase do restante de Mateus 13."
+},
+"u04-l03-e1":{
+"a2":"13:19 fala da palavra, não do Espírito.",
+"a3":"As obras são o fruto, não a semente.",
+"a4":"13:19 chama a semente de palavra do reino."
+},
+"u04-l03-e2":{
+"a2":"Os espinhos são outro solo (13:22).",
+"a3":"As aves comem à beira do caminho (13:19).",
+"a4":"A semente é a mesma em todos os solos."
+},
+"u04-l03-e3":{
+"a2":"O texto termina em trinta.",
+"a3":"Quarenta não está em 13:8.",
+"a4":"Setenta não está em 13:8."
+},
+"u04-l03-e4":{
+"a2":"Ele explica aos que o procuram (13:18).",
+"a3":"O problema é o coração fechado (13:15).",
+"a4":"13:11-13 não fala dos rabinos."
+},
+"u04-l03-e5":{
+"a2":"Jesus manda ouvir, não apontar os outros.",
+"a3":"É sobre ouvir a palavra, não sobre agricultura.",
+"a4":"A boa terra dá até cem por um (13:23)."
+},
+"u04-l04-q01":{
+"a2":"É a ênfase de Mateus 11.",
+"a3":"É a ênfase de Mateus 12.",
+"a4":"É a ênfase do começo de Mateus 13."
+},
+"u04-l04-e1":{
+"a2":"O joio é queimado no fim (13:30).",
+"a3":"O medo é arrancar o trigo junto (13:29).",
+"a4":"O inimigo não é o motivo da espera."
+},
+"u04-l04-e2":{
+"a2":"As duas começam bem pequenas.",
+"a3":"O fermento age por dentro, sem força.",
+"a4":"São cenas da cozinha e da roça, para todos."
+},
+"u04-l04-e3":{
+"a2":"13:44 fala de campo.",
+"a3":"13:44 cita campo, não jardim.",
+"a4":"13:44 cita campo, não poço."
+},
+"u04-l04-e4":{
+"a2":"O ponto é o valor do reino, não uma regra.",
+"a3":"O reino não tem preço; a imagem é de entrega.",
+"a4":"Ele esconde só para comprar o campo."
+},
+"u04-l04-e5":{
+"a2":"Quem separa são os anjos, no fim (13:49).",
+"a3":"O foco da parábola é o juízo, não a pesca.",
+"a4":"13:49-50 fala de juízo."
+},
+"u04-checkpoint-e1":{
+"a2":"O reino chega como semente e fermento.",
+"a3":"Jesus é chamado amigo de pecadores (11:19).",
+"a4":"O reino já estava chegando (12:28)."
+},
+"u04-checkpoint-e2":{
+"a2":"Jesus critica esse peso (12:7).",
+"a3":"Ele convida: “vinde a mim” (11:28).",
+"a4":"Jesus é manso, e o jugo é leve (11:29-30)."
+},
+"u04-checkpoint-e3":{
+"a2":"Está em 13:31-32; a pergunta pede a que distorce.",
+"a3":"Está em 13:41-43; não é a distorção.",
+"a4":"Está em 13:30; a frase está certa."
+},
+"u04-checkpoint-e4":{
+"a2":"Ouvidos servem para ouvir.",
+"a3":"A frase pede atenção, não julgamento.",
+"a4":"Andar é com os pés; o convite é ouvir."
+},
+"u05-l01-q01":{
+"a2":"É a ênfase de Mateus 15–16.",
+"a3":"É a ênfase de Mateus 17.",
+"a4":"É a ênfase de Mateus 18."
+},
+"u05-l01-e1":{
+"a2":"Ele acolhe e cura a multidão (14:14).",
+"a3":"Não há pedido de proteção.",
+"a4":"Ele cura e alimenta, não fala de banquetes."
+},
+"u05-l01-e2":{
+"a2":"Isso foi a ideia dos discípulos (14:15).",
+"a3":"O maná é da época de Moisés.",
+"a4":"Ele diz aos próprios discípulos que deem."
+},
+"u05-l01-e3":{
+"a2":"Eles contaram cestos, não barcos.",
+"a3":"14:20 fala de cestos.",
+"a4":"14:20 fala de cestos, não de sacos."
+},
+"u05-l01-e4":{
+"a2":"Jesus disse “vem” (14:29).",
+"a3":"Sair do barco foi a parte boa.",
+"a4":"O grito de medo foi de todos, antes (14:26)."
+},
+"u05-l01-e5":{
+"a2":"Eles ainda erram em 16:22.",
+"a3":"O milagre aponta para Jesus, não para Pedro.",
+"a4":"O texto não fala de castigo."
+},
+"u05-l02-q01":{
+"a2":"É a ênfase de Mateus 14.",
+"a3":"É a ênfase de Mateus 17.",
+"a4":"É a ênfase de Mateus 18."
+},
+"u05-l02-e1":{
+"a2":"15:11 diz que não é o que entra.",
+"a3":"15:20 diz que isso não contamina.",
+"a4":"15:18 fala do coração, não de lugar."
+},
+"u05-l02-e2":{
+"a2":"O problema era usar a oferta como desculpa.",
+"a3":"Era o contrário: os pais eram deixados de lado.",
+"a4":"Isso é a queixa deles em 15:2, não o corban."
+},
+"u05-l02-e3":{
+"a2":"Pedro diz “vivo”, não antigo.",
+"a3":"Ele confessa um Deus que age.",
+"a4":"Pedro fala de Deus vivo, não escondido."
+},
+"u05-l02-e4":{
+"a2":"Pedro falava só com Jesus (16:22).",
+"a3":"Esse pedido é de Tiago e João (20:21).",
+"a4":"Ele tinha acabado de confessar isso (16:16)."
+},
+"u05-l02-e5":{
+"a2":"Ele atende o pedido dela (15:28).",
+"a3":"Ela era cananeia; não seguia essa tradição.",
+"a4":"Ele elogia a fé, não a quantidade."
+},
+"u05-l03-q01":{
+"a2":"É a ênfase de Mateus 14.",
+"a3":"É a ênfase de Mateus 15–16.",
+"a4":"É a ênfase de Mateus 18."
+},
+"u05-l03-e1":{
+"a2":"17:3 cita Moisés e Elias.",
+"a3":"São profetas, mas não estão em 17:3.",
+"a4":"Josué e Samuel não aparecem no monte."
+},
+"u05-l03-e2":{
+"a2":"As tendas foram ideia de Pedro (17:4).",
+"a3":"Jesus manda guardar segredo por ora (17:9).",
+"a4":"A voz destaca só o Filho."
+},
+"u05-l03-e3":{
+"a2":"17:20 cita a mostarda, símbolo do pequeno.",
+"a3":"Lentilha não é citada por Jesus.",
+"a4":"Areia não é semente."
+},
+"u05-l03-e4":{
+"a2":"O texto só diz que não viram mais ninguém.",
+"a3":"O texto destaca Jesus, não a nuvem.",
+"a4":"A multidão vem depois, na descida (17:14)."
+},
+"u05-l03-e5":{
+"a2":"Eles não conseguiram curar (17:16).",
+"a3":"A cura foi embaixo, não no monte.",
+"a4":"Jesus fala da fé dos discípulos (17:20)."
+},
+"u05-l04-q01":{
+"a2":"É a ênfase de Mateus 14.",
+"a3":"É a ênfase de Mateus 15–16.",
+"a4":"É a ênfase de Mateus 17."
+},
+"u05-l04-e1":{
+"a2":"O exemplo é uma criança (18:2).",
+"a3":"Rei seria a ideia deles de grandeza.",
+"a4":"18:2 fala de criança, não de escravo."
+},
+"u05-l04-e2":{
+"a2":"Ele vai atrás dela.",
+"a3":"Uma só já faz falta para ele (18:14).",
+"a4":"Ele mesmo sai a procurar."
+},
+"u05-l04-e3":{
+"a2":"Jesus repete o sete de Pedro.",
+"a3":"O número da resposta é sete.",
+"a4":"Cem não está em 18:22."
+},
+"u05-l04-e4":{
+"a2":"Primeiro se fala a sós (18:15).",
+"a3":"A saída é só o último passo (18:17).",
+"a4":"As testemunhas ajudam, não servem para humilhar."
+},
+"u05-l04-e5":{
+"a2":"O problema é não ter perdoado o colega.",
+"a3":"Quem pediu prazo foi perdoado de tudo (18:26-27).",
+"a4":"Ele foi duro com o colega, não com o senhor."
+},
+"u05-checkpoint-e1":{
+"a2":"Ele anuncia sua morte e ressurreição (16:21).",
+"a3":"Ele fala de cruz, não de governo próprio.",
+"a4":"Ele alimenta, mas também sofre e ensina."
+},
+"u05-checkpoint-e2":{
+"a2":"18:15 manda começar a sós.",
+"a3":"Silêncio não ganha o irmão.",
+"a4":"A conversa é com ele, não às escondidas."
+},
+"u05-checkpoint-e3":{
+"a2":"Está em 16:21; a pergunta pede a que distorce.",
+"a3":"Está em 16:24; não é a distorção.",
+"a4":"Está em 16:17; a frase está certa."
+},
+"u05-checkpoint-e4":{
+"a2":"18:22 termina em sete.",
+"a3":"18:22 fala de setenta vezes sete.",
+"a4":"18:22 não usa doze."
+},
+"u06-l01-q01":{
+"a2":"É a ênfase de Mateus 20.",
+"a3":"É a ênfase de Mateus 21–22.",
+"a4":"É a ênfase de Mateus 23."
+},
+"u06-l01-e1":{
+"a2":"Ele vai antes de Moisés: ao princípio (19:8).",
+"a3":"Ele não cita mestres antigos.",
+"a4":"Ele cita Gênesis, não os sacerdotes."
+},
+"u06-l01-e2":{
+"a2":"Ele repreende os discípulos.",
+"a3":"Ele as recebe na hora.",
+"a4":"O reino é delas, sem essa condição."
+},
+"u06-l01-e3":{
+"a2":"Porta seria fácil; a imagem é de algo impossível.",
+"a3":"19:24 cita agulha.",
+"a4":"19:24 cita agulha, não muralha."
+},
+"u06-l01-e4":{
+"a2":"Jesus conversou e o convidou (19:21).",
+"a3":"Não há zombaria no texto.",
+"a4":"Ele diz que tinha guardado (19:20)."
+},
+"u06-l01-e5":{
+"a2":"19:26 diz que para o homem é impossível.",
+"a3":"O texto diz que depende de Deus.",
+"a4":"Pobreza não é apresentada como garantia."
+},
+"u06-l02-q01":{
+"a2":"É a ênfase de Mateus 19.",
+"a3":"É a ênfase de Mateus 21–22.",
+"a4":"É a ênfase de Mateus 23."
+},
+"u06-l02-e1":{
+"a2":"Os últimos trabalharam só uma hora (20:12).",
+"a3":"Ele pagou o combinado (20:13).",
+"a4":"Todos receberam no mesmo fim de dia."
+},
+"u06-l02-e2":{
+"a2":"Todos receberam igual, apesar das horas.",
+"a3":"Os últimos serão primeiros (20:16).",
+"a4":"Há quem foi chamado no fim da tarde."
+},
+"u06-l02-e3":{
+"a2":"Ele veio servir, não se vingar.",
+"a3":"Ele dá a vida publicamente, na cruz.",
+"a4":"20:28 fala de resgate, um preço que liberta."
+},
+"u06-l02-e4":{
+"a2":"Pedro e André não são citados.",
+"a3":"20:23 diz que cabe ao Pai.",
+"a4":"20:23 diz que são para quem o Pai preparou."
+},
+"u06-l02-e5":{
+"a2":"Está invertido: eles dominam (20:25).",
+"a3":"Jesus critica o jeito deles de mandar.",
+"a4":"O ponto é poder e serviço, não tributo."
+},
+"u06-l03-q01":{
+"a2":"É a ênfase de Mateus 19.",
+"a3":"É a ênfase de Mateus 20.",
+"a4":"É a ênfase de Mateus 23."
+},
+"u06-l03-e1":{
+"a2":"Isaías 9 não fala de jumento.",
+"a3":"O Salmo 2 não fala de jumento.",
+"a4":"Daniel 7 fala de nuvens, não de jumento."
+},
+"u06-l03-e2":{
+"a2":"A destruição é anunciada em 24:2.",
+"a3":"Ele cita oração, não sacrifícios maiores.",
+"a4":"Ele expulsa os vendedores."
+},
+"u06-l03-e3":{
+"a2":"22:39 manda amar pessoas, não dinheiro.",
+"a3":"O verso fala de quem está perto, não do passado.",
+"a4":"O verso fala de gente, não de trabalho."
+},
+"u06-l03-e4":{
+"a2":"A frase põe Deus acima de César.",
+"a3":"O que é de Deus é a vida inteira.",
+"a4":"Ele não fala em dividir dinheiro."
+},
+"u06-l03-e5":{
+"a2":"Ele mostra que eles não eram sinceros (21:27).",
+"a3":"João dizia que Jesus era maior (3:11).",
+"a4":"A pergunta era sobre a origem: céu ou homens."
+},
+"u06-l04-q01":{
+"a2":"É a ênfase de Mateus 19.",
+"a3":"É a ênfase de Mateus 20.",
+"a4":"É a ênfase de Mateus 21–22."
+},
+"u06-l04-e1":{
+"a2":"Ele fala a certos líderes, e chora pela cidade (23:37).",
+"a3":"23:3 manda ouvir o que ensinam de Moisés.",
+"a4":"A crítica é à hipocrisia, não a cada fariseu."
+},
+"u06-l04-e2":{
+"a2":"23:23 cita justiça, misericórdia e fidelidade.",
+"a3":"Estudo eles tinham; faltava justiça.",
+"a4":"Eles eram zelosos com ofertas e dízimos."
+},
+"u06-l04-e3":{
+"a2":"O verso inverte: o humilde é erguido.",
+"a3":"Deus acolhe o humilde, não o rejeita.",
+"a4":"Castigo não é o destino do humilde."
+},
+"u06-l04-e4":{
+"a2":"23:8 diz que ninguém deve buscar esses títulos.",
+"a3":"Ele fala aos discípulos, não a toda a sociedade.",
+"a4":"Ele critica os mestres abertamente."
+},
+"u06-l04-e5":{
+"a2":"Ele fala com tristeza e espera (23:39).",
+"a3":"A imagem é de galinha com pintinhos.",
+"a4":"Ele queria juntar os filhos dela."
+},
+"u06-checkpoint-e1":{
+"a2":"Ele entra num jumento, sem armas.",
+"a3":"Ele limpa o templo para a oração.",
+"a4":"23:4 critica as cargas da tradição."
+},
+"u06-checkpoint-e2":{
+"a2":"23:8-10 vai no caminho oposto.",
+"a3":"Elogio não é prova de favor.",
+"a4":"23:11 fala a todos os discípulos."
+},
+"u06-checkpoint-e3":{
+"a2":"Está em 19:23-24; a pergunta pede a que distorce.",
+"a3":"Está em 19:4-6; não é a distorção.",
+"a4":"Está em 23:1-3; a frase está certa."
+},
+"u06-checkpoint-e4":{
+"a2":"22:39 fala de pessoas, não de dinheiro.",
+"a3":"O amor pedido é a gente, não a tarefas.",
+"a4":"O templo não é o segundo mandamento."
+},
+"u07-l01-q01":{
+"a2":"É a ênfase de Mateus 26.",
+"a3":"É a ênfase de Mateus 27.",
+"a4":"É a ênfase de Mateus 28."
+},
+"u07-l01-e1":{
+"a2":"Ninguém sabe, nem os discípulos.",
+"a3":"Ele não dá prazo em 24:36.",
+"a4":"Nem o estudo revela essa hora."
+},
+"u07-l01-e2":{
+"a2":"As prudentes não puderam dividir (25:9).",
+"a3":"Todas eram virgens; a diferença é o preparo.",
+"a4":"Todas dormiram (25:5); faltou azeite."
+},
+"u07-l01-e3":{
+"a2":"Ele fala dos pequeninos, não de inimigos.",
+"a3":"São os pequenos, não os reis.",
+"a4":"Soldados não são citados."
+},
+"u07-l01-e4":{
+"a2":"O elogio é pela fidelidade, não pela riqueza (25:21).",
+"a3":"Quem só guardou foi repreendido (25:26).",
+"a4":"Ele elogia quem fez render."
+},
+"u07-l01-e5":{
+"a2":"O critério é o cuidado, não ser pobre.",
+"a3":"O cuidado mostra a fé; não a troca.",
+"a4":"25:31-46 não dá essa condição."
+},
+"u07-l02-q01":{
+"a2":"É a ênfase de Mateus 24–25.",
+"a3":"É a ênfase de Mateus 27.",
+"a4":"É a ênfase de Mateus 28."
+},
+"u07-l02-e1":{
+"a2":"Ele fala do seu sangue, e só depois do reino (26:29).",
+"a3":"Ele dá um sentido novo: aliança e perdão.",
+"a4":"O cálice da angústia é o dele, no jardim."
+},
+"u07-l02-e2":{
+"a2":"Ele diz que poderia, mas não pede (26:53).",
+"a3":"Ele não pede castigo para Judas.",
+"a4":"Ele avisa que fugiriam (26:31)."
+},
+"u07-l02-e3":{
+"a2":"O pão é da ceia; no jardim é o cálice.",
+"a3":"O jardim é o lugar da oração.",
+"a4":"Quem dormia eram os discípulos (26:40)."
+},
+"u07-l02-e4":{
+"a2":"Ele não elogia; manda guardar.",
+"a3":"Ele não quer luta (26:52).",
+"a4":"Eles fogem por conta própria (26:56)."
+},
+"u07-l02-e5":{
+"a2":"Ele chorou e foi restaurado.",
+"a3":"Pedro teve medo e continuou discípulo.",
+"a4":"Pedro foi perdoado e enviado (28:16-20)."
+},
+"u07-l03-q01":{
+"a2":"É a ênfase de Mateus 24–25.",
+"a3":"É a ênfase de Mateus 26.",
+"a4":"É a ênfase de Mateus 28."
+},
+"u07-l03-e1":{
+"a2":"Foi o contrário.",
+"a3":"A multidão exigiu uma decisão na hora.",
+"a4":"Herodes aparece no julgamento em Lucas 23."
+},
+"u07-l03-e2":{
+"a2":"Eles zombam do título de Rei (27:29).",
+"a3":"Eles queriam sinal, não humildade.",
+"a4":"Não há elogio, só zombaria."
+},
+"u07-l03-e3":{
+"a2":"O rasgo foi de cima até embaixo.",
+"a3":"De alto a cima não faria sentido.",
+"a4":"O texto fala do comprimento todo do véu."
+},
+"u07-l03-e4":{
+"a2":"Eles zombavam dele (27:41).",
+"a3":"Quem confessa em 27:54 são os soldados.",
+"a4":"Pilatos não faz essa confissão."
+},
+"u07-l03-e5":{
+"a2":"Ele sabia que era injusto e entregou mesmo assim.",
+"a3":"O texto não autoriza culpar um povo inteiro.",
+"a4":"Lavar as mãos não tornou justa a sentença."
+},
+"u07-l04-q01":{
+"a2":"É a ênfase de Mateus 24–25.",
+"a3":"É a ênfase de Mateus 26.",
+"a4":"É a ênfase de Mateus 27."
+},
+"u07-l04-e1":{
+"a2":"A corrida dos dois está em João 20.",
+"a3":"Os guardas ficaram como mortos (28:4).",
+"a4":"José sepultou, mas não é a testemunha aqui."
+},
+"u07-l04-e2":{
+"a2":"As mulheres não são presas.",
+"a3":"28:12-15 fala de dinheiro, não de expulsão.",
+"a4":"A mentira foi que os discípulos roubaram."
+},
+"u07-l04-e3":{
+"a2":"A missão é a pessoas, não a montanhas.",
+"a3":"O alcance vai além das sinagogas.",
+"a4":"28:19 fala de povos, não de estradas."
+},
+"u07-l04-e4":{
+"a2":"Alguns ainda duvidavam (28:17).",
+"a3":"O templo ainda estava de pé.",
+"a4":"Os líderes tentaram abafar a notícia."
+},
+"u07-l04-e5":{
+"a2":"A promessa é presença, não data.",
+"a3":"Ele promete estar junto nas dificuldades.",
+"a4":"A missão é a todas as nações."
+},
+"u07-checkpoint-e1":{
+"a2":"Ele ressuscita, e eles são enviados.",
+"a3":"Ele envia a ensinar, não a destruir.",
+"a4":"Ele promete estar junto (28:20)."
+},
+"u07-checkpoint-e2":{
+"a2":"24:36 diz que ninguém sabe.",
+"a3":"Os servos fiéis trabalham (25:14-30).",
+"a4":"25:13 manda vigiar."
+},
+"u07-checkpoint-e3":{
+"a2":"Está em 26:39; a pergunta pede a que distorce.",
+"a3":"Está em 26:28; não é a distorção.",
+"a4":"Está em 27:29-42; a frase está certa."
+},
+"u07-checkpoint-e4":{
+"a2":"É todo dia, não só no sábado.",
+"a3":"A promessa não depende de estação.",
+"a4":"28:20 fala de presença diária, não de jejum."
+}
+}
