@@ -372,7 +372,7 @@ const unitSeeds: UnitSeed[] = [
         teaching: "Isaque repete parte dos erros de Abraão, mas também recebe a promessa. Diante de disputas por poços, ele se afasta até encontrar espaço e depois firma paz com Abimeleque.",
         application: "Perseverança nem sempre exige vencer toda disputa. Isaque abre mão de confrontos sucessivos sem abandonar o trabalho nem a confiança na provisão de Deus.",
         keyPoints: ["A promessa é reafirmada a Isaque", "Ele busca espaço sem prolongar conflitos"],
-        quiz: ["Como Isaque reage às primeiras disputas pelos poços?", ["Inicia uma guerra", "Muda-se e cava novamente", "Abandona a região para sempre", "Entrega seu povo como servos"], 1, "Isaque evita escalar o conflito e continua cavando até encontrar Reobote."],
+        quiz: ["Como Isaque reage às primeiras disputas pelos poços?", ["Inicia uma guerra", "Muda-se e cava novamente", "Abandona a região", "Entrega seu povo como servos"], 1, "Isaque evita escalar o conflito e continua cavando até encontrar Reobote."],
         fill: ["O poço sem disputa recebeu o nome", ".", ["Betel", "Reobote", "Moriá", "Babel"], 1, "Reobote expressa a ideia de espaço concedido para prosperar."]
       }
     ]

@@ -36,7 +36,7 @@ export const wave3bLessons: Record<string, LessonEnrichment> = {
     "prompt": "O que o censo de Números 1 revela sobre as promessas de Deus a Abraão?",
     "options": [
      "Que a descendência prometida já havia crescido muito",
-     "Que a terra prometida já estava sob domínio do povo para todos os casos",
+     "Que a terra prometida já estava sob domínio do povo",
      "Que o povo já não precisava mais depender de Deus",
      "Que as tribos já estavam prontas para se separar"
     ],
@@ -568,7 +568,7 @@ export const wave3bLessons: Record<string, LessonEnrichment> = {
     "options": [
      "Os filhos de Israel, o povo que os oferecia a Deus",
      "Moisés, sozinho, em nome de todo o acampamento",
-     "Os sacerdotes mais velhos, por direito de herança sem exceção alguma",
+     "Os sacerdotes mais velhos, por direito de herança",
      "Os anciãos que haviam recebido o Espírito de Deus"
     ],
     "explanation": "Números 8:10 diz que os filhos de Israel puseram as mãos sobre os levitas.",
@@ -972,7 +972,7 @@ export const wave3bLessons: Record<string, LessonEnrichment> = {
     "prompt": "O que a reação de Moisés à punição de Miriã ensina sobre responder a quem nos ofende?",
     "options": [
      "Que se pode interceder por quem nos feriu, sem se vingar",
-     "Que o ofendido deve exigir que a justiça seja cumprida em geral",
+     "Que o ofendido deve exigir que a justiça seja cumprida",
      "Que a ofensa a um líder merece sempre punição pública",
      "Que é melhor guardar silêncio e não orar pelo ofensor"
     ],
@@ -1410,7 +1410,7 @@ export const wave3bLessons: Record<string, LessonEnrichment> = {
      "O cajado da tribo de Levi brotou, floresceu e deu amêndoas",
      "Uma nuvem desceu sobre a tenda de Arão durante a noite escura",
      "Fogo do céu consumiu o altar na frente do povo",
-     "Uma voz do céu chamou Arão pelo nome diante de todos"
+     "Uma voz do céu chamou Arão pelo nome"
     ],
     "explanation": "Números 17:8 descreve o cajado de Arão com brotos, flores e amêndoas.",
     "concept": "num-aaron-staff"
@@ -1560,7 +1560,7 @@ export const wave3bLessons: Record<string, LessonEnrichment> = {
     "prompt": "O que Meribá ensina sobre o peso da responsabilidade de quem lidera?",
     "options": [
      "Que o líder deve honrar a Deus diante do povo, mesmo sob pressão",
-     "Que a ira dos líderes é sempre justificada diante da rebeldia em geral",
+     "Que a ira dos líderes é sempre justificada diante da rebeldia",
      "Que líderes são perfeitos e nunca precisam de correção",
      "Que a obediência de Moisés dependia só das reações do povo"
     ],
@@ -1704,7 +1704,7 @@ export const wave3bLessons: Record<string, LessonEnrichment> = {
      "Para amaldiçoar o povo de Israel por pagamento",
      "Para guiar o exército moabita contra Israel",
      "Para curar a doença que atingia o seu reino",
-     "Para interpretar os sonhos que o inquietavam na prática"
+     "Para interpretar os sonhos que o inquietavam"
     ],
     "explanation": "Números 22:5-6 diz que Balaque queria que Balaão amaldiçoasse Israel.",
     "concept": "num-balaam-blessing"
@@ -1756,7 +1756,7 @@ export const wave3bLessons: Record<string, LessonEnrichment> = {
     "prompt": "O que a história de Balaão diz sobre a proteção de Deus ao seu povo?",
     "options": [
      "Que Deus protege o seu povo mesmo contra ameaças que ele desconhece",
-     "Que o povo estava seguro por causa da força de todo o seu exército na prática",
+     "Que o povo estava seguro por causa da força de todo o seu exército",
      "Que maldições só funcionam quando o povo esquece da lei",
      "Que Deus depende de um profeta para defender o seu povo"
     ],
@@ -1815,7 +1815,7 @@ export const wave3bLessons: Record<string, LessonEnrichment> = {
      "Finéias, filho de Eleazar e neto de Arão",
      "Josué, filho de Num e auxiliar de Moisés",
      "Calebe, filho de Jefoné, da tribo de Judá",
-     "Eleazar, o sumo sacerdote de Israel naquele tempo"
+     "Eleazar, o sumo sacerdote de Israel"
     ],
     "explanation": "Números 25:7-8 identifica Finéias, neto de Arão, como quem agiu.",
     "concept": "num-peor"
@@ -1939,7 +1939,7 @@ export const wave3bLessons: Record<string, LessonEnrichment> = {
     "prompt": "Como Josué foi comissionado em Números 27?",
     "options": [
      "Com a imposição das mãos de Moisés diante de Eleazar e do povo",
-     "Com a unção de óleo feita por Arão no monte Sinai, em segredo nesse caso",
+     "Com a unção de óleo feita por Arão no monte Sinai, em segredo",
      "Com a entrega do cajado de Moisés em segredo",
      "Com o voto das tribos reunidas em assembleia"
     ],
@@ -2094,7 +2094,7 @@ export const wave3bLessons: Record<string, LessonEnrichment> = {
     "prompt": "Qual é o princípio que abre Números 30?",
     "options": [
      "A palavra empenhada diante de Deus deve ser cumprida",
-     "A palavra dita sob pressão pode ser desfeita depois nesse caso",
+     "A palavra dita sob pressão pode ser desfeita depois",
      "A palavra do sacerdote vale mais que a do povo",
      "A palavra escrita tem mais peso que a falada"
     ],
@@ -2488,7 +2488,7 @@ export const wave3bLessons: Record<string, LessonEnrichment> = {
      "Porque Deus a havia dado como herança aos descendentes de Esaú",
      "Porque os edomitas eram aliados militares de Israel antigamente",
      "Porque a terra de Edom era muito pobre para o povo hebreu",
-     "Porque Moisés temia o poder do exército edomita naquele tempo"
+     "Porque Moisés temia o poder do exército edomita"
     ],
     "explanation": "Deuteronômio 2:5 diz que Deus deu o monte Seir a Esaú por herança.",
     "concept": "deut-nations-boundaries"
@@ -2499,7 +2499,7 @@ export const wave3bLessons: Record<string, LessonEnrichment> = {
     "prompt": "O que Israel deveria fazer para obter alimento e água dos edomitas?",
     "options": [
      "Comprá-los pagando com dinheiro, sem tomá-los à força",
-     "Pedir como esmola e esperar que lhes dessem de graça de modo geral",
+     "Pedir como esmola e esperar que lhes dessem de graça",
      "Tomá-los à força, pois eram de um povo parente",
      "Esperar que o maná fosse suficiente para o caminho"
     ],
@@ -2821,7 +2821,7 @@ export const wave3bLessons: Record<string, LessonEnrichment> = {
     "prompt": "Como os Dez Mandamentos começam em Deuteronômio 5?",
     "options": [
      "Com a lembrança de que o Senhor libertou Israel do Egito",
-     "Com a ordem de adorar apenas a Deus sem exceção",
+     "Com a ordem de adorar apenas a Deus",
      "Com a ordem de honrar pai e mãe antes de tudo",
      "Com a promessa de dar a terra aos filhos de Israel depois da conquista"
     ],
@@ -3115,7 +3115,7 @@ export const wave3bLessons: Record<string, LessonEnrichment> = {
     "prompt": "Como Deuteronômio 10 resume o que Deus pede ao seu povo?",
     "options": [
      "Temer, andar nos seus caminhos, amar e servir de todo o coração",
-     "Oferecer muitos sacrifícios e guardar todas as festas do ano em termos gerais",
+     "Oferecer muitos sacrifícios e guardar todas as festas do ano",
      "Conquistar a terra e destruir todos os seus inimigos antigos",
      "Construir um lugar para o culto e viver em silêncio"
     ],
@@ -3605,7 +3605,7 @@ export const wave3bLessons: Record<string, LessonEnrichment> = {
     "prompt": "Quem podia ser rei de Israel segundo Deuteronômio 17?",
     "options": [
      "Alguém escolhido pelo Senhor, dentre os irmãos do povo",
-     "Qualquer estrangeiro poderoso que governasse a região em termos gerais",
+     "Qualquer estrangeiro poderoso que governasse a região",
      "O filho mais velho de cada família de levitas",
      "O chefe do exército mais bem-sucedido na guerra"
     ],
@@ -3775,7 +3775,7 @@ export const wave3bLessons: Record<string, LessonEnrichment> = {
      "Sofria a pena que pretendia impor ao acusado",
      "Era exilada para fora da terra por um ano inteiro",
      "Pagava uma multa aos juízes que a ouviram",
-     "Era obrigada a pedir perdão diante de todo o povo"
+     "Era obrigada a pedir perdão"
     ],
     "explanation": "Deuteronômio 19:19 manda dar à testemunha falsa o que ela planejava ao irmão.",
     "concept": "deut-refuge-witnesses"
@@ -3816,7 +3816,7 @@ export const wave3bLessons: Record<string, LessonEnrichment> = {
      "Que acusar exige provas e que ninguém deve ser condenado pela palavra de um só",
      "Que o acusado deve provar sozinho a sua inocência",
      "Que a palavra dos mais velhos vale mais que a dos jovens",
-     "Que a justiça depende da rapidez com que se decide o caso, e não das provas naquele contexto"
+     "Que a justiça depende da rapidez com que se decide o caso, e não das provas"
     ],
     "explanation": "Deuteronômio 19:15 exige duas ou três testemunhas para proteger o acusado.",
     "concept": "deut-refuge-witnesses-2",
@@ -3913,7 +3913,7 @@ export const wave3bLessons: Record<string, LessonEnrichment> = {
     "options": [
      "Que mesmo na guerra há limites de respeito pela vida e pela criação",
      "Que as árvores eram sagradas e não podiam ser cortadas nunca",
-     "Que a guerra servia para destruir todos os recursos do inimigo, sem exceção alguma",
+     "Que a guerra servia para destruir todos os recursos do inimigo e deixar a terra vazia",
      "Que os soldados deviam poupar tudo, menos as pessoas"
     ],
     "explanation": "Deuteronômio 20:19 protege as árvores frutíferas durante o cerco.",
@@ -4348,7 +4348,7 @@ export const wave3bLessons: Record<string, LessonEnrichment> = {
     "prompt": "Qual imagem encerra a longa seção de maldições do capítulo 28?",
     "options": [
      "O retorno ao Egito como escravos sem comprador",
-     "A destruição do templo e a queda de Jerusalém naquele contexto",
+     "A destruição do templo e a queda de Jerusalém",
      "A morte dos primogênitos em todas as casas",
      "A seca que durou três anos e meio na terra"
     ],
@@ -4880,7 +4880,7 @@ export const wave3bLessons: Record<string, LessonEnrichment> = {
     "options": [
      "Porque entrar sem ser chamado podia custar a vida",
      "Porque não queria revelar o seu nome ao rei",
-     "Porque estava doente e não podia sair do palácio naquele contexto",
+     "Porque estava doente e não podia sair do palácio",
      "Porque o rei já não a recebia havia anos"
     ],
     "explanation": "Ester 4:11 explica que quem entrasse sem ser chamado seria morto, salvo se o rei estendesse o cetro.",
@@ -5188,7 +5188,7 @@ export const wave3bLessons: Record<string, LessonEnrichment> = {
      "Para mostrar o contexto em que a providência prepara o futuro livramento",
      "Para provar que o império persa era o mais justo do mundo",
      "Para ensinar que os judeus deviam adotar os costumes persas",
-     "Para mostrar que o rei era amigo de Mardoqueu e dos judeus desde o início"
+     "Para mostrar que o rei era amigo de Mardoqueu e dos judeus da Pérsia no exílio"
     ],
     "explanation": "Ester 1–2 monta o cenário em que Ester e Mardoqueu estarão posicionados quando vier a crise.",
     "concept": "esther-u02-c01-2",
@@ -5243,7 +5243,7 @@ export const wave3bLessons: Record<string, LessonEnrichment> = {
     "prompt": "O que Hamã ofereceu ao rei para a execução do plano?",
     "options": [
      "Dez mil talentos de prata para o tesouro real",
-     "Cem cavalos de guerra para o exército do rei naquele contexto",
+     "Cem cavalos de guerra para o exército do rei",
      "Uma parte das terras que viesse a conquistar",
      "Um novo palácio construído na cidade de Susã"
     ],
@@ -5906,7 +5906,7 @@ export const wave3bUnits: Record<string, UnitEnrichment> = {
     "prompt": "Uma igreja cresceu e quer organizar seus ministérios. O que Números 1–4 sugere a ela?",
     "options": [
      "Dar a cada grupo um serviço claro, sempre em torno de Deus",
-     "Concentrar todas as tarefas em poucos líderes experientes em geral",
+     "Concentrar todas as tarefas em poucos líderes experientes",
      "Deixar tudo informal para não perder a espontaneidade",
      "Medir o valor de cada ministério pelo número de membros"
     ],
@@ -6022,7 +6022,7 @@ export const wave3bUnits: Record<string, UnitEnrichment> = {
     "prompt": "Uma equipe recebe um relatório com fatos corretos, mas se divide entre medo e confiança. O que Números 13 ensina?",
     "options": [
      "Fatos iguais podem ser lidos com medo ou à luz da promessa de Deus",
-     "Quem vê mais obstáculos é sempre quem entende melhor a situação em geral",
+     "Quem vê mais obstáculos é sempre quem entende melhor a situação",
      "Os fatos devem ser escondidos para não desanimar o grupo todo",
      "A maioria sempre acerta, e a minoria deve apenas se calar"
     ],
@@ -6183,7 +6183,7 @@ export const wave3bUnits: Record<string, UnitEnrichment> = {
     "prompt": "Que ideia une o calendário de ofertas, os votos, a guerra, a partilha e as cidades de refúgio?",
     "options": [
      "A vida na terra seria regida pela adoração, pela palavra fiel e pela justiça",
-     "A necessidade de conquistar a terra de Canaã o mais rápido que o povo puder na prática",
+     "A necessidade de conquistar a terra de Canaã o mais rápido que o povo puder",
      "A superioridade de Israel sobre os povos vizinhos de Canaã",
      "O fim das exigências da lei depois da entrada em Canaã"
     ],
@@ -6209,7 +6209,7 @@ export const wave3bUnits: Record<string, UnitEnrichment> = {
     "prompt": "Qual afirmação distorce o acordo com Rúben e Gade?",
     "options": [
      "Que podiam se estabelecer e deixar as outras tribos lutarem sozinhas",
-     "Que prometeram lutar com as outras tribos antes de se estabelecer na prática",
+     "Que prometeram lutar com as outras tribos antes de se estabelecer",
      "Que Moisés lembrou do episódio dos espias ao ouvir o pedido",
      "Que o pedido uniu interesse próprio e solidariedade fraterna"
     ],
@@ -6616,7 +6616,7 @@ export const wave3bUnits: Record<string, UnitEnrichment> = {
     "options": [
      "Que a perseguição de Hamã prosperou até o fim sem ser interrompida",
      "Que Hamã caiu na forca que preparou para Mardoqueu",
-     "Que o orgulho ferido o levou a planejar a destruição de um povo em termos gerais",
+     "Que o orgulho ferido o levou a planejar a destruição de um povo",
      "Que a insônia do rei mudou o rumo dos acontecimentos"
     ],
     "explanation": "Ester 6–7 mostra a queda de Hamã na própria armadilha.",
@@ -6649,7 +6649,7 @@ export const wave3bUnits: Record<string, UnitEnrichment> = {
      "Poder e vaidade criam um contexto em que a providência prepara a crise e o livramento",
      "A confiança de que o império persa sempre agia com justiça",
      "O desejo dos judeus de voltar para a terra de Israel",
-     "A necessidade de obedecer a todas as ordens do rei persa sem nenhum exame ou crítica naquele contexto"
+     "A necessidade de obedecer a todas as ordens do rei persa sem nenhum exame ou crítica"
     ],
     "explanation": "Ester 1–5 mostra o cenário de orgulho e ameaça em que Ester é posicionada.",
     "concept": "esther-u02-c01"
@@ -6705,7 +6705,7 @@ export const wave3bUnits: Record<string, UnitEnrichment> = {
     "prompt": "Que fio liga a insônia do rei, a denúncia de Ester, o novo decreto e Purim?",
     "options": [
      "A reversão: o que ameaçava destruir o povo se torna ocasião de livramento e festa",
-     "A vitória militar dos judeus sobre todos os exércitos e povos do império persa naquele contexto",
+     "A vitória militar dos judeus sobre todos os exércitos e povos do império persa",
      "A derrota definitiva de todos os povos que viviam na Pérsia",
      "A mudança de religião do rei e dos seus oficiais do palácio"
     ],
