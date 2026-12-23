@@ -1,0 +1,152 @@
+{
+"u01-l01-q01":{
+"a2":"É o final de 2 Pedro 1.",
+"a3":"É a ênfase de 2 Pedro 2.",
+"a4":"É a ênfase de 2 Pedro 3."
+},
+"u01-l01-e1":{
+"a2":"1:3 fala de vida e piedade.",
+"a3":"1:3 não fala de milagres.",
+"a4":"1:3 não promete vida sem luta."
+},
+"u01-l01-e2":{
+"a2":"1:5-7 não fala de fama nem de poder.",
+"a3":"São coisas boas, mas não é a lista de 1:5-7.",
+"a4":"1:5-7 não fala de festas nem de templo."
+},
+"u01-l01-e3":{
+"a2":"1:4 fala do que vem de Deus.",
+"a3":"1:4 fala do que vem de Deus.",
+"a4":"1:4 fala de Deus, não da terra."
+},
+"u01-l01-e4":{
+"a2":"A fé abre a lista (1:5).",
+"a3":"A piedade vem antes do fim (1:6).",
+"a4":"A virtude vem logo depois da fé (1:5)."
+},
+"u01-l01-e5":{
+"a2":"1:9 fala de vista curta.",
+"a3":"1:9 não fala de líderes.",
+"a4":"1:9 fala de esquecer o perdão recebido."
+},
+"u01-l02-q01":{
+"a2":"É a primeira parte de 2 Pedro 1.",
+"a3":"É a ênfase de 2 Pedro 2.",
+"a4":"É a ênfase de 2 Pedro 3."
+},
+"u01-l02-e1":{
+"a2":"1:18 fala do monte santo.",
+"a3":"1:17 fala de uma voz do céu.",
+"a4":"1:18 fala do monte, não da cidade."
+},
+"u01-l02-e2":{
+"a2":"1:17 fala do Filho amado.",
+"a3":"1:17 fala do amor do Pai.",
+"a4":"1:17 não fala disso."
+},
+"u01-l02-e3":{
+"a2":"1:19 diz o contrário: escuro.",
+"a3":"1:19 fala de falta de luz.",
+"a4":"1:19 fala de escuridão."
+},
+"u01-l02-e4":{
+"a2":"1:21 diz: nunca por vontade humana.",
+"a3":"1:21 fala do Espírito Santo.",
+"a4":"1:20 diz que não é de interpretação própria."
+},
+"u01-l02-e5":{
+"a2":"1:16 fala de ver, não de ser sábio.",
+"a3":"1:16 não fala de autoridades.",
+"a4":"1:19 manda atender à palavra."
+},
+"u01-l03-q01":{
+"a2":"É a primeira parte de 2 Pedro 1.",
+"a3":"É o final de 2 Pedro 1.",
+"a4":"É a ênfase de 2 Pedro 3."
+},
+"u01-l03-e1":{
+"a2":"2:3 fala de palavras fingidas.",
+"a3":"2:3 fala de ganância, não de medo.",
+"a4":"2:10 fala de arrogância, mas 2:3 fala de ganância."
+},
+"u01-l03-e2":{
+"a2":"Abraão pediu por Sodoma, mas não morava lá.",
+"a3":"Noé foi salvo do dilúvio (2:5).",
+"a4":"Isaque não aparece aqui."
+},
+"u01-l03-e3":{
+"a2":"2:5 fala de um homem justo.",
+"a3":"2:5 não fala de guerra.",
+"a4":"2:5 não fala de bens."
+},
+"u01-l03-e4":{
+"a2":"2:9 fala de livrar, não de esconder.",
+"a3":"2:9 não fala de anjos.",
+"a4":"2:9 fala do dia do juízo."
+},
+"u01-l03-e5":{
+"a2":"2:19 fala de liberdade.",
+"a3":"2:19 não fala de guerra.",
+"a4":"2:18 diz que falam muito."
+},
+"u01-l04-q01":{
+"a2":"É a primeira parte de 2 Pedro 1.",
+"a3":"É o final de 2 Pedro 1.",
+"a4":"É a ênfase de 2 Pedro 2."
+},
+"u01-l04-e1":{
+"a2":"3:4 fala da vinda dele.",
+"a3":"3:4 não fala de sofrimento.",
+"a4":"3:4 fala da promessa, não de anjos."
+},
+"u01-l04-e2":{
+"a2":"3:9 diz que ele não demora.",
+"a3":"3:9 não fala de templos.",
+"a4":"3:9 não fala de impérios."
+},
+"u01-l04-e3":{
+"a2":"3:8 usa a palavra dia.",
+"a3":"Mil anos são dez séculos; 3:8 diz dia.",
+"a4":"3:8 fala de tempo, não de reino."
+},
+"u01-l04-e4":{
+"a2":"3:10 diz que vem sem aviso.",
+"a3":"3:10 não fala de festa.",
+"a4":"3:10 fala de ladrão."
+},
+"u01-l04-e5":{
+"a2":"3:14 fala de viver em paz, não de se isolar.",
+"a3":"3:15 fala de paciência.",
+"a4":"3:11 fala de como viver agora."
+},
+"u01-checkpoint-e1":{
+"a2":"1:5 pede crescer.",
+"a3":"3:17 pede cuidado para não ser levado.",
+"a4":"3:10 diz que vem como ladrão."
+},
+"u01-checkpoint-e2":{
+"a2":"3:9 diz que ele não falha na promessa.",
+"a3":"3:9 fala de paciência, não de falha.",
+"a4":"3:10 diz que o dia virá."
+},
+"u01-checkpoint-e3":{
+"a2":"1:19 manda atender à palavra.",
+"a3":"1:16 fala de fatos, não de debates.",
+"a4":"1:18 fala de algo visto pelos apóstolos."
+},
+"u01-checkpoint-e4":{
+"a2":"2:3 aponta a ganância, não a ousadia.",
+"a3":"2:19 mostra o contrário: vivem no erro.",
+"a4":"2:3 fala de explorar, não de sustento justo."
+},
+"u01-checkpoint-e5":{
+"a2":"1:4 fala de receber de Deus, não de ser igual.",
+"a3":"1:5-7 pede crescer no dia a dia.",
+"a4":"1:4 fala de fugir da corrupção."
+},
+"u01-checkpoint-e6":{
+"a2":"3:14 pede cuidado e esforço.",
+"a3":"3:9 fala de mudar de vida, não de luxo.",
+"a4":"3:9 fala de arrependimento."
+}
+}

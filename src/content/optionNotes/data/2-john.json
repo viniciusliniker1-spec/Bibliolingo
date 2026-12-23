@@ -1,0 +1,152 @@
+{
+"u01-l01-q01":{
+"a2":"É o tema dos versículos 4 a 6.",
+"a3":"É o tema dos versículos 7 a 9.",
+"a4":"É o tema dos versículos 10 e 11."
+},
+"u01-l01-e1":{
+"a2":"O verso 1 diz o presbítero.",
+"a3":"O verso 1 não cita Éfeso.",
+"a4":"O verso 1 não cita Patmos."
+},
+"u01-l01-e2":{
+"a2":"Gaio recebe a terceira carta.",
+"a3":"O verso 1 não cita cidades.",
+"a4":"Isso lembra 1 Pedro 1:1."
+},
+"u01-l01-e3":{
+"a2":"O verso 1 fala do contrário.",
+"a3":"O verso 1 fala de algo certo.",
+"a4":"O verso 1 fala de amor."
+},
+"u01-l01-e4":{
+"a2":"O verso 3 fala de graça e paz.",
+"a3":"O verso 3 usa outras palavras.",
+"a4":"O verso 3 fala de graça, misericórdia e paz."
+},
+"u01-l01-e5":{
+"a2":"O verso 2 diz que ela fica em nós.",
+"a3":"O verso 2 diz para sempre.",
+"a4":"O verso 2 diz que ela permanece."
+},
+"u01-l02-q01":{
+"a2":"É o tema dos versículos 1 a 3.",
+"a3":"É o tema dos versículos 7 a 9.",
+"a4":"É o tema dos versículos 10 e 11."
+},
+"u01-l02-e1":{
+"a2":"O verso 5 fala de amor.",
+"a3":"O verso 5 não fala de dízimo.",
+"a4":"O verso 5 pede amar, não evitar."
+},
+"u01-l02-e2":{
+"a2":"O verso 6 fala de andar, não só sentir.",
+"a3":"É bom, mas o verso 6 fala dos mandamentos.",
+"a4":"É bom, mas o verso 6 fala dos mandamentos."
+},
+"u01-l02-e3":{
+"a2":"O verso 6 não fala do templo.",
+"a3":"O verso 6 fala de amor, não de medo.",
+"a4":"O verso 6 fala de amor."
+},
+"u01-l02-e4":{
+"a2":"O verso 5 diz que não é novo.",
+"a3":"O verso 5 diz: desde o princípio.",
+"a4":"O verso 5 não cita Éfeso."
+},
+"u01-l02-e5":{
+"a2":"O verso 6 junta os dois.",
+"a3":"O verso 6 diz que amar é obedecer.",
+"a4":"O verso 6 mostra que andam juntos."
+},
+"u01-l03-q01":{
+"a2":"É o tema dos versículos 1 a 3.",
+"a3":"É o tema dos versículos 4 a 6.",
+"a4":"É o tema dos versículos 10 e 11."
+},
+"u01-l03-e1":{
+"a2":"O verso 7 fala da vinda em carne.",
+"a3":"O verso 7 não fala de sinagogas.",
+"a4":"O verso 7 não fala de Davi."
+},
+"u01-l03-e2":{
+"a2":"O verso 7 fala de engano.",
+"a3":"O verso 7 o chama de enganador.",
+"a4":"O verso 7 fala de enganador e anticristo."
+},
+"u01-l03-e3":{
+"a2":"O verso 9 fala do Pai e do Filho.",
+"a3":"O verso 9 não fala de rei.",
+"a4":"O verso 9 não fala de anjo."
+},
+"u01-l03-e4":{
+"a2":"O verso 9 diz que não tem Deus.",
+"a3":"O verso 8 fala de perder a recompensa.",
+"a4":"O verso 9 fala de perder o próprio Deus."
+},
+"u01-l03-e5":{
+"a2":"O ponto é ele ser humano, não a cidade.",
+"a3":"O ponto é quem Jesus é.",
+"a4":"O verso 7 fala de Jesus, não dos apóstolos."
+},
+"u01-l04-q01":{
+"a2":"É o tema dos versículos 1 a 3.",
+"a3":"É o tema dos versículos 4 a 6.",
+"a4":"É o tema dos versículos 7 a 9."
+},
+"u01-l04-e1":{
+"a2":"O verso 10 diz para não receber.",
+"a3":"O verso 10 fala da casa, não da cidade.",
+"a4":"O verso 10 diz para não receber."
+},
+"u01-l04-e2":{
+"a2":"O verso 11 não fala de lei.",
+"a3":"O verso 11 fala de tomar parte no erro.",
+"a4":"O verso 11 fala de quem saúda."
+},
+"u01-l04-e3":{
+"a2":"O verso 12 fala de conversar.",
+"a3":"O verso 12 diz que não quer usar papel.",
+"a4":"O verso 12 não fala de pressa."
+},
+"u01-l04-e4":{
+"a2":"O verso 5 pede amor.",
+"a3":"O verso 5 fala de amar uns aos outros.",
+"a4":"O verso 10 pede cuidado."
+},
+"u01-l04-e5":{
+"a2":"O verso 11 fala do ensino, não de espaço.",
+"a3":"O texto não fala de doença.",
+"a4":"O texto não fala dessa proibição."
+},
+"u01-checkpoint-e1":{
+"a2":"O verso 5 pede amor.",
+"a3":"O verso 10 põe um limite.",
+"a4":"O verso 8 pede: olhai por vós."
+},
+"u01-checkpoint-e2":{
+"a2":"A carta não fala de curas.",
+"a3":"O ponto é Jesus, não os escritores.",
+"a4":"O verso 7 trata de verdade, não de costume."
+},
+"u01-checkpoint-e3":{
+"a2":"O verso 6 junta os dois.",
+"a3":"O verso 5 fala a todos.",
+"a4":"O verso 6 fala dos mandamentos dele."
+},
+"u01-checkpoint-e4":{
+"a2":"O verso 10 pede cuidado.",
+"a3":"O verso 10 pede não apoiar; não pede perseguir.",
+"a4":"O verso 8 pede atenção de cada um."
+},
+"u01-checkpoint-e5":{
+"a2":"O verso 2 fala de verdade que vive em nós.",
+"a3":"O verso 2 diz que estará para sempre.",
+"a4":"O verso 1 fala de todos os que a conhecem."
+},
+"u01-checkpoint-e6":{
+"a2":"Sem amor não sobra alegria.",
+"a3":"Falta de amor não é coragem.",
+"a4":"Verdade sem amor fala, mas fere."
+}
+}
