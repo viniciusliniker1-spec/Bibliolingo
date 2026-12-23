@@ -1,3 +1,5 @@
+import { fonts } from "../theme/fonts";
+import { brand } from "../theme/tokens";
 import { useEffect, useMemo, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useRouter } from "expo-router";
@@ -128,28 +130,28 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   head: { flexDirection: "row", alignItems: "center", gap: 12 },
   iconBubble: { width: 42, height: 42, borderRadius: 21, alignItems: "center", justifyContent: "center", backgroundColor: p.activeTabBg },
   copy: { flex: 1, gap: 2 },
-  eyebrow: { color: p.accent, fontSize: 11, fontWeight: "900", letterSpacing: 1.2 },
-  title: { color: p.text, fontSize: 19, fontWeight: "900" },
-  note: { color: p.textMuted, fontSize: 13, lineHeight: 18 },
+  eyebrow: { color: p.accent, fontSize: 12, fontWeight: "700", letterSpacing: 1.2 },
+  title: { color: p.text, fontSize: 18, fontWeight: "800", fontFamily: fonts.title },
+  note: { color: p.textMuted, fontSize: 14, lineHeight: 19 },
   track: { height: 6, borderRadius: 3, overflow: "hidden", backgroundColor: p.line },
   fill: { height: 6, borderRadius: 3, backgroundColor: p.xp },
   row: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 4 },
   grow: { flex: 1 },
   primary: { minHeight: 46, paddingHorizontal: 16, borderRadius: 14, flexDirection: "row", gap: 6, alignItems: "center", justifyContent: "center", backgroundColor: p.cta, borderBottomWidth: 4, borderBottomColor: p.ctaShadow },
-  primaryText: { color: p.ctaText, fontSize: 15, fontWeight: "900" },
+  primaryText: { color: p.ctaText, fontSize: 16, fontWeight: "800", fontFamily: fonts.title },
   ghost: { minHeight: 46, paddingHorizontal: 16, borderRadius: 14, flexDirection: "row", gap: 6, alignItems: "center", justifyContent: "center", borderWidth: 1.5, borderColor: p.accent },
-  ghostText: { color: p.accent, fontSize: 15, fontWeight: "900" },
+  ghostText: { color: p.accent, fontSize: 16, fontWeight: "700" },
   link: { minHeight: 44, paddingHorizontal: 10, alignItems: "center", justifyContent: "center" },
-  linkText: { color: p.textMuted, fontSize: 14, fontWeight: "800" },
+  linkText: { color: p.textMuted, fontSize: 14, fontWeight: "700" },
   celebrate: { padding: 10, borderRadius: 12, backgroundColor: p.activeTabBg },
-  celebrateText: { color: p.text, fontSize: 13, fontWeight: "800", textAlign: "center" },
+  celebrateText: { color: p.text, fontSize: 14, fontWeight: "700", textAlign: "center" },
   compactCard: { flexDirection: "row", alignItems: "center", gap: 8, padding: 10, marginTop: 6 },
   compactCopy: { flex: 1, flexDirection: "row", alignItems: "center", gap: 10, minHeight: 44 },
-  compactEyebrow: { color: p.accent, fontSize: 10, fontWeight: "900", letterSpacing: 1 },
-  compactTitle: { color: p.text, fontSize: 16, fontWeight: "900" },
+  compactEyebrow: { color: p.accent, fontSize: 12, fontWeight: "700", letterSpacing: 1 },
+  compactTitle: { color: p.text, fontSize: 16, fontWeight: "800", fontFamily: fonts.title },
   compactPrimary: { minWidth: 56, minHeight: 44, paddingHorizontal: 14, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: p.cta, borderBottomWidth: 3, borderBottomColor: p.ctaShadow },
   compactGhost: { width: 44, height: 44, borderRadius: 12, alignItems: "center", justifyContent: "center", borderWidth: 1.5, borderColor: p.accent },
   compactBadge: { position: "absolute", top: -10, right: 12, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 10, backgroundColor: p.xp },
-  compactBadgeText: { color: "#10243e", fontSize: 11, fontWeight: "900" },
+  compactBadgeText: { color: brand.ink, fontSize: 11, fontWeight: "800" },
   pressed: { opacity: 0.85 }
 });

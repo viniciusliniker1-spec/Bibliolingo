@@ -1,3 +1,4 @@
+import { fonts } from "../theme/fonts";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { Stack, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -52,8 +53,8 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   content: { padding: 16, gap: 14 },
   flex: { flex: 1 },
   card: { gap: 8, padding: 16, borderRadius: 22, backgroundColor: p.card, borderWidth: 1, borderColor: p.line },
-  title: { color: p.text, fontSize: 18, fontWeight: "900" },
-  note: { color: p.textMuted, fontSize: 13, lineHeight: 19 },
+  title: { color: p.text, fontSize: 18, fontWeight: "800", fontFamily: fonts.title },
+  note: { color: p.textMuted, fontSize: 14, lineHeight: 19 },
   link: { flexDirection: "row", alignItems: "center", gap: 12, padding: 16, borderRadius: 22, backgroundColor: p.card, borderWidth: 1, borderColor: p.line },
-  linkTitle: { color: p.text, fontSize: 16, fontWeight: "900" }
+  linkTitle: { color: p.text, fontSize: 16, fontWeight: "800", fontFamily: fonts.title }
 });

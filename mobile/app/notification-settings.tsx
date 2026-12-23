@@ -1,3 +1,5 @@
+import { fonts } from "../theme/fonts";
+import { brand } from "../theme/tokens";
 import { useEffect, useMemo, useState } from "react";
 import { PushButton } from "../components/PushButton";
 import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
@@ -114,7 +116,7 @@ export default function NotificationSettingsScreen() {
             <Text style={styles.rowTitle}>Receber lembretes</Text>
             <Text style={styles.note}>{off ? "Desligados" : "Ligados · até 1 por dia, mais o aviso de sequência"}</Text>
           </View>
-          <Switch value={preferences.enabled} onValueChange={(value) => update("enabled", value)} trackColor={{ false: palette.line, true: palette.cta }} thumbColor="#ffffff" disabled={!loaded} />
+          <Switch value={preferences.enabled} onValueChange={(value) => update("enabled", value)} trackColor={{ false: palette.line, true: palette.cta }} thumbColor={brand.white} disabled={!loaded} />
         </View>
 
         {/* Horário */}
@@ -141,7 +143,7 @@ export default function NotificationSettingsScreen() {
             <View key={category.key} style={[styles.row, index > 0 && styles.rowDivider]}>
               <View style={styles.rowIcon}><Icon name={category.icon} size={18} color={palette.accent} /></View>
               <View style={styles.flex}><Text style={styles.rowTitle}>{category.title}</Text><Text style={styles.note}>{category.note}</Text></View>
-              <Switch value={preferences[category.key]} onValueChange={(value) => update(category.key, value)} trackColor={{ false: palette.line, true: palette.cta }} thumbColor="#ffffff" />
+              <Switch value={preferences[category.key]} onValueChange={(value) => update(category.key, value)} trackColor={{ false: palette.line, true: palette.cta }} thumbColor={brand.white} />
             </View>
           ))}
         </View>
@@ -193,42 +195,42 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   content: { padding: 18, gap: 12 },
   hero: { alignItems: "center", gap: 6 },
   heroLumi: { width: 150, height: 140 },
-  title: { color: p.text, fontSize: 26, fontWeight: "900", textAlign: "center" },
-  subtitle: { color: p.textMuted, fontSize: 15, lineHeight: 22, textAlign: "center", maxWidth: 380 },
-  mock: { gap: 4, padding: 14, borderRadius: 20, backgroundColor: p.isDark ? "#e9eef5" : "#ffffff", borderWidth: 1, borderColor: p.line, shadowColor: "#000", shadowOpacity: 0.18, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 6, marginTop: 4 },
+  title: { color: p.text, fontSize: 28, fontWeight: "800", fontFamily: fonts.title, textAlign: "center" },
+  subtitle: { color: p.textMuted, fontSize: 16, lineHeight: 22, textAlign: "center", maxWidth: 380 },
+  mock: { gap: 4, padding: 14, borderRadius: 20, backgroundColor: p.isDark ? "#e9eef5" : brand.white, borderWidth: 1, borderColor: p.line, shadowColor: "#000", shadowOpacity: 0.18, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 6, marginTop: 4 },
   mockTop: { flexDirection: "row", alignItems: "center", gap: 8 },
   mockIcon: { width: 20, height: 20, borderRadius: 6, alignItems: "center", justifyContent: "center", backgroundColor: "#21A675" },
   mockIconImage: { width: 16, height: 16 },
   mockRow: { flexDirection: "row", alignItems: "center", gap: 10 },
   mockLumi: { width: 46, height: 46 },
   mockApp: { color: "#5b6b7f", fontSize: 12, fontWeight: "700" },
-  mockTitle: { color: "#0f2238", fontSize: 15, fontWeight: "900", marginTop: 2 },
+  mockTitle: { color: "#0f2238", fontSize: 16, fontWeight: "800", fontFamily: fonts.title, marginTop: 2 },
   mockBody: { color: "#324458", fontSize: 14, lineHeight: 19 },
-  section: { color: p.textMuted, fontSize: 13, fontWeight: "900", letterSpacing: 0.8, marginTop: 10, textTransform: "uppercase" },
+  section: { color: p.textMuted, fontSize: 14, fontWeight: "700", letterSpacing: 0.8, marginTop: 10, textTransform: "uppercase" },
   card: { gap: 12, padding: 16, borderRadius: 22, backgroundColor: p.card, borderWidth: 1, borderColor: p.line },
   masterCard: { flexDirection: "row", alignItems: "center", gap: 12 },
   dim: { opacity: 0.45 },
   presets: { flexDirection: "row", gap: 8 },
   preset: { flex: 1, alignItems: "center", gap: 2, paddingVertical: 10, borderRadius: 14, borderWidth: 2, borderColor: p.line, backgroundColor: p.groundDeep },
   presetActive: { borderColor: p.cta, backgroundColor: p.activeTabBg },
-  presetLabel: { color: p.textMuted, fontSize: 12, fontWeight: "800" },
-  presetTime: { color: p.text, fontSize: 15, fontWeight: "900" },
+  presetLabel: { color: p.textMuted, fontSize: 12, fontWeight: "700" },
+  presetTime: { color: p.text, fontSize: 16, fontWeight: "700" },
   presetLabelActive: { color: p.accent },
   row: { flexDirection: "row", alignItems: "center", gap: 12 },
   rowDivider: { borderTopWidth: 1, borderTopColor: p.divider, paddingTop: 12 },
   rowIcon: { width: 36, height: 36, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: p.activeTabBg },
-  rowTitle: { color: p.text, fontSize: 15, fontWeight: "900" },
-  note: { color: p.textMuted, fontSize: 13, lineHeight: 18, marginTop: 1 },
+  rowTitle: { color: p.text, fontSize: 16, fontWeight: "800", fontFamily: fonts.title },
+  note: { color: p.textMuted, fontSize: 14, lineHeight: 19, marginTop: 1 },
   stepper: { flexDirection: "row", alignItems: "center", gap: 10 },
   stepButton: { width: 40, height: 40, borderRadius: 14, alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: p.line, backgroundColor: p.groundDeep },
-  stepGlyph: { color: p.text, fontSize: 22, fontWeight: "900", lineHeight: 24 },
-  stepValue: { minWidth: 64, textAlign: "center", color: p.text, fontSize: 18, fontWeight: "900" },
+  stepGlyph: { color: p.text, fontSize: 22, fontWeight: "800", lineHeight: 24 },
+  stepValue: { minWidth: 64, textAlign: "center", color: p.text, fontSize: 18, fontWeight: "800", fontFamily: fonts.title },
   testButton: { flexDirection: "row", gap: 8, alignItems: "center", justifyContent: "center", minHeight: 48, marginTop: 8, borderRadius: 16, borderWidth: 2, borderColor: p.line },
-  testText: { color: p.accent, fontSize: 15, fontWeight: "900" },
+  testText: { color: p.accent, fontSize: 16, fontWeight: "700" },
   limit: { color: p.textMuted, fontSize: 12, lineHeight: 18, textAlign: "center", paddingHorizontal: 10 },
   footer: { position: "absolute", left: 0, right: 0, bottom: 0, gap: 8, paddingHorizontal: 18, paddingTop: 10, backgroundColor: p.ground, borderTopWidth: 1, borderTopColor: p.divider },
   notice: { color: p.text, fontSize: 14, fontWeight: "700", textAlign: "center", padding: 10, borderRadius: 12, backgroundColor: p.activeTabBg },
   primary: { minHeight: 54, borderRadius: 16, alignItems: "center", justifyContent: "center", backgroundColor: p.cta, borderBottomWidth: 5, borderBottomColor: p.ctaShadow },
   pressed: { borderBottomWidth: 2 },
-  primaryText: { color: p.ctaText, fontSize: 16, fontWeight: "900" }
+  primaryText: { color: p.ctaText, fontSize: 16, fontWeight: "800", fontFamily: fonts.title }
 });

@@ -1,3 +1,4 @@
+import { fonts } from "../../theme/fonts";
 import { useCallback, useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { Stack, useFocusEffect, useRouter, type Href } from "expo-router";
@@ -152,27 +153,27 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   pressed: { opacity: 0.85 },
   top: { gap: 10, paddingTop: 12, paddingBottom: 10, borderBottomWidth: 1, borderBottomColor: p.divider, backgroundColor: p.groundDeep },
   search: { flexDirection: "row", alignItems: "center", gap: 8, marginHorizontal: 16, paddingHorizontal: 14, minHeight: 46, borderRadius: 23, backgroundColor: p.card, borderWidth: 1, borderColor: p.line },
-  searchInput: { flex: 1, color: p.text, fontSize: 15, paddingVertical: 10 },
+  searchInput: { flex: 1, color: p.text, fontSize: 16, paddingVertical: 10 },
   filters: { gap: 8, paddingHorizontal: 16 },
   filter: { flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 12, minHeight: 34, borderRadius: 17, borderWidth: 1.5, borderColor: p.line, backgroundColor: p.card },
   filterActive: { borderColor: p.accent, backgroundColor: p.activeTabBg },
-  filterText: { color: p.textMuted, fontSize: 13, fontWeight: "800" },
+  filterText: { color: p.textMuted, fontSize: 14, fontWeight: "700" },
   filterTextActive: { color: p.accent },
   content: { padding: 16, gap: 10 },
   card: { flexDirection: "row", gap: 12, padding: 14, paddingLeft: 0, borderRadius: 18, backgroundColor: p.card, borderWidth: 1, borderColor: p.line, overflow: "hidden" },
   stripe: { width: 5, alignSelf: "stretch", borderTopRightRadius: 3, borderBottomRightRadius: 3 },
   cardTop: { flexDirection: "row", alignItems: "center", gap: 6 },
-  kind: { color: p.textMuted, fontSize: 10, fontWeight: "900", letterSpacing: 1 },
-  date: { marginLeft: "auto", color: p.textMuted, fontSize: 11, fontWeight: "700" },
-  cardTitle: { color: p.text, fontSize: 16, fontWeight: "900", marginTop: 2 },
-  meta: { color: p.xp, fontSize: 12, fontWeight: "800" },
+  kind: { color: p.textMuted, fontSize: 12, fontWeight: "700", letterSpacing: 1 },
+  date: { marginLeft: "auto", color: p.textMuted, fontSize: 12, fontWeight: "600" },
+  cardTitle: { color: p.text, fontSize: 16, fontWeight: "800", fontFamily: fonts.title, marginTop: 2 },
+  meta: { color: p.xp, fontSize: 12, fontWeight: "700" },
   body: { color: p.textMuted, fontSize: 14, lineHeight: 20, marginTop: 2 },
   remove: { padding: 4 },
   noResults: { color: p.textMuted, textAlign: "center", padding: 24 },
   empty: { alignItems: "center", gap: 10, padding: 24, borderRadius: 22, backgroundColor: p.card, borderWidth: 1, borderColor: p.line },
   emptyLumi: { width: 120, height: 112 },
-  emptyTitle: { color: p.text, fontSize: 20, fontWeight: "900", textAlign: "center" },
+  emptyTitle: { color: p.text, fontSize: 22, fontWeight: "800", fontFamily: fonts.title, textAlign: "center" },
   muted: { color: p.textMuted, fontSize: 14, lineHeight: 20, textAlign: "center" },
   primary: { flexDirection: "row", gap: 8, minHeight: 50, paddingHorizontal: 20, marginTop: 6, borderRadius: 16, alignItems: "center", justifyContent: "center", backgroundColor: p.cta, borderBottomWidth: 4, borderBottomColor: p.ctaShadow },
-  primaryText: { color: p.ctaText, fontSize: 15, fontWeight: "900" }
+  primaryText: { color: p.ctaText, fontSize: 16, fontWeight: "800", fontFamily: fonts.title }
 });

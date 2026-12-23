@@ -1,3 +1,4 @@
+import { fonts } from "../../theme/fonts";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -190,20 +191,20 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   content: { padding: 16, gap: 14 },
   referenceCard: { flexDirection: "row", alignItems: "center", gap: 12, padding: 14, borderRadius: 18, backgroundColor: p.activeTabBg, borderWidth: 1.5, borderColor: p.accent },
   refIcon: { width: 40, height: 40, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: p.cta },
-  eyebrow: { color: p.accent, fontSize: 11, fontWeight: "900", letterSpacing: 1.1 },
-  cardTitle: { color: p.text, fontSize: 18, fontWeight: "900" },
+  eyebrow: { color: p.accent, fontSize: 12, fontWeight: "700", letterSpacing: 1.1 },
+  cardTitle: { color: p.text, fontSize: 18, fontWeight: "800", fontFamily: fonts.title },
   live: { color: p.text, fontSize: 14, fontWeight: "700", paddingVertical: 4 },
   section: { gap: 8 },
   sectionHead: { flexDirection: "row", alignItems: "center", gap: 6 },
-  sectionTitle: { color: p.textMuted, fontSize: 12, fontWeight: "900", letterSpacing: 1.1, textTransform: "uppercase" },
+  sectionTitle: { color: p.textMuted, fontSize: 12, fontWeight: "700", letterSpacing: 1.1, textTransform: "uppercase" },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   chip: { paddingHorizontal: 14, minHeight: 38, justifyContent: "center", borderRadius: 19, borderWidth: 1.5, borderColor: p.line, backgroundColor: p.card },
-  chipText: { color: p.text, fontSize: 14, fontWeight: "800" },
-  hint: { color: p.textMuted, fontSize: 13, lineHeight: 19 },
+  chipText: { color: p.text, fontSize: 14, fontWeight: "700" },
+  hint: { color: p.textMuted, fontSize: 14, lineHeight: 19 },
   status: { flexDirection: "row", alignItems: "center", gap: 8 },
-  statusText: { color: p.textMuted, fontSize: 13, fontWeight: "700", flex: 1 },
+  statusText: { color: p.textMuted, fontSize: 14, fontWeight: "600", flex: 1 },
   result: { gap: 4, padding: 14, borderRadius: 16, backgroundColor: p.card, borderWidth: 1, borderColor: p.line },
-  resultTitle: { color: p.accent, fontSize: 14, fontWeight: "900" },
-  resultBody: { color: p.text, fontSize: 15, lineHeight: 22 },
-  mark: { backgroundColor: p.goldSoft, color: p.xp, fontWeight: "900" }
+  resultTitle: { color: p.accent, fontSize: 14, fontWeight: "700" },
+  resultBody: { color: p.text, fontSize: 16, lineHeight: 22 },
+  mark: { backgroundColor: p.goldSoft, color: p.xp, fontWeight: "800" }
 });

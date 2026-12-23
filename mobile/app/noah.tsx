@@ -1,3 +1,4 @@
+import { fonts } from "../theme/fonts";
 import { useMemo, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Image } from "expo-image";
@@ -46,8 +47,8 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   screen: { flex: 1, justifyContent: "center", padding: 22, backgroundColor: p.ground },
   card: { alignItems: "center", gap: 12, padding: 24, borderRadius: 26, borderWidth: 1, borderColor: p.line, backgroundColor: p.card },
   portrait: { width: 96, height: 96, borderRadius: 26 },
-  title: { color: p.text, fontSize: 26, fontWeight: "900" },
-  copy: { color: p.textMuted, fontSize: 15, lineHeight: 22, textAlign: "center" },
+  title: { color: p.text, fontSize: 28, fontWeight: "800", fontFamily: fonts.title },
+  copy: { color: p.textMuted, fontSize: 16, lineHeight: 22, textAlign: "center" },
   primary: { alignSelf: "stretch", minHeight: 54, borderRadius: 16, alignItems: "center", justifyContent: "center", backgroundColor: p.cta, borderBottomWidth: 5, borderBottomColor: p.ctaShadow },
-  primaryText: { color: p.ctaText, fontSize: 16, fontWeight: "900" }
+  primaryText: { color: p.ctaText, fontSize: 16, fontWeight: "800", fontFamily: fonts.title }
 });

@@ -1,15 +1,18 @@
+import { fonts } from "../theme/fonts";
 import { useState, type ComponentProps } from "react";
 import { Image, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { useMobileAuth } from "../providers/MobileAuthProvider";
-import { colors, radius, spacing } from "../theme/tokens";
+import { legacyColors, radius, spacing, type Palette } from "../theme/tokens";
+import { usePalette, useThemedStyles } from "../providers/ThemeProvider";
 import { PrimaryButton } from "./PrimaryButton";
 import { Screen } from "./Screen";
 import { mobileFeedbackAssets } from "../assets/feedbackAssets";
 
 type Mode = "login" | "signup" | "recovery";
-interface AuthEntryProps { showGuestAction?: boolean; profileContext?: boolean; }
+interface AuthEntryProps { showGuestAction?: boolean; profileContext?: boolean; onBack?: () => void; }
 
-export function AuthEntry({ showGuestAction = true, profileContext = false }: AuthEntryProps) {
+export function AuthEntry({ showGuestAction = true, profileContext = false, onBack }: AuthEntryProps) {
+  const styles = useThemedStyles(makeStyles);
   const auth = useMobileAuth();
   const [mode, setMode] = useState<Mode>("login");
   const [name, setName] = useState("");
@@ -75,8 +78,8 @@ export function AuthEntry({ showGuestAction = true, profileContext = false }: Au
 
       {!auth.configured ? (
         <View style={styles.warning} accessibilityRole="alert">
-          <Text style={styles.warningTitle}>Conta online não incluída neste build</Text>
-          <Text style={styles.warningText}>Gere o APK com as variáveis públicas do Supabase configuradas no EAS. Nenhuma chave privada deve entrar no aplicativo.</Text>
+          <Text style={styles.warningTitle}>Conta online indisponível nesta versão</Text>
+          <Text style={styles.warningText}>Você pode estudar normalmente como visitante; seu progresso fica salvo neste aparelho.</Text>
         </View>
       ) : null}
 
@@ -98,6 +101,7 @@ export function AuthEntry({ showGuestAction = true, profileContext = false }: Au
         {mode !== "signup" ? <ModeButton title="Criar conta" onPress={() => setMode("signup")} /> : null}
         {mode !== "recovery" ? <ModeButton title="Esqueci a senha" onPress={() => setMode("recovery")} /> : null}
       </View>
+      {onBack ? <ModeButton title="Voltar" onPress={onBack} /> : null}
       {showGuestAction ? <PrimaryButton variant="secondary" onPress={() => void auth.continueAsGuest()}>Continuar como visitante</PrimaryButton> : null}
       <Text style={styles.guest}>O progresso visitante permanece salvo somente neste aparelho até você entrar.</Text>
     </Screen>
@@ -105,21 +109,24 @@ export function AuthEntry({ showGuestAction = true, profileContext = false }: Au
 }
 
 function Field(props: ComponentProps<typeof TextInput> & { label: string }) {
+  const styles = useThemedStyles(makeStyles);
+  const palette = usePalette();
   const { label, ...input } = props;
-  return <View style={styles.field}><Text style={styles.label}>{label}</Text><TextInput {...input} style={styles.input} placeholderTextColor={colors.muted} accessibilityLabel={label} /></View>;
+  return <View style={styles.field}><Text style={styles.label}>{label}</Text><TextInput {...input} style={styles.input} placeholderTextColor={palette.textMuted} accessibilityLabel={label} /></View>;
 }
 function ModeButton({ title, onPress }: { title: string; onPress: () => void }) {
+  const styles = useThemedStyles(makeStyles);
   return <Pressable accessibilityRole="button" onPress={onPress} style={styles.link}><Text style={styles.linkText}>{title}</Text></Pressable>;
 }
-const styles = StyleSheet.create({
+const makeStyles = (p: Palette) => { const colors = legacyColors(p); return StyleSheet.create({
   screen:{justifyContent:"center",minHeight:"100%"},lumiWelcome:{width:150,height:132},brand:{alignItems:"center",gap:spacing.sm},mark:{width:64,height:64,borderRadius:radius.full,backgroundColor:colors.teal,alignItems:"center",justifyContent:"center"},
-  markText:{color:colors.surface,fontSize:30,fontWeight:"900"},biometricMark:{width:78,height:78,borderRadius:39,backgroundColor:"#d8f2ee",alignItems:"center",justifyContent:"center"},
-  biometricIcon:{color:colors.tealDark,fontSize:48,fontWeight:"900"},eyebrow:{color:colors.tealDark,fontSize:12,fontWeight:"900",letterSpacing:1.5},
-  title:{color:colors.navy,fontSize:30,fontWeight:"900",textAlign:"center"},muted:{color:colors.muted,fontSize:16,lineHeight:24,textAlign:"center"},
+  markText:{color:colors.surface,fontSize:30,fontWeight: "800"},biometricMark:{width:78,height:78,borderRadius:39,backgroundColor:p.activeTabBg,alignItems:"center",justifyContent:"center"},
+  biometricIcon:{color:colors.tealDark,fontSize:48,fontWeight: "800"},eyebrow:{color:colors.tealDark,fontSize:12,fontWeight: "700",letterSpacing:1.5},
+  title:{color:colors.navy,fontSize:28,fontWeight: "800", fontFamily: fonts.title,textAlign:"center"},muted:{color:colors.muted,fontSize:16,lineHeight:24,textAlign:"center"},
   card:{backgroundColor:colors.surface,borderColor:colors.border,borderWidth:1,borderRadius:radius.lg,padding:spacing.lg,gap:spacing.md},field:{gap:spacing.xs},
-  label:{color:colors.navy,fontWeight:"800"},input:{minHeight:50,borderColor:colors.border,borderWidth:1,borderRadius:radius.md,paddingHorizontal:spacing.md,color:colors.navy,fontSize:16,backgroundColor:colors.surface},
-  warning:{backgroundColor:"#fff3cf",borderColor:"#e6c86c",borderWidth:1,padding:spacing.md,borderRadius:radius.md,gap:spacing.xs},warningTitle:{color:"#6b5011",fontWeight:"900"},
-  warningText:{color:"#6b5011",lineHeight:21},notice:{backgroundColor:"#e8f7f4",color:colors.tealDark,padding:spacing.md,borderRadius:radius.md},
-  links:{flexDirection:"row",flexWrap:"wrap",justifyContent:"center",gap:spacing.sm},link:{minHeight:44,justifyContent:"center",paddingHorizontal:spacing.sm},linkText:{color:colors.tealDark,fontWeight:"800"},
-  guest:{color:colors.muted,textAlign:"center",fontSize:13,lineHeight:19},divider:{flexDirection:"row",alignItems:"center",gap:spacing.sm},line:{height:1,flex:1,backgroundColor:colors.border},or:{color:colors.muted,fontSize:11,fontWeight:"800"}
-});
+  label:{color:colors.navy,fontWeight: "700"},input:{minHeight:50,borderColor:colors.border,borderWidth:1,borderRadius:radius.md,paddingHorizontal:spacing.md,color:colors.navy,fontSize:16,backgroundColor:colors.surface},
+  warning:{backgroundColor:"#fff3cf",borderColor:"#e6c86c",borderWidth:1,padding:spacing.md,borderRadius:radius.md,gap:spacing.xs},warningTitle:{color:"#6b5011",fontWeight: "700"},
+  warningText:{color:"#6b5011",lineHeight:21},notice:{backgroundColor:p.activeTabBg,color:colors.tealDark,padding:spacing.md,borderRadius:radius.md},
+  links:{flexDirection:"row",flexWrap:"wrap",justifyContent:"center",gap:spacing.sm},link:{minHeight:44,alignItems:"center",justifyContent:"center",paddingHorizontal:spacing.sm},linkText:{color:colors.tealDark,fontWeight: "700"},
+  guest:{color:colors.muted,textAlign:"center",fontSize:14,lineHeight:19},divider:{flexDirection:"row",alignItems:"center",gap:spacing.sm},line:{height:1,flex:1,backgroundColor:colors.border},or:{color:colors.muted,fontSize:12,fontWeight: "700"}
+}); };

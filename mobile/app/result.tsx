@@ -1,3 +1,4 @@
+import { fonts } from "../theme/fonts";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { PushButton } from "../components/PushButton";
 import { CountUp, GrowBar } from "../components/motion";
@@ -23,6 +24,7 @@ import { pendingMilestone } from "../domain/milestones";
 import { mobileActivityRoute, mobileHubRoute, resolveMobileActivity, type MobileActivityKind } from "../domain/activityCatalog";
 import { useFeedbackEffects } from "../hooks/useFeedbackEffects";
 import { useLightStatusBar } from "../hooks/useLightStatusBar";
+import { useMobileAuth } from "../providers/MobileAuthProvider";
 import { useMobileProgress } from "../providers/MobileProgressProvider";
 import { usePalette, useThemedStyles } from "../providers/ThemeProvider";
 import type { Palette } from "../theme/tokens";
@@ -36,6 +38,7 @@ export default function ResultScreen() {
   const styles = useThemedStyles(makeStyles);
   const { progress, syncNow } = useMobileProgress();
   const challenges = useChallenges();
+  const auth = useMobileAuth();
   const playFeedback = useFeedbackEffects(progress.settings);
   const kind = params.kind ?? "bible";
   const correct = Number(params.correct ?? 0);
@@ -44,6 +47,8 @@ export default function ResultScreen() {
   const maxCombo = Number(params.maxCombo ?? 0);
   const passed = params.passed !== "false";
   const accuracy = Math.round((correct / total) * 100);
+  /** Passou, mas errou bastante: comemora com moderação e oferece a revisão. */
+  const shaky = passed && accuracy < 60;
   const perfect = passed && correct === total;
   const activity = resolveMobileActivity(kind, params.activityId);
   const checkpoint = Boolean(activity?.checkpoint);
@@ -57,6 +62,9 @@ export default function ResultScreen() {
   const dailyGoal = Math.max(1, progress.profile.dailyGoal);
   const mood = lumiStreakMood({ streak: progress.streak, lastStudyDate: progress.lastStudyDate, goalRatio: xpToday / dailyGoal });
   const questsDone = challenges.quests.filter((quest) => quest.current >= quest.target).length;
+  // Visitante: o convite para criar conta vem depois das primeiras lições, não antes.
+  const lessonCount = progress.completedLessonIds.length;
+  const inviteAccount = passed && auth.configured && !auth.session && (lessonCount <= 3 || lessonCount % 10 === 0);
   const [still, setStill] = useState(false);
   // Se esta atividade fechou um livro ainda não comemorado, o botão principal leva à tela de felicitações.
   const [celebrated, setCelebrated] = useState<string[]>();
@@ -91,11 +99,11 @@ export default function ResultScreen() {
     router.replace({ pathname: route.pathname as never, params: { ...route.params, ...(kind === "bible" ? { journeyMode: params.journeyMode ?? "canonical", journeyBookId: params.journeyBookId ?? "" } : {}) } });
   };
 
-  const title = !passed ? "Quase lá!" : perfect && !checkpoint ? "Lição perfeita!" : checkpoint ? "Checkpoint vencido!" : "Lição concluída!";
+  const title = !passed ? "Quase lá!" : shaky ? "Lição feita, vamos firmar?" : perfect && !checkpoint ? "Lição perfeita!" : checkpoint ? "Checkpoint vencido!" : "Lição concluída!";
   const subtitle = !passed
     ? `Você acertou ${accuracy}%. Revise e tente de novo: falta pouco.`
-    : accuracy < 60
-      ? "Concluída! Os pontos que você errou vão aparecer na revisão para fixar melhor."
+    : shaky
+      ? `Você acertou ${correct} de ${total}. Errar faz parte: rever agora ajuda a fixar.`
       : celebration ? `Você concluiu ${celebration.book.title}! Tem uma surpresa esperando por você.`
       : milestone ? `${milestone} dias seguidos! Tem um cartão especial esperando por você.`
       : hasNext ? "A próxima lição já está liberada. Que tal continuar?" : "Você concluiu tudo o que estava disponível aqui.";
@@ -110,13 +118,13 @@ export default function ResultScreen() {
     <View style={[styles.root, { paddingTop: insets.top }]}>
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: 24 }]} showsVerticalScrollIndicator={false}>
         <Animated.View style={[styles.hero, { transform: [{ scale: hero.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] }) }], opacity: hero }]}>
-          {passed ? (
+          {passed && !shaky ? (
             <Image source={checkpoint || perfect ? lumiAnimationAssets.trofeu : lumiAnimationAssets.pular} style={styles.heroLumi} contentFit="contain" autoplay={!still && !progress.settings.reduceMotionEnabled} accessibilityLabel="Lumi comemorando" />
           ) : (
-            <LumiCharacter mood={passed ? "proud" : "encouragement"} motion={passed ? "celebrating" : "encouraging"} style={styles.heroLumi} accessibilityLabel={passed ? "Lumi comemorando" : "Lumi encorajando"} />
+            <LumiCharacter mood="encouragement" motion="encouraging" style={styles.heroLumi} accessibilityLabel="Lumi encorajando" />
           )}
         </Animated.View>
-        <Text style={[styles.title, { color: passed ? palette.xp : palette.text }]}>{title}</Text>
+        <Text style={[styles.title, { color: passed && !shaky ? (palette.isDark ? palette.xp : "#8a5a00") : palette.text }]}>{title}</Text>
         <Text style={styles.lessonName}>{activity?.title ?? params.activityTitle}</Text>
         <Text style={styles.subtitle}>{subtitle}</Text>
 
@@ -139,8 +147,16 @@ export default function ResultScreen() {
           </View>
           <View style={styles.goalTrack}><GrowBar style={[styles.goalFill, { width: `${Math.round(Math.min(1, xpToday / dailyGoal) * 100)}%` }]} /></View>
           <Text style={styles.chainHint}>{xpToday >= dailyGoal ? "Meta do dia batida! Cada lição a mais fortalece sua sequência." : `Faltam ${dailyGoal - xpToday} XP para a meta de hoje.`}</Text>
-          <Text style={styles.chainQuests}>🎯 Missões de hoje: {questsDone}/3{challenges.pending ? ` · ${challenges.pending} recompensa${challenges.pending > 1 ? "s" : ""} para receber` : ""}</Text>
+          <View style={styles.questRow}><Icon name="target" size={16} color={palette.accent} /><Text style={styles.chainQuests}>Missões de hoje: {questsDone}/3{challenges.pending ? ` · ${challenges.pending} recompensa${challenges.pending > 1 ? "s" : ""} para receber` : ""}</Text></View>
         </Pressable>
+
+        {inviteAccount ? (
+          <Pressable accessibilityRole="button" accessibilityLabel="Criar conta para guardar o progresso" onPress={() => router.push({ pathname: "/(tabs)/profile", params: { login: "1" } })} style={styles.saveCard}>
+            <Icon name="cloud" size={26} color={palette.accent} />
+            <View style={styles.flex}><Text style={styles.saveTitle}>Guarde o que você já fez</Text><Text style={styles.saveNote}>Crie sua conta grátis para não perder seu progresso se trocar de aparelho.</Text></View>
+            <Icon name="chevronRight" size={20} color={palette.textMuted} />
+          </Pressable>
+        ) : null}
       </ScrollView>
 
       <View style={[styles.actions, { paddingBottom: Math.max(insets.bottom, 12) + 4 }]}>
@@ -148,11 +164,16 @@ export default function ResultScreen() {
           <Icon name={celebration || milestone ? "trophy" : "play"} size={18} color={palette.ctaText} />
           <Text style={styles.primaryText}>{celebration ? "Ver minha conquista" : milestone ? "Ver meu marco" : hasNext ? "Próxima lição" : passed ? "Revisar de novo" : "Tentar novamente"}</Text>
         </PushButton>
+        {shaky && !celebration && !milestone ? (
+          <Pressable accessibilityRole="button" onPress={() => router.replace("/review")} style={styles.secondary}>
+            <Text style={styles.secondaryText}>Revisar meus erros</Text>
+          </Pressable>
+        ) : null}
         <Pressable accessibilityRole="button" onPress={() => router.dismissTo(kind === "bible" ? "/(tabs)" : mobileHubRoute(kind))} style={styles.secondary}>
           <Text style={styles.secondaryText}>Voltar à trilha</Text>
         </Pressable>
       </View>
-      <LessonConfetti active={passed} />
+      <LessonConfetti active={passed && !shaky} />
       {passed ? <NotificationPrimer /> : null}
     </View>
   );
@@ -164,25 +185,30 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   hero: { width: 200, height: 200, alignItems: "center", justifyContent: "center" },
   heroLumi: { width: 200, height: 200 },
   moodLumi: { width: 46, height: 46, marginRight: -4 },
-  chainQuests: { color: p.text, fontSize: 13, fontWeight: "800", marginTop: 4 },
-  title: { fontSize: 30, fontWeight: "900", textAlign: "center" },
-  lessonName: { color: p.text, fontSize: 16, fontWeight: "800", textAlign: "center" },
-  subtitle: { color: p.textMuted, fontSize: 15, lineHeight: 21, textAlign: "center", marginBottom: 6 },
+  chainQuests: { color: p.text, fontSize: 14, fontWeight: "700", flexShrink: 1 },
+  questRow: { flexDirection: "row", alignItems: "center", gap: 6, marginTop: 4 },
+  saveCard: { flexDirection: "row", alignItems: "center", gap: 12, alignSelf: "stretch", padding: 14, borderRadius: 18, backgroundColor: p.activeTabBg, borderWidth: 1, borderColor: p.accent },
+  saveTitle: { color: p.text, fontSize: 16, fontWeight: "800", fontFamily: fonts.title },
+  saveNote: { color: p.textMuted, fontSize: 14, lineHeight: 19 },
+  flex: { flex: 1 },
+  title: { fontSize: 28, fontWeight: "800", fontFamily: fonts.title, textAlign: "center" },
+  lessonName: { color: p.text, fontSize: 16, fontWeight: "700", textAlign: "center" },
+  subtitle: { color: p.textMuted, fontSize: 16, lineHeight: 21, textAlign: "center", marginBottom: 6 },
   stats: { flexDirection: "row", gap: 8, alignSelf: "stretch" },
   stat: { flex: 1, alignItems: "center", gap: 2, paddingVertical: 14, borderRadius: 18, backgroundColor: p.card, borderWidth: 2, borderColor: p.line, borderBottomWidth: 5 },
-  statValue: { color: p.text, fontSize: 19, fontWeight: "900" },
-  statLabel: { color: p.textMuted, fontSize: 11, fontWeight: "700" },
+  statValue: { color: p.text, fontSize: 18, fontWeight: "800", fontFamily: fonts.title },
+  statLabel: { color: p.textMuted, fontSize: 12, fontWeight: "600" },
   chain: { alignSelf: "stretch", gap: 8, padding: 16, marginTop: 6, borderRadius: 18, backgroundColor: p.card, borderWidth: 1, borderColor: p.line },
   chainRow: { flexDirection: "row", alignItems: "center", gap: 8 },
-  chainTitle: { flex: 1, color: p.text, fontSize: 16, fontWeight: "900" },
-  chainMeta: { color: p.textMuted, fontSize: 13, fontWeight: "800" },
+  chainTitle: { flex: 1, color: p.text, fontSize: 16, fontWeight: "800", fontFamily: fonts.title },
+  chainMeta: { color: p.textMuted, fontSize: 14, fontWeight: "700" },
   goalTrack: { height: 10, borderRadius: 5, backgroundColor: p.divider, overflow: "hidden" },
   goalFill: { height: "100%", borderRadius: 5, backgroundColor: p.xp },
-  chainHint: { color: p.textMuted, fontSize: 12, fontWeight: "700" },
+  chainHint: { color: p.textMuted, fontSize: 12, fontWeight: "600" },
   actions: { gap: 6, paddingHorizontal: 18, paddingTop: 12, borderTopWidth: 1, borderTopColor: p.divider },
   primary: { flexDirection: "row", gap: 8, minHeight: 58, borderRadius: 16, alignItems: "center", justifyContent: "center", backgroundColor: p.cta, borderBottomWidth: 5, borderBottomColor: p.ctaShadow },
   primaryPressed: { borderBottomWidth: 2, marginTop: 3 },
-  primaryText: { color: p.ctaText, fontSize: 18, fontWeight: "900" },
+  primaryText: { color: p.ctaText, fontSize: 18, fontWeight: "800", fontFamily: fonts.title },
   secondary: { minHeight: 48, alignItems: "center", justifyContent: "center" },
-  secondaryText: { color: p.accent, fontSize: 15, fontWeight: "900" }
+  secondaryText: { color: p.accent, fontSize: 16, fontWeight: "700" }
 });

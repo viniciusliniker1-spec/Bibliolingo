@@ -1,9 +1,10 @@
+import { brand } from "../../theme/tokens";
 import Svg, { Circle, Path, Rect } from "react-native-svg";
 
 export type IconName =
   | "trail" | "bible" | "study" | "trophy" | "profile"
   | "flame" | "star" | "heart" | "book" | "check" | "lock" | "shield" | "play" | "chevronDown" | "back" | "close"
-  | "search" | "edit" | "bookmark" | "copy" | "share" | "memory" | "globe" | "chevronLeft" | "chevronRight" | "notebook" | "settings" | "bell" | "coin" | "logout" | "user" | "shop" | "cloud" | "send" | "bulb" | "refresh" | "plus" | "volume" | "map" | "pin";
+  | "search" | "edit" | "bookmark" | "copy" | "share" | "memory" | "globe" | "chevronLeft" | "chevronRight" | "notebook" | "settings" | "bell" | "coin" | "logout" | "user" | "shop" | "cloud" | "send" | "bulb" | "refresh" | "plus" | "volume" | "map" | "pin" | "gift" | "album" | "target" | "child";
 
 interface IconProps {
   name: IconName;
@@ -13,7 +14,7 @@ interface IconProps {
 }
 
 /** Ícones de traço simples, desenhados para o Bibliolingo (sem dependência de fonte de ícones). */
-export function Icon({ name, size = 22, color = "#ffffff", strokeWidth = 2.4 }: IconProps) {
+export function Icon({ name, size = 22, color = brand.white, strokeWidth = 2.4 }: IconProps) {
   const stroke = { stroke: color, strokeWidth, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, fill: "none" };
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" accessible={false}>
@@ -55,6 +56,10 @@ export function Icon({ name, size = 22, color = "#ffffff", strokeWidth = 2.4 }: 
       {name === "user" ? <><Circle cx={12} cy={8} r={4} {...stroke} /><Path d="M4 21a8 8 0 0 1 16 0" {...stroke} /></> : null}
       {name === "shop" ? <><Path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" {...stroke} /><Path d="M3 6h18M16 10a4 4 0 0 1-8 0" {...stroke} /></> : null}
       {name === "cloud" ? <Path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" {...stroke} /> : null}
+      {name === "gift" ? <><Rect x={3} y={8} width={18} height={4} rx={1} {...stroke} /><Path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M12 8v13" {...stroke} /><Path d="M12 8S10.5 3 8 3a2.5 2.5 0 0 0 0 5M12 8s1.5-5 4-5a2.5 2.5 0 0 1 0 5" {...stroke} /></> : null}
+      {name === "album" ? <><Rect x={3} y={6} width={12} height={15} rx={2} {...stroke} /><Path d="M8 3h11a2 2 0 0 1 2 2v12" {...stroke} /><Path d="m9 10 1.2 2.4 2.6.4-1.9 1.8.5 2.6L9 16l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4z" fill={color} /></> : null}
+      {name === "target" ? <><Circle cx={12} cy={12} r={9} {...stroke} /><Circle cx={12} cy={12} r={5} {...stroke} /><Circle cx={12} cy={12} r={1.5} fill={color} /></> : null}
+      {name === "child" ? <><Circle cx={12} cy={12} r={9} {...stroke} /><Path d="M8.5 14.5a4.2 4.2 0 0 0 7 0" {...stroke} /><Path d="M12 3c-1.5 1-1.5 2.8.6 3.2" {...stroke} /><Circle cx={9} cy={10.5} r={1.2} fill={color} /><Circle cx={15} cy={10.5} r={1.2} fill={color} /></> : null}
       {name === "close" ? <><Path d="M18 6 6 18" {...stroke} /><Path d="m6 6 12 12" {...stroke} /></> : null}
     </Svg>
   );

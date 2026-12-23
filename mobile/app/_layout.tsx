@@ -1,3 +1,4 @@
+import { fonts, installFonts } from "../theme/fonts";
 import { probeSetVersion } from "../services/startupProbe";
 import Constants from "expo-constants";
 import "react-native-gesture-handler";
@@ -15,6 +16,7 @@ import { startSounds } from "../services/sounds";
 import { AppThemeProvider, usePalette } from "../providers/ThemeProvider";
 
 startSounds();
+installFonts();
 probeSetVersion(String(Constants.nativeAppVersion ?? Constants.expoConfig?.version ?? "?"));
 
 export const unstable_settings = {
@@ -49,7 +51,7 @@ function ThemedStack() {
             screenOptions={{
               headerStyle: { backgroundColor: palette.groundDeep },
               headerTintColor: palette.text,
-              headerTitleStyle: { fontWeight: "800", color: palette.text },
+              headerTitleStyle: { fontWeight: "700", color: palette.text },
               headerShadowVisible: false,
               animation: "slide_from_right",
               animationDuration: 220,
@@ -63,9 +65,9 @@ function ThemedStack() {
             <Stack.Screen name="activity/[kind]/[activityId]" options={{ animation: "slide_from_bottom", headerShown: false, gestureEnabled: false }} />
             <Stack.Screen name="result" options={{ animation: "fade", headerShown: false, gestureEnabled: false }} />
             <Stack.Screen name="book-complete/[bookId]" options={{ animation: "fade", headerShown: false, gestureEnabled: false }} />
-            <Stack.Screen name="diagnostics" options={{ title: "Funil de uso" }} />
+            <Stack.Screen name="diagnostics" options={{ title: "Diagnóstico" }} />
             <Stack.Screen name="plan-card/[enrollmentId]" options={{ animation: "fade", headerShown: false }} />
-            <Stack.Screen name="stickers" options={{ title: "Álbum de figurinhas" }} />
+            <Stack.Screen name="stickers" options={{ title: "Álbum de cartas" }} />
             <Stack.Screen name="plans" options={{ title: "Planos de leitura" }} />
             <Stack.Screen name="weekly-summary" options={{ animation: "fade", headerShown: false }} />
             <Stack.Screen name="milestone/[days]" options={{ animation: "fade", headerShown: false, gestureEnabled: false }} />
@@ -95,6 +97,7 @@ function ThemedStack() {
             <Stack.Screen name="kids/album" options={{ headerShown: false }} />
             <Stack.Screen name="kids/certificate" options={{ headerShown: false }} />
             <Stack.Screen name="study/context" options={{ title: "Linha do tempo" }} />
+            <Stack.Screen name="settings" options={{ title: "Configurações" }} />
             <Stack.Screen name="feedback-settings" options={{ title: "Sons e feedback" }} />
             <Stack.Screen name="lumi-store" options={{ title: "Loja Lumi", presentation: "card" }} />
             <Stack.Screen name="auth/callback" options={{ headerShown: false }} />

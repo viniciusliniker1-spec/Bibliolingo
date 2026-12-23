@@ -1,3 +1,4 @@
+import { fonts } from "../../theme/fonts";
 import { useMemo, useState } from "react";
 import { GrowBar, Pop } from "../../components/motion";
 import { FlatList, Image, Modal, Pressable, StyleSheet, Text, View } from "react-native";
@@ -96,12 +97,14 @@ export default function AchievementsScreen() {
 function MedalArt({ id, unlocked, size }: { id: AchievementItem["id"]; unlocked: boolean; size: number }) {
   const trail = usePalette();
   const styles = useThemedStyles(makeStyles);
+  // A arte de "Leitor Fiel" é um quadro com fundo: preenche o círculo em vez de aparecer como retângulo.
+  const filled = id === "02";
   const artwork = id === ALBUM_ACHIEVEMENT_ID ? stickerArt.realeza : mobileAchievementAssets[id as ApprovedAchievementId];
   return (
     <View style={[styles.medal, { width: size, height: size, borderRadius: size / 2 }, unlocked && styles.medalEarned]}>
       {artwork ? (
-        // Conquista bloqueada: só a silhueta da medalha.
-        <Image source={artwork} style={[{ width: size * 0.86, height: size * 0.86 }, !unlocked && styles.silhouette]} resizeMode="contain" accessibilityIgnoresInvertColors />
+        // Conquista bloqueada: a medalha aparece apagada, para dar vontade de conquistar.
+        <Image source={artwork} style={[filled ? { width: size - 4, height: size - 4, borderRadius: size / 2 } : { width: size * 0.86, height: size * 0.86 }, !unlocked && styles.dimmed]} resizeMode={filled ? "cover" : "contain"} accessibilityIgnoresInvertColors />
       ) : (
         <Icon name="trophy" size={size * 0.45} color={unlocked ? trail.xp : trail.silhouette} />
       )}
@@ -127,8 +130,8 @@ const makeStyles = (trail: Palette) => StyleSheet.create({
   list: { paddingHorizontal: 16, paddingBottom: 32 },
   columns: { gap: 10 },
   header: { gap: 6, marginBottom: 18 },
-  title: { color: trail.text, fontSize: 28, fontWeight: "900" },
-  subtitle: { color: trail.textMuted, fontSize: 14, fontWeight: "700" },
+  title: { color: trail.text, fontSize: 28, fontWeight: "800", fontFamily: fonts.title },
+  subtitle: { color: trail.textMuted, fontSize: 14, fontWeight: "600" },
   track: { height: 8, borderRadius: 4, backgroundColor: trail.card, overflow: "hidden", alignSelf: "stretch" },
   fill: { height: "100%", borderRadius: 4, backgroundColor: trail.xp },
   medalCell: { flex: 1, maxWidth: "33.3%" },
@@ -136,17 +139,17 @@ const makeStyles = (trail: Palette) => StyleSheet.create({
   pressed: { opacity: 0.75 },
   medal: { alignItems: "center", justifyContent: "center", backgroundColor: trail.medalBg, borderWidth: 2, borderColor: trail.line, overflow: "visible" },
   medalEarned: { backgroundColor: trail.goldSoft, borderColor: trail.xp },
-  silhouette: { tintColor: trail.silhouette },
+  dimmed: { opacity: trail.isDark ? 0.4 : 0.45 },
   lockBadge: { position: "absolute", right: 2, bottom: 2, width: 24, height: 24, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: trail.card, borderWidth: 1, borderColor: trail.line },
-  cellTitle: { color: trail.text, fontSize: 12, fontWeight: "800", textAlign: "center" },
+  cellTitle: { color: trail.text, fontSize: 12, fontWeight: "700", textAlign: "center" },
   cellTitleLocked: { color: trail.textMuted },
   miniTrack: { width: 64, height: 4, borderRadius: 2, backgroundColor: trail.card, overflow: "hidden" },
   miniFill: { height: "100%", backgroundColor: trail.accent },
   backdrop: { flex: 1, backgroundColor: "rgba(4,12,22,0.72)", alignItems: "center", justifyContent: "center", padding: 24 },
   detail: { alignSelf: "stretch", alignItems: "center", gap: 10, padding: 24, borderRadius: 24, backgroundColor: trail.card, borderWidth: 1, borderColor: trail.line },
-  detailTitle: { color: trail.text, fontSize: 22, fontWeight: "900", textAlign: "center" },
-  detailText: { color: trail.textMuted, fontSize: 15, lineHeight: 21, textAlign: "center" },
-  detailEarned: { color: trail.xp, fontSize: 15, fontWeight: "900" },
+  detailTitle: { color: trail.text, fontSize: 22, fontWeight: "800", fontFamily: fonts.title, textAlign: "center" },
+  detailText: { color: trail.textMuted, fontSize: 16, lineHeight: 21, textAlign: "center" },
+  detailEarned: { color: trail.xp, fontSize: 16, fontWeight: "700" },
   detailProgress: { alignSelf: "stretch", gap: 6, alignItems: "center" },
-  detailMeta: { color: trail.textMuted, fontSize: 13, fontWeight: "700", textAlign: "center" }
+  detailMeta: { color: trail.textMuted, fontSize: 14, fontWeight: "600", textAlign: "center" }
 });

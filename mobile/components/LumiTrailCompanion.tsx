@@ -1,3 +1,4 @@
+import { brand } from "../theme/tokens";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, Animated, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from "react-native";
 import { Image } from "expo-image";
@@ -143,15 +144,15 @@ export function LumiTrailCompanion({ trigger, restingEvent, vars, context, onStu
 const styles = StyleSheet.create({
   root: { width: LUMI_COMPANION_WIDTH, height: ROOT_HEIGHT },
   bubbleDock: { position: "absolute", left: 0, right: 0, bottom: ANIMATION_HEIGHT, alignItems: "center" },
-  bubble: { maxWidth: LUMI_COMPANION_WIDTH, paddingHorizontal: 10, paddingVertical: 8, borderRadius: 14, backgroundColor: "#ffffff", shadowColor: "#000000", shadowOpacity: 0.25, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 4 },
-  bubbleText: { color: "#10243e", fontSize: 13, lineHeight: 17, fontWeight: "800", textAlign: "center" },
-  tail: { width: 0, height: 0, borderLeftWidth: 8, borderRightWidth: 8, borderTopWidth: 8, borderLeftColor: "transparent", borderRightColor: "transparent", borderTopColor: "#ffffff" },
+  bubble: { maxWidth: LUMI_COMPANION_WIDTH, paddingHorizontal: 10, paddingVertical: 8, borderRadius: 14, backgroundColor: brand.white, shadowColor: "#000000", shadowOpacity: 0.25, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 4 },
+  bubbleText: { color: brand.ink, fontSize: 14, lineHeight: 19, fontWeight: "700", textAlign: "center" },
+  tail: { width: 0, height: 0, borderLeftWidth: 8, borderRightWidth: 8, borderTopWidth: 8, borderLeftColor: "transparent", borderRightColor: "transparent", borderTopColor: brand.white },
   animationDock: { position: "absolute", left: (LUMI_COMPANION_WIDTH - 132) / 2, bottom: 0 },
   animation: { width: 132, height: ANIMATION_HEIGHT },
   replies: { flexDirection: "row", justifyContent: "center", gap: 6, marginTop: 7 },
-  reply: { width: 32, height: 32, borderRadius: 16, backgroundColor: "#e8f6f4", borderWidth: 1.5, borderColor: "#18a999", alignItems: "center", justifyContent: "center" },
+  reply: { width: 32, height: 32, borderRadius: 16, backgroundColor: "#e8f6f4", borderWidth: 1.5, borderColor: brand.teal, alignItems: "center", justifyContent: "center" },
   replyPressed: { transform: [{ scale: 0.92 }], opacity: 0.85 },
   replyIcon: { fontSize: 15, lineHeight: 19 },
-  replyStudy: { backgroundColor: "#18a999", borderColor: "#0b7f75" },
-  replyStudyIcon: { color: "#06231f", fontSize: 13, fontWeight: "900" }
+  replyStudy: { backgroundColor: brand.teal, borderColor: brand.tealDark },
+  replyStudyIcon: { color: brand.tealInk, fontSize: 13, fontWeight: "800" }
 });

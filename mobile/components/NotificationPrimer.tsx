@@ -1,3 +1,4 @@
+import { fonts } from "../theme/fonts";
 import { useEffect, useState } from "react";
 import { PushButton } from "./PushButton";
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
@@ -72,17 +73,17 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   backdrop: { flex: 1, justifyContent: "flex-end", backgroundColor: "rgba(4,12,22,0.7)" },
   card: { alignItems: "center", gap: 10, padding: 22, paddingBottom: 30, borderTopLeftRadius: 28, borderTopRightRadius: 28, backgroundColor: p.card },
   lumi: { width: 140, height: 130 },
-  title: { color: p.text, fontSize: 23, fontWeight: "900", textAlign: "center" },
-  text: { color: p.textMuted, fontSize: 15, lineHeight: 22, textAlign: "center" },
+  title: { color: p.text, fontSize: 22, fontWeight: "800", fontFamily: fonts.title, textAlign: "center" },
+  text: { color: p.textMuted, fontSize: 16, lineHeight: 22, textAlign: "center" },
   times: { flexDirection: "row", gap: 8, alignSelf: "stretch", marginTop: 4 },
   time: { flex: 1, alignItems: "center", paddingVertical: 10, borderRadius: 14, borderWidth: 2, borderColor: p.line, backgroundColor: p.groundDeep },
   timeActive: { borderColor: p.cta, backgroundColor: p.activeTabBg },
-  timeLabel: { color: p.textMuted, fontSize: 12, fontWeight: "800" },
-  timeValue: { color: p.text, fontSize: 15, fontWeight: "900" },
+  timeLabel: { color: p.textMuted, fontSize: 12, fontWeight: "700" },
+  timeValue: { color: p.text, fontSize: 16, fontWeight: "700" },
   timeLabelActive: { color: p.accent },
   primary: { alignSelf: "stretch", minHeight: 54, marginTop: 6, borderRadius: 16, alignItems: "center", justifyContent: "center", backgroundColor: p.cta, borderBottomWidth: 5, borderBottomColor: p.ctaShadow },
   pressed: { borderBottomWidth: 2 },
-  primaryText: { color: p.ctaText, fontSize: 16, fontWeight: "900" },
+  primaryText: { color: p.ctaText, fontSize: 16, fontWeight: "800", fontFamily: fonts.title },
   secondary: { minHeight: 44, justifyContent: "center" },
-  secondaryText: { color: p.textMuted, fontSize: 14, fontWeight: "800" }
+  secondaryText: { color: p.textMuted, fontSize: 14, fontWeight: "700" }
 });

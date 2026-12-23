@@ -1,3 +1,5 @@
+import { fonts } from "../theme/fonts";
+import { brand } from "../theme/tokens";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AccessibilityInfo, Animated, Easing, Modal, Pressable, StyleSheet, Text, View } from "react-native";
 import { useRouter } from "expo-router";
@@ -17,7 +19,7 @@ interface Props {
   onClose: () => void;
 }
 
-const GOLD = "#f2b84b";
+const GOLD = brand.gold;
 const WOOD = "#8a5a2b";
 const WOOD_DARK = "#5e3a18";
 const PARTICLES = 14;
@@ -87,7 +89,7 @@ export function ChestOpeningModal({ visible, reward, onClose }: Props) {
 
   const particles = useMemo(() => Array.from({ length: PARTICLES }, (_, index) => {
     const angle = (index / PARTICLES) * Math.PI * 2;
-    return { dx: Math.cos(angle) * (90 + (index % 3) * 28), dy: Math.sin(angle) * (80 + (index % 4) * 22) - 30, size: 8 + (index % 3) * 3, color: index % 3 === 0 ? "#ffffff" : index % 3 === 1 ? GOLD : "#ffd98f" };
+    return { dx: Math.cos(angle) * (90 + (index % 3) * 28), dy: Math.sin(angle) * (80 + (index % 4) * 22) - 30, size: 8 + (index % 3) * 3, color: index % 3 === 0 ? brand.white : index % 3 === 1 ? GOLD : brand.goldSoft };
   }), []);
 
   const rotate = shake.interpolate({ inputRange: [-1, 0, 1], outputRange: ["-7deg", "0deg", "7deg"] });
@@ -172,19 +174,19 @@ const styles = StyleSheet.create({
   band: { position: "absolute", top: 0, bottom: 0, left: 58, width: 24, backgroundColor: GOLD },
   body: { position: "absolute", top: 44, left: 0, width: 140, height: 76, borderBottomLeftRadius: 14, borderBottomRightRadius: 14, backgroundColor: WOOD, borderWidth: 3, borderColor: WOOD_DARK, overflow: "hidden" },
   bodyBand: { position: "absolute", top: 0, bottom: 0, left: 58, width: 24, backgroundColor: GOLD },
-  lock: { position: "absolute", top: 8, left: 54, width: 32, height: 30, borderRadius: 8, backgroundColor: "#ffd98f", borderWidth: 3, borderColor: "#9a6410", alignItems: "center", justifyContent: "center" },
+  lock: { position: "absolute", top: 8, left: 54, width: 32, height: 30, borderRadius: 8, backgroundColor: brand.goldSoft, borderWidth: 3, borderColor: brand.goldDark, alignItems: "center", justifyContent: "center" },
   keyhole: { width: 8, height: 12, borderRadius: 4, backgroundColor: "#5e3a18" },
   particle: { position: "absolute", bottom: 235 },
-  reward: { position: "absolute", top: 0, width: 280, alignItems: "center", gap: 6, paddingVertical: 18, paddingHorizontal: 16, borderRadius: 24, borderWidth: 3, backgroundColor: "#10243e" },
+  reward: { position: "absolute", top: 0, width: 280, alignItems: "center", gap: 6, paddingVertical: 18, paddingHorizontal: 16, borderRadius: 24, borderWidth: 3, backgroundColor: brand.ink },
   cardReward: { position: "absolute", top: 0, width: 280, alignItems: "center", gap: 10 },
-  albumDone: { color: "#10243e", backgroundColor: "#f2b84b", fontSize: 13, fontWeight: "900", textAlign: "center", paddingHorizontal: 12, paddingVertical: 6, borderRadius: 12, overflow: "hidden" },
+  albumDone: { color: brand.ink, backgroundColor: brand.gold, fontSize: 14, fontWeight: "700", textAlign: "center", paddingHorizontal: 12, paddingVertical: 6, borderRadius: 12, overflow: "hidden" },
   glyph: { fontSize: 64, lineHeight: 76 },
-  rewardTitle: { color: "#ffffff", fontSize: 22, fontWeight: "900", textAlign: "center" },
-  rewardNote: { color: "#b9cbe0", fontSize: 14, lineHeight: 19, fontWeight: "700", textAlign: "center" },
-  waiting: { position: "absolute", top: 40, color: "#d4e1ee", fontSize: 18, fontWeight: "800" },
+  rewardTitle: { color: brand.white, fontSize: 22, fontWeight: "800", fontFamily: fonts.title, textAlign: "center" },
+  rewardNote: { color: brand.mistDeep, fontSize: 14, lineHeight: 19, fontWeight: "700", textAlign: "center" },
+  waiting: { position: "absolute", top: 40, color: "#d4e1ee", fontSize: 18, fontWeight: "800", fontFamily: fonts.title },
   actions: { width: "100%", maxWidth: 320, gap: 10, marginTop: 8 },
-  primary: { minHeight: 54, borderRadius: 16, alignItems: "center", justifyContent: "center", backgroundColor: "#f2b84b", borderBottomWidth: 5, borderBottomColor: "#9a6410" },
-  primaryText: { color: "#10243e", fontSize: 18, fontWeight: "900" },
-  ghost: { minHeight: 48, borderRadius: 14, flexDirection: "row", gap: 8, alignItems: "center", justifyContent: "center", borderWidth: 1.5, borderColor: "#f2b84b" },
-  ghostText: { color: "#f2b84b", fontSize: 16, fontWeight: "900" }
+  primary: { minHeight: 54, borderRadius: 16, alignItems: "center", justifyContent: "center", backgroundColor: brand.gold, borderBottomWidth: 5, borderBottomColor: brand.goldDark },
+  primaryText: { color: brand.ink, fontSize: 18, fontWeight: "800", fontFamily: fonts.title },
+  ghost: { minHeight: 48, borderRadius: 14, flexDirection: "row", gap: 8, alignItems: "center", justifyContent: "center", borderWidth: 1.5, borderColor: brand.gold },
+  ghostText: { color: brand.gold, fontSize: 16, fontWeight: "700" }
 });

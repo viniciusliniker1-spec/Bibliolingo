@@ -1,3 +1,5 @@
+import { fonts } from "../../theme/fonts";
+import { brand } from "../../theme/tokens";
 import { useMemo, useRef, useState } from "react";
 import { TIMELINE_MAPS } from "../../content/maps/biblicalMaps";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -13,7 +15,7 @@ import type { Palette } from "../../theme/tokens";
 
 const CERTAINTY: Record<TimelineEvent["certainty"], { label: string; color: string }> = {
   textual: { label: "Data histórica", color: "#4caf6a" },
-  approximate: { label: "Aproximada", color: "#f2b84b" },
+  approximate: { label: "Aproximada", color: brand.gold },
   debated: { label: "Debatida", color: "#e5739a" }
 };
 
@@ -133,38 +135,38 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   eras: { gap: 8, paddingHorizontal: 14, alignItems: "center", height: 56 },
   eraChip: { paddingHorizontal: 12, minHeight: 34, justifyContent: "center", borderRadius: 17, borderWidth: 1.5, borderColor: p.line, backgroundColor: p.card },
   eraChipActive: { borderColor: p.accent, backgroundColor: p.activeTabBg },
-  eraText: { color: p.textMuted, fontSize: 13, fontWeight: "800" },
+  eraText: { color: p.textMuted, fontSize: 14, fontWeight: "700" },
   eraTextActive: { color: p.accent },
   content: { padding: 16, gap: 10 },
   hero: { flexDirection: "row", alignItems: "center", gap: 12, padding: 14, borderRadius: 22, backgroundColor: p.card, borderWidth: 1, borderColor: p.line },
   heroLumi: { width: 84, height: 80 },
-  title: { color: p.text, fontSize: 22, fontWeight: "900" },
+  title: { color: p.text, fontSize: 22, fontWeight: "800", fontFamily: fonts.title },
   muted: { color: p.textMuted, fontSize: 14, lineHeight: 20 },
   legend: { flexDirection: "row", gap: 14, flexWrap: "wrap", paddingHorizontal: 4 },
   legendItem: { flexDirection: "row", alignItems: "center", gap: 6 },
   legendDot: { width: 10, height: 10, borderRadius: 5 },
-  legendText: { color: p.textMuted, fontSize: 12, fontWeight: "700" },
-  eraHeading: { color: p.accent, fontSize: 12, fontWeight: "900", letterSpacing: 1.3, marginTop: 14, marginBottom: 6, marginLeft: 34 },
+  legendText: { color: p.textMuted, fontSize: 12, fontWeight: "600" },
+  eraHeading: { color: p.accent, fontSize: 12, fontWeight: "700", letterSpacing: 1.3, marginTop: 14, marginBottom: 6, marginLeft: 34 },
   event: { flexDirection: "row", gap: 12 },
   axis: { width: 22, alignItems: "center" },
   dot: { width: 16, height: 16, borderRadius: 8, marginTop: 18, borderWidth: 3, borderColor: p.ground },
   line: { width: 3, flex: 1, backgroundColor: p.line, marginTop: 2 },
   card: { flex: 1, gap: 4, padding: 14, marginBottom: 10, borderRadius: 18, backgroundColor: p.card, borderWidth: 1, borderColor: p.line },
   cardActive: { borderColor: p.accent },
-  period: { fontSize: 12, fontWeight: "900" },
-  cardTitle: { color: p.text, fontSize: 17, fontWeight: "900" },
+  period: { fontSize: 12, fontWeight: "700" },
+  cardTitle: { color: p.text, fontSize: 18, fontWeight: "800", fontFamily: fonts.title },
   body: { color: p.textMuted, fontSize: 14, lineHeight: 20 },
   refs: { flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 6 },
   refPill: { flexDirection: "row", alignItems: "center", gap: 5, paddingHorizontal: 10, minHeight: 30, borderRadius: 15, backgroundColor: p.activeTabBg },
-  refText: { color: p.accent, fontSize: 12, fontWeight: "900" },
+  refText: { color: p.accent, fontSize: 12, fontWeight: "700" },
   mapPill: { backgroundColor: p.goldSoft },
-  section: { color: p.textMuted, fontSize: 12, fontWeight: "900", letterSpacing: 1.2, textTransform: "uppercase", marginTop: 14 },
+  section: { color: p.textMuted, fontSize: 12, fontWeight: "700", letterSpacing: 1.2, textTransform: "uppercase", marginTop: 14 },
   routeCard: { gap: 10, padding: 16, borderRadius: 20, backgroundColor: p.card, borderWidth: 1, borderColor: p.line },
   places: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 4 },
   placeWrap: { flexDirection: "row", alignItems: "center", gap: 4 },
   place: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: 14, backgroundColor: p.groundDeep, borderWidth: 1, borderColor: p.line },
   placeStart: { borderColor: p.accent },
   placeEnd: { borderColor: p.xp },
-  placeText: { color: p.text, fontSize: 12, fontWeight: "800" },
+  placeText: { color: p.text, fontSize: 12, fontWeight: "700" },
   note: { color: p.textMuted, fontSize: 12, lineHeight: 17 }
 });

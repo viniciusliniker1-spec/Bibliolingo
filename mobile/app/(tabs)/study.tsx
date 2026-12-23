@@ -1,5 +1,7 @@
+import { fonts } from "../../theme/fonts";
+import { brand } from "../../theme/tokens";
 import { getReviewableQueue } from "../../../src/domain/reviewCatalog";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { Enter } from "../../components/motion";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { Image } from "expo-image";
@@ -20,15 +22,23 @@ import { useLightStatusBar } from "../../hooks/useLightStatusBar";
 import { useMobileProgress } from "../../providers/MobileProgressProvider";
 import { isFormationUnlocked } from "../../domain/accessCodes";
 import { usePalette, useThemedStyles } from "../../providers/ThemeProvider";
-import { useTourScroll, useTourTarget } from "../../providers/TourProvider";
+import { useTour, useTourScroll, useTourTarget } from "../../providers/TourProvider";
 import { loadMemoryCards, loadNotebook } from "../../services/studyLibrary";
-import type { Palette } from "../../theme/tokens";
+import { tintFor, type Palette } from "../../theme/tokens";
 
 interface LanguageProgress { done: number; total: number; next?: string }
+
+type StudyTab = "today" | "languages" | "tools";
+const STUDY_TABS: { id: StudyTab; label: string }[] = [{ id: "today", label: "Hoje" }, { id: "languages", label: "Idiomas" }, { id: "tools", label: "Ferramentas" }];
 
 /** Aba Estudar: o que fazer hoje, idiomas originais, ferramentas e percursos. */
 export default function StudyScreen() {
   const tourScroll = useTourScroll("study");
+  const tour = useTour();
+  const scroller = useRef<ScrollView | null>(null);
+  const [tab, setTab] = useState<StudyTab>("today");
+  // Os destaques do tutorial nesta aba são sempre dos idiomas.
+  const shown = tour.active ? "languages" : tab;
   const palette = usePalette();
   const styles = useThemedStyles(makeStyles);
   useLightStatusBar();
@@ -70,16 +80,24 @@ export default function StudyScreen() {
     const started = (["greek", "hebrew"] as const).filter((id) => languages[id].done > 0 && languages[id].done < languages[id].total);
     return started[0];
   }, [languages]);
+  const language: LanguageTrailId = continueLanguage ?? "greek";
 
   return (
     <View style={styles.root}>
       {/* Cabeçalho fixo: o conteúdo não passa por baixo da barra de status */}
       <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
         <Text style={styles.title}>Estudar</Text>
-        <Text style={styles.subtitle}>Aprofunde, revise e guarde a Palavra.</Text>
+        <View style={styles.tabs} accessibilityRole="tablist">
+          {STUDY_TABS.map((item) => (
+            <Pressable key={item.id} accessibilityRole="tab" accessibilityState={{ selected: shown === item.id }} onPress={() => { setTab(item.id); scroller.current?.scrollTo({ y: 0, animated: false }); }} style={[styles.tab, shown === item.id && styles.tabOn]}>
+              <Text style={[styles.tabText, shown === item.id && styles.tabTextOn]}>{item.label}</Text>
+            </Pressable>
+          ))}
+        </View>
       </View>
 
-      <ScrollView ref={tourScroll.ref} onScroll={tourScroll.onScroll} scrollEventThrottle={64} style={styles.flex} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollView ref={(view) => { scroller.current = view; tourScroll.ref(view); }} onScroll={tourScroll.onScroll} scrollEventThrottle={64} style={styles.flex} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        {shown === "today" ? (<>
         {/* Plano de leitura: primeira coisa da aba */}
         <View style={{ marginHorizontal: -16, marginTop: -8 }}><ReadingPlanCard showPromo="always" /></View>
 
@@ -105,16 +123,29 @@ export default function StudyScreen() {
         </Pressable>
 
         <View style={styles.quickRow}>
-          <QuickCard icon="memory" tint="#f2b84b" title="Memorizar" value={memory.due ? `${memory.due} para hoje` : memory.total ? `${memory.total} versículos` : "Comece aqui"} onPress={() => router.push("/study/memory")} />
-          {continueLanguage && languages ? (
-            <QuickCard glyph={LANGUAGE_TRAILS[continueLanguage].watermark} tint={LANGUAGE_TRAILS[continueLanguage].dark.accent} title={continueLanguage === "greek" ? "Grego" : "Hebraico"} value={languages[continueLanguage].next ?? "Continuar"} onPress={() => router.push(continueLanguage === "greek" ? "/greek" : "/hebrew")} />
-          ) : (
-            <QuickCard icon="notebook" tint="#7fe3d5" title="Meu caderno" value={notes ? `${notes} ${notes === 1 ? "item" : "itens"}` : "Notas e destaques"} onPress={() => router.push("/study/notebook")} />
-          )}
+          <QuickCard icon="memory" tint={brand.gold} title="Memorizar" value={memory.due ? `${memory.due} para hoje` : memory.total ? `${memory.total} versículos` : "Comece aqui"} onPress={() => router.push("/study/memory")} />
+          <QuickCard glyph={LANGUAGE_TRAILS[language].watermark} tint={palette.isDark ? LANGUAGE_TRAILS[language].dark.accent : LANGUAGE_TRAILS[language].light.accent} title={language === "greek" ? "Grego" : "Hebraico"} value={continueLanguage ? languages[language].next ?? "Continuar" : "Comece pelo alfabeto"} onPress={() => router.push(language === "greek" ? "/greek" : "/hebrew")} />
         </View>
 
         <NoahSuggestionCard />
 
+        <Pressable accessibilityRole="button" accessibilityLabel="Modo criança: histórias da Bíblia narradas" onPress={() => router.push("/kids/setup")} style={({ pressed }) => [styles.kids, pressed && styles.pressed]}>
+          <View style={styles.kidsIcon}><Icon name="child" size={28} color={brand.white} /></View>
+          <View style={styles.flex}>
+            <Text style={styles.kidsTitle}>Modo criança</Text>
+            <Text style={styles.kidsNote}>21 histórias da Bíblia narradas, com atividades</Text>
+          </View>
+          <Icon name="chevronRight" size={20} color={brand.white} />
+        </Pressable>
+        </>) : null}
+
+        {shown === "languages" ? (<>
+        {(["greek", "hebrew"] as const).map((id, index) => (
+          <Enter key={id} index={index + 1}><LanguageCard id={id} progress={languages?.[id]} onOpen={() => router.push(id === "greek" ? "/greek" : "/hebrew")} onLexicon={() => router.push(id === "greek" ? "/greek/dictionary" : "/hebrew/dictionary")} onAlphabet={() => router.push({ pathname: "/alphabet/[lang]", params: { lang: id === "greek" ? "grc" : "hbo" } })} onReader={() => router.push({ pathname: "/reader/[lang]", params: { lang: id === "greek" ? "grc" : "hbo" } })} /></Enter>
+        ))}
+        </>) : null}
+
+        {shown === "tools" ? (<>
         <Pressable accessibilityRole="button" onPress={() => router.push("/noah")} style={({ pressed }) => [styles.noah, pressed && styles.pressed]}>
           <Image source={noahPortrait} style={styles.noahIcon} contentFit="cover" accessibilityElementsHidden />
           <View style={styles.flex}>
@@ -124,37 +155,30 @@ export default function StudyScreen() {
           <Icon name="chevronRight" size={20} color={palette.textMuted} />
         </Pressable>
 
-        {/* Idiomas originais */}
-        <Text style={styles.section}>Idiomas originais</Text>
-        {(["greek", "hebrew"] as const).map((id, index) => (
-          <Enter key={id} index={index + 1}><LanguageCard id={id} progress={languages?.[id]} onOpen={() => router.push(id === "greek" ? "/greek" : "/hebrew")} onLexicon={() => router.push(id === "greek" ? "/greek/dictionary" : "/hebrew/dictionary")} onAlphabet={() => router.push({ pathname: "/alphabet/[lang]", params: { lang: id === "greek" ? "grc" : "hbo" } })} onReader={() => router.push({ pathname: "/reader/[lang]", params: { lang: id === "greek" ? "grc" : "hbo" } })} /></Enter>
-        ))}
-
-        {/* Ferramentas */}
-        <Text style={styles.section}>Ferramentas</Text>
+        <Text style={styles.section}>Para o seu estudo</Text>
         <View style={styles.list}>
-          <ToolRow icon="notebook" tint="#7fe3d5" title="Meu caderno" note={notes ? `${notes} ${notes === 1 ? "nota ou destaque" : "notas e destaques"}` : "Notas, destaques e palavras salvas"} route="/study/notebook" />
-          <ToolRow icon="memory" tint="#f2b84b" title="Memorizar versículos" note={memory.due ? `${memory.due} para revisar hoje` : "Recordação ativa, passo a passo"} route="/study/memory" />
+          <ToolRow icon="notebook" tint={brand.mint} title="Meu caderno" note={notes ? `${notes} ${notes === 1 ? "nota ou destaque" : "notas e destaques"}` : "Notas, destaques e palavras salvas"} route="/study/notebook" />
           <ToolRow icon="search" tint="#8fb8ff" title="Busca bíblica" note="Palavra, referência, tema ou Strong" route="/study/search" />
-          <ToolRow icon="map" tint="#f2b84b" title="Mapas bíblicos" note="Êxodo, reinos, Jesus, Paulo e o exílio" route="/study/maps" />
+          <ToolRow icon="map" tint={brand.gold} title="Mapas bíblicos" note="Êxodo, reinos, Jesus, Paulo e o exílio" route="/study/maps" />
           <ToolRow icon="globe" tint="#ff9fb4" title="Linha do tempo" note="Da Criação à Igreja, ligada aos mapas" route="/study/context" last />
         </View>
 
-        {/* Percursos */}
-        <Text style={styles.section}>Percursos</Text>
+        <Text style={styles.section}>Outros percursos</Text>
         <View style={styles.list}>
           <ToolRow icon="trail" tint="#8fe388" title="Planos de leitura" note={activePlanNote} route="/plans" />
-          <ToolRow icon="book" tint="#7fe3d5" title="Livros da Bíblia" note="Estude qualquer um dos 66 livros" route="/tracks" />
+          <ToolRow icon="book" tint={brand.mint} title="Livros da Bíblia" note="Estude qualquer um dos 66 livros" route="/tracks" />
           <ToolRow icon="study" tint="#c9a7ff" title="Aprofundar" note="Estudos avançados de teologia bíblica" route="/deepen" last={!formationUnlocked} />
           {formationUnlocked ? <ToolRow icon="shield" tint="#ffb35c" title="Formação Pastoral" note="Nazarena · 6 matérias" route="/formation" last /> : null}
         </View>
+        </>) : null}
       </ScrollView>
     </View>
   );
 }
 
-function QuickCard({ icon, glyph, tint, title, value, onPress }: { icon?: IconName; glyph?: string; tint: string; title: string; value: string; onPress: () => void }) {
+function QuickCard({ icon, glyph, tint: baseTint, title, value, onPress }: { icon?: IconName; glyph?: string; tint: string; title: string; value: string; onPress: () => void }) {
   const styles = useThemedStyles(makeStyles);
+  const tint = tintFor(usePalette(), baseTint);
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={`${title}: ${value}`} onPress={onPress} style={({ pressed }) => [styles.quick, pressed && styles.pressed]}>
       <View style={[styles.toolIcon, { backgroundColor: tint + "22" }]}>
@@ -166,9 +190,10 @@ function QuickCard({ icon, glyph, tint, title, value, onPress }: { icon?: IconNa
   );
 }
 
-function ToolRow({ icon, tint, title, note, route, last }: { icon: IconName; tint: string; title: string; note: string; route: Href; last?: boolean }) {
+function ToolRow({ icon, tint: baseTint, title, note, route, last }: { icon: IconName; tint: string; title: string; note: string; route: Href; last?: boolean }) {
   const styles = useThemedStyles(makeStyles);
   const palette = usePalette();
+  const tint = tintFor(palette, baseTint);
   const router = useRouter();
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={`${title}. ${note}`} onPress={() => router.push(route)} style={({ pressed }) => [styles.row, !last && styles.rowDivider, pressed && styles.pressed]}>
@@ -208,34 +233,34 @@ function LanguageCard({ id, progress, onOpen, onLexicon, onAlphabet, onReader }:
           <View style={{ position: "absolute", right: 0, top: 0, bottom: 0, width: 10, backgroundColor: c.ornament, opacity: 0.85 }} />
         </>
       ) : null}
-      <Text style={{ position: "absolute", [hebrew ? "left" : "right"]: 14, top: -14, fontSize: 96, fontWeight: "900", color: c.ornament, opacity: 0.16 }} accessibilityElementsHidden>{theme.watermark}</Text>
+      <Text style={{ position: "absolute", [hebrew ? "left" : "right"]: 14, top: -14, fontSize: 96, fontWeight: "800", fontFamily: fonts.title, color: c.ornament, opacity: 0.16 }} accessibilityElementsHidden>{theme.watermark}</Text>
       <View style={{ marginTop: hebrew ? 0 : 10, alignItems: hebrew ? "flex-end" : "flex-start", paddingHorizontal: hebrew ? 8 : 0 }}>
-        <Text style={{ color: c.accent, fontSize: 11, fontWeight: "900", letterSpacing: 1.2 }}>{theme.eyebrow}</Text>
-        <Text style={{ color: c.text, fontSize: 21, fontWeight: "900" }}>{theme.title}</Text>
-        <Text style={{ color: c.muted, fontSize: 13, textAlign: hebrew ? "right" : "left" }} numberOfLines={2}>{progress?.next ? `Próxima: ${progress.next}` : theme.subtitle}</Text>
+        <Text style={{ color: c.accent, fontSize: 12, fontWeight: "700", letterSpacing: 1.2 }}>{theme.eyebrow}</Text>
+        <Text style={{ color: c.text, fontSize: 22, fontWeight: "800", fontFamily: fonts.title }}>{theme.title}</Text>
+        <Text style={{ color: c.muted, fontSize: 14, textAlign: hebrew ? "right" : "left" }} numberOfLines={2}>{progress?.next ? `Próxima: ${progress.next}` : theme.subtitle}</Text>
       </View>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: hebrew ? 8 : 0 }}>
         <View style={{ flex: 1, height: 8, borderRadius: 4, backgroundColor: c.path, overflow: "hidden" }}>
           <View style={{ width: `${percent}%`, height: 8, borderRadius: 4, backgroundColor: c.pathDone }} />
         </View>
-        <Text style={{ color: c.text, fontSize: 12, fontWeight: "900" }}>{progress ? `${progress.done}/${progress.total}` : "…"}</Text>
+        <Text style={{ color: c.text, fontSize: 12, fontWeight: "700" }}>{progress ? `${progress.done}/${progress.total}` : "…"}</Text>
       </View>
       <View style={{ flexDirection: hebrew ? "row-reverse" : "row", flexWrap: "wrap", gap: 8, paddingHorizontal: hebrew ? 8 : 0 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 14, minHeight: 40, borderRadius: 12, backgroundColor: c.cta, borderBottomWidth: 3, borderBottomColor: c.ctaShadow }}>
           <Icon name="play" size={14} color={c.ctaText} />
-          <Text style={{ color: c.ctaText, fontWeight: "900" }}>{progress?.done ? "Continuar trilha" : "Começar trilha"}</Text>
+          <Text style={{ color: c.ctaText, fontWeight: "700" }}>{progress?.done ? "Continuar trilha" : "Começar trilha"}</Text>
         </View>
         <Pressable ref={hebrew ? hebrewReader : greekReader} accessibilityRole="button" accessibilityLabel="Ler o texto original" onPress={onReader} hitSlop={4} style={{ flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 14, minHeight: 40, borderRadius: 12, borderWidth: 1.5, borderColor: c.accent }}>
           <Icon name="book" size={14} color={c.accent} />
-          <Text style={{ color: c.text, fontWeight: "900" }}>Ler</Text>
+          <Text style={{ color: c.text, fontWeight: "700" }}>Ler</Text>
         </Pressable>
         <Pressable accessibilityRole="button" accessibilityLabel={theme.dictionaryLabel} onPress={onLexicon} hitSlop={4} style={{ flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 14, minHeight: 40, borderRadius: 12, borderWidth: 1.5, borderColor: c.line }}>
           <Icon name="search" size={14} color={c.accent} />
-          <Text style={{ color: c.text, fontWeight: "900" }}>Léxico</Text>
+          <Text style={{ color: c.text, fontWeight: "700" }}>Léxico</Text>
         </Pressable>
         <Pressable ref={hebrew ? hebrewAlphabet : greekAlphabet} accessibilityRole="button" accessibilityLabel="Alfabeto interativo" onPress={onAlphabet} hitSlop={4} style={{ flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 14, minHeight: 40, borderRadius: 12, borderWidth: 1.5, borderColor: c.line }}>
-          <Text style={{ color: c.ornament, fontWeight: "900", fontSize: 15 }}>{theme.letters[0]}</Text>
-          <Text style={{ color: c.text, fontWeight: "900" }}>Alfabeto</Text>
+          <Text style={{ color: c.ornament, fontWeight: "700", fontSize: 16 }}>{theme.letters[0]}</Text>
+          <Text style={{ color: c.text, fontWeight: "700" }}>Alfabeto</Text>
         </Pressable>
       </View>
     </Pressable>
@@ -246,19 +271,27 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   root: { flex: 1, backgroundColor: p.ground },
   flex: { flex: 1 },
   header: { paddingHorizontal: 16, paddingBottom: 10, backgroundColor: p.ground, borderBottomWidth: 1, borderBottomColor: p.divider },
-  title: { color: p.text, fontSize: 28, fontWeight: "900" },
-  subtitle: { color: p.textMuted, fontSize: 14, fontWeight: "600" },
+  title: { color: p.text, fontSize: 28, fontWeight: "800", fontFamily: fonts.title },
+  tabs: { flexDirection: "row", padding: 4, marginTop: 10, borderRadius: 14, backgroundColor: p.card, borderWidth: 1, borderColor: p.line },
+  tab: { flex: 1, minHeight: 40, alignItems: "center", justifyContent: "center", borderRadius: 10 },
+  tabOn: { backgroundColor: p.cta },
+  tabText: { color: p.textMuted, fontSize: 14, fontWeight: "600" },
+  tabTextOn: { color: p.ctaText },
+  kids: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 68, paddingHorizontal: 14, paddingVertical: 12, borderRadius: 20, backgroundColor: "#6a4be0" },
+  kidsIcon: { width: 44, height: 44, borderRadius: 14, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(255,255,255,0.18)" },
+  kidsTitle: { color: brand.white, fontSize: 16, fontWeight: "800", fontFamily: fonts.title },
+  kidsNote: { color: brand.white, fontSize: 14, lineHeight: 19 },
   content: { paddingHorizontal: 16, paddingTop: 14, paddingBottom: 32, gap: 12 },
   pressed: { opacity: 0.8 },
-  eyebrow: { color: p.accent, fontSize: 11, fontWeight: "900", letterSpacing: 1.2 },
-  section: { color: p.textMuted, fontSize: 12, fontWeight: "900", letterSpacing: 1.2, textTransform: "uppercase", marginTop: 10 },
-  muted: { color: p.textMuted, fontSize: 13, lineHeight: 18 },
-  cardTitle: { color: p.text, fontSize: 16, fontWeight: "900" },
+  eyebrow: { color: p.accent, fontSize: 12, fontWeight: "700", letterSpacing: 1.2 },
+  section: { color: p.textMuted, fontSize: 12, fontWeight: "700", letterSpacing: 1.2, textTransform: "uppercase", marginTop: 10 },
+  muted: { color: p.textMuted, fontSize: 14, lineHeight: 19 },
+  cardTitle: { color: p.text, fontSize: 16, fontWeight: "800", fontFamily: fonts.title },
   devotional: { flexDirection: "row", alignItems: "center", gap: 12, padding: 16, borderRadius: 22, backgroundColor: p.card, borderWidth: 1.5, borderColor: p.accent },
   review: { flexDirection: "row", alignItems: "center", gap: 8, padding: 16, borderRadius: 22, backgroundColor: p.activeTabBg, borderWidth: 1, borderColor: p.accent },
-  reviewTitle: { color: p.text, fontSize: 19, fontWeight: "900", marginTop: 2, marginBottom: 2 },
+  reviewTitle: { color: p.text, fontSize: 18, fontWeight: "800", fontFamily: fonts.title, marginTop: 2, marginBottom: 2 },
   reviewButton: { flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "flex-start", marginTop: 12, minHeight: 40, paddingHorizontal: 14, borderRadius: 12, backgroundColor: p.cta },
-  reviewButtonText: { color: p.ctaText, fontWeight: "900" },
+  reviewButtonText: { color: p.ctaText, fontWeight: "700" },
   reviewLumi: { width: 92, height: 92 },
   quickRow: { flexDirection: "row", gap: 10 },
   quick: { flex: 1, gap: 4, padding: 14, borderRadius: 18, backgroundColor: p.card, borderWidth: 1, borderColor: p.line },
@@ -268,5 +301,5 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 14, paddingVertical: 12, minHeight: 64 },
   rowDivider: { borderBottomWidth: 1, borderBottomColor: p.divider },
   toolIcon: { width: 40, height: 40, borderRadius: 12, alignItems: "center", justifyContent: "center" },
-  glyph: { fontSize: 20, fontWeight: "900" }
+  glyph: { fontSize: 20, fontWeight: "800" }
 });

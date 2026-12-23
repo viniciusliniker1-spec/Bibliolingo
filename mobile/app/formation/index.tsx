@@ -1,3 +1,4 @@
+import { fonts } from "../../theme/fonts";
 import { useMemo } from "react";
 import { useRouter } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
@@ -7,13 +8,12 @@ import { Icon } from "../../components/navigation/Icons";
 import { useMobileProgress } from "../../providers/MobileProgressProvider";
 import { isFormationUnlocked } from "../../domain/accessCodes";
 import { usePalette, useThemedStyles } from "../../providers/ThemeProvider";
-import type { Palette } from "../../theme/tokens";
-
-const TINT = "#ffb35c";
+import { tintFor, type Palette } from "../../theme/tokens";
 
 export default function FormationHubScreen() {
   const palette = usePalette();
   const styles = useThemedStyles(makeStyles);
+  const tint = tintFor(palette, "#ffb35c");
   const { progress } = useMobileProgress();
   const router = useRouter();
   const unlocked = isFormationUnlocked(progress.settings);
@@ -29,7 +29,7 @@ export default function FormationHubScreen() {
 
   if (!unlocked) {
     return (
-      <HubScreen eyebrow="ACESSO RESTRITO" title="Conteúdo restrito" icon="lock" tint={TINT}
+      <HubScreen eyebrow="ACESSO RESTRITO" title="Conteúdo restrito" icon="lock" tint={tint}
         subtitle="Este percurso é liberado com um código de acesso. Se você recebeu o código, informe-o em Perfil › Código de acesso.">
         <View style={styles.gate}>
           <Pressable accessibilityRole="button" onPress={() => router.replace("/profile")} style={styles.primary}><Icon name="user" size={18} color={palette.ctaText} /><Text style={styles.primaryText}>Ir para o Perfil</Text></Pressable>
@@ -38,8 +38,8 @@ export default function FormationHubScreen() {
     );
   }
   return (
-    <HubScreen eyebrow="FORMAÇÃO PASTORAL" title={formationContent.title} icon="shield" tint={TINT} subtitle={formationContent.disclaimer} progress={hubProgress(groups, completed)}>
-      <ActivityHub kind="formation" groups={groups} orderedIds={orderedFormationActivityIds} tint={TINT} />
+    <HubScreen eyebrow="FORMAÇÃO PASTORAL" title={formationContent.title} icon="shield" tint={tint} subtitle={formationContent.disclaimer} progress={hubProgress(groups, completed)}>
+      <ActivityHub kind="formation" groups={groups} orderedIds={orderedFormationActivityIds} tint={tint} />
     </HubScreen>
   );
 }
@@ -47,7 +47,7 @@ export default function FormationHubScreen() {
 const makeStyles = (p: Palette) => StyleSheet.create({
   gate: { gap: 10 },
   input: { minHeight: 54, borderRadius: 16, borderWidth: 1.5, borderColor: p.line, backgroundColor: p.card, paddingHorizontal: 16, fontSize: 18, color: p.text },
-  error: { color: p.error, fontWeight: "800" },
+  error: { color: p.error, fontWeight: "700" },
   primary: { flexDirection: "row", gap: 8, minHeight: 54, borderRadius: 16, alignItems: "center", justifyContent: "center", backgroundColor: p.cta, borderBottomWidth: 5, borderBottomColor: p.ctaShadow },
-  primaryText: { color: p.ctaText, fontSize: 16, fontWeight: "900" }
+  primaryText: { color: p.ctaText, fontSize: 16, fontWeight: "800", fontFamily: fonts.title }
 });

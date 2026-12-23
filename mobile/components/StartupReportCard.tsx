@@ -1,3 +1,4 @@
+import { fonts } from "../theme/fonts";
 import { useCallback, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import * as Clipboard from "expo-clipboard";
@@ -25,8 +26,8 @@ export function StartupReportCard() {
 
 const styles = StyleSheet.create({
   card: { borderRadius: 18, borderWidth: 1, padding: 14, gap: 8, marginTop: 4 },
-  title: { fontSize: 15, fontWeight: "800" },
+  title: { fontSize: 16, fontWeight: "800", fontFamily: fonts.title },
   body: { fontSize: 12, lineHeight: 17 },
   button: { alignSelf: "flex-start", borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 8 },
-  buttonText: { fontSize: 13, fontWeight: "700" }
+  buttonText: { fontSize: 14, fontWeight: "700" }
 });

@@ -1,3 +1,5 @@
+import { fonts } from "../../theme/fonts";
+import { brand } from "../../theme/tokens";
 import { useMemo, useState } from "react";
 import { PushButton } from "../../components/PushButton";
 import { ActivityIndicator, Modal, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
@@ -91,8 +93,8 @@ export default function SocialScreen() {
                 <Text style={styles.heroTitle}>{me ? (scope === "friends" ? `${me.rank}º entre amigos` : me.rank <= 3 ? `${medalFor(me.rank)} ${me.rank}º lugar!` : `${me.rank}º lugar`) : "Ranking"}</Text>
                 {countdown ? (
                   <View style={[styles.timer, countdown.ending && styles.timerEnding]}>
-                    <Icon name="bell" size={13} color={countdown.ending ? "#ffffff" : palette.textMuted} />
-                    <Text style={[styles.timerText, countdown.ending && { color: "#ffffff" }]}>{countdown.over ? countdown.label : `Termina em ${countdown.label}`}</Text>
+                    <Icon name="bell" size={13} color={countdown.ending ? brand.white : palette.textMuted} />
+                    <Text style={[styles.timerText, countdown.ending && { color: brand.white }]}>{countdown.over ? countdown.label : `Termina em ${countdown.label}`}</Text>
                   </View>
                 ) : null}
               </View>
@@ -224,7 +226,7 @@ function Podium({ entries, onOpen, styles }: { entries: LeaderboardEntry[]; onOp
   const byRank = new Map(entries.map((entry) => [entry.rank, entry]));
   const slots = [2, 1, 3].map((rank) => byRank.get(rank));
   const heights: Record<number, number> = { 1: 96, 2: 70, 3: 52 };
-  const rings: Record<number, string> = { 1: "#f2b84b", 2: "#aebccb", 3: "#c98a5b" };
+  const rings: Record<number, string> = { 1: brand.gold, 2: "#aebccb", 3: "#c98a5b" };
   return (
     <View style={styles.podium}>
       {slots.map((entry, index) => entry ? (
@@ -270,60 +272,60 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   headerButton: { width: 40, height: 40, alignItems: "center", justifyContent: "center" },
   hero: { flexDirection: "row", alignItems: "center", gap: 12, padding: 14, borderRadius: 22, backgroundColor: p.card, borderWidth: 1, borderColor: p.line },
   heroLumi: { width: 92, height: 92 },
-  eyebrow: { color: p.xp, fontSize: 11, fontWeight: "900", letterSpacing: 1.2 },
-  heroTitle: { color: p.text, fontSize: 26, fontWeight: "900" },
+  eyebrow: { color: p.xp, fontSize: 12, fontWeight: "700", letterSpacing: 1.2 },
+  heroTitle: { color: p.text, fontSize: 28, fontWeight: "800", fontFamily: fonts.title },
   timer: { flexDirection: "row", alignItems: "center", gap: 5, alignSelf: "flex-start", marginTop: 4, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 12, backgroundColor: p.ground },
   timerEnding: { backgroundColor: p.heart },
-  timerText: { color: p.textMuted, fontSize: 12, fontWeight: "900" },
+  timerText: { color: p.textMuted, fontSize: 12, fontWeight: "700" },
   status: { padding: 12, borderRadius: 16, backgroundColor: p.activeTabBg },
   statusLead: { backgroundColor: p.goldSoft },
-  statusText: { color: p.text, fontSize: 14, fontWeight: "800", lineHeight: 20 },
+  statusText: { color: p.text, fontSize: 14, fontWeight: "700", lineHeight: 20 },
   segment: { flexDirection: "row", padding: 4, borderRadius: 16, backgroundColor: p.card, borderWidth: 1, borderColor: p.line },
   segmentItem: { flex: 1, minHeight: 40, alignItems: "center", justifyContent: "center", borderRadius: 12 },
   segmentActive: { backgroundColor: p.cta },
-  segmentText: { color: p.textMuted, fontSize: 14, fontWeight: "900" },
+  segmentText: { color: p.textMuted, fontSize: 14, fontWeight: "700" },
   segmentTextActive: { color: p.ctaText },
   podium: { flexDirection: "row", alignItems: "flex-end", gap: 8, paddingTop: 4 },
   podiumSlot: { flex: 1, alignItems: "center", gap: 3 },
   podiumMedal: { fontSize: 22 },
-  podiumName: { color: p.text, fontSize: 13, fontWeight: "900", maxWidth: "100%" },
-  podiumXp: { color: p.textMuted, fontSize: 12, fontWeight: "800" },
+  podiumName: { color: p.text, fontSize: 14, fontWeight: "700", maxWidth: "100%" },
+  podiumXp: { color: p.textMuted, fontSize: 12, fontWeight: "700" },
   podiumColumn: { alignSelf: "stretch", justifyContent: "flex-end", alignItems: "center", marginTop: 4 },
   podiumBase: { width: "100%", borderTopLeftRadius: 14, borderTopRightRadius: 14, borderWidth: 2, borderBottomWidth: 0 },
-  podiumRank: { position: "absolute", bottom: 8, color: p.text, fontSize: 26, fontWeight: "900" },
+  podiumRank: { position: "absolute", bottom: 8, color: p.text, fontSize: 28, fontWeight: "800", fontFamily: fonts.title },
   list: { borderRadius: 20, backgroundColor: p.card, borderWidth: 1, borderColor: p.line, overflow: "hidden" },
   row: { flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 12, paddingVertical: 10 },
   rowMe: { backgroundColor: p.activeTabBg },
   rowDivider: { borderBottomWidth: 1, borderBottomColor: p.divider },
-  rank: { width: 30, textAlign: "center", color: p.textMuted, fontSize: 16, fontWeight: "900" },
-  rowName: { color: p.text, fontSize: 15, fontWeight: "900" },
-  rowMeta: { color: p.textMuted, fontSize: 12, fontWeight: "700" },
+  rank: { width: 30, textAlign: "center", color: p.textMuted, fontSize: 16, fontWeight: "700" },
+  rowName: { color: p.text, fontSize: 16, fontWeight: "700" },
+  rowMeta: { color: p.textMuted, fontSize: 12, fontWeight: "600" },
   xpBox: { alignItems: "flex-end", minWidth: 52 },
-  xpValue: { color: p.text, fontSize: 17, fontWeight: "900" },
-  xpLabel: { color: p.textMuted, fontSize: 10, fontWeight: "900" },
+  xpValue: { color: p.text, fontSize: 18, fontWeight: "800", fontFamily: fonts.title },
+  xpLabel: { color: p.textMuted, fontSize: 12, fontWeight: "700" },
   emptyFriends: { flexDirection: "row", alignItems: "center", gap: 12, padding: 14, borderRadius: 18, borderWidth: 1.5, borderStyle: "dashed", borderColor: p.accent, backgroundColor: p.card },
   cta: { minHeight: 52, flexDirection: "row", gap: 8, alignItems: "center", justifyContent: "center", paddingHorizontal: 16, borderRadius: 16, backgroundColor: p.cta, borderBottomWidth: 4, borderBottomColor: p.ctaShadow, alignSelf: "stretch" },
   ctaOff: { opacity: 0.5 },
   ctaPressed: { opacity: 0.88, transform: [{ translateY: 2 }] },
-  ctaText: { color: p.ctaText, fontSize: 16, fontWeight: "900" },
+  ctaText: { color: p.ctaText, fontSize: 16, fontWeight: "800", fontFamily: fonts.title },
   leave: { alignItems: "center", paddingVertical: 8 },
-  leaveText: { color: p.textMuted, fontSize: 14, fontWeight: "800", textDecorationLine: "underline" },
+  leaveText: { color: p.textMuted, fontSize: 14, fontWeight: "700", textDecorationLine: "underline" },
   footnote: { color: p.textMuted, fontSize: 12, lineHeight: 18, textAlign: "center" },
   notice: { alignItems: "center", gap: 8, padding: 18, borderRadius: 22, backgroundColor: p.card, borderWidth: 1, borderColor: p.line },
   noticeLumi: { width: 120, height: 120 },
-  noticeTitle: { color: p.text, fontSize: 20, fontWeight: "900", textAlign: "center" },
+  noticeTitle: { color: p.text, fontSize: 22, fontWeight: "800", fontFamily: fonts.title, textAlign: "center" },
   noticeText: { color: p.textMuted, fontSize: 14, lineHeight: 20, textAlign: "center" },
-  label: { alignSelf: "stretch", color: p.text, fontSize: 13, fontWeight: "900", marginTop: 6 },
+  label: { alignSelf: "stretch", color: p.text, fontSize: 14, fontWeight: "700", marginTop: 6 },
   inputWrap: { alignSelf: "stretch", flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 14, borderRadius: 14, borderWidth: 2, borderColor: p.line, backgroundColor: p.ground },
-  at: { color: p.accent, fontSize: 18, fontWeight: "900" },
-  input: { flex: 1, minHeight: 50, color: p.text, fontSize: 17, fontWeight: "800" },
-  hint: { alignSelf: "stretch", color: p.textMuted, fontSize: 12, fontWeight: "700" },
+  at: { color: p.accent, fontSize: 18, fontWeight: "800", fontFamily: fonts.title },
+  input: { flex: 1, minHeight: 50, color: p.text, fontSize: 18, fontWeight: "800", fontFamily: fonts.title },
+  hint: { alignSelf: "stretch", color: p.textMuted, fontSize: 12, fontWeight: "600" },
   hintError: { color: p.error },
   privacy: { gap: 4, padding: 14, borderRadius: 18, backgroundColor: p.card, borderWidth: 1, borderColor: p.line },
-  privacyTitle: { color: p.text, fontSize: 14, fontWeight: "900" },
-  privacyText: { color: p.textMuted, fontSize: 13, lineHeight: 20 },
+  privacyTitle: { color: p.text, fontSize: 14, fontWeight: "700" },
+  privacyText: { color: p.textMuted, fontSize: 14, lineHeight: 20 },
   backdrop: { flex: 1, justifyContent: "flex-end", backgroundColor: "rgba(0,0,0,0.5)" },
   sheet: { maxHeight: "92%", padding: 16, borderTopLeftRadius: 26, borderTopRightRadius: 26, backgroundColor: p.sheet },
   sheetHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 8 },
-  sheetTitle: { color: p.sheetText, fontSize: 18, fontWeight: "900" }
+  sheetTitle: { color: p.sheetText, fontSize: 18, fontWeight: "800", fontFamily: fonts.title }
 });

@@ -1,3 +1,4 @@
+import { fonts } from "../theme/fonts";
 import { Pressable, Share, StyleSheet, Text, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Icon, type IconName } from "./navigation/Icons";
@@ -52,14 +53,14 @@ export function ShareHub() {
 
 const makeStyles = (p: Palette) => StyleSheet.create({
   card: { gap: 10, padding: 16, borderRadius: 22, backgroundColor: p.card, borderWidth: 1, borderColor: p.line },
-  heading: { color: p.text, fontSize: 18, fontWeight: "900" },
+  heading: { color: p.text, fontSize: 18, fontWeight: "800", fontFamily: fonts.title },
   row: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 52 },
   icon: { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: p.activeTabBg },
   copy: { flex: 1 },
-  title: { color: p.text, fontSize: 15, fontWeight: "900" },
-  note: { color: p.textMuted, fontSize: 13, lineHeight: 18 },
+  title: { color: p.text, fontSize: 16, fontWeight: "800", fontFamily: fonts.title },
+  note: { color: p.textMuted, fontSize: 14, lineHeight: 19 },
   marks: { gap: 6, paddingTop: 4 },
   markRow: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   mark: { minWidth: 64, minHeight: 40, flexDirection: "row", gap: 5, alignItems: "center", justifyContent: "center", paddingHorizontal: 12, borderRadius: 14, borderWidth: 1.5, borderColor: "#ffb347", backgroundColor: p.card },
-  markText: { color: p.text, fontSize: 14, fontWeight: "900" }
+  markText: { color: p.text, fontSize: 14, fontWeight: "800" }
 });

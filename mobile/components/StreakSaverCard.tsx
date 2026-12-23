@@ -1,3 +1,4 @@
+import { fonts } from "../theme/fonts";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Image } from "expo-image";
@@ -28,8 +29,8 @@ function useSaver() {
 function offerText(offer: NonNullable<ReturnType<typeof freezeOffer>>) {
   const days = offer.days.length;
   const lost = days === 1 ? "1 dia" : `${days} dias`;
-  if (offer.shields > 0 && offer.price === 0) return `Você perdeu ${lost}. Use seu escudo de ofensiva 🛡️ e continue de onde parou, de graça.`;
-  if (offer.affordable) return `Você perdeu ${lost}. ${offer.shields > 0 ? "Um escudo 🛡️ cobre parte, e " : ""}${offer.price} moedas Lumi trazem sua sequência de volta.`;
+  if (offer.shields > 0 && offer.price === 0) return `Você perdeu ${lost}. Use seu escudo de ofensiva e continue de onde parou, de graça.`;
+  if (offer.affordable) return `Você perdeu ${lost}. ${offer.shields > 0 ? "Um escudo cobre parte, e " : ""}${offer.price} moedas Lumi trazem sua sequência de volta.`;
   return `Você perdeu ${lost}. Faltam ${offer.price - offer.balance} moedas Lumi para salvar (você tem ${offer.balance}). Complete desafios e lições para ganhar.`;
 }
 
@@ -68,7 +69,7 @@ export function StreakSaverCard() {
         style={({ pressed }) => [styles.heroButton, !offer.affordable && styles.disabled, pressed && { opacity: 0.85 }]}
       >
         {offer.price === 0
-          ? <Text style={styles.heroButtonText}>🛡️ Usar escudo e salvar</Text>
+          ? <><Icon name="shield" size={20} color={palette.ctaText} /><Text style={styles.heroButtonText}>Usar escudo e salvar</Text></>
           : <><Icon name="coin" size={20} color={palette.ctaText} /><Text style={styles.heroButtonText}>Salvar por {offer.price} moedas</Text></>}
       </Pressable>
       {offer.price > 0 ? <Text style={styles.balance}>Seu saldo: {offer.balance} moedas Lumi</Text> : null}
@@ -126,7 +127,7 @@ export function StreakRescueModal({ ready }: { ready: boolean }) {
                 style={({ pressed }) => [styles.heroButton, !offer.affordable && styles.disabled, pressed && { opacity: 0.85 }]}
               >
                 {offer.price === 0
-                  ? <Text style={styles.heroButtonText}>🛡️ Usar escudo e salvar</Text>
+                  ? <><Icon name="shield" size={20} color={palette.ctaText} /><Text style={styles.heroButtonText}>Usar escudo e salvar</Text></>
                   : <><Icon name="coin" size={20} color={palette.ctaText} /><Text style={styles.heroButtonText}>Salvar por {offer.price} moedas</Text></>}
               </Pressable>
               {offer.price > 0 ? <Text style={styles.balance}>Seu saldo: {offer.balance} moedas Lumi</Text> : null}
@@ -142,28 +143,28 @@ export function StreakRescueModal({ ready }: { ready: boolean }) {
 const makeStyles = (p: Palette) => StyleSheet.create({
   card: { flexDirection: "row", alignItems: "center", gap: 10, marginHorizontal: 16, marginTop: 8, padding: 12, borderRadius: 16, backgroundColor: p.card, borderWidth: 1.5, borderColor: "#ffb347" },
   saved: { justifyContent: "center", borderColor: p.accent },
-  savedText: { color: p.text, fontSize: 13, fontWeight: "800", textAlign: "center" },
+  savedText: { color: p.text, fontSize: 14, fontWeight: "700", textAlign: "center" },
   icon: { width: 38, height: 38, borderRadius: 19, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(255,179,71,0.16)" },
   copy: { flex: 1, gap: 2 },
-  title: { color: p.text, fontSize: 14, fontWeight: "900" },
+  title: { color: p.text, fontSize: 14, fontWeight: "700" },
   note: { color: p.textMuted, fontSize: 12, lineHeight: 16 },
-  error: { color: "#ff6b6b", fontSize: 12, fontWeight: "800" },
+  error: { color: "#ff6b6b", fontSize: 12, fontWeight: "700" },
   button: { minWidth: 64, minHeight: 44, borderRadius: 14, flexDirection: "row", gap: 5, alignItems: "center", justifyContent: "center", paddingHorizontal: 12, backgroundColor: p.cta, borderBottomWidth: 4, borderBottomColor: p.ctaShadow },
   disabled: { opacity: 0.45 },
-  buttonText: { color: p.ctaText, fontSize: 15, fontWeight: "900" },
+  buttonText: { color: p.ctaText, fontSize: 16, fontWeight: "800", fontFamily: fonts.title },
   hero: { marginHorizontal: 16, marginTop: 8, padding: 14, gap: 10, borderRadius: 20, backgroundColor: p.card, borderWidth: 2, borderColor: "#ffb347" },
   heroTop: { flexDirection: "row", alignItems: "center", gap: 12 },
   heroLumi: { width: 76, height: 76 },
-  alert: { color: "#ffb347", fontSize: 11, fontWeight: "900", letterSpacing: 1 },
-  heroTitle: { color: p.text, fontSize: 18, fontWeight: "900", lineHeight: 22 },
+  alert: { color: "#ffb347", fontSize: 12, fontWeight: "700", letterSpacing: 1 },
+  heroTitle: { color: p.text, fontSize: 18, fontWeight: "800", fontFamily: fonts.title, lineHeight: 22 },
   heroButton: { minHeight: 52, borderRadius: 16, flexDirection: "row", gap: 8, alignItems: "center", justifyContent: "center", paddingHorizontal: 16, backgroundColor: p.cta, borderBottomWidth: 4, borderBottomColor: p.ctaShadow },
-  heroButtonText: { color: p.ctaText, fontSize: 16, fontWeight: "900" },
-  balance: { color: p.textMuted, fontSize: 12, fontWeight: "800", textAlign: "center" },
+  heroButtonText: { color: p.ctaText, fontSize: 16, fontWeight: "800", fontFamily: fonts.title },
+  balance: { color: p.textMuted, fontSize: 12, fontWeight: "700", textAlign: "center" },
   backdrop: { flex: 1, backgroundColor: "rgba(0,0,0,0.62)", alignItems: "center", justifyContent: "center", padding: 24 },
   sheet: { width: "100%", maxWidth: 420, borderRadius: 24, padding: 20, gap: 10, alignItems: "stretch", backgroundColor: p.card, borderWidth: 2, borderColor: "#ffb347" },
   sheetLumi: { width: 120, height: 120, alignSelf: "center" },
-  sheetTitle: { color: p.text, fontSize: 21, fontWeight: "900", textAlign: "center" },
+  sheetTitle: { color: p.text, fontSize: 22, fontWeight: "800", fontFamily: fonts.title, textAlign: "center" },
   sheetNote: { color: p.textMuted, fontSize: 14, lineHeight: 20, textAlign: "center" },
   later: { minHeight: 44, alignItems: "center", justifyContent: "center" },
-  laterText: { color: p.textMuted, fontSize: 14, fontWeight: "800" }
+  laterText: { color: p.textMuted, fontSize: 14, fontWeight: "700" }
 });

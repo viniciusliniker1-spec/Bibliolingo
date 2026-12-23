@@ -1,5 +1,7 @@
+import { fonts } from "../../theme/fonts";
+import { brand } from "../../theme/tokens";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Animated, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { Animated, Pressable, StyleSheet, Text, TextInput, View, type LayoutChangeEvent } from "react-native";
 import type { Exercise, FillChoiceExercise, MultipleChoiceExercise, WordBlocksExercise } from "../../../src/types/content";
 import type { MatchPair, OrderItem, PassageOption, TrueFalseSetup } from "../../domain/lessonPlan";
 import { arrangeOptions, shuffledRights } from "../../domain/lessonPlan";
@@ -12,7 +14,7 @@ export type AnswerState = "idle" | "correct" | "wrong";
 const LETTERS = ["A", "B", "C", "D", "E", "F"];
 
 /** Múltipla escolha em cartões com letra. */
-export function ChoiceExercise({ exercise, selectedIds, onSelect, answer }: { exercise: MultipleChoiceExercise; selectedIds: string[]; onSelect: (ids: string[]) => void; answer: AnswerState }) {
+export function ChoiceExercise({ exercise, selectedIds, onSelect, answer, onCorrectBottom }: { exercise: MultipleChoiceExercise; selectedIds: string[]; onSelect: (ids: string[]) => void; answer: AnswerState; onCorrectBottom?: (y: number) => void }) {
   const styles = useThemedStyles(makeStyles);
   const locked = answer !== "idle";
   return (
@@ -22,7 +24,7 @@ export function ChoiceExercise({ exercise, selectedIds, onSelect, answer }: { ex
         const isCorrect = option.id === exercise.correctOptionId;
         const state = !locked ? (selected ? "selected" : "idle") : isCorrect ? "correct" : selected ? "wrong" : "dim";
         return (
-          <OptionCard key={option.id} letter={LETTERS[index]} text={option.text} state={state} disabled={locked} onPress={() => onSelect([option.id])} />
+          <OptionCard key={option.id} onLayout={isCorrect ? (event) => onCorrectBottom?.(event.nativeEvent.layout.y + event.nativeEvent.layout.height) : undefined} letter={LETTERS[index]} text={option.text} state={state} disabled={locked} onPress={() => onSelect([option.id])} />
         );
       })}
     </View>
@@ -31,14 +33,14 @@ export function ChoiceExercise({ exercise, selectedIds, onSelect, answer }: { ex
 
 type OptionState = "idle" | "selected" | "correct" | "wrong" | "dim";
 
-function OptionCard({ letter, text, state, disabled, onPress }: { letter?: string; text: string; state: OptionState; disabled?: boolean; onPress: () => void }) {
+function OptionCard({ letter, text, state, disabled, onPress, onLayout }: { onLayout?: (event: LayoutChangeEvent) => void; letter?: string; text: string; state: OptionState; disabled?: boolean; onPress: () => void }) {
   const styles = useThemedStyles(makeStyles);
   const palette = usePalette();
   const scale = useRef(new Animated.Value(1)).current;
   const border = state === "selected" ? palette.accent : state === "correct" ? palette.success : state === "wrong" ? palette.error : palette.line;
   const background = state === "selected" ? palette.activeTabBg : state === "correct" ? palette.successSoft : state === "wrong" ? palette.errorSoft : palette.card;
   return (
-    <Animated.View style={{ transform: [{ scale }] }}>
+    <Animated.View onLayout={onLayout} style={{ transform: [{ scale }] }}>
       <Pressable
         accessibilityRole="radio"
         accessibilityState={{ checked: state === "selected", disabled }}
@@ -53,7 +55,7 @@ function OptionCard({ letter, text, state, disabled, onPress }: { letter?: strin
           <View style={[styles.letter, { borderColor: border, backgroundColor: state === "selected" ? palette.accent : "transparent" }]}>
             {state === "correct" ? <Icon name="check" size={16} color={palette.success} strokeWidth={3.2} />
               : state === "wrong" ? <Icon name="close" size={16} color={palette.error} strokeWidth={3.2} />
-                : <Text style={[styles.letterText, state === "selected" && { color: palette.isDark ? palette.ctaText : "#ffffff" }]}>{letter}</Text>}
+                : <Text style={[styles.letterText, state === "selected" && { color: palette.isDark ? palette.ctaText : brand.white }]}>{letter}</Text>}
           </View>
         ) : null}
         <Text style={styles.optionText}>{text}</Text>
@@ -72,7 +74,10 @@ export function TrueFalseExercise({ setup, selectedIds, onAnswer, answer }: { se
     <View style={styles.tfWrap}>
       <View style={styles.tfQuote}>
         <Text style={styles.tfQuoteMark}>“</Text>
-        <Text style={styles.tfQuoteText}>{setup.optionText}</Text>
+        <View style={styles.tfAnswer}>
+          <Text style={styles.tfAnswerLabel}>RESPOSTA PROPOSTA</Text>
+          <Text style={styles.tfQuoteText}>{setup.optionText}</Text>
+        </View>
       </View>
       <View style={styles.tfButtons}>
         {(["true", "false"] as const).map((value) => {
@@ -88,7 +93,7 @@ export function TrueFalseExercise({ setup, selectedIds, onAnswer, answer }: { se
               onPress={() => onAnswer(value)}
               style={({ pressed }) => [styles.tfButton, { borderColor: state === "idle" ? tint : state === "correct" ? palette.success : state === "wrong" ? palette.error : palette.line, backgroundColor: state === "correct" ? palette.successSoft : state === "wrong" ? palette.errorSoft : palette.card }, state === "dim" && styles.dim, pressed && { transform: [{ translateY: 3 }] }]}
             >
-              <View style={[styles.tfIcon, { backgroundColor: tint }]}><Icon name={value === "true" ? "check" : "close"} size={26} color="#ffffff" strokeWidth={3.4} /></View>
+              <View style={[styles.tfIcon, { backgroundColor: tint }]}><Icon name={value === "true" ? "check" : "close"} size={26} color={brand.white} strokeWidth={3.4} /></View>
               <Text style={[styles.tfLabel, { color: tint }]}>{value === "true" ? "Certo" : "Errado"}</Text>
             </Pressable>
           );
@@ -283,7 +288,7 @@ export function OrderExercise({ items, correctOrder, onDone }: { items: OrderIte
           <Pressable key={item.id} accessibilityRole="button" accessibilityLabel={`${item.text}${position >= 0 ? `, posição ${position + 1}` : ""}`} disabled={checked} onPress={() => toggle(item.id)}
             style={[styles.orderCard, { borderColor: color }, position >= 0 && !checked && { backgroundColor: palette.activeTabBg }, checked && { backgroundColor: ok ? palette.successSoft : palette.errorSoft }]}>
             <View style={[styles.orderBadge, { borderColor: color, backgroundColor: position >= 0 ? color : "transparent" }]}>
-              <Text style={[styles.orderBadgeText, position >= 0 && { color: "#ffffff" }]}>{position >= 0 ? position + 1 : ""}</Text>
+              <Text style={[styles.orderBadgeText, position >= 0 && { color: brand.white }]}>{position >= 0 ? position + 1 : ""}</Text>
             </View>
             <Text style={styles.orderText}>{item.text}</Text>
             {checked && !ok ? <Text style={styles.orderFix}>{right + 1}º</Text> : null}
@@ -344,45 +349,47 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   option: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 62, paddingHorizontal: 14, paddingVertical: 12, borderRadius: 18, borderWidth: 2, borderBottomWidth: 5 },
   dim: { opacity: 0.45 },
   letter: { width: 32, height: 32, borderRadius: 16, borderWidth: 2, alignItems: "center", justifyContent: "center" },
-  letterText: { color: p.textMuted, fontWeight: "900", fontSize: 14 },
-  optionText: { flex: 1, color: p.text, fontSize: 17, fontWeight: "700", lineHeight: 23 },
+  letterText: { color: p.textMuted, fontWeight: "800", fontSize: 14 },
+  optionText: { flex: 1, color: p.text, fontSize: 16, fontWeight: "600", lineHeight: 23 },
   tfWrap: { gap: 18 },
   tfQuote: { flexDirection: "row", gap: 8, padding: 18, borderRadius: 20, backgroundColor: p.card, borderWidth: 1, borderColor: p.line },
-  tfQuoteMark: { color: p.accent, fontSize: 44, lineHeight: 44, fontWeight: "900" },
-  tfQuoteText: { flex: 1, color: p.text, fontSize: 20, lineHeight: 28, fontWeight: "800", paddingTop: 6 },
+  tfQuoteMark: { color: p.accent, fontSize: 44, lineHeight: 44, fontWeight: "800" },
+  tfQuoteText: { flex: 1, color: p.text, fontSize: 22, lineHeight: 30, fontWeight: "800", fontFamily: fonts.title, paddingTop: 6 },
   tfButtons: { flexDirection: "row", gap: 12 },
   tfButton: { flex: 1, alignItems: "center", gap: 10, paddingVertical: 18, borderRadius: 20, borderWidth: 2, borderBottomWidth: 6 },
   tfIcon: { width: 52, height: 52, borderRadius: 26, alignItems: "center", justifyContent: "center" },
-  tfLabel: { fontSize: 18, fontWeight: "900" },
+  tfLabel: { fontSize: 18, fontWeight: "800", fontFamily: fonts.title },
   fillWrap: { gap: 22 },
-  sentence: { color: p.text, fontSize: 21, lineHeight: 34, fontWeight: "700" },
-  blank: { fontWeight: "900", borderBottomWidth: 2, textDecorationLine: "underline" },
+  sentence: { color: p.text, fontSize: 22, lineHeight: 34, fontWeight: "700", fontFamily: fonts.title },
+  blank: { fontWeight: "700", borderBottomWidth: 2, textDecorationLine: "underline" },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
   chip: { minHeight: 48, justifyContent: "center", paddingHorizontal: 16, borderRadius: 14, borderWidth: 2, borderBottomWidth: 4, borderColor: p.line, backgroundColor: p.card },
-  chipText: { color: p.text, fontSize: 16, fontWeight: "800" },
+  chipText: { color: p.text, fontSize: 16, fontWeight: "700" },
   blocksWrap: { gap: 22 },
   answerLine: { minHeight: 110, flexDirection: "row", flexWrap: "wrap", alignContent: "flex-start", gap: 8, padding: 12, borderRadius: 18, borderWidth: 2, borderStyle: "dashed" },
-  placeholder: { color: p.textMuted, fontSize: 15, fontWeight: "600" },
+  placeholder: { color: p.textMuted, fontSize: 16, fontWeight: "600" },
   bank: { flexDirection: "row", flexWrap: "wrap", gap: 8, justifyContent: "center" },
   tile: { minHeight: 46, justifyContent: "center", paddingHorizontal: 14, borderRadius: 12, borderWidth: 2, borderBottomWidth: 4, borderColor: p.line, backgroundColor: p.card },
   tileUsed: { backgroundColor: p.divider, borderColor: p.divider },
-  tileText: { color: p.text, fontSize: 16, fontWeight: "800" },
+  tileText: { color: p.text, fontSize: 16, fontWeight: "700" },
+  tfAnswer: { flexShrink: 1, gap: 2 },
+  tfAnswerLabel: { color: p.textMuted, fontSize: 12, fontWeight: "700", letterSpacing: 1 },
   matchWrap: { gap: 16 },
   matchColumn: { gap: 8 },
   matchCard: { minHeight: 56, justifyContent: "center", paddingHorizontal: 14, paddingVertical: 10, borderRadius: 14, borderWidth: 2, borderBottomWidth: 4, borderColor: p.line, backgroundColor: p.card },
-  matchLeftText: { color: p.text, fontSize: 15, fontWeight: "700", lineHeight: 21 },
+  matchLeftText: { color: p.text, fontSize: 16, fontWeight: "700", lineHeight: 21 },
   matchRights: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  matchChip: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 46, paddingHorizontal: 14, borderRadius: 23, borderWidth: 2, borderBottomWidth: 4, borderColor: p.accent, backgroundColor: p.card },
-  matchRightText: { color: p.text, fontSize: 15, fontWeight: "900" },
+  matchChip: { flexDirection: "row", alignItems: "center", gap: 6, maxWidth: "100%", minHeight: 46, paddingHorizontal: 14, paddingVertical: 8, borderRadius: 23, borderWidth: 2, borderBottomWidth: 4, borderColor: p.accent, backgroundColor: p.card },
+  matchRightText: { flexShrink: 1, color: p.text, fontSize: 16, fontWeight: "700" },
   typeBox: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: 60, paddingHorizontal: 16, borderRadius: 18, borderWidth: 2, borderBottomWidth: 5, backgroundColor: p.card },
-  typeInput: { flex: 1, color: p.text, fontSize: 20, fontWeight: "800", paddingVertical: 12 },
-  typeHint: { color: p.textMuted, fontSize: 14, fontWeight: "700" },
+  typeInput: { flex: 1, color: p.text, fontSize: 22, fontWeight: "800", fontFamily: fonts.title, paddingVertical: 12 },
+  typeHint: { color: p.textMuted, fontSize: 14, fontWeight: "600" },
   orderWrap: { gap: 10 },
   orderCard: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 60, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 18, borderWidth: 2, borderBottomWidth: 5, backgroundColor: p.card },
   orderBadge: { width: 32, height: 32, borderRadius: 16, borderWidth: 2, alignItems: "center", justifyContent: "center" },
-  orderBadgeText: { color: p.textMuted, fontSize: 15, fontWeight: "900" },
-  orderText: { flex: 1, color: p.text, fontSize: 16, fontWeight: "800", lineHeight: 22 },
-  orderFix: { color: p.success, fontSize: 15, fontWeight: "900" },
+  orderBadgeText: { color: p.textMuted, fontSize: 15, fontWeight: "800" },
+  orderText: { flex: 1, color: p.text, fontSize: 16, fontWeight: "700", lineHeight: 22 },
+  orderFix: { color: p.success, fontSize: 16, fontWeight: "700" },
   passage: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 58, paddingHorizontal: 16, borderRadius: 18, borderWidth: 2, borderBottomWidth: 5, borderColor: p.line, backgroundColor: p.card },
-  passageText: { flex: 1, color: p.text, fontSize: 17, fontWeight: "900" }
+  passageText: { flex: 1, color: p.text, fontSize: 18, fontWeight: "800", fontFamily: fonts.title }
 });

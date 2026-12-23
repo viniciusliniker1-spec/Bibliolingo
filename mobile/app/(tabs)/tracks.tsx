@@ -1,8 +1,11 @@
+import { fonts } from "../../theme/fonts";
+import { brand } from "../../theme/tokens";
 import { useMemo, useState } from "react";
 import { Pressable, SectionList, StyleSheet, Text, TextInput, View } from "react-native";
 import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import Svg, { Circle } from "react-native-svg";
+import { Image } from "expo-image";
+import { mobileSceneAssets, routeBackgrounds } from "../../assets/sceneAssets";
 import { getBookForActivity, journeyBooks, orderedActivityIds } from "../../../src/content/catalog";
 import { nextJourneyActivityId } from "../../../src/domain/unlocks";
 import { useLightStatusBar } from "../../hooks/useLightStatusBar";
@@ -65,13 +68,15 @@ export default function TracksScreen() {
 
       {current ? (
         <Pressable accessibilityRole="button" accessibilityLabel={`Continuar em ${current.title}`} onPress={() => open(current.id)} style={styles.currentCard}>
-          <ProgressRing done={current.done} total={current.total} label={current.shortTitle} size={54} />
+          <Image source={routeBackgrounds[current.id] ?? mobileSceneAssets.journey} style={StyleSheet.absoluteFill} contentFit="cover" transition={0} accessibilityIgnoresInvertColors />
+          <View style={styles.currentScrim} />
           <View style={styles.flex}>
             <Text style={styles.currentEyebrow}>VOCÊ ESTÁ AQUI</Text>
             <Text style={styles.currentTitle}>{current.title}</Text>
+            <BookBar done={current.done} total={current.total} onArt />
             <Text style={styles.currentMeta}>{current.done} de {current.total} etapas</Text>
           </View>
-          <Icon name="chevronRight" size={22} color={trail.accent} />
+          <Icon name="chevronRight" size={22} color={brand.white} />
         </Pressable>
       ) : null}
 
@@ -105,10 +110,11 @@ export default function TracksScreen() {
               onPress={() => open(item.id)}
               style={({ pressed }) => [styles.row, item.current && styles.rowCurrent, pressed && styles.pressed]}
             >
-              <ProgressRing done={item.done} total={item.total} label={item.shortTitle} size={44} />
+              <Image source={routeBackgrounds[item.id] ?? mobileSceneAssets.journey} style={[styles.cover, complete && styles.coverDone]} contentFit="cover" transition={0} recyclingKey={item.id} accessibilityIgnoresInvertColors />
               <View style={styles.flex}>
                 <Text style={styles.rowTitle}>{item.title}</Text>
                 <Text style={styles.rowMeta}>{complete ? "Concluído" : item.done ? `${item.done} de ${item.total} etapas` : `${item.total} etapas`}</Text>
+                {item.done && !complete ? <BookBar done={item.done} total={item.total} /> : null}
               </View>
               {complete ? <Icon name="check" size={20} color={trail.xp} strokeWidth={3} /> : item.current ? <Text style={styles.hereTag}>ATUAL</Text> : <Icon name="chevronRight" size={20} color={trail.textMuted} />}
             </Pressable>
@@ -120,49 +126,41 @@ export default function TracksScreen() {
   );
 }
 
-function ProgressRing({ done, total, label, size }: { done: number; total: number; label: string; size: number }) {
-  const trail = usePalette();
+function BookBar({ done, total, onArt }: { done: number; total: number; onArt?: boolean }) {
   const styles = useThemedStyles(makeStyles);
-  const stroke = 4;
-  const radius = (size - stroke) / 2;
-  const circumference = 2 * Math.PI * radius;
-  const ratio = total ? done / total : 0;
-  const complete = ratio >= 1;
-  return (
-    <View style={{ width: size, height: size, alignItems: "center", justifyContent: "center" }}>
-      <Svg width={size} height={size} style={StyleSheet.absoluteFill}>
-        <Circle cx={size / 2} cy={size / 2} r={radius} stroke={trail.line} strokeWidth={stroke} fill={complete ? trail.goldSoft : trail.card} />
-        {ratio > 0 ? <Circle cx={size / 2} cy={size / 2} r={radius} stroke={complete ? trail.xp : trail.accent} strokeWidth={stroke} fill="none" strokeLinecap="round" strokeDasharray={`${circumference * ratio} ${circumference}`} transform={`rotate(-90 ${size / 2} ${size / 2})`} /> : null}
-      </Svg>
-      <Text style={[styles.ringLabel, { fontSize: size > 50 ? 14 : 12 }, complete && { color: trail.xp }]}>{label}</Text>
-    </View>
-  );
+  return <View style={[styles.bar, onArt && styles.barOnArt]}><View style={[styles.barFill, onArt && styles.barFillOnArt, { width: `${total ? Math.round((done / total) * 100) : 0}%` }]} /></View>;
 }
 
 const makeStyles = (trail: Palette) => StyleSheet.create({
   root: { flex: 1, backgroundColor: trail.ground, paddingHorizontal: 16 },
   flex: { flex: 1 },
-  title: { color: trail.text, fontSize: 28, fontWeight: "900" },
+  title: { color: trail.text, fontSize: 28, fontWeight: "800", fontFamily: fonts.title },
   subtitle: { color: trail.textMuted, fontSize: 14, lineHeight: 20, marginTop: 2, marginBottom: 12 },
-  currentCard: { flexDirection: "row", alignItems: "center", gap: 14, padding: 14, borderRadius: 20, backgroundColor: trail.activeTabBg, borderWidth: 1, borderColor: trail.accent, marginBottom: 12 },
-  currentEyebrow: { color: trail.accent, fontSize: 11, fontWeight: "900", letterSpacing: 1.2 },
-  currentTitle: { color: trail.text, fontSize: 19, fontWeight: "900" },
-  currentMeta: { color: trail.textMuted, fontSize: 13, fontWeight: "700" },
+  currentCard: { flexDirection: "row", alignItems: "center", gap: 14, minHeight: 112, padding: 16, borderRadius: 20, overflow: "hidden", borderWidth: 1, borderColor: trail.line, marginBottom: 12 },
+  currentScrim: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0, backgroundColor: "rgba(9, 24, 41, 0.62)" },
+  bar: { height: 6, borderRadius: 3, marginTop: 6, backgroundColor: trail.line, overflow: "hidden" },
+  barOnArt: { backgroundColor: "rgba(255,255,255,0.25)" },
+  barFill: { height: "100%", borderRadius: 3, backgroundColor: trail.accent },
+  barFillOnArt: { backgroundColor: brand.gold },
+  cover: { width: 56, height: 56, borderRadius: 14, backgroundColor: trail.node },
+  coverDone: { borderWidth: 2, borderColor: trail.xp },
+  currentEyebrow: { color: brand.mint, fontSize: 12, fontWeight: "700", letterSpacing: 1.2 },
+  currentTitle: { color: brand.white, fontSize: 18, fontWeight: "800", fontFamily: fonts.title },
+  currentMeta: { color: brand.mist, fontSize: 14, fontWeight: "700", marginTop: 4 },
   search: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: 46, paddingHorizontal: 12, borderRadius: 14, backgroundColor: trail.card, borderWidth: 1, borderColor: trail.line },
   searchInput: { flex: 1, color: trail.text, fontSize: 16 },
   segment: { flexDirection: "row", padding: 4, marginTop: 10, borderRadius: 14, backgroundColor: trail.card },
   segmentButton: { flex: 1, minHeight: 40, alignItems: "center", justifyContent: "center", borderRadius: 10 },
   segmentActive: { backgroundColor: trail.activeTabBg },
-  segmentText: { color: trail.textMuted, fontSize: 13, fontWeight: "800" },
+  segmentText: { color: trail.textMuted, fontSize: 14, fontWeight: "700" },
   segmentTextActive: { color: trail.accent },
   list: { paddingBottom: 32, paddingTop: 4 },
-  sectionTitle: { color: trail.textMuted, fontSize: 12, fontWeight: "900", letterSpacing: 1.2, textTransform: "uppercase", marginTop: 18, marginBottom: 8 },
+  sectionTitle: { color: trail.textMuted, fontSize: 12, fontWeight: "700", letterSpacing: 1.2, textTransform: "uppercase", marginTop: 18, marginBottom: 8 },
   row: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 62, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 16, backgroundColor: trail.card, marginBottom: 8 },
   rowCurrent: { borderWidth: 1, borderColor: trail.accent },
   pressed: { opacity: 0.8 },
-  rowTitle: { color: trail.text, fontSize: 16, fontWeight: "800" },
-  rowMeta: { color: trail.textMuted, fontSize: 12, fontWeight: "700", marginTop: 2 },
-  hereTag: { color: trail.ctaText, backgroundColor: trail.accent, fontSize: 10, fontWeight: "900", letterSpacing: 1, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8, overflow: "hidden" },
-  ringLabel: { color: trail.text, fontWeight: "900" },
+  rowTitle: { color: trail.text, fontSize: 16, fontWeight: "800", fontFamily: fonts.title },
+  rowMeta: { color: trail.textMuted, fontSize: 12, fontWeight: "600", marginTop: 2 },
+  hereTag: { color: trail.onAccent, backgroundColor: trail.accent, fontSize: 12, fontWeight: "700", letterSpacing: 1, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8, overflow: "hidden" },
   empty: { color: trail.textMuted, textAlign: "center", marginTop: 32 }
 });

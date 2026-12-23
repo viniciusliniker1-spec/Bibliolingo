@@ -25,7 +25,7 @@ PY
   echo "not found: $1"; return 1
 }
 sleep 10; adb exec-out screencap -p > $OUT/00-start.png
-tap_text "Continuar como visitante"
+tap_text "Começar agora"
 START=$(date +%s)
 for t in 3 6 10 20 40 60 90; do
   while [ $(( $(date +%s) - START )) -lt $t ]; do sleep 1; done

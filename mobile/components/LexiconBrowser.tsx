@@ -1,3 +1,4 @@
+import { fonts } from "../theme/fonts";
 import { useEffect, useMemo, useState } from "react";
 import { ActivityIndicator, FlatList, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { Stack, useRouter } from "expo-router";
@@ -77,7 +78,7 @@ export function LexiconBrowser({ language, title, placeholder, entries, error, i
 
   return (
     <View style={styles.root}>
-      <Stack.Screen options={{ title, headerStyle: { backgroundColor: c.groundDeep }, headerTintColor: c.text, headerTitleStyle: { color: c.text, fontWeight: "900" } }} />
+      <Stack.Screen options={{ title, headerStyle: { backgroundColor: c.groundDeep }, headerTintColor: c.text, headerTitleStyle: { color: c.text, fontWeight: "700" } }} />
       <View style={styles.top}>
         <Text style={[styles.watermark, hebrew && styles.watermarkLeft]} accessibilityElementsHidden>{theme.watermark}</Text>
         <View style={styles.search}>
@@ -162,7 +163,7 @@ function Action({ icon, label, c, onPress, primary }: { icon: IconName; label: s
   return (
     <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => [{ flex: 1, alignItems: "center", gap: 4, paddingVertical: 12, borderRadius: 16, borderWidth: 2, borderColor: primary ? c.cta : c.line, backgroundColor: primary ? c.cta : c.card }, pressed && { opacity: 0.85 }]}>
       <Icon name={icon} size={20} color={primary ? c.ctaText : c.accent} />
-      <Text style={{ color: primary ? c.ctaText : c.text, fontSize: 13, fontWeight: "900" }}>{label}</Text>
+      <Text style={{ color: primary ? c.ctaText : c.text, fontSize: 14, fontWeight: "700" }}>{label}</Text>
     </Pressable>
   );
 }
@@ -171,39 +172,39 @@ const makeStyles = (c: LanguageTrailColors) => StyleSheet.create({
   root: { flex: 1, backgroundColor: c.ground },
   flex: { flex: 1 },
   top: { gap: 6, padding: 16, paddingBottom: 10, backgroundColor: c.groundDeep, borderBottomWidth: 1, borderBottomColor: c.line, overflow: "hidden" },
-  watermark: { position: "absolute", right: 12, top: -26, fontSize: 110, fontWeight: "900", color: c.ornament, opacity: 0.1 },
+  watermark: { position: "absolute", right: 12, top: -26, fontSize: 110, fontWeight: "800", color: c.ornament, opacity: 0.1 },
   watermarkLeft: { right: undefined, left: 12 },
   search: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 14, minHeight: 50, borderRadius: 25, backgroundColor: c.card, borderWidth: 1.5, borderColor: c.line },
   input: { flex: 1, color: c.text, fontSize: 16, paddingVertical: 12 },
-  count: { color: c.muted, fontSize: 12, fontWeight: "700", paddingHorizontal: 6 },
+  count: { color: c.muted, fontSize: 12, fontWeight: "600", paddingHorizontal: 6 },
   list: { padding: 16, gap: 10 },
   card: { gap: 4, padding: 14, borderRadius: 18, backgroundColor: c.card, borderWidth: 1, borderColor: c.line },
   cardTop: { flexDirection: "row", alignItems: "center", gap: 10 },
   lemma: { color: c.text, fontSize: 26, fontWeight: "800" },
   rtl: { writingDirection: "rtl", textAlign: "right" },
   listen: { width: 36, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center", borderWidth: 1.5, borderColor: c.line },
-  meta: { color: c.muted, fontSize: 13, fontWeight: "700" },
-  gloss: { color: c.text, fontSize: 15, lineHeight: 21 },
+  meta: { color: c.muted, fontSize: 14, fontWeight: "600" },
+  gloss: { color: c.text, fontSize: 16, lineHeight: 21 },
   tags: { flexDirection: "row", gap: 6 },
-  tag: { color: c.accent, fontSize: 11, fontWeight: "900" },
+  tag: { color: c.accent, fontSize: 12, fontWeight: "700" },
   empty: { color: c.muted, textAlign: "center", padding: 30 },
-  error: { color: "#e5739a", fontWeight: "800", padding: 20 },
-  sources: { color: c.muted, fontSize: 11, lineHeight: 16, marginTop: 8 },
+  error: { color: "#e5739a", fontWeight: "700", padding: 20 },
+  sources: { color: c.muted, fontSize: 12, lineHeight: 16, marginTop: 8 },
   toast: { position: "absolute", left: 24, right: 24, padding: 12, borderRadius: 14, backgroundColor: c.card, borderWidth: 1, borderColor: c.line },
-  toastText: { color: c.text, fontSize: 14, fontWeight: "800", textAlign: "center" },
+  toastText: { color: c.text, fontSize: 14, fontWeight: "700", textAlign: "center" },
   backdrop: { flex: 1, backgroundColor: "rgba(4,10,20,0.6)" },
   sheet: { maxHeight: "86%", borderTopLeftRadius: 28, borderTopRightRadius: 28, backgroundColor: c.ground, borderTopWidth: 1, borderColor: c.line },
   handle: { alignSelf: "center", width: 46, height: 5, borderRadius: 3, backgroundColor: c.line, marginTop: 10 },
   sheetContent: { padding: 20, gap: 10 },
   bigLemma: { color: c.text, fontSize: 44, fontWeight: "800" },
   listenBig: { width: 54, height: 54, borderRadius: 27, alignItems: "center", justifyContent: "center", backgroundColor: c.cta },
-  glossBig: { color: c.text, fontSize: 18, lineHeight: 26, fontWeight: "700" },
+  glossBig: { color: c.text, fontSize: 18, lineHeight: 26, fontWeight: "700", fontFamily: fonts.title },
   actions: { flexDirection: "row", gap: 8, marginTop: 6 },
   learnBtn: { flexDirection: "row", gap: 8, alignItems: "center", justifyContent: "center", minHeight: 44, borderRadius: 14, borderWidth: 1.5, borderColor: c.line },
-  learnText: { color: c.text, fontSize: 14, fontWeight: "900" },
+  learnText: { color: c.text, fontSize: 14, fontWeight: "700" },
   section: { gap: 4, padding: 14, borderRadius: 16, backgroundColor: c.card, borderWidth: 1, borderColor: c.line },
-  sectionTitle: { color: c.accent, fontSize: 12, fontWeight: "900", letterSpacing: 1, textTransform: "uppercase" },
-  sectionText: { color: c.text, fontSize: 15, lineHeight: 22 },
+  sectionTitle: { color: c.accent, fontSize: 12, fontWeight: "700", letterSpacing: 1, textTransform: "uppercase" },
+  sectionText: { color: c.text, fontSize: 16, lineHeight: 22 },
   linkRow: { alignItems: "center", paddingVertical: 8 },
-  link: { color: c.accent, fontSize: 14, fontWeight: "900" }
+  link: { color: c.accent, fontSize: 14, fontWeight: "700" }
 });

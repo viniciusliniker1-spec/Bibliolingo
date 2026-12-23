@@ -78,6 +78,6 @@ const makeStyles = (trail: Palette) => StyleSheet.create({
   pressed: { opacity: 0.75 },
   iconPill: { width: 52, height: 30, borderRadius: 15, alignItems: "center", justifyContent: "center" },
   iconPillActive: { backgroundColor: trail.activeTabBg },
-  label: { color: trail.textMuted, fontSize: 11, fontWeight: "700" },
-  labelActive: { color: trail.accent, fontWeight: "900" }
+  label: { color: trail.textMuted, fontSize: 12, fontWeight: "600" },
+  labelActive: { color: trail.accent, fontWeight: "700" }
 });

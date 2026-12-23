@@ -67,6 +67,8 @@ export interface TrailInput {
   completedCheckpointIds: string[];
   mode: TrailMode;
   width: number;
+  /** Abre espaço extra antes do passo atual, para a Lumi e o balão não cobrirem o nó anterior. */
+  companionRoom?: boolean;
 }
 
 export const TRAIL_LAYOUT = {
@@ -77,6 +79,8 @@ export const TRAIL_LAYOUT = {
   gapAfterCard: 200,
   nodeGap: 96,
   gapAfterUnit: 36,
+  /** Espaço extra antes do passo atual quando a Lumi fica ao lado dele. */
+  companionRoom: 160,
   lessonSize: 68,
   checkpointSize: 78,
   bottom: 120
@@ -148,6 +152,8 @@ export function buildTrailModel(input: TrailInput): TrailModel {
       else if (!isUnlocked(activity.id)) state = "locked";
       else if (!currentAssigned) { state = "current"; currentAssigned = true; }
       else state = "available";
+      const bookEnd = completed.has(activity.id) && activity.id === bookIds[bookIds.length - 1] && bookIds.every((id) => completed.has(id));
+      if (input.companionRoom && activityIndex > 0 && (state === "current" || bookEnd)) cursor += TRAIL_LAYOUT.companionRoom;
       nodes.push({
         id: activity.id,
         title: activity.title,

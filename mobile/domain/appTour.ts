@@ -65,7 +65,7 @@ const CHOICE: TourStep = {
 const ROUTE_STEPS: Record<TourRouteChoice, TourStep[]> = {
   bible: [
     { id: "bible-lesson", kind: "spot", route: "/(tabs)", target: "trail-current", animation: "ler", eyebrow: "ROTA BÍBLICA", title: "Sua primeira lição", text: "Toque no círculo que brilha. Cada lição leva poucos minutos e eu comento cada passo." },
-    { id: "bible-stats", kind: "spot", route: "/(tabs)", target: "trail-stats", animation: "pular", mood: "calendario", eyebrow: "ROTA BÍBLICA", title: "Ofensiva, XP e corações", text: "Estude todo dia para a chama 🔥 crescer. Cada erro custa um coração, e a revisão devolve." },
+    { id: "bible-stats", kind: "spot", route: "/(tabs)", target: "trail-stats", animation: "pular", mood: "calendario", eyebrow: "ROTA BÍBLICA", title: "Ofensiva e corações", text: "Estude todo dia para a chama 🔥 crescer. Cada erro custa um coração, e a revisão devolve." },
     { id: "bible-challenges", kind: "spot", route: "/(tabs)", target: "trail-challenges", animation: "joinha", mood: "checklist", eyebrow: "ROTA BÍBLICA", title: "Missões e desafios", text: "No troféu ficam as missões do dia e os desafios de ofensiva. Tudo rende moedas para a Lumi." }
   ],
   greek: [

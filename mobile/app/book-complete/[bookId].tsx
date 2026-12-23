@@ -1,3 +1,4 @@
+import { fonts } from "../../theme/fonts";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Image, Platform, Pressable, ScrollView, Share, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
@@ -187,30 +188,30 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   skinCard: { alignSelf: "stretch", flexDirection: "row", alignItems: "center", gap: 12, marginTop: 8, padding: 12, borderRadius: 18, backgroundColor: p.card, borderWidth: 1.5, borderColor: p.xp },
   skinArt: { width: 56, height: 56 },
   skinCopy: { flex: 1, gap: 2 },
-  skinEyebrow: { color: p.xp, fontSize: 11, fontWeight: "900", letterSpacing: 1.1 },
-  skinName: { color: p.text, fontSize: 16, fontWeight: "900" },
-  skinOn: { color: p.accent, fontSize: 14, fontWeight: "900" },
+  skinEyebrow: { color: p.xp, fontSize: 12, fontWeight: "700", letterSpacing: 1.1 },
+  skinName: { color: p.text, fontSize: 16, fontWeight: "700" },
+  skinOn: { color: p.accent, fontSize: 14, fontWeight: "700" },
   skinButton: { minHeight: 44, paddingHorizontal: 16, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: p.cta, borderBottomWidth: 3, borderBottomColor: p.ctaShadow },
-  skinButtonText: { color: p.ctaText, fontSize: 14, fontWeight: "900" },
+  skinButtonText: { color: p.ctaText, fontSize: 14, fontWeight: "700" },
   root: { flex: 1, backgroundColor: p.ground },
   center: { alignItems: "center", justifyContent: "center", gap: 12 },
   content: { alignItems: "center", paddingHorizontal: 20, paddingTop: 18, gap: 10 },
-  title: { color: p.xp, fontSize: 28, fontWeight: "900", textAlign: "center" },
+  title: { color: p.xp, fontSize: 28, fontWeight: "800", fontFamily: fonts.title, textAlign: "center" },
   subtitle: { color: p.textMuted, fontSize: 14, lineHeight: 20, textAlign: "center", marginBottom: 6, paddingHorizontal: 12 },
   cardFrame: { borderRadius: 22, overflow: "hidden", borderWidth: 1, borderColor: p.line, shadowColor: "#000000", shadowOpacity: 0.35, shadowRadius: 18, shadowOffset: { width: 0, height: 10 }, elevation: 8 },
-  message: { color: p.accent, fontSize: 13, fontWeight: "800", textAlign: "center", marginTop: 4 },
+  message: { color: p.accent, fontSize: 14, fontWeight: "700", textAlign: "center", marginTop: 4 },
   actions: { gap: 8, paddingHorizontal: 18, paddingTop: 12, borderTopWidth: 1, borderTopColor: p.divider },
   primary: { flexDirection: "row", gap: 8, minHeight: 56, borderRadius: 16, alignItems: "center", justifyContent: "center", backgroundColor: p.cta, borderBottomWidth: 5, borderBottomColor: p.ctaShadow },
   primaryPressed: { borderBottomWidth: 2, marginTop: 3 },
   disabled: { opacity: 0.6 },
-  primaryText: { color: p.ctaText, fontSize: 18, fontWeight: "900" },
+  primaryText: { color: p.ctaText, fontSize: 18, fontWeight: "800", fontFamily: fonts.title },
   row: { flexDirection: "row", gap: 8 },
   ghost: { flex: 1, minHeight: 48, borderRadius: 14, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, paddingHorizontal: 10, borderWidth: 1.5, borderColor: p.line, backgroundColor: p.card },
-  ghostText: { color: p.accent, fontSize: 14, fontWeight: "900" },
+  ghostText: { color: p.accent, fontSize: 14, fontWeight: "700" },
   ghostStrong: { borderColor: p.accent },
-  ghostStrongText: { flexShrink: 1, color: p.accent, fontSize: 14, fontWeight: "900" },
+  ghostStrongText: { flexShrink: 1, color: p.accent, fontSize: 14, fontWeight: "800" },
   nextText: { flexShrink: 1, alignItems: "flex-start" },
-  nextLabel: { color: p.textMuted, fontSize: 10, fontWeight: "900", letterSpacing: 1 },
+  nextLabel: { color: p.textMuted, fontSize: 12, fontWeight: "700", letterSpacing: 1 },
   link: { minHeight: 40, alignItems: "center", justifyContent: "center" },
-  linkText: { color: p.textMuted, fontSize: 14, fontWeight: "800" }
+  linkText: { color: p.textMuted, fontSize: 14, fontWeight: "700" }
 });

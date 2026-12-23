@@ -1,3 +1,5 @@
+import { fonts } from "../theme/fonts";
+import { brand } from "../theme/tokens";
 import { memo, useMemo, type ReactNode } from "react";
 import { GrowBar } from "./motion";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -81,13 +83,13 @@ export const ActivityHub = memo(function ActivityHub({ kind, groups, orderedIds,
                   onPress={() => router.push(mobileActivityRoute(kind, item.id))}
                   style={({ pressed }) => [styles.item, isNext && { borderColor: accent, backgroundColor: accent + "14" }, !unlocked && styles.locked, pressed && unlocked && styles.pressed]}>
                   <View style={[styles.node, { backgroundColor: isDone ? palette.xp : unlocked ? accent : palette.line }]}>
-                    <Icon name={isDone ? "check" : !unlocked ? "lock" : item.checkpoint ? "shield" : "book"} size={18} color={isDone ? "#3a2a08" : unlocked ? "#ffffff" : palette.textMuted} strokeWidth={isDone ? 3.2 : 2.4} />
+                    <Icon name={isDone ? "check" : !unlocked ? "lock" : item.checkpoint ? "shield" : "book"} size={18} color={isDone ? "#3a2a08" : unlocked ? (palette.isDark ? brand.night : brand.white) : palette.textMuted} strokeWidth={isDone ? 3.2 : 2.4} />
                   </View>
                   <View style={styles.flex}>
                     <Text style={styles.itemTitle}>{item.title}</Text>
                     <Text style={styles.itemSubtitle}>{item.subtitle ?? (item.checkpoint ? "Avaliação" : "Lição")}</Text>
                   </View>
-                  {isNext ? <View style={[styles.startPill, { backgroundColor: accent }]}><Text style={styles.startText}>Começar</Text></View>
+                  {isNext ? <View style={[styles.startPill, { backgroundColor: accent }]}><Text style={[styles.startText, { color: palette.isDark ? brand.night : brand.white }]}>Começar</Text></View>
                     : isDone ? <Text style={styles.doneText}>Feita</Text> : null}
                 </Pressable>
               );
@@ -105,28 +107,28 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   flex: { flex: 1 },
   hero: { gap: 6, padding: 18, borderRadius: 24, backgroundColor: p.card, borderWidth: 1.5 },
   heroIcon: { width: 50, height: 50, borderRadius: 16, alignItems: "center", justifyContent: "center", marginBottom: 4 },
-  eyebrow: { fontSize: 11, fontWeight: "900", letterSpacing: 1.2 },
-  title: { color: p.text, fontSize: 26, fontWeight: "900" },
+  eyebrow: { fontSize: 12, fontWeight: "700", letterSpacing: 1.2 },
+  title: { color: p.text, fontSize: 28, fontWeight: "800", fontFamily: fonts.title },
   subtitle: { color: p.textMuted, fontSize: 14, lineHeight: 20 },
   progressRow: { flexDirection: "row", alignItems: "center", gap: 10, marginTop: 6 },
   progressTrack: { flex: 1, height: 10, borderRadius: 5, backgroundColor: p.line, overflow: "hidden" },
   progressFill: { height: 10, borderRadius: 5 },
-  progressText: { color: p.text, fontSize: 13, fontWeight: "900" },
+  progressText: { color: p.text, fontSize: 14, fontWeight: "700" },
   groups: { gap: 14 },
   group: { gap: 8, padding: 12, borderRadius: 22, backgroundColor: p.card, borderWidth: 1, borderColor: p.line },
   header: { flexDirection: "row", alignItems: "center", gap: 12, padding: 4, marginBottom: 2 },
   number: { width: 36, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center" },
-  numberText: { fontSize: 15, fontWeight: "900" },
-  groupTitle: { color: p.text, fontSize: 17, fontWeight: "900" },
+  numberText: { fontSize: 16, fontWeight: "700" },
+  groupTitle: { color: p.text, fontSize: 18, fontWeight: "800", fontFamily: fonts.title },
   groupSubtitle: { color: p.textMuted, fontSize: 12, lineHeight: 17, marginTop: 2 },
-  count: { fontSize: 13, fontWeight: "900" },
+  count: { fontSize: 14, fontWeight: "700" },
   item: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 64, padding: 10, borderRadius: 16, borderWidth: 1.5, borderColor: "transparent" },
   locked: { opacity: 0.5 },
   pressed: { opacity: 0.8 },
   node: { width: 42, height: 42, borderRadius: 21, alignItems: "center", justifyContent: "center" },
-  itemTitle: { color: p.text, fontSize: 15, fontWeight: "800" },
+  itemTitle: { color: p.text, fontSize: 16, fontWeight: "800", fontFamily: fonts.title },
   itemSubtitle: { color: p.textMuted, fontSize: 12, marginTop: 2 },
   startPill: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 12 },
-  startText: { color: "#ffffff", fontSize: 12, fontWeight: "900" },
-  doneText: { color: p.xp, fontSize: 12, fontWeight: "900" }
+  startText: { color: brand.white, fontSize: 12, fontWeight: "700" },
+  doneText: { color: p.xp, fontSize: 12, fontWeight: "700" }
 });

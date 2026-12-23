@@ -1,3 +1,4 @@
+import { fonts } from "../theme/fonts";
 import { useEffect, useMemo } from "react";
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
 import { getReviewableQueue } from "../../src/domain/reviewCatalog";
@@ -76,13 +77,13 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   card: { alignSelf: "stretch", alignItems: "center", gap: 10, padding: 22, borderRadius: 26, backgroundColor: p.card, borderWidth: 1, borderColor: p.line },
   lumi: { width: 150, height: 148 },
   hearts: { flexDirection: "row", gap: 6 },
-  title: { color: p.text, fontSize: 22, fontWeight: "900", textAlign: "center" },
-  text: { color: p.textMuted, fontSize: 15, lineHeight: 21, textAlign: "center" },
+  title: { color: p.text, fontSize: 22, fontWeight: "800", fontFamily: fonts.title, textAlign: "center" },
+  text: { color: p.textMuted, fontSize: 16, lineHeight: 21, textAlign: "center" },
   timer: { flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 8, paddingHorizontal: 14, borderRadius: 14, backgroundColor: p.goldSoft },
-  timerText: { color: p.text, fontSize: 15, fontWeight: "900" },
+  timerText: { color: p.text, fontSize: 16, fontWeight: "700" },
   primary: { flexDirection: "row", gap: 8, alignSelf: "stretch", minHeight: 54, marginTop: 6, borderRadius: 16, alignItems: "center", justifyContent: "center", backgroundColor: p.cta, borderBottomWidth: 5, borderBottomColor: p.ctaShadow },
   pressed: { borderBottomWidth: 2 },
-  primaryText: { color: p.ctaText, fontSize: 16, fontWeight: "900" },
+  primaryText: { color: p.ctaText, fontSize: 16, fontWeight: "800", fontFamily: fonts.title },
   secondary: { minHeight: 44, justifyContent: "center", paddingHorizontal: 16 },
-  secondaryText: { color: p.textMuted, fontSize: 14, fontWeight: "800" }
+  secondaryText: { color: p.textMuted, fontSize: 14, fontWeight: "700" }
 });

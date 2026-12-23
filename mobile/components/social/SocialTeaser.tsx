@@ -1,3 +1,4 @@
+import { fonts } from "../../theme/fonts";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Image } from "expo-image";
 import { useRouter } from "expo-router";
@@ -38,7 +39,7 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   card: { flexDirection: "row", alignItems: "center", gap: 10, marginTop: 14, padding: 12, borderRadius: 20, backgroundColor: p.card, borderWidth: 1.5, borderColor: p.xp },
   flex: { flex: 1 },
   lumi: { width: 66, height: 66 },
-  eyebrow: { color: p.xp, fontSize: 11, fontWeight: "900", letterSpacing: 1.2 },
-  title: { color: p.text, fontSize: 16, fontWeight: "900" },
-  note: { color: p.textMuted, fontSize: 12, fontWeight: "700" }
+  eyebrow: { color: p.xp, fontSize: 12, fontWeight: "700", letterSpacing: 1.2 },
+  title: { color: p.text, fontSize: 16, fontWeight: "800", fontFamily: fonts.title },
+  note: { color: p.textMuted, fontSize: 12, fontWeight: "600" }
 });

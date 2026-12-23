@@ -83,13 +83,13 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   flex: { flex: 1 },
   searchBox: { flexDirection: "row", alignItems: "center", gap: 8, margin: 16, marginBottom: 8, paddingHorizontal: 14, borderRadius: 16, borderWidth: 2, borderColor: p.line, backgroundColor: p.card },
   input: { flex: 1, minHeight: 50, color: p.text, fontSize: 16, fontWeight: "700" },
-  message: { color: p.error, fontSize: 13, fontWeight: "800", marginHorizontal: 16, marginBottom: 6 },
+  message: { color: p.error, fontSize: 14, fontWeight: "700", marginHorizontal: 16, marginBottom: 6 },
   list: { paddingHorizontal: 16, gap: 8 },
   empty: { color: p.textMuted, fontSize: 14, textAlign: "center", paddingVertical: 40, paddingHorizontal: 20, lineHeight: 20 },
   row: { flexDirection: "row", alignItems: "center", gap: 12, padding: 12, borderRadius: 18, backgroundColor: p.card, borderWidth: 1, borderColor: p.line },
-  name: { color: p.text, fontSize: 15, fontWeight: "900" },
-  meta: { color: p.textMuted, fontSize: 12, fontWeight: "700" },
+  name: { color: p.text, fontSize: 16, fontWeight: "700" },
+  meta: { color: p.textMuted, fontSize: 12, fontWeight: "600" },
   follow: { minWidth: 86, minHeight: 38, alignItems: "center", justifyContent: "center", paddingHorizontal: 12, borderRadius: 12, backgroundColor: p.cta, borderBottomWidth: 3, borderBottomColor: p.ctaShadow },
   following: { backgroundColor: p.ground, borderWidth: 1.5, borderColor: p.line, borderBottomWidth: 1.5 },
-  followText: { color: p.ctaText, fontSize: 13, fontWeight: "900" }
+  followText: { color: p.ctaText, fontSize: 14, fontWeight: "700" }
 });

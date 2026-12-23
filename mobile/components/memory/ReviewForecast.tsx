@@ -1,3 +1,4 @@
+import { fonts } from "../../theme/fonts";
 import { useMemo } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { toLocalDateKey } from "../../../src/domain/streak";
@@ -51,15 +52,15 @@ export function ReviewForecast({ dueDates, title = "Próximas revisões" }: { du
 const makeStyles = (p: Palette) => StyleSheet.create({
   card: { backgroundColor: p.card, borderRadius: 18, borderWidth: 1, borderColor: p.line, padding: 14, gap: 6 },
   head: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" },
-  title: { color: p.text, fontSize: 15, fontWeight: "800" },
-  total: { color: p.textMuted, fontSize: 12, fontWeight: "700" },
+  title: { color: p.text, fontSize: 16, fontWeight: "800", fontFamily: fonts.title },
+  total: { color: p.textMuted, fontSize: 12, fontWeight: "600" },
   week: { flexDirection: "row", gap: 4 },
-  weekday: { flex: 1, textAlign: "center", color: p.textMuted, fontSize: 11, fontWeight: "700" },
+  weekday: { flex: 1, textAlign: "center", color: p.textMuted, fontSize: 12, fontWeight: "600" },
   cell: { flex: 1, aspectRatio: 1, borderRadius: 8 },
   cellDay: { alignItems: "center", justifyContent: "center", backgroundColor: p.groundDeep, borderWidth: 1, borderColor: "transparent" },
   today: { borderColor: p.accent, borderWidth: 2 },
-  dayNumber: { color: p.textMuted, fontSize: 10, fontWeight: "600" },
+  dayNumber: { color: p.textMuted, fontSize: 12, fontWeight: "600" },
   dayNumberOn: { color: p.ctaText },
-  count: { color: p.ctaText, fontSize: 13, fontWeight: "900", lineHeight: 15 },
-  legend: { color: p.textMuted, fontSize: 11, marginTop: 4 }
+  count: { color: p.ctaText, fontSize: 14, fontWeight: "700", lineHeight: 19 },
+  legend: { color: p.textMuted, fontSize: 12, marginTop: 4 }
 });

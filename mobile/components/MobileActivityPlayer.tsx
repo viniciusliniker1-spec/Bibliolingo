@@ -1,3 +1,5 @@
+import { fonts } from "../theme/fonts";
+import { brand } from "../theme/tokens";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { PushButton } from "./PushButton";
 import { mapForPassage } from "../content/maps/biblicalMaps";
@@ -104,6 +106,17 @@ export function MobileActivityPlayer({ fixedKind }: { fixedKind?: MobileActivity
   }, [activity, activityId, hydrated, startActivity, plan]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const play = plan[planIndex];
+  // O painel de resposta não pode esconder a alternativa certa: rola só o necessário para ela ficar acima dele.
+  const [sheetHeight, setSheetHeight] = useState(300);
+  const viewportHeight = useRef(0);
+  const optionsTop = useRef(0);
+  const correctBottom = useRef(0);
+  useEffect(() => {
+    if (!feedback || play?.kind !== "exercise" || play.presentation !== "choice") return;
+    const y = optionsTop.current + correctBottom.current + 14 - (viewportHeight.current - sheetHeight);
+    const timer = setTimeout(() => scrollRef.current?.scrollTo({ y: Math.max(0, y), animated: !still }), 60);
+    return () => clearTimeout(timer);
+  }, [feedback, sheetHeight]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     setSourcesOpen(false);
     scrollRef.current?.scrollTo({ y: 0, animated: false });
@@ -246,14 +259,14 @@ export function MobileActivityPlayer({ fixedKind }: { fixedKind?: MobileActivity
         </View>
         {combo >= 2 ? (
           <Animated.View style={[styles.combo, { transform: [{ scale: comboAnim }] }]} accessibilityLabel={`Combo de ${combo} acertos`}>
-            <Icon name="flame" size={16} color="#ffffff" /><Text style={styles.comboText}>x{combo}</Text>
+            <Icon name="flame" size={16} color="#3b1d00" /><Text style={styles.comboText}>x{combo}</Text>
           </Animated.View>
         ) : progress.settings.heartsEnabled ? (
           <View style={styles.hearts} accessibilityLabel={`${progress.hearts} corações`}><Icon name="heart" size={20} color={palette.heart} /><Text style={styles.heartsText}>{progress.hearts}</Text></View>
         ) : null}
       </View>
 
-      <ScrollView ref={scrollRef} style={styles.flex} contentContainerStyle={[styles.content, { paddingBottom: feedback ? 300 : 140 }]} keyboardShouldPersistTaps="handled">
+      <ScrollView ref={scrollRef} style={styles.flex} onLayout={(event) => { viewportHeight.current = event.nativeEvent.layout.height; }} contentContainerStyle={[styles.content, { paddingBottom: feedback ? sheetHeight + 24 : 140 }]} keyboardShouldPersistTaps="handled">
         <View style={styles.kindPill}><Text style={styles.kindPillText}>{headerLabel.toLocaleUpperCase("pt-BR")}</Text></View>
 
         {play.kind === "learn" ? (
@@ -264,7 +277,7 @@ export function MobileActivityPlayer({ fixedKind }: { fixedKind?: MobileActivity
             {play.step.keyPoints?.length ? (
               <View style={styles.keyPoints}>
                 {play.step.keyPoints.map((point) => (
-                  <View key={point} style={styles.keyPoint}><View style={styles.keyDot}><Icon name="check" size={12} color={palette.isDark ? palette.ctaText : "#ffffff"} strokeWidth={3.4} /></View><Text style={styles.keyText}>{point}</Text></View>
+                  <View key={point} style={styles.keyPoint}><View style={styles.keyDot}><Icon name="check" size={12} color={palette.isDark ? palette.ctaText : brand.white} strokeWidth={3.4} /></View><Text style={styles.keyText}>{point}</Text></View>
                 ))}
               </View>
             ) : null}
@@ -330,10 +343,11 @@ export function MobileActivityPlayer({ fixedKind }: { fixedKind?: MobileActivity
         ) : (
           <>
             <Text style={styles.prompt}>{play.presentation === "fill" || play.presentation === "type" ? "Complete com a palavra certa." : play.presentation === "blocks" ? "Monte a frase na ordem certa." : play.step.prompt}</Text>
+            {play.presentation === "true-false" ? <Text style={styles.hint}>A resposta proposta abaixo está certa ou errada?</Text> : null}
             {play.presentation === "true-false" && play.trueFalse ? (
               <TrueFalseExercise setup={play.trueFalse} selectedIds={selectedIds} answer={answerState} onAnswer={(value) => { setSelectedIds([value]); submit([value]); }} />
             ) : play.step.type === "multiple-choice" ? (
-              <ChoiceExercise exercise={play.step} selectedIds={selectedIds} onSelect={choose} answer={answerState} />
+              <View onLayout={(event) => { optionsTop.current = event.nativeEvent.layout.y; }}><ChoiceExercise onCorrectBottom={(y) => { correctBottom.current = y; }} exercise={play.step} selectedIds={selectedIds} onSelect={choose} answer={answerState} /></View>
             ) : play.step.type === "fill-choice" && play.presentation === "type" ? (
               <TypeExercise exercise={play.step} value={typed} onChange={(text) => { if (!feedback) setTyped(text); }} onSubmit={() => { if (typed.trim()) submit(["typed"]); }} answer={answerState} />
             ) : play.step.type === "fill-choice" ? (
@@ -365,7 +379,7 @@ export function MobileActivityPlayer({ fixedKind }: { fixedKind?: MobileActivity
 
       {/* Painel de resposta */}
       {feedback && play.kind === "exercise" ? (
-        <Animated.View accessibilityLiveRegion="polite" style={[styles.sheet, { paddingBottom: Math.max(insets.bottom, 12) + 4, backgroundColor: feedback.correct ? palette.successSoft : palette.errorSoft, borderTopColor: feedback.correct ? palette.success : palette.error, transform: [{ translateY: sheetY }] }]}>
+        <Animated.View accessibilityLiveRegion="polite" onLayout={(event) => setSheetHeight(event.nativeEvent.layout.height)} style={[styles.sheet, { paddingBottom: Math.max(insets.bottom, 12) + 4, backgroundColor: feedback.correct ? palette.successSoft : palette.errorSoft, borderTopColor: feedback.correct ? palette.success : palette.error, transform: [{ translateY: sheetY }] }]}>
           <View style={styles.sheetHeader}>
             {feedback.correct ? (
               <Image source={lumiAnimationAssets.pular} style={styles.sheetLumi} contentFit="contain" autoplay={!still} accessibilityLabel="Lumi comemorando" />
@@ -377,13 +391,13 @@ export function MobileActivityPlayer({ fixedKind }: { fixedKind?: MobileActivity
               {feedback.correctAnswer ? <Text style={styles.sheetAnswer}>Resposta certa: <Text style={styles.sheetAnswerStrong}>{feedback.correctAnswer}</Text></Text> : null}
             </View>
           </View>
-          <Text style={styles.sheetText} numberOfLines={6}>{feedback.explanation}</Text>
+          <Text style={styles.sheetText}>{feedback.explanation}</Text>
           <View style={styles.row}>
             <Pressable accessibilityRole="button" onPress={() => feedback.correct ? openNoah("Explique por que minha resposta está certa usando a correção editorial e o fundamento bíblico.", "explain") : openNoah("Explique por que minha resposta está errada usando a correção editorial e o fundamento bíblico.")} style={styles.sheetSecondary}>
               <Text style={[styles.sheetSecondaryText, { color: feedback.correct ? palette.success : palette.error }]}>{feedback.correct ? "Por quê?" : "Entender"}</Text>
             </Pressable>
             <PushButton accessibilityRole="button" onPress={moveToNext} style={({ pressed }) => [styles.primary, styles.flex, { backgroundColor: feedback.correct ? palette.cta : palette.error, borderBottomColor: feedback.correct ? palette.ctaShadow : "#8f2238" }, pressed && styles.primaryPressed]}>
-              <Text style={[styles.primaryText, !feedback.correct && { color: "#ffffff" }]}>{isLast ? "Ver resultado" : "Continuar"}</Text>
+              <Text style={[styles.primaryText, !feedback.correct && { color: brand.white }]}>{isLast ? "Ver resultado" : "Continuar"}</Text>
             </PushButton>
           </View>
         </Animated.View>
@@ -406,46 +420,46 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   fill: { height: "100%", borderRadius: 8, backgroundColor: p.cta },
   fillShine: { position: "absolute", top: 3, left: 8, right: 8, height: 4, borderRadius: 2, backgroundColor: "rgba(255,255,255,0.35)" },
   combo: { flexDirection: "row", alignItems: "center", gap: 3, paddingHorizontal: 10, height: 30, borderRadius: 15, backgroundColor: p.streak },
-  comboText: { color: "#ffffff", fontWeight: "900", fontSize: 14 },
+  comboText: { color: "#3b1d00", fontWeight: "700", fontSize: 14 },
   hearts: { flexDirection: "row", alignItems: "center", gap: 4 },
-  heartsText: { color: p.heartText, fontWeight: "900", fontSize: 16 },
+  heartsText: { color: p.heartText, fontWeight: "700", fontSize: 16 },
   content: { paddingHorizontal: 18, paddingTop: 6, gap: 16 },
   kindPill: { alignSelf: "flex-start", paddingHorizontal: 10, paddingVertical: 5, borderRadius: 10, backgroundColor: p.activeTabBg },
-  kindPillText: { color: p.accent, fontSize: 11, fontWeight: "900", letterSpacing: 1.2 },
+  kindPillText: { color: p.accent, fontSize: 12, fontWeight: "700", letterSpacing: 1.2 },
   learn: { gap: 14 },
   lumiWave: { alignSelf: "center", width: 120, height: 120 },
-  title: { color: p.text, fontSize: 26, lineHeight: 32, fontWeight: "900" },
-  body: { color: p.text, fontSize: 17, lineHeight: 27 },
+  title: { color: p.text, fontSize: 28, lineHeight: 38, fontWeight: "800", fontFamily: fonts.title },
+  body: { color: p.text, fontSize: 18, lineHeight: 27 },
   keyPoints: { gap: 10, padding: 14, borderRadius: 18, backgroundColor: p.card, borderWidth: 1, borderColor: p.line },
   keyPoint: { flexDirection: "row", alignItems: "flex-start", gap: 10 },
   keyDot: { width: 22, height: 22, borderRadius: 11, alignItems: "center", justifyContent: "center", backgroundColor: p.accent, marginTop: 1 },
   keyText: { flex: 1, color: p.text, fontSize: 16, lineHeight: 23, fontWeight: "600" },
   refRow: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   refPill: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 40, paddingHorizontal: 12, borderRadius: 20, borderWidth: 1, borderColor: p.line, backgroundColor: p.card },
-  refText: { color: p.accent, fontWeight: "800", fontSize: 14 },
+  refText: { color: p.accent, fontWeight: "700", fontSize: 14 },
   sources: { gap: 4, padding: 12, borderRadius: 16, backgroundColor: p.card, borderWidth: 1, borderColor: p.line },
   sourcesToggle: { minHeight: 40, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
-  sourcesTitle: { flex: 1, color: p.text, fontWeight: "800" },
+  sourcesTitle: { flex: 1, color: p.text, fontWeight: "700" },
   sourceItem: { gap: 2, paddingVertical: 4 },
-  sourceName: { color: p.accent, fontWeight: "800", textDecorationLine: "underline" },
+  sourceName: { color: p.accent, fontWeight: "700", textDecorationLine: "underline" },
   sourceMeta: { color: p.textMuted, fontSize: 12, lineHeight: 17 },
-  prompt: { color: p.text, fontSize: 22, lineHeight: 30, fontWeight: "900" },
+  prompt: { color: p.text, fontSize: 22, lineHeight: 30, fontWeight: "800", fontFamily: fonts.title },
   hint: { color: p.textMuted, fontSize: 14, marginTop: -8 },
   bottomBar: { paddingHorizontal: 16, paddingTop: 12, borderTopWidth: 1, borderTopColor: p.divider, backgroundColor: p.ground },
   primary: { minHeight: 56, borderRadius: 16, alignItems: "center", justifyContent: "center", paddingHorizontal: 18, backgroundColor: p.cta, borderBottomWidth: 5, borderBottomColor: p.ctaShadow },
   primaryPressed: { borderBottomWidth: 2, marginTop: 3 },
   primaryDisabled: { backgroundColor: p.node, borderBottomColor: p.nodeShadow },
-  primaryText: { color: p.ctaText, fontSize: 17, fontWeight: "900", letterSpacing: 0.3 },
+  primaryText: { color: p.ctaText, fontSize: 18, fontWeight: "800", fontFamily: fonts.title, letterSpacing: 0.3 },
   primaryTextDisabled: { color: p.textMuted },
   noahButton: { width: 56, height: 56, borderRadius: 16, alignItems: "center", justifyContent: "center", overflow: "hidden", borderWidth: 2, borderColor: p.xp },
   noahPortrait: { width: 52, height: 52, borderRadius: 14 },
   sheet: { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: 18, paddingTop: 16, gap: 12, borderTopWidth: 3, borderTopLeftRadius: 24, borderTopRightRadius: 24 },
   sheetHeader: { flexDirection: "row", alignItems: "center", gap: 12 },
   sheetLumi: { width: 64, height: 64 },
-  sheetTitle: { fontSize: 22, fontWeight: "900" },
+  sheetTitle: { fontSize: 22, fontWeight: "800", fontFamily: fonts.title },
   sheetAnswer: { color: p.text, fontSize: 14, marginTop: 2 },
-  sheetAnswerStrong: { fontWeight: "900" },
-  sheetText: { color: p.text, fontSize: 15, lineHeight: 22 },
+  sheetAnswerStrong: { fontWeight: "800" },
+  sheetText: { color: p.text, fontSize: 16, lineHeight: 22 },
   sheetSecondary: { minHeight: 56, paddingHorizontal: 14, alignItems: "center", justifyContent: "center" },
-  sheetSecondaryText: { fontSize: 15, fontWeight: "900" }
+  sheetSecondaryText: { fontSize: 16, fontWeight: "700" }
 });

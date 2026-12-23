@@ -1,3 +1,5 @@
+import { fonts } from "../../theme/fonts";
+import { brand } from "../../theme/tokens";
 import { ChestOpeningModal } from "../ChestOpeningModal";
 import type { ChestReward } from "../../domain/chestRewards";
 import { useState } from "react";
@@ -17,7 +19,7 @@ import { Icon } from "../navigation/Icons";
 
 type Challenges = ReturnType<typeof useChallenges>;
 const FLAME = "#ff9f1c";
-const COIN = "#f2b84b";
+const COIN = brand.gold;
 
 function useReward() {
   const { progress } = useMobileProgress();
@@ -81,7 +83,7 @@ export function StreakChallengeCard({ challenges, compact = false }: { challenge
         <View style={styles.dots}>
           {streak.days.map((day) => (
             <View key={day.key} style={[styles.dayDot, day.state === "done" && styles.dayDone, day.state === "missed" && styles.dayMissed, day.state === "today" && styles.dayToday]}>
-              {day.state === "done" ? <Icon name="flame" size={12} color="#ffffff" /> : null}
+              {day.state === "done" ? <Icon name="flame" size={12} color={brand.white} /> : null}
             </View>
           ))}
         </View>
@@ -123,7 +125,7 @@ export function QuestsCard({ challenges }: { challenges: Challenges }) {
         const claimed = challenges.isClaimed(quest.id);
         return (
           <View key={quest.id} style={styles.quest}>
-            <View style={[styles.questIcon, done && styles.questIconDone]}><Icon name={done ? "check" : quest.icon} size={18} color={done ? "#ffffff" : palette.accent} /></View>
+            <View style={[styles.questIcon, done && styles.questIconDone]}><Icon name={done ? "check" : quest.icon} size={18} color={done ? brand.white : palette.accent} /></View>
             <View style={styles.flex}>
               <Text style={styles.questTitle}>{quest.title}</Text>
               <View style={styles.questTrack}><GrowBar style={[styles.questFill, { width: `${Math.round((quest.current / quest.target) * 100)}%` }]} /></View>
@@ -141,8 +143,8 @@ export function QuestsCard({ challenges }: { challenges: Challenges }) {
         accessibilityLabel={challenges.isClaimed(challenges.bonusId) ? "Baú do dia já aberto" : challenges.allQuestsDone ? "Abrir o baú do dia" : "Baú do dia: complete as 3 missões para abrir"}
         onPress={() => { setChestOpen(true); setChestReward(undefined); void challenges.openChest().then(setChestReward); }}
         style={[styles.chest, challenges.allQuestsDone && !challenges.isClaimed(challenges.bonusId) && styles.chestReady]}>
-        <Wiggle active={challenges.allQuestsDone && !challenges.isClaimed(challenges.bonusId)}><Text style={styles.chestEmoji}>{challenges.isClaimed(challenges.bonusId) ? "🎉" : "🎁"}</Text></Wiggle>
-        <Text style={styles.chestText}>{challenges.isClaimed(challenges.bonusId) ? "Baú do dia aberto!" : challenges.allQuestsDone ? "Abrir o baú: moedas, escudo ou figurinha!" : "Complete as 3 missões para abrir o baú"}</Text>
+        <Wiggle active={challenges.allQuestsDone && !challenges.isClaimed(challenges.bonusId)}><Icon name={challenges.isClaimed(challenges.bonusId) ? "check" : "gift"} size={26} color={palette.xp} /></Wiggle>
+        <Text style={styles.chestText}>{challenges.isClaimed(challenges.bonusId) ? "Baú do dia aberto!" : challenges.allQuestsDone ? "Abrir o baú: moedas, escudo ou carta!" : "Complete as 3 missões para abrir o baú"}</Text>
       </Pressable>
       <ChestOpeningModal visible={chestOpen} reward={chestReward} onClose={() => setChestOpen(false)} />
       {toast ? <Text style={styles.toast}>{toast}</Text> : null}
@@ -177,7 +179,7 @@ export function MonthlyCard({ challenges }: { challenges: Challenges }) {
         </PushButton>
       ) : claimed ? (
         <>
-          <Text style={styles.won}>🏆 Desafio do mês concluído!</Text>
+          <Text style={styles.won}>Desafio do mês concluído!</Text>
           <PushButton accessibilityRole="button" accessibilityLabel="Ver o cartão comemorativo do desafio do mês" onPress={() => router.push({ pathname: "/challenge-card/[id]", params: { id: monthCardId(month.id) } })} style={({ pressed }) => [styles.cta, pressed && styles.pressed]}>
             <Text style={styles.ctaText}>Ver meu cartão comemorativo</Text>
           </PushButton>
@@ -195,16 +197,16 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center", gap: 12 },
   rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   pressed: { opacity: 0.88, transform: [{ translateY: 2 }] },
-  eyebrow: { color: p.accent, fontSize: 11, fontWeight: "900", letterSpacing: 1.2 },
-  title: { color: p.text, fontSize: 18, fontWeight: "900" },
-  note: { color: p.textMuted, fontSize: 13, lineHeight: 19 },
-  meta: { color: p.textMuted, fontSize: 12, fontWeight: "800" },
+  eyebrow: { color: p.accent, fontSize: 12, fontWeight: "700", letterSpacing: 1.2 },
+  title: { color: p.text, fontSize: 18, fontWeight: "800", fontFamily: fonts.title },
+  note: { color: p.textMuted, fontSize: 14, lineHeight: 19 },
+  meta: { color: p.textMuted, fontSize: 12, fontWeight: "700" },
   tiers: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   tier: { flexGrow: 1, minWidth: 92, alignItems: "center", paddingVertical: 10, borderRadius: 18, backgroundColor: p.ground, borderWidth: 2, borderColor: p.line, borderBottomWidth: 4 },
   tierLumi: { width: 64, height: 64 },
-  tierDays: { color: FLAME, fontSize: 26, fontWeight: "900", lineHeight: 28 },
-  tierUnit: { color: p.text, fontSize: 12, fontWeight: "900" },
-  tierReward: { color: COIN, fontSize: 13, fontWeight: "900", marginTop: 2 },
+  tierDays: { color: FLAME, fontSize: 28, fontWeight: "800", fontFamily: fonts.title, lineHeight: 38 },
+  tierUnit: { color: p.text, fontSize: 12, fontWeight: "700" },
+  tierReward: { color: COIN, fontSize: 14, fontWeight: "700", marginTop: 2 },
   bigLumi: { width: 92, height: 92 },
   track: { height: 14, borderRadius: 7, backgroundColor: p.ground, overflow: "hidden" },
   fill: { height: 14, borderRadius: 7 },
@@ -214,23 +216,22 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   dayMissed: { backgroundColor: p.errorSoft, borderColor: p.error },
   dayToday: { borderColor: FLAME, borderWidth: 2.5 },
   cta: { minHeight: 50, alignItems: "center", justifyContent: "center", borderRadius: 16, backgroundColor: p.cta, borderBottomWidth: 4, borderBottomColor: p.ctaShadow },
-  ctaText: { color: p.ctaText, fontSize: 16, fontWeight: "900" },
+  ctaText: { color: p.ctaText, fontSize: 16, fontWeight: "800", fontFamily: fonts.title },
   link: { alignItems: "center", paddingVertical: 4 },
-  linkText: { color: p.textMuted, fontSize: 13, fontWeight: "800", textDecorationLine: "underline" },
-  toast: { color: p.success, fontSize: 14, fontWeight: "900", textAlign: "center" },
-  won: { color: p.text, fontSize: 15, fontWeight: "900", textAlign: "center" },
+  linkText: { color: p.textMuted, fontSize: 14, fontWeight: "700", textDecorationLine: "underline" },
+  toast: { color: p.success, fontSize: 14, fontWeight: "700", textAlign: "center" },
+  won: { color: p.text, fontSize: 16, fontWeight: "700", textAlign: "center" },
   quest: { flexDirection: "row", alignItems: "center", gap: 12 },
   questIcon: { width: 40, height: 40, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: p.activeTabBg },
   questIconDone: { backgroundColor: p.success },
-  questTitle: { color: p.text, fontSize: 15, fontWeight: "900" },
+  questTitle: { color: p.text, fontSize: 16, fontWeight: "800", fontFamily: fonts.title },
   questTrack: { height: 10, borderRadius: 5, backgroundColor: p.ground, overflow: "hidden", marginVertical: 4 },
   questFill: { height: 10, borderRadius: 5, backgroundColor: COIN },
-  reward: { color: COIN, fontSize: 14, fontWeight: "900", minWidth: 44, textAlign: "right" },
+  reward: { color: COIN, fontSize: 14, fontWeight: "700", minWidth: 44, textAlign: "right" },
   rewardClaimed: { color: p.success },
   claim: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 12, backgroundColor: COIN, borderBottomWidth: 3, borderBottomColor: "#c98d22" },
-  claimText: { color: "#3a2600", fontSize: 14, fontWeight: "900" },
+  claimText: { color: "#3a2600", fontSize: 14, fontWeight: "700" },
   chest: { flexDirection: "row", alignItems: "center", gap: 10, padding: 12, borderRadius: 16, backgroundColor: p.ground, borderWidth: 1.5, borderColor: p.line, borderStyle: "dashed" },
   chestReady: { borderStyle: "solid", borderColor: COIN, backgroundColor: p.goldSoft },
-  chestEmoji: { fontSize: 28 },
-  chestText: { flex: 1, color: p.text, fontSize: 14, fontWeight: "900" }
+  chestText: { flex: 1, color: p.text, fontSize: 14, fontWeight: "700" }
 });

@@ -1,3 +1,5 @@
+import { fonts } from "../theme/fonts";
+import { brand } from "../theme/tokens";
 import Constants from "expo-constants";
 import { probeMark, probeTime, probeTrailReady } from "../services/startupProbe";
 import { StreakRescueModal, StreakSaverCard } from "./StreakSaverCard";
@@ -10,7 +12,7 @@ import { ActivityIndicator, Animated, BackHandler, Easing, Image, Pressable, Scr
 import { useFocusEffect, useRouter } from "expo-router";
 import { useLightStatusBar } from "../hooks/useLightStatusBar";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import Svg, { Path } from "react-native-svg";
+import Svg, { Defs, LinearGradient, Path, Rect, Stop } from "react-native-svg";
 import { toLocalDateKey } from "../../src/domain/streak";
 import { nextJourneyActivityId } from "../../src/domain/unlocks";
 import { Image as ExpoImage } from "expo-image";
@@ -102,7 +104,8 @@ export function BookTrail({ bookId }: Props) {
     completedLessonIds: progress.completedLessonIds,
     completedCheckpointIds: progress.completedCheckpointIds,
     mode,
-    width
+    width,
+    companionRoom: true
   })) : undefined), [catalog, book, progress.completedLessonIds, progress.completedCheckpointIds, mode, width]);
 
   useEffect(() => { if (model) mark("trilha"); }, [model, mark]);
@@ -177,7 +180,7 @@ export function BookTrail({ bookId }: Props) {
   if (!hydrated || !model) {
     return (
       <View style={[styles.fill, styles.center, { paddingTop: insets.top }]}>
-        {loadError ? <Text style={styles.loadingText}>{loadError}</Text> : <><ActivityIndicator color={trail.accent} size="large" /><Text style={styles.loadingText}>Preparando sua trilha…</Text>{slow ? <Text style={styles.loadingText}>{`Diagnóstico v${Constants.nativeAppVersion ?? Constants.expoConfig?.version ?? "?"}: ${Math.round((Date.now() - mountedAt.current) / 100) / 10}s · tentativas ${progress.attempts.length} · fila ${pendingSyncEvents} · ${["conta", "progresso", "catálogo", "trilha"].map((name) => `${name} ${name in marks ? `${marks[name]}ms` : "…"}`).join(" · ")}`}</Text> : null}</>}
+        {loadError ? <Text style={styles.loadingText}>{loadError}</Text> : <><ActivityIndicator color={trail.accent} size="large" /><Text style={styles.loadingText}>Preparando sua trilha…</Text>{slow && __DEV__ ? <Text style={styles.loadingText}>{`Diagnóstico v${Constants.nativeAppVersion ?? Constants.expoConfig?.version ?? "?"}: ${Math.round((Date.now() - mountedAt.current) / 100) / 10}s · tentativas ${progress.attempts.length} · fila ${pendingSyncEvents} · ${["conta", "progresso", "catálogo", "trilha"].map((name) => `${name} ${name in marks ? `${marks[name]}ms` : "…"}`).join(" · ")}`}</Text> : null}</>}
         {catalog && bookId && !book ? <Pressable accessibilityRole="button" onPress={() => router.back()} style={styles.secondaryButton}><Text style={styles.secondaryText}>Voltar aos livros</Text></Pressable> : null}
       </View>
     );
@@ -224,8 +227,7 @@ export function BookTrail({ bookId }: Props) {
             <Icon name="back" size={22} color={trail.text} />
           </Pressable>
         ) : null}
-        <Pressable accessibilityRole="button" accessibilityLabel={`${model.bookTitle}. Trocar de livro`} onPress={() => router.push("/tracks")} style={styles.bookChip}>
-          <Icon name="book" size={18} color={trail.xp} strokeWidth={2.2} />
+        <Pressable accessibilityRole="button" accessibilityLabel={`${model.bookTitle}. Trocar de livro`} onPress={() => router.push("/tracks")} style={[styles.bookChip, inTabs && styles.flexShrink]}>
           <Text style={styles.bookChipText} numberOfLines={1}>{model.bookTitle}</Text>
           <Icon name="chevronDown" size={14} color={trail.textMuted} strokeWidth={2.6} />
         </Pressable>
@@ -243,7 +245,6 @@ export function BookTrail({ bookId }: Props) {
             </Pressable>
           ) : null}
           <Pressable accessibilityRole="button" accessibilityLabel={`Ofensiva de ${progress.streak} dias. Abrir calendário`} onPress={() => router.push("/streak")} hitSlop={6} style={styles.stat}><Icon name="flame" size={19} color={trail.streak} /><Text style={[styles.statText, { color: trail.streakText }]}>{progress.streak}</Text></Pressable>
-          <View style={styles.stat} accessible accessibilityLabel={`${progress.xp} pontos de experiência`}><Icon name="star" size={19} color={trail.xp} /><Text style={[styles.statText, { color: trail.xp }]}>{progress.xp}</Text></View>
           {progress.settings.heartsEnabled ? <View style={styles.stat} accessible accessibilityLabel={`${progress.hearts} corações`}><Icon name="heart" size={19} color={trail.heart} /><Text style={[styles.statText, { color: trail.heartText }]}>{progress.hearts}</Text></View> : null}
         </View>
       </View>
@@ -262,37 +263,16 @@ export function BookTrail({ bookId }: Props) {
             </View>
             <Text style={styles.progressText}>{unitDone} de {unitTotal}</Text>
           </View>
+          <View style={styles.goalRow} accessible accessibilityLabel={`Meta de hoje: ${Math.min(todayXp, dailyGoal)} de ${dailyGoal} XP. Total: ${progress.xp} XP`}>
+            <Icon name={todayXp >= dailyGoal ? "check" : "target"} size={16} color={brand.mint} />
+            <Text style={styles.goalLabel} numberOfLines={1}>{todayXp >= dailyGoal ? "Meta de hoje batida" : `Meta de hoje: ${todayXp} de ${dailyGoal} XP`}</Text>
+            <Icon name="star" size={14} color={brand.gold} />
+            <Text style={styles.goalValue}>{progress.xp} XP</Text>
+          </View>
         </View>
-      </View>
-      <View style={styles.goalRow} accessible accessibilityLabel={`Meta de hoje: ${Math.min(todayXp, dailyGoal)} de ${dailyGoal} XP`}>
-        <Text style={styles.goalLabel}>Meta de hoje</Text>
-        <View style={styles.goalTrack}><GrowBar style={[styles.goalFill, { width: `${Math.round(Math.min(1, todayXp / dailyGoal) * 100)}%` }]} /></View>
-        <Text style={styles.goalValue}>{Math.min(todayXp, dailyGoal)}/{dailyGoal} XP</Text>
       </View>
       {inTabs ? <StreakSaverCard /> : null}
       {inTabs ? <StreakRescueModal ready={hydrated && Boolean(model)} /> : null}
-      {inTabs ? (
-        <View style={styles.paths}>
-          <Pressable accessibilityRole="button" accessibilityLabel="Modo criança: histórias da Bíblia narradas" onPress={() => router.push("/kids/setup")}
-            style={({ pressed }) => [styles.kidsTile, pressed && styles.tilePressed]}>
-            <Text style={styles.kidsEmoji} allowFontScaling={false}>🧒</Text>
-            <View style={styles.flexShrink}>
-              <Text style={styles.kidsTitle} numberOfLines={1}>Modo criança</Text>
-              <Text style={styles.kidsNote} numberOfLines={1}>21 histórias</Text>
-            </View>
-          </Pressable>
-          <Pressable accessibilityRole="button" accessibilityLabel="Ler o Novo Testamento em grego" onPress={() => router.push({ pathname: "/reader/[lang]", params: { lang: "grc" } })}
-            style={({ pressed }) => [styles.langTile, pressed && styles.tilePressed]}>
-            <Text style={styles.langGlyph} allowFontScaling={false}>Ω</Text>
-            <Text style={styles.langText} numberOfLines={1}>Grego</Text>
-          </Pressable>
-          <Pressable accessibilityRole="button" accessibilityLabel="Ler a Bíblia Hebraica no original" onPress={() => router.push({ pathname: "/reader/[lang]", params: { lang: "hbo" } })}
-            style={({ pressed }) => [styles.langTile, pressed && styles.tilePressed]}>
-            <Text style={styles.langGlyph} allowFontScaling={false}>א</Text>
-            <Text style={styles.langText} numberOfLines={1}>Hebraico</Text>
-          </Pressable>
-        </View>
-      ) : null}
       {mode === "individual" ? (
         <Pressable accessibilityRole="button" onPress={() => setMode("canonical")} style={styles.modePill}>
           <Text style={styles.modePillText}>Estudo individual de {model.bookTitle} · <Text style={styles.modePillLink}>voltar à jornada</Text></Text>
@@ -306,6 +286,8 @@ export function BookTrail({ bookId }: Props) {
             <ExpoImage source={routeImage} style={StyleSheet.absoluteFill} contentFit="cover" transition={0} accessibilityIgnoresInvertColors />
             <View style={styles.routeScrimTop} pointerEvents="none" />
             <View style={styles.routeScrimBottom} pointerEvents="none" />
+            <EdgeFade color={trail.ground} edge="top" />
+            <EdgeFade color={trail.ground} edge="bottom" />
           </>
         ) : null}
       <ScrollView ref={scrollRef} style={styles.trailScroll} showsVerticalScrollIndicator={false} onScrollBeginDrag={touch}>
@@ -373,6 +355,26 @@ export function BookTrail({ bookId }: Props) {
   );
 }
 
+/** Dissolve a arte noturna do livro no fundo do tema (sem corte seco no tema claro). */
+function EdgeFade({ color, edge }: { color: string; edge: "top" | "bottom" }) {
+  const id = `fade-${edge}`;
+  return (
+    <View pointerEvents="none" style={[fadeStyles.fade, edge === "top" ? { top: 0 } : { bottom: 0 }]}>
+      <Svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 10 10">
+        <Defs>
+          <LinearGradient id={id} x1="0" y1={edge === "top" ? "0" : "1"} x2="0" y2={edge === "top" ? "1" : "0"}>
+            <Stop offset="0" stopColor={color} stopOpacity={1} />
+            <Stop offset="0.35" stopColor={color} stopOpacity={0.55} />
+            <Stop offset="1" stopColor={color} stopOpacity={0} />
+          </LinearGradient>
+        </Defs>
+        <Rect x={0} y={0} width={10} height={10} fill={`url(#${id})`} />
+      </Svg>
+    </View>
+  );
+}
+const fadeStyles = StyleSheet.create({ fade: { position: "absolute", left: 0, right: 0, height: 56 } });
+
 function TrailNodeButton({ node, onRoute, onPress }: { node: TrailNode; onRoute: boolean; onPress: () => void }) {
   const trail = usePalette();
   const styles = useThemedStyles(makeStyles);
@@ -381,14 +383,15 @@ function TrailNodeButton({ node, onRoute, onPress }: { node: TrailNode; onRoute:
   const locked = node.state === "locked";
   const tourRef = useTourTarget("trail-current");
   const lockedFill = onRoute ? "#284b72" : trail.node;
+  const lockColor = onRoute ? "#c3d5e5" : trail.lockIcon;
   const background = done ? trail.xp : current || node.state === "available" ? trail.cta : lockedFill;
-  const ring = done ? "#ffd98f" : current ? trail.accent : node.state === "available" ? "#4fc9b9" : onRoute ? "#9fc3dd" : trail.line;
-  const lip = done ? "#9a6410" : current || node.state === "available" ? trail.ctaShadow : onRoute ? "#06111f" : trail.nodeShadow;
+  const ring = done ? brand.goldSoft : current ? trail.accent : node.state === "available" ? "#4fc9b9" : onRoute ? "#9fc3dd" : trail.line;
+  const lip = done ? brand.goldDark : current || node.state === "available" ? trail.ctaShadow : onRoute ? "#06111f" : trail.nodeShadow;
   const stateLabel = done ? "concluída" : current ? "próximo passo" : locked ? "bloqueada" : "disponível";
-  const icon = done ? <Icon name="check" size={30} color="#10243e" strokeWidth={3.2} />
-    : node.checkpoint ? <Icon name="shield" size={30} color={locked ? trail.lockIcon : "#ffffff"} />
-      : locked ? <Icon name="lock" size={24} color={trail.lockIcon} strokeWidth={2.6} />
-        : <Icon name="book" size={28} color="#ffffff" />;
+  const icon = done ? <Icon name="check" size={30} color={brand.ink} strokeWidth={3.2} />
+    : node.checkpoint ? <Icon name="shield" size={30} color={locked ? lockColor : brand.white} />
+      : locked ? <Icon name="lock" size={24} color={lockColor} strokeWidth={2.6} />
+        : <Icon name="book" size={28} color={brand.white} />;
   return (
     <View style={[styles.nodeWrap, { left: node.x - node.size / 2, top: node.y - node.size / 2, width: node.size }]} pointerEvents="box-none">
       <Pressable
@@ -446,7 +449,7 @@ function TrailSheet({ node, mode, bookTitle, unitLabel, blockingTitle, onClose, 
         <Animated.View style={[styles.sheet, { paddingBottom: Math.max(insets.bottom, 16) + 8, transform: [{ translateY: slide }] }]} accessibilityViewIsModal>
           <View style={styles.sheetHandle} />
           <View style={styles.sheetTop}>
-            <Text style={[styles.sheetKind, node.checkpoint && { color: "#9a6410" }]}>{node.checkpoint ? "CHECKPOINT" : `LIÇÃO ${node.lessonNumber}`}</Text>
+            <Text style={[styles.sheetKind, node.checkpoint && { color: brand.goldDark }]}>{node.checkpoint ? "CHECKPOINT" : `LIÇÃO ${node.lessonNumber}`}</Text>
             <Text style={styles.sheetMeta}>{done ? "Concluída" : locked ? "Bloqueada" : `${node.minutes} min`}</Text>
           </View>
           <Text style={styles.sheetTitle}>{node.title}</Text>
@@ -488,75 +491,64 @@ const makeStyles = (trail: Palette) => StyleSheet.create({
   routeScrimTop: { position: "absolute", top: 0, left: 0, right: 0, height: "22%", backgroundColor: "rgba(9, 24, 41, 0.14)" },
   routeScrimBottom: { position: "absolute", bottom: 0, left: 0, right: 0, height: "26%", backgroundColor: "rgba(9, 24, 41, 0.22)" },
   center: { alignItems: "center", justifyContent: "center", gap: 12 },
-  loadingText: { color: trail.textMuted, fontSize: 15, fontWeight: "700", textAlign: "center", paddingHorizontal: 24 },
+  loadingText: { color: trail.textMuted, fontSize: 16, fontWeight: "700", textAlign: "center", paddingHorizontal: 24 },
   header: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 16, paddingBottom: 8 },
   iconButton: { width: 44, height: 44, alignItems: "center", justifyContent: "center", borderRadius: 22 },
   bookChip: { flexShrink: 1, flexDirection: "row", alignItems: "center", gap: 6, minHeight: 44, paddingHorizontal: 12, borderRadius: 22, borderWidth: 1, borderColor: trail.line, backgroundColor: trail.card },
-  bookChipText: { flexShrink: 1, color: trail.text, fontSize: 15, fontWeight: "800" },
+  bookChipText: { flexShrink: 1, color: trail.text, fontSize: 16, fontWeight: "700" },
   stats: { marginLeft: "auto", flexDirection: "row", alignItems: "center", gap: 12 },
   stat: { flexDirection: "row", alignItems: "center", gap: 3 },
   pendingDot: { position: "absolute", top: -6, right: -10, minWidth: 16, height: 16, paddingHorizontal: 3, borderRadius: 8, alignItems: "center", justifyContent: "center", backgroundColor: trail.heart },
   devotionalDot: { position: "absolute", top: -3, right: -4, width: 8, height: 8, borderRadius: 4, backgroundColor: trail.accent },
-  pendingText: { color: "#ffffff", fontSize: 10, fontWeight: "900" },
-  statText: { fontSize: 15, fontWeight: "900" },
+  pendingText: { color: brand.white, fontSize: 10, fontWeight: "800" },
+  statText: { fontSize: 16, fontWeight: "700" },
   unitCard: { minHeight: 112, marginHorizontal: 16, borderRadius: 22, overflow: "hidden", borderWidth: 1, borderColor: trail.line },
   unitScrim: { position: "absolute", top: 0, right: 0, bottom: 0, left: 0, backgroundColor: "rgba(9, 24, 41, 0.74)" },
-  unitContent: { flex: 1, paddingHorizontal: 16, paddingVertical: 12, justifyContent: "space-between" },
-  unitEyebrow: { color: "#7fe3d5", fontSize: 11, fontWeight: "900", letterSpacing: 1.2 },
-  unitTitle: { color: "#ffffff", fontSize: 20, fontWeight: "900" },
-  unitSubtitle: { color: "#d3e0ec", fontSize: 13, fontWeight: "700" },
+  unitContent: { flex: 1, paddingHorizontal: 16, paddingVertical: 12, justifyContent: "space-between", gap: 6 },
+  unitEyebrow: { color: brand.mint, fontSize: 12, fontWeight: "700", letterSpacing: 1.2 },
+  unitTitle: { color: brand.white, fontSize: 22, fontWeight: "800", fontFamily: fonts.title },
+  unitSubtitle: { color: brand.mist, fontSize: 14, fontWeight: "700" },
   progressRow: { flexDirection: "row", alignItems: "center", gap: 10 },
   progressTrack: { flex: 1, height: 10, borderRadius: 5, backgroundColor: "rgba(255,255,255,0.18)", overflow: "hidden" },
-  progressFill: { height: "100%", borderRadius: 5, backgroundColor: "#f2b84b" },
-  progressText: { color: "#ffffff", fontSize: 13, fontWeight: "900" },
-  paths: { flexDirection: "row", gap: 8, marginHorizontal: 16, marginTop: 10 },
-  tilePressed: { transform: [{ translateY: 2 }], opacity: 0.92 },
+  progressFill: { height: "100%", borderRadius: 5, backgroundColor: brand.gold },
+  progressText: { color: brand.white, fontSize: 14, fontWeight: "700" },
   flexShrink: { flexShrink: 1 },
-  kidsTile: { flex: 2.1, flexDirection: "row", alignItems: "center", gap: 8, minHeight: 50, paddingHorizontal: 12, borderRadius: 16, backgroundColor: "#7a5af5", borderBottomWidth: 4, borderBottomColor: "#5a3fd0" },
-  kidsEmoji: { fontSize: 24 },
-  kidsTitle: { color: "#ffffff", fontSize: 14, fontWeight: "900" },
-  kidsNote: { color: "#ffffff", fontSize: 11, fontWeight: "700", opacity: 0.9 },
-  langTile: { flex: 1, alignItems: "center", justifyContent: "center", minHeight: 50, borderRadius: 16, backgroundColor: trail.card, borderWidth: 1.5, borderColor: trail.line, borderBottomWidth: 4 },
-  langGlyph: { color: trail.accent, fontSize: 20, fontWeight: "900", lineHeight: 24 },
-  langText: { color: trail.text, fontSize: 11, fontWeight: "900" },
-  goalRow: { flexDirection: "row", alignItems: "center", gap: 10, marginHorizontal: 20, marginTop: 10 },
-  goalLabel: { color: trail.textMuted, fontSize: 12, fontWeight: "800" },
-  goalTrack: { flex: 1, height: 6, borderRadius: 3, backgroundColor: trail.card, overflow: "hidden" },
-  goalFill: { height: "100%", borderRadius: 3, backgroundColor: trail.accent },
-  goalValue: { color: trail.text, fontSize: 12, fontWeight: "900" },
+  goalRow: { flexDirection: "row", alignItems: "center", gap: 6 },
+  goalLabel: { flex: 1, color: brand.mist, fontSize: 14, fontWeight: "700" },
+  goalValue: { color: brand.white, fontSize: 14, fontWeight: "700" },
   modePill: { alignSelf: "center", marginTop: 8, paddingHorizontal: 14, paddingVertical: 8, minHeight: 36, borderRadius: 18, backgroundColor: trail.card, borderWidth: 1, borderColor: trail.line },
-  modePillText: { color: trail.textMuted, fontSize: 12, fontWeight: "700" },
-  modePillLink: { color: trail.accent, fontWeight: "900" },
+  modePillText: { color: trail.textMuted, fontSize: 12, fontWeight: "600" },
+  modePillLink: { color: trail.accent, fontWeight: "700" },
   unitDivider: { position: "absolute", left: 16, right: 16, height: 92, borderRadius: 18, backgroundColor: trail.card, borderWidth: 1, borderColor: trail.line, alignItems: "center", justifyContent: "center", paddingHorizontal: 14, gap: 2 },
   unitDividerLocked: { opacity: 0.8 },
-  dividerEyebrow: { color: trail.textMuted, fontSize: 11, fontWeight: "900", letterSpacing: 1.2 },
-  dividerTitle: { color: trail.text, fontSize: 17, fontWeight: "900" },
-  dividerMeta: { color: trail.textMuted, fontSize: 12, fontWeight: "700" },
+  dividerEyebrow: { color: trail.textMuted, fontSize: 12, fontWeight: "700", letterSpacing: 1.2 },
+  dividerTitle: { color: trail.text, fontSize: 18, fontWeight: "800", fontFamily: fonts.title },
+  dividerMeta: { color: trail.textMuted, fontSize: 12, fontWeight: "600" },
   nodeWrap: { position: "absolute", alignItems: "center" },
   nodeLip: { position: "absolute", top: 6, left: 0 },
   node: { position: "absolute", top: 0, left: 0, borderWidth: 4, alignItems: "center", justifyContent: "center" },
   startTag: { marginTop: 4, width: 96, alignSelf: "center", alignItems: "center", paddingHorizontal: 6, paddingVertical: 3, borderRadius: 10, backgroundColor: trail.accent },
-  startTagText: { color: trail.ctaText, fontSize: 11, fontWeight: "900", letterSpacing: 1 },
+  startTagText: { color: trail.onAccent, fontSize: 12, fontWeight: "700", letterSpacing: 1 },
   lumi: { position: "absolute", zIndex: 5 },
   ctaBar: { paddingHorizontal: 16, paddingTop: 10, paddingBottom: 10, backgroundColor: trail.ground, borderTopWidth: 1, borderTopColor: trail.divider },
   cta: { minHeight: 54, borderRadius: 16, backgroundColor: trail.cta, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, paddingHorizontal: 16, borderBottomWidth: 5, borderBottomColor: trail.ctaShadow },
   ctaPressed: { borderBottomWidth: 2, marginTop: 3 },
-  ctaText: { color: trail.ctaText, fontSize: 16, fontWeight: "900", flexShrink: 1 },
+  ctaText: { color: trail.ctaText, fontSize: 16, fontWeight: "800", fontFamily: fonts.title, flexShrink: 1 },
   ctaCopy: { flexShrink: 1, alignItems: "center" },
   ctaDetail: { color: trail.ctaText, fontSize: 12, fontWeight: "700", opacity: 0.85, maxWidth: "100%" },
   secondaryButton: { minHeight: 44, justifyContent: "center", paddingHorizontal: 16 },
-  secondaryText: { color: trail.accent, fontWeight: "800" },
+  secondaryText: { color: trail.accent, fontWeight: "700" },
   sheetLayer: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0, justifyContent: "flex-end", zIndex: 20 },
   sheetBackdrop: { flex: 1, backgroundColor: "rgba(4, 12, 22, 0.6)" },
   sheet: { backgroundColor: trail.sheet, borderTopLeftRadius: 26, borderTopRightRadius: 26, paddingHorizontal: 20, paddingTop: 10, gap: 12 },
   sheetHandle: { alignSelf: "center", width: 44, height: 5, borderRadius: 3, backgroundColor: "#c9d5df", marginBottom: 6 },
   sheetTop: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-  sheetKind: { color: "#0b7f75", fontSize: 12, fontWeight: "900", letterSpacing: 1.2 },
-  sheetMeta: { color: "#4f6378", fontSize: 13, fontWeight: "800" },
-  sheetTitle: { color: "#10243e", fontSize: 24, fontWeight: "900" },
-  sheetBody: { color: "#3b4f64", fontSize: 15, fontWeight: "700", lineHeight: 21 },
-  sheetReference: { color: "#0b7f75", fontSize: 13, fontWeight: "800" },
-  sheetHint: { color: "#3b4f64", fontSize: 14, lineHeight: 20, padding: 12, borderRadius: 12, backgroundColor: "#e8eef3" },
-  sheetSecondary: { minHeight: 50, borderRadius: 16, borderWidth: 2, borderColor: "#10243e", alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
-  sheetSecondaryText: { color: "#10243e", fontSize: 15, fontWeight: "900" }
+  sheetKind: { color: brand.tealDark, fontSize: 12, fontWeight: "700", letterSpacing: 1.2 },
+  sheetMeta: { color: "#4f6378", fontSize: 14, fontWeight: "700" },
+  sheetTitle: { color: brand.ink, fontSize: 22, fontWeight: "800", fontFamily: fonts.title },
+  sheetBody: { color: brand.slate, fontSize: 16, fontWeight: "700", lineHeight: 21 },
+  sheetReference: { color: brand.tealDark, fontSize: 14, fontWeight: "700" },
+  sheetHint: { color: brand.slate, fontSize: 14, lineHeight: 20, padding: 12, borderRadius: 12, backgroundColor: "#e8eef3" },
+  sheetSecondary: { minHeight: 50, borderRadius: 16, borderWidth: 2, borderColor: brand.ink, alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
+  sheetSecondaryText: { color: brand.ink, fontSize: 16, fontWeight: "700" }
 });

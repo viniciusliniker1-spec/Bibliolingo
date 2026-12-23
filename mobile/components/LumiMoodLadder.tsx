@@ -41,6 +41,6 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   step: { width: 76, alignItems: "center", gap: 2, paddingVertical: 6, borderRadius: 14, borderWidth: 1.5, borderColor: "transparent" },
   stepActive: { borderColor: p.accent, backgroundColor: p.activeTabBg },
   image: { width: 60, height: 60 },
-  label: { color: p.textMuted, fontSize: 10, fontWeight: "800", textAlign: "center" },
+  label: { color: p.textMuted, fontSize: 12, fontWeight: "700", textAlign: "center" },
   labelActive: { color: p.text }
 });

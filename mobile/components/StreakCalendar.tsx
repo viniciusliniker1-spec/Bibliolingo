@@ -1,3 +1,5 @@
+import { fonts } from "../theme/fonts";
+import { brand } from "../theme/tokens";
 import { useMemo, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Image } from "expo-image";
@@ -68,7 +70,7 @@ export function StreakCalendar({ showHero = true }: { showHero?: boolean }) {
               <View style={[styles.dot, day.studied && styles.dotStudied, day.isToday && styles.dotToday, (!day.inMonth || day.future) && styles.dim]}>
                 <Text style={[styles.dayText, day.studied && styles.dayTextStudied]}>{day.day}</Text>
               </View>
-              {day.goalMet && day.inMonth ? <View style={styles.goal}><Icon name="check" size={9} color="#ffffff" strokeWidth={4} /></View> : null}
+              {day.goalMet && day.inMonth ? <View style={styles.goal}><Icon name="check" size={9} color={brand.white} strokeWidth={4} /></View> : null}
             </View>
           ))}
         </View>
@@ -100,17 +102,17 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   hero: { flexDirection: "row", alignItems: "center", gap: 12, marginBottom: 6 },
   lumi: { width: 104, height: 104 },
   streakRow: { flexDirection: "row", alignItems: "center", gap: 4 },
-  streakNumber: { color: FLAME, fontSize: 40, fontWeight: "900", lineHeight: 44 },
+  streakNumber: { color: FLAME, fontSize: 40, fontWeight: "800", fontFamily: fonts.title, lineHeight: 44 },
   streakOff: { color: p.textMuted },
-  streakLabel: { color: p.text, fontSize: 15, fontWeight: "900", marginTop: -2 },
-  moodLabel: { color: p.textMuted, fontSize: 13, fontWeight: "700", marginTop: 2 },
-  best: { color: p.accent, fontSize: 12, fontWeight: "900", marginTop: 4 },
+  streakLabel: { color: p.text, fontSize: 16, fontWeight: "700", marginTop: -2 },
+  moodLabel: { color: p.textMuted, fontSize: 14, fontWeight: "600", marginTop: 2 },
+  best: { color: p.accent, fontSize: 12, fontWeight: "700", marginTop: 4 },
   monthRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
-  month: { color: p.text, fontSize: 16, fontWeight: "900" },
+  month: { color: p.text, fontSize: 16, fontWeight: "700" },
   nav: { width: 36, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center", backgroundColor: p.ground },
   navOff: { opacity: 0.3 },
   weekRow: { flexDirection: "row" },
-  weekday: { flex: 1, textAlign: "center", color: p.textMuted, fontSize: 12, fontWeight: "900" },
+  weekday: { flex: 1, textAlign: "center", color: p.textMuted, fontSize: 12, fontWeight: "700" },
   cell: { flex: 1, height: 42, alignItems: "center", justifyContent: "center" },
   band: { position: "absolute", height: 34, left: "50%", right: "50%", backgroundColor: FLAME_SOFT },
   bandLeft: { left: 0 },
@@ -119,16 +121,16 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   dotStudied: { backgroundColor: FLAME },
   dotToday: { borderWidth: 2.5, borderColor: p.accent },
   dim: { opacity: 0.35 },
-  dayText: { color: p.text, fontSize: 14, fontWeight: "800" },
-  dayTextStudied: { color: "#ffffff", fontWeight: "900" },
+  dayText: { color: p.text, fontSize: 14, fontWeight: "700" },
+  dayTextStudied: { color: "#3b1d00", fontWeight: "700" },
   goal: { position: "absolute", right: 3, bottom: 2, width: 15, height: 15, borderRadius: 8, alignItems: "center", justifyContent: "center", backgroundColor: p.success, borderWidth: 1.5, borderColor: p.card },
   legend: { flexDirection: "row", justifyContent: "center", gap: 14, marginTop: 2 },
   legendItem: { flexDirection: "row", alignItems: "center", gap: 5 },
   legendDot: { width: 10, height: 10, borderRadius: 5 },
   legendToday: { borderWidth: 2, borderColor: p.accent },
-  legendText: { color: p.textMuted, fontSize: 11, fontWeight: "700" },
+  legendText: { color: p.textMuted, fontSize: 12, fontWeight: "600" },
   stats: { flexDirection: "row", gap: 6, marginTop: 6 },
   stat: { flex: 1, alignItems: "center", paddingVertical: 8, borderRadius: 14, backgroundColor: p.ground },
-  statValue: { color: p.text, fontSize: 18, fontWeight: "900" },
-  statLabel: { color: p.textMuted, fontSize: 10, fontWeight: "800", textAlign: "center" }
+  statValue: { color: p.text, fontSize: 18, fontWeight: "800", fontFamily: fonts.title },
+  statLabel: { color: p.textMuted, fontSize: 12, fontWeight: "700", textAlign: "center" }
 });

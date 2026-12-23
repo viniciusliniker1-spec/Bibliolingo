@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Pressable, StyleSheet, Text, type ViewStyle } from "react-native";
-import { colors, radius, spacing } from "../theme/tokens";
+import { radius, spacing, type Palette } from "../theme/tokens";
+import { useThemedStyles } from "../providers/ThemeProvider";
 import { PushButton } from "./PushButton";
 
 interface PrimaryButtonProps {
@@ -20,8 +21,9 @@ export function PrimaryButton({
   style,
   accessibilityLabel
 }: PrimaryButtonProps) {
+  const styles = useThemedStyles(makeStyles);
   const label = (
-    <Text style={[styles.label, variant === "secondary" && styles.secondaryLabel, variant === "text" && styles.textLabel]}>
+    <Text style={[styles.label, variant === "secondary" && styles.secondaryLabel, variant === "text" && styles.textLabel, disabled && variant === "primary" && styles.disabledLabel]}>
       {children}
     </Text>
   );
@@ -41,7 +43,7 @@ export function PrimaryButton({
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (p: Palette) => StyleSheet.create({
   base: {
     alignItems: "center",
     justifyContent: "center",
@@ -51,32 +53,33 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.md
   },
   primary: {
-    backgroundColor: colors.teal,
-    borderBottomColor: colors.tealDark,
+    backgroundColor: p.cta,
+    borderBottomColor: p.ctaShadow,
     borderBottomWidth: 4
   },
   secondary: {
-    backgroundColor: colors.surface,
-    borderColor: colors.teal,
+    backgroundColor: p.card,
+    borderColor: p.accent,
     borderWidth: 2
   },
   text: {
     backgroundColor: "transparent"
   },
   disabled: {
-    backgroundColor: colors.border,
-    borderBottomColor: colors.disabled
+    backgroundColor: p.node,
+    borderBottomColor: p.nodeShadow
   },
   label: {
-    color: colors.navy,
+    color: p.ctaText,
     fontSize: 16,
-    fontWeight: "800",
+    fontWeight: "700",
     textAlign: "center"
   },
   secondaryLabel: {
-    color: colors.tealDark
+    color: p.accent
   },
+  disabledLabel: { color: p.textMuted },
   textLabel: {
-    color: colors.tealDark
+    color: p.accent
   }
 });

@@ -39,11 +39,11 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   card: { flexDirection: "row", gap: 12, padding: 14, borderRadius: 20, backgroundColor: p.card, borderWidth: 1.5, borderColor: p.accent },
   portrait: { width: 52, height: 52, borderRadius: 26 },
   copy: { flex: 1, gap: 4 },
-  title: { color: p.accent, fontSize: 12, fontWeight: "900", letterSpacing: 1 },
+  title: { color: p.accent, fontSize: 12, fontWeight: "700", letterSpacing: 1 },
   text: { color: p.text, fontSize: 14, lineHeight: 19, fontWeight: "700" },
   row: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 6 },
   primary: { minHeight: 40, paddingHorizontal: 16, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: p.cta, borderBottomWidth: 3, borderBottomColor: p.ctaShadow },
-  primaryText: { color: p.ctaText, fontSize: 14, fontWeight: "900" },
+  primaryText: { color: p.ctaText, fontSize: 14, fontWeight: "700" },
   ghost: { minHeight: 40, paddingHorizontal: 14, borderRadius: 12, alignItems: "center", justifyContent: "center", borderWidth: 1.5, borderColor: p.accent },
-  ghostText: { color: p.accent, fontSize: 14, fontWeight: "900" }
+  ghostText: { color: p.accent, fontSize: 14, fontWeight: "700" }
 });

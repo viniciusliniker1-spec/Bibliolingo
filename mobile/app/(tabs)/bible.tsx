@@ -1,3 +1,5 @@
+import { fonts } from "../../theme/fonts";
+import { brand } from "../../theme/tokens";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { mapForPassage } from "../../content/maps/biblicalMaps";
 import { ActivityIndicator, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, View } from "react-native";
@@ -36,18 +38,18 @@ const HIGHLIGHT_BG = Object.fromEntries(HIGHLIGHTS.map((item) => [item.id, item.
 const HIGHLIGHT_BG_DARK = Object.fromEntries(HIGHLIGHTS.map((item) => [item.id, item.dot + "47"])) as Record<BibleHighlightColor, string>;
 
 const BIBLE_LIGHT = {
-  paper: "#fbf8f1", ink: "#1d2a38", muted: "#5d6b7a", line: "#e6dfd0", teal: "#0b7f75", tealSoft: "#dcefeb",
-  chip: "#f1ece1", navy: "#10243e", gold: "#a8740f", surface: "#ffffff", surfaceAlt: "#f3f6f8", noteBg: "#fffdf8", target: "#fff6d3"
+  paper: "#fbf8f1", ink: "#1d2a38", muted: brand.slateSoft, line: "#e6dfd0", teal: brand.tealDark, tealSoft: "#dcefeb",
+  chip: "#f1ece1", navy: brand.ink, gold: "#a8740f", surface: brand.white, surfaceAlt: "#f3f6f8", noteBg: "#fffdf8", target: "#fff6d3"
 };
 type BiblePalette = typeof BIBLE_LIGHT;
 const BIBLE_DARK: BiblePalette = {
-  paper: "#111c29", ink: "#e7edf3", muted: "#9fb0c2", line: "#263a50", teal: "#7fe3d5", tealSoft: "#173a40",
-  chip: "#1b2a3b", navy: "#f4f8fb", gold: "#f2b84b", surface: "#16304d", surfaceAlt: "#1c3653", noteBg: "#13243a", target: "#3a3416"
+  paper: "#111c29", ink: "#e7edf3", muted: "#9fb0c2", line: "#263a50", teal: brand.mint, tealSoft: "#173a40",
+  chip: "#1b2a3b", navy: "#f4f8fb", gold: brand.gold, surface: "#16304d", surfaceAlt: "#1c3653", noteBg: "#13243a", target: "#3a3416"
 };
 function useBiblePalette() {
   return usePalette().isDark ? BIBLE_DARK : BIBLE_LIGHT;
 }
-const SERIF = Platform.select({ android: "serif", ios: "Georgia", default: undefined });
+const SERIF = fonts.bible;
 // Destaques e notas pertencem ao versículo, não à tradução: valem em todas as versões.
 const ANNOTATION_SCOPE = BIBLE_TRANSLATION.id;
 
@@ -303,9 +305,9 @@ export default function BibleScreen() {
       <Sheet visible={panel === "display"} title="Leitura" onClose={() => setPanel("none")}>
         <Text style={styles.sheetSection}>Tamanho do texto</Text>
         <View style={styles.fontRow}>
-          <Pressable accessibilityRole="button" accessibilityLabel="Diminuir texto" onPress={() => setFontSize((value) => Math.max(15, value - 1))} style={styles.fontButton}><Text style={[styles.fontGlyph, { fontSize: 15 }]}>A</Text></Pressable>
+          <Pressable accessibilityRole="button" accessibilityLabel="Diminuir texto" onPress={() => setFontSize((value) => Math.max(15, value - 1))} style={styles.fontButton}><Text style={[styles.fontGlyph, { fontSize: 16 }]}>A</Text></Pressable>
           <Text style={[styles.fontPreview, { fontSize }]}>Texto</Text>
-          <Pressable accessibilityRole="button" accessibilityLabel="Aumentar texto" onPress={() => setFontSize((value) => Math.min(26, value + 1))} style={styles.fontButton}><Text style={[styles.fontGlyph, { fontSize: 24 }]}>A</Text></Pressable>
+          <Pressable accessibilityRole="button" accessibilityLabel="Aumentar texto" onPress={() => setFontSize((value) => Math.min(26, value + 1))} style={styles.fontButton}><Text style={[styles.fontGlyph, { fontSize: 22 }]}>A</Text></Pressable>
         </View>
       </Sheet>
 
@@ -327,7 +329,7 @@ export default function BibleScreen() {
                   const active = selectedAnnotation?.highlightColor === item.id;
                   return (
                     <Pressable key={item.id} accessibilityRole="radio" accessibilityState={{ checked: active }} accessibilityLabel={`Destacar em ${item.label}`} onPress={() => saveAnnotation({ highlightColor: active ? undefined : item.id })} style={[styles.colorDot, { backgroundColor: item.dot }, active && styles.colorDotActive]}>
-                      {active ? <Icon name="check" size={16} color="#ffffff" strokeWidth={3.2} /> : null}
+                      {active ? <Icon name="check" size={16} color={brand.white} strokeWidth={3.2} /> : null}
                     </Pressable>
                   );
                 })}
@@ -471,23 +473,23 @@ function BookPicker({ visible, current, chapter, onClose, onPick }: { visible: b
 const makeStyles = (C: BiblePalette) => StyleSheet.create({
   root: { flex: 1, backgroundColor: C.paper },
   flex: { flex: 1 },
-  muted: { color: C.muted, fontSize: 13, lineHeight: 19 },
+  muted: { color: C.muted, fontSize: 14, lineHeight: 19 },
   toolbar: { flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 12, paddingVertical: 6, borderBottomWidth: 1, borderBottomColor: C.line },
   refChip: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 40, paddingHorizontal: 12, borderRadius: 20, backgroundColor: C.chip, maxWidth: 170 },
-  refChipText: { color: C.navy, fontSize: 15, fontWeight: "900", flexShrink: 1 },
+  refChipText: { color: C.navy, fontSize: 16, fontWeight: "700", flexShrink: 1 },
   versionChip: { minHeight: 40, justifyContent: "center", paddingHorizontal: 12, borderRadius: 20, borderWidth: 1, borderColor: C.line },
-  versionChipText: { color: C.teal, fontSize: 13, fontWeight: "900" },
+  versionChipText: { color: C.teal, fontSize: 14, fontWeight: "700" },
   toolButton: { width: 40, height: 40, alignItems: "center", justifyContent: "center", borderRadius: 20 },
-  aa: { color: C.navy, fontSize: 17, fontWeight: "900" },
+  aa: { color: C.navy, fontSize: 18, fontWeight: "800", fontFamily: fonts.title },
   searchRow: { flexDirection: "row", gap: 8, paddingHorizontal: 12, paddingVertical: 8 },
   searchInput: { flex: 1, minHeight: 44, borderRadius: 12, borderWidth: 1, borderColor: C.line, backgroundColor: C.surface, paddingHorizontal: 12, fontSize: 16, color: C.ink },
   searchGo: { minWidth: 72, alignItems: "center", justifyContent: "center", borderRadius: 12, backgroundColor: C.teal },
-  searchGoText: { color: C === BIBLE_DARK ? "#06231f" : "#ffffff", fontWeight: "900" },
+  searchGoText: { color: C === BIBLE_DARK ? brand.tealInk : brand.white, fontWeight: "700" },
   returnPill: { flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "flex-start", marginLeft: 12, marginTop: 8, minHeight: 36, paddingHorizontal: 12, borderRadius: 18, backgroundColor: C.tealSoft },
-  returnText: { color: C.teal, fontWeight: "900" },
+  returnText: { color: C.teal, fontWeight: "700" },
   page: { paddingHorizontal: 18, paddingTop: 18, paddingBottom: 40 },
-  bookTitle: { color: C.navy, fontSize: 30, fontWeight: "900", fontFamily: SERIF },
-  chapterLabel: { color: C.gold, fontSize: 13, fontWeight: "900", letterSpacing: 1.4, textTransform: "uppercase", marginBottom: 14 },
+  bookTitle: { color: C.navy, fontSize: 30, fontWeight: "800", fontFamily: SERIF },
+  chapterLabel: { color: C.gold, fontSize: 14, fontWeight: "700", letterSpacing: 1.4, textTransform: "uppercase", marginBottom: 14 },
   loading: { marginTop: 40 },
   verses: { gap: 2 },
   verse: { borderRadius: 8, paddingVertical: 4, paddingHorizontal: 6, marginHorizontal: -6 },
@@ -495,28 +497,28 @@ const makeStyles = (C: BiblePalette) => StyleSheet.create({
   target: { backgroundColor: C.target },
   verseText: { color: C.ink, fontFamily: SERIF },
   verseTextSelected: { color: C.navy },
-  verseNumber: { color: C.teal, fontSize: 12, fontWeight: "900", fontFamily: undefined },
+  verseNumber: { color: C.teal, fontSize: 12, fontWeight: "800", fontFamily: undefined },
   verseMarks: { flexDirection: "row", gap: 6, marginTop: 2 },
-  attribution: { marginTop: 18, color: C.muted, fontSize: 11, lineHeight: 16 },
+  attribution: { marginTop: 18, color: C.muted, fontSize: 12, lineHeight: 16 },
   errorCard: { gap: 6, padding: 16, borderRadius: 14, backgroundColor: C.surfaceAlt },
-  errorText: { color: "#b4233c", fontWeight: "800" },
+  errorText: { color: "#b4233c", fontWeight: "700" },
   crossCard: { marginTop: 22, gap: 8, padding: 14, borderRadius: 16, backgroundColor: C.surface, borderWidth: 1, borderColor: C.line },
-  crossTitle: { color: C.navy, fontWeight: "900", fontSize: 15 },
+  crossTitle: { color: C.navy, fontWeight: "800", fontFamily: fonts.title, fontSize: 16 },
   crossItem: { gap: 2, paddingVertical: 4 },
-  crossLabel: { color: C.teal, fontWeight: "900" },
-  crossNote: { color: C.ink, fontSize: 13, lineHeight: 19 },
+  crossLabel: { color: C.teal, fontWeight: "700" },
+  crossNote: { color: C.ink, fontSize: 14, lineHeight: 19 },
   chapterBar: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 12, paddingVertical: 8, borderTopWidth: 1, borderTopColor: C.line, backgroundColor: C.paper },
   chapterButton: { width: 46, height: 46, borderRadius: 23, alignItems: "center", justifyContent: "center", backgroundColor: C.chip },
   chapterCenter: { flex: 1, alignItems: "center", justifyContent: "center", minHeight: 46 },
-  chapterCenterText: { color: C.navy, fontSize: 14, fontWeight: "800" },
+  chapterCenterText: { color: C.navy, fontSize: 14, fontWeight: "700" },
   toast: { position: "absolute", bottom: 76, alignSelf: "center", paddingHorizontal: 16, paddingVertical: 10, borderRadius: 20, backgroundColor: C.navy },
-  toastText: { color: C.paper, fontWeight: "800" },
+  toastText: { color: C.paper, fontWeight: "700" },
   backdrop: { flex: 1, backgroundColor: "rgba(16,36,62,0.4)" },
   verseSheet: { maxHeight: "86%", backgroundColor: C.paper, borderTopLeftRadius: 24, borderTopRightRadius: 24 },
   handle: { alignSelf: "center", width: 44, height: 5, borderRadius: 3, backgroundColor: C.line, marginTop: 10 },
   verseSheetContent: { padding: 20, gap: 16 },
   sheetHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 },
-  sheetReference: { color: C.navy, fontSize: 20, fontWeight: "900", flexShrink: 1 },
+  sheetReference: { color: C.navy, fontSize: 22, fontWeight: "800", fontFamily: fonts.title, flexShrink: 1 },
   sheetVerse: { color: C.ink, fontSize: 16, lineHeight: 24, fontFamily: SERIF },
   colorRow: { flexDirection: "row", alignItems: "center", gap: 12 },
   colorDot: { width: 38, height: 38, borderRadius: 19, alignItems: "center", justifyContent: "center" },
@@ -525,55 +527,55 @@ const makeStyles = (C: BiblePalette) => StyleSheet.create({
   actionGrid: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   action: { width: "31.5%", minHeight: 64, alignItems: "center", justifyContent: "center", gap: 4, borderRadius: 14, backgroundColor: C.surfaceAlt },
   actionActive: { backgroundColor: C.tealSoft },
-  actionLabel: { color: C.navy, fontSize: 12, fontWeight: "800" },
+  actionLabel: { color: C.navy, fontSize: 12, fontWeight: "700" },
   noteBox: { gap: 10 },
   noteInput: { minHeight: 110, textAlignVertical: "top", borderWidth: 1, borderColor: C.line, borderRadius: 14, padding: 12, fontSize: 16, color: C.ink, backgroundColor: C.noteBg },
   noteActions: { flexDirection: "row", justifyContent: "flex-end", gap: 10 },
   notePrimary: { minHeight: 46, paddingHorizontal: 18, borderRadius: 14, alignItems: "center", justifyContent: "center", backgroundColor: C.teal },
-  notePrimaryText: { color: C === BIBLE_DARK ? "#06231f" : "#ffffff", fontWeight: "900" },
+  notePrimaryText: { color: C === BIBLE_DARK ? brand.tealInk : brand.white, fontWeight: "700" },
   noteSecondary: { minHeight: 46, paddingHorizontal: 16, borderRadius: 14, alignItems: "center", justifyContent: "center" },
-  noteSecondaryText: { color: "#b4233c", fontWeight: "800" },
+  noteSecondaryText: { color: "#b4233c", fontWeight: "700" },
   savedNote: { flexDirection: "row", gap: 8, padding: 12, borderRadius: 14, backgroundColor: C.tealSoft },
   savedNoteText: { flex: 1, color: C.ink, fontSize: 14, lineHeight: 20 },
-  sheetSection: { color: C.muted, fontSize: 12, fontWeight: "900", letterSpacing: 0.8, textTransform: "uppercase" },
+  sheetSection: { color: C.muted, fontSize: 12, fontWeight: "700", letterSpacing: 0.8, textTransform: "uppercase" },
   option: { flexDirection: "row", alignItems: "center", gap: 12, padding: 14, borderRadius: 16, borderWidth: 1, borderColor: C.line },
   optionActive: { borderColor: C.teal, backgroundColor: C.tealSoft },
-  optionTitle: { color: C.navy, fontSize: 16, fontWeight: "900" },
-  optionText: { color: C.ink, fontSize: 13, lineHeight: 19, marginTop: 2 },
-  optionMeta: { color: C.muted, fontSize: 11, marginTop: 4 },
+  optionTitle: { color: C.navy, fontSize: 16, fontWeight: "800", fontFamily: fonts.title },
+  optionText: { color: C.ink, fontSize: 14, lineHeight: 19, marginTop: 2 },
+  optionMeta: { color: C.muted, fontSize: 12, marginTop: 4 },
   fontRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   fontButton: { width: 56, height: 56, borderRadius: 28, alignItems: "center", justifyContent: "center", backgroundColor: C.surfaceAlt },
-  fontGlyph: { color: C.navy, fontWeight: "900", fontFamily: SERIF },
+  fontGlyph: { color: C.navy, fontWeight: "800", fontFamily: SERIF },
   fontPreview: { color: C.ink, fontFamily: SERIF },
   originalBox: { gap: 8 },
   originalWords: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   originalWord: { maxWidth: 170, padding: 10, borderRadius: 12, backgroundColor: C.surfaceAlt, gap: 2 },
   originalForm: { fontSize: 21, color: C.navy },
   rtl: { writingDirection: "rtl", textAlign: "right" },
-  transliteration: { fontSize: 12, color: C.teal, fontWeight: "800" },
+  transliteration: { fontSize: 12, color: C.teal, fontWeight: "700" },
   wordMeta: { fontSize: 10, color: C.gold, fontWeight: "800" },
   wordMorph: { fontSize: 10, lineHeight: 14, color: C.muted },
   wordSense: { fontSize: 11, lineHeight: 15, color: C.ink },
-  saveWord: { marginTop: 4, color: C.teal, fontSize: 11, fontWeight: "900" },
+  saveWord: { marginTop: 4, color: C.teal, fontSize: 11, fontWeight: "800" },
   picker: { flex: 1, backgroundColor: C.paper, paddingHorizontal: 16, gap: 12 },
-  pickerTitle: { color: C.navy, fontSize: 24, fontWeight: "900" },
+  pickerTitle: { color: C.navy, fontSize: 22, fontWeight: "800", fontFamily: fonts.title },
   pickerSearch: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: 46, paddingHorizontal: 12, borderRadius: 14, borderWidth: 1, borderColor: C.line, backgroundColor: C.surface },
   pickerSearchInput: { flex: 1, fontSize: 16, color: C.ink },
   segment: { flexDirection: "row", padding: 4, borderRadius: 14, backgroundColor: C.chip },
   segmentButton: { flex: 1, minHeight: 40, alignItems: "center", justifyContent: "center", borderRadius: 10 },
   segmentActive: { backgroundColor: C.surface },
-  segmentText: { color: C.muted, fontWeight: "800", fontSize: 13 },
+  segmentText: { color: C.muted, fontWeight: "700", fontSize: 14 },
   segmentTextActive: { color: C.navy },
   bookList: { gap: 6, paddingBottom: 24 },
   bookRow: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 52, paddingHorizontal: 10, borderRadius: 14 },
   bookRowActive: { backgroundColor: C.tealSoft },
   bookAbbr: { width: 40, height: 40, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: C.chip },
-  bookAbbrText: { color: C.gold, fontWeight: "900", fontSize: 12 },
-  bookName: { flex: 1, color: C.navy, fontSize: 16, fontWeight: "800" },
-  bookChapters: { color: C.muted, fontSize: 13, fontWeight: "700" },
+  bookAbbrText: { color: C.gold, fontWeight: "700", fontSize: 12 },
+  bookName: { flex: 1, color: C.navy, fontSize: 16, fontWeight: "700" },
+  bookChapters: { color: C.muted, fontSize: 14, fontWeight: "600" },
   chapterGrid: { flexDirection: "row", flexWrap: "wrap", gap: 10, paddingBottom: 24 },
   chapterCell: { width: 56, height: 56, borderRadius: 14, alignItems: "center", justifyContent: "center", backgroundColor: C.surface, borderWidth: 1, borderColor: C.line },
   chapterCellActive: { backgroundColor: C.teal, borderColor: C.teal },
-  chapterCellText: { color: C.navy, fontSize: 17, fontWeight: "800" },
-  chapterCellTextActive: { color: C === BIBLE_DARK ? "#06231f" : "#ffffff" }
+  chapterCellText: { color: C.navy, fontSize: 18, fontWeight: "800", fontFamily: fonts.title },
+  chapterCellTextActive: { color: C === BIBLE_DARK ? brand.tealInk : brand.white }
 });

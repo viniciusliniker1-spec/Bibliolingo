@@ -1,3 +1,4 @@
+import { fonts } from "../../theme/fonts";
 import { router } from "expo-router";
 import * as Linking from "expo-linking";
 import { useEffect, useState } from "react";
@@ -7,10 +8,13 @@ import { authCallbackInbox, type AuthCallbackEntry } from "../../services/authCa
 import { PrimaryButton } from "../../components/PrimaryButton";
 import { Screen } from "../../components/Screen";
 import { useMobileAuth } from "../../providers/MobileAuthProvider";
-import { colors, radius, spacing } from "../../theme/tokens";
+import { legacyColors, radius, spacing, type Palette } from "../../theme/tokens";
+import { usePalette, useThemedStyles } from "../../providers/ThemeProvider";
 
 export default function AuthCallbackScreen() {
   const auth = useMobileAuth();
+  const styles = useThemedStyles(makeStyles);
+  const palette = usePalette();
   const incomingUrl = Linking.useLinkingURL();
   const { loading, completeAuthCallback } = auth;
   const [processing, setProcessing] = useState(true);
@@ -86,7 +90,7 @@ export default function AuthCallbackScreen() {
         {processing ? (
           <>
             <Image source={mobileFeedbackAssets.loading} style={styles.lumi} resizeMode="contain" accessibilityLabel="Lumi concluindo sua entrada" />
-            <ActivityIndicator color={colors.teal} size="large" />
+            <ActivityIndicator color={palette.cta} size="large" />
             <Text style={styles.title}>Confirmando sua conta…</Text>
             <Text style={styles.text}>Aguarde enquanto validamos a sessão com segurança.</Text>
           </>
@@ -101,7 +105,7 @@ export default function AuthCallbackScreen() {
               value={password}
               onChangeText={setPassword}
               placeholder="Nova senha"
-              placeholderTextColor={colors.muted}
+              placeholderTextColor={palette.textMuted}
               style={styles.input}
             />
             <PrimaryButton onPress={() => void savePassword()}>Salvar nova senha</PrimaryButton>
@@ -119,7 +123,7 @@ export default function AuthCallbackScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (p: Palette) => { const colors = legacyColors(p); return StyleSheet.create({
   screen: { minHeight: "100%", alignItems: "center", justifyContent: "center" },
   card: {
     width: "100%",
@@ -132,7 +136,7 @@ const styles = StyleSheet.create({
     alignItems: "stretch"
   },
   lumi: { width: 150, height: 138, alignSelf: "center" },
-  title: { color: colors.navy, fontSize: 24, fontWeight: "900", textAlign: "center" },
+  title: { color: colors.navy, fontSize: 22, fontWeight: "800", fontFamily: fonts.title, textAlign: "center" },
   text: { color: colors.muted, fontSize: 16, lineHeight: 23, textAlign: "center" },
   input: {
     minHeight: 50,
@@ -144,5 +148,5 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     fontSize: 16
   },
-  notice: { color: "#8a3b12", textAlign: "center" }
-});
+  notice: { color: p.error, textAlign: "center" }
+}); };

@@ -1,3 +1,4 @@
+import { fonts } from "../../../theme/fonts";
 import { useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
@@ -93,26 +94,26 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   routes: { gap: 8 },
   routeChip: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 12, minHeight: 40, borderRadius: 14, borderWidth: 1.5, borderColor: p.line, backgroundColor: p.card },
   routeLine: { width: 22, height: 5, borderRadius: 3 },
-  routeText: { color: p.text, fontSize: 14, fontWeight: "900" },
-  routeNote: { marginLeft: "auto", color: p.textMuted, fontSize: 12, fontWeight: "700" },
+  routeText: { color: p.text, fontSize: 14, fontWeight: "700" },
+  routeNote: { marginLeft: "auto", color: p.textMuted, fontSize: 12, fontWeight: "600" },
   placeCard: { gap: 8, padding: 16, borderRadius: 20, backgroundColor: p.card, borderWidth: 1.5, borderColor: p.xp },
   placeHead: { flexDirection: "row", alignItems: "center", gap: 8 },
-  placeName: { flex: 1, color: p.text, fontSize: 19, fontWeight: "900" },
-  placeNote: { color: p.text, fontSize: 15, lineHeight: 22 },
-  placeRoute: { color: p.xp, fontSize: 12, fontWeight: "800" },
+  placeName: { flex: 1, color: p.text, fontSize: 18, fontWeight: "800", fontFamily: fonts.title },
+  placeNote: { color: p.text, fontSize: 16, lineHeight: 22 },
+  placeRoute: { color: p.xp, fontSize: 12, fontWeight: "700" },
   refs: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
   refPill: { flexDirection: "row", alignItems: "center", gap: 5, paddingHorizontal: 10, minHeight: 32, borderRadius: 16, backgroundColor: p.activeTabBg },
-  refText: { color: p.accent, fontSize: 12, fontWeight: "900" },
-  hint: { color: p.textMuted, fontSize: 13, textAlign: "center" },
+  refText: { color: p.accent, fontSize: 12, fontWeight: "700" },
+  hint: { color: p.textMuted, fontSize: 14, textAlign: "center" },
   caution: { flexDirection: "row", gap: 8, padding: 12, borderRadius: 14, backgroundColor: p.goldSoft },
-  cautionText: { flex: 1, color: p.text, fontSize: 13, lineHeight: 19 },
-  section: { color: p.textMuted, fontSize: 12, fontWeight: "900", letterSpacing: 1.2, textTransform: "uppercase", marginTop: 6 },
+  cautionText: { flex: 1, color: p.text, fontSize: 14, lineHeight: 19 },
+  section: { color: p.textMuted, fontSize: 12, fontWeight: "700", letterSpacing: 1.2, textTransform: "uppercase", marginTop: 6 },
   list: { borderRadius: 18, backgroundColor: p.card, borderWidth: 1, borderColor: p.line, overflow: "hidden" },
   row: { flexDirection: "row", alignItems: "center", gap: 10, padding: 12 },
   rowDivider: { borderTopWidth: 1, borderTopColor: p.divider },
   rowActive: { backgroundColor: p.activeTabBg },
   dot: { width: 10, height: 10, borderRadius: 5, backgroundColor: p.xp },
   dotMajor: { width: 14, height: 14, borderRadius: 7 },
-  rowTitle: { color: p.text, fontSize: 15, fontWeight: "900" },
+  rowTitle: { color: p.text, fontSize: 16, fontWeight: "800", fontFamily: fonts.title },
   rowNote: { color: p.textMuted, fontSize: 12 }
 });

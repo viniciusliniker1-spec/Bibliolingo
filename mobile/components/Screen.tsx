@@ -1,7 +1,8 @@
 import type { PropsWithChildren } from "react";
 import { ScrollView, StyleSheet, View, type ViewStyle } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { colors, spacing } from "../theme/tokens";
+import { legacyColors, spacing, type Palette } from "../theme/tokens";
+import { useThemedStyles } from "../providers/ThemeProvider";
 
 interface ScreenProps extends PropsWithChildren {
   scroll?: boolean;
@@ -9,6 +10,7 @@ interface ScreenProps extends PropsWithChildren {
 }
 
 export function Screen({ children, scroll = true, contentStyle }: ScreenProps) {
+  const styles = useThemedStyles(makeStyles);
   return (
     <SafeAreaView style={styles.safe} edges={["top", "left", "right"]}>
       {scroll ? (
@@ -26,7 +28,7 @@ export function Screen({ children, scroll = true, contentStyle }: ScreenProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (p: Palette) => { const colors = legacyColors(p); return StyleSheet.create({
   safe: {
     flex: 1,
     backgroundColor: colors.background
@@ -40,4 +42,4 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.xxl + 88,
     gap: spacing.lg
   }
-});
+}); };

@@ -1,3 +1,4 @@
+import { fonts } from "../theme/fonts";
 import { useEffect, useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { Stack, useRouter } from "expo-router";
@@ -8,8 +9,9 @@ import { ALBUM_ACHIEVEMENT_TITLE, isAlbumComplete } from "../domain/albumAchieve
 import { shieldsAvailable } from "../domain/lumiWallet";
 import { CARD_STAT_KEYS, CARD_STAT_NAME, cardProfile, lumiCardById } from "../domain/lumiCards";
 import { useMobileProgress } from "../providers/MobileProgressProvider";
+import { Icon } from "../components/navigation/Icons";
 import { usePalette, useThemedStyles } from "../providers/ThemeProvider";
-import type { Palette } from "../theme/tokens";
+import { tintFor, type Palette } from "../theme/tokens";
 
 const ORDER: StickerRarity[] = ["common", "rare", "epic", "legendary"];
 const GAP = 10;
@@ -56,9 +58,9 @@ export default function StickersScreen() {
           <Text style={styles.big}>{have} de {COLLECTIBLES.length}</Text>
           <Text style={styles.note}>cartas da Lumi no álbum. Abra o baú do dia, depois de completar as 3 missões, para ganhar novas. Quanto mais rara, maior a nota!</Text>
           <View style={styles.track}><View style={[styles.fill, { width: `${Math.round((have / COLLECTIBLES.length) * 100)}%` }]} /></View>
-          {shields > 0 ? <Text style={styles.shield}>🛡️ {shields} {shields === 1 ? "escudo de ofensiva" : "escudos de ofensiva"} guardado{shields === 1 ? "" : "s"}</Text> : null}
+          {shields > 0 ? <Text style={styles.shield}>{shields} {shields === 1 ? "escudo de ofensiva" : "escudos de ofensiva"} guardado{shields === 1 ? "" : "s"}</Text> : null}
           <View style={[styles.goal, complete && styles.goalDone]}>
-            <Text style={styles.goalIcon} allowFontScaling={false}>{complete ? "🏆" : "🎯"}</Text>
+            <Icon name={complete ? "trophy" : "target"} size={22} color={palette.xp} />
             <Text style={styles.goalText}>{complete ? `Conquista “${ALBUM_ACHIEVEMENT_TITLE}” desbloqueada!` : `Complete o álbum para ganhar a conquista “${ALBUM_ACHIEVEMENT_TITLE}”.`}</Text>
           </View>
         </View>
@@ -74,7 +76,7 @@ export default function StickersScreen() {
         {activeTab === "mine" ? (
           have === 0 ? (
             <View style={styles.empty}>
-              <Text style={styles.emptyIcon} allowFontScaling={false}>🃏</Text>
+              <Icon name="album" size={44} color={palette.accent} />
               <Text style={styles.emptyTitle}>Você ainda não tem cartas</Text>
               <Text style={styles.note}>Complete as 3 missões do dia e abra o baú: ele pode trazer uma carta da Lumi.</Text>
               <Pressable accessibilityRole="button" onPress={() => router.push("/challenges")} style={styles.emptyButton}><Text style={styles.emptyButtonText}>Ver desafios de hoje</Text></Pressable>
@@ -106,7 +108,7 @@ export default function StickersScreen() {
 
         {activeTab === "album" ? ORDER.map((rarity) => {
           const items = COLLECTIBLES.filter((sticker) => sticker.rarity === rarity);
-          const color = STICKER_RARITY_COLOR[rarity];
+          const color = tintFor(palette, STICKER_RARITY_COLOR[rarity]);
           const got = items.filter((sticker) => owned[sticker.id]).length;
           return (
             <View key={rarity} style={styles.section}>
@@ -141,7 +143,7 @@ export default function StickersScreen() {
               <Text style={[styles.sectionTitle, { color: palette.textMuted }]}>FIGURINHAS CLÁSSICAS</Text>
               <Text style={styles.sectionCount}>{legacy.length}</Text>
             </View>
-            <Text style={styles.note}>As figurinhas de antes continuam com você.</Text>
+            <Text style={styles.note}>As cartas antigas continuam com você.</Text>
             <View style={styles.grid}>
               {legacy.map((sticker) => (
                 <View key={sticker.id} style={[styles.tile, { borderColor: STICKER_RARITY_COLOR[sticker.rarity] }]} accessible accessibilityLabel={`${sticker.name}, ${STICKER_RARITY_LABEL[sticker.rarity]}`}>
@@ -176,40 +178,38 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   root: { flex: 1, backgroundColor: p.ground },
   content: { padding: 16, gap: 18 },
   summary: { gap: 6, padding: 16, borderRadius: 22, backgroundColor: p.card, borderWidth: 1, borderColor: p.line },
-  big: { color: p.xp, fontSize: 32, fontWeight: "900" },
-  note: { color: p.textMuted, fontSize: 13, lineHeight: 18 },
+  big: { color: tintFor(p, "#f2b84b"), fontSize: 32, fontWeight: "800", fontFamily: fonts.title },
+  note: { color: p.textMuted, fontSize: 14, lineHeight: 19 },
   track: { height: 8, borderRadius: 4, overflow: "hidden", backgroundColor: p.line, marginTop: 4 },
   fill: { height: 8, borderRadius: 4, backgroundColor: p.xp },
-  shield: { color: p.text, fontSize: 14, fontWeight: "800", marginTop: 6 },
+  shield: { color: p.text, fontSize: 14, fontWeight: "700", marginTop: 6 },
   section: { gap: 10 },
   sectionHead: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
-  sectionTitle: { fontSize: 12, fontWeight: "900", letterSpacing: 1.5 },
-  sectionCount: { color: p.textMuted, fontSize: 12, fontWeight: "900" },
+  sectionTitle: { fontSize: 12, fontWeight: "700", letterSpacing: 1.5 },
+  sectionCount: { color: p.textMuted, fontSize: 12, fontWeight: "700" },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: GAP },
   tile: { width: "31%", minHeight: 100, padding: 10, borderRadius: 18, borderWidth: 2, alignItems: "center", justifyContent: "center", gap: 6, backgroundColor: p.card },
   emoji: { fontSize: 32, lineHeight: 40 },
-  tileName: { color: p.text, fontSize: 12, fontWeight: "800", textAlign: "center" },
+  tileName: { color: p.text, fontSize: 12, fontWeight: "700", textAlign: "center" },
   goal: { flexDirection: "row", alignItems: "center", gap: 10, marginTop: 8, padding: 12, borderRadius: 14, backgroundColor: p.activeTabBg, borderWidth: 1, borderColor: p.line },
   goalDone: { borderColor: p.xp, backgroundColor: p.goldSoft },
-  goalIcon: { fontSize: 22 },
-  goalText: { flex: 1, color: p.text, fontSize: 13, fontWeight: "800", lineHeight: 18 },
+  goalText: { flex: 1, color: p.text, fontSize: 14, fontWeight: "700", lineHeight: 19 },
   tabs: { flexDirection: "row", gap: 6, padding: 4, borderRadius: 16, backgroundColor: p.card, borderWidth: 1, borderColor: p.line },
   tab: { flex: 1, minHeight: 44, borderRadius: 12, alignItems: "center", justifyContent: "center" },
   tabOn: { backgroundColor: p.cta, borderBottomWidth: 3, borderBottomColor: p.ctaShadow },
-  tabText: { color: p.textMuted, fontSize: 14, fontWeight: "900" },
+  tabText: { color: p.textMuted, fontSize: 14, fontWeight: "700" },
   tabTextOn: { color: p.ctaText },
   chips: { gap: 8, paddingVertical: 2 },
   chip: { minHeight: 38, paddingHorizontal: 14, borderRadius: 19, alignItems: "center", justifyContent: "center", borderWidth: 1.5, borderColor: p.line, backgroundColor: p.card },
   chipOn: { borderColor: p.accent, backgroundColor: p.activeTabBg },
-  chipText: { color: p.textMuted, fontSize: 13, fontWeight: "800" },
+  chipText: { color: p.textMuted, fontSize: 14, fontWeight: "700" },
   chipTextOn: { color: p.accent },
   empty: { alignItems: "center", gap: 8, padding: 24, borderRadius: 22, backgroundColor: p.card, borderWidth: 1, borderColor: p.line },
-  emptyIcon: { fontSize: 44 },
-  emptyTitle: { color: p.text, fontSize: 18, fontWeight: "900" },
+  emptyTitle: { color: p.text, fontSize: 18, fontWeight: "800", fontFamily: fonts.title },
   emptyButton: { marginTop: 6, minHeight: 46, paddingHorizontal: 20, borderRadius: 14, alignItems: "center", justifyContent: "center", backgroundColor: p.cta, borderBottomWidth: 4, borderBottomColor: p.ctaShadow },
-  emptyButtonText: { color: p.ctaText, fontSize: 15, fontWeight: "900" },
+  emptyButtonText: { color: p.ctaText, fontSize: 16, fontWeight: "800", fontFamily: fonts.title },
   overlay: { position: "absolute", top: 0, right: 0, bottom: 0, left: 0, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(4, 10, 20, 0.88)" },
   viewer: { alignItems: "center", gap: 14 },
-  viewerNote: { color: "#d4e1ee", fontSize: 14, fontWeight: "800", textAlign: "center" },
+  viewerNote: { color: "#d4e1ee", fontSize: 14, fontWeight: "700", textAlign: "center" },
   viewerClose: { color: "#8aa0b8", fontSize: 12, fontWeight: "700" }
 });

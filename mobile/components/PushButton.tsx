@@ -3,6 +3,7 @@
  * a face afunda com mola até a base. Aceita o mesmo `style` de um Pressable
  * (objeto ou função), então substitui `<Pressable style={styles.cta}>` direto.
  */
+import { brand } from "../theme/tokens";
 import { memo, useRef, type ReactNode } from "react";
 import { Animated, Pressable, StyleSheet, View, type PressableProps, type PressableStateCallbackType, type StyleProp, type ViewStyle } from "react-native";
 import { useStill } from "./motion";
@@ -37,7 +38,7 @@ export const PushButton = memo(function PushButton({ children, style, depth, dis
     else (face as Record<string, unknown>)[key] = value;
   }
   const lip = depth ?? (typeof flat.borderBottomWidth === "number" && flat.borderBottomWidth >= 3 ? flat.borderBottomWidth + 1 : 5);
-  const background = typeof flat.backgroundColor === "string" ? flat.backgroundColor : "#18a999";
+  const background = typeof flat.backgroundColor === "string" ? flat.backgroundColor : brand.teal;
   const filled = background !== "transparent" && flat.borderWidth === undefined;
   const lipColor = typeof flat.borderBottomColor === "string" ? flat.borderBottomColor : filled ? darken(background) : typeof flat.borderColor === "string" ? flat.borderColor : darken(background);
   const radius = typeof flat.borderRadius === "number" ? flat.borderRadius : 16;

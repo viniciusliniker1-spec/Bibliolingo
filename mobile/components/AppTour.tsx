@@ -1,3 +1,4 @@
+import { fonts } from "../theme/fonts";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { PushButton } from "./PushButton";
 import { AccessibilityInfo, Animated, Easing, Pressable, StyleSheet, Text, useWindowDimensions, View } from "react-native";
@@ -162,7 +163,7 @@ export function AppTour({ getTarget, scrollBy, onDone }: { getTarget: (id: strin
         accessibilityLiveRegion="polite"
         style={[styles.card, centered && styles.cardCentered, { top: placement.top, width: cardWidth, left: (width - cardWidth) / 2, opacity: fade, transform: [{ translateY: fade.interpolate({ inputRange: [0, 1], outputRange: [placement.side === "above" ? -12 : 12, 0] }) }] }]}
       >
-        {centered ? <Image source={lumiArt} style={step.kind === "choice" ? styles.lumiMedium : styles.lumiBig} contentFit="contain" autoplay={!still} accessibilityLabel="Lumi" /> : null}
+        {centered ? <Image source={lumiArt} style={step.kind === "choice" ? [styles.lumiMedium, height < 720 && styles.lumi] : styles.lumiBig} contentFit="contain" autoplay={!still} accessibilityLabel="Lumi" /> : null}
         <View style={styles.cardTop}>
           {!centered ? <Image source={lumiArt} style={styles.lumi} contentFit="contain" autoplay={!still} accessibilityLabel="Lumi" /> : null}
           <View style={[styles.flex, centered && styles.centerText]}>
@@ -182,7 +183,7 @@ export function AppTour({ getTarget, scrollBy, onDone }: { getTarget: (id: strin
                 <Pressable accessibilityRole="radio" accessibilityState={{ checked: picked === option.id }} accessibilityLabel={`${option.title}. ${option.note}`} disabled={Boolean(picked)} onPress={() => pick(option)}
                   style={({ pressed }) => [styles.option, picked === option.id && styles.optionPicked, picked && picked !== option.id && styles.optionDim, pressed && styles.optionPressed]}>
                   <View style={[styles.glyphBox, picked === option.id && styles.glyphBoxPicked]}>
-                    <Text style={[styles.glyph, picked === option.id && { color: palette.ctaText }]} allowFontScaling={false}>{option.glyph}</Text>
+                    {option.id === "bible" ? <Icon name="book" size={24} color={picked === option.id ? palette.ctaText : palette.accent} /> : <Text style={[styles.glyph, picked === option.id && { color: palette.ctaText }]} allowFontScaling={false}>{option.glyph}</Text>}
                   </View>
                   <View style={styles.flex}>
                     <Text style={styles.optionTitle}>{option.title}</Text>
@@ -228,10 +229,10 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   lumiBig: { width: 170, height: 160, alignSelf: "center" },
   lumiMedium: { width: 110, height: 104, alignSelf: "center" },
   centerText: { alignItems: "center" },
-  eyebrow: { color: p.accent, fontSize: 12, fontWeight: "900", letterSpacing: 1.1 },
-  title: { color: p.text, fontSize: 19, lineHeight: 24, fontWeight: "900", marginTop: 2 },
-  titleBig: { fontSize: 24, lineHeight: 30, textAlign: "center" },
-  text: { color: p.textMuted, fontSize: 15, lineHeight: 22 },
+  eyebrow: { color: p.accent, fontSize: 12, fontWeight: "700", letterSpacing: 1.1 },
+  title: { color: p.text, fontSize: 18, lineHeight: 24, fontWeight: "800", fontFamily: fonts.title, marginTop: 2 },
+  titleBig: { fontSize: 22, lineHeight: 30, textAlign: "center" },
+  text: { color: p.textMuted, fontSize: 16, lineHeight: 22 },
   textCenter: { textAlign: "center" },
   options: { gap: 8, marginTop: 2 },
   option: { flexDirection: "row", alignItems: "center", gap: 12, padding: 12, borderRadius: 18, borderWidth: 2, borderBottomWidth: 4, borderColor: p.line, backgroundColor: p.ground },
@@ -241,17 +242,17 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   glyphBox: { width: 46, height: 46, borderRadius: 14, alignItems: "center", justifyContent: "center", backgroundColor: p.activeTabBg },
   glyphBoxPicked: { backgroundColor: p.success },
   glyph: { color: p.accent, fontSize: 24, fontWeight: "700" },
-  optionTitle: { color: p.text, fontSize: 16, fontWeight: "900" },
-  optionNote: { color: p.textMuted, fontSize: 13, lineHeight: 18 },
+  optionTitle: { color: p.text, fontSize: 16, fontWeight: "800", fontFamily: fonts.title },
+  optionNote: { color: p.textMuted, fontSize: 14, lineHeight: 19 },
   dots: { flexDirection: "row", gap: 5, justifyContent: "center", marginTop: 2 },
   dot: { width: 7, height: 7, borderRadius: 4, backgroundColor: p.line },
   dotActive: { width: 22, backgroundColor: p.accent },
   dotDone: { backgroundColor: p.accent, opacity: 0.5 },
   actions: { flexDirection: "row", alignItems: "center", gap: 10, marginTop: 4 },
   skip: { flex: 1, minHeight: 44, justifyContent: "center" },
-  skipText: { color: p.textMuted, fontSize: 14, fontWeight: "800" },
+  skipText: { color: p.textMuted, fontSize: 14, fontWeight: "700" },
   back: { width: 48, height: 48, borderRadius: 16, alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: p.line },
   next: { flexDirection: "row", gap: 4, minHeight: 48, paddingHorizontal: 20, borderRadius: 16, alignItems: "center", justifyContent: "center", backgroundColor: p.cta, borderBottomWidth: 4, borderBottomColor: p.ctaShadow },
   pressed: { borderBottomWidth: 1 },
-  nextText: { color: p.ctaText, fontSize: 16, fontWeight: "900" }
+  nextText: { color: p.ctaText, fontSize: 16, fontWeight: "700" }
 });

@@ -1,3 +1,4 @@
+import { fonts } from "../theme/fonts";
 import { useEffect, useMemo, useState } from "react";
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { Stack, useRouter } from "expo-router";
@@ -125,29 +126,29 @@ export default function PlansScreen() {
 const makeStyles = (p: Palette) => StyleSheet.create({
   root: { flex: 1, backgroundColor: p.ground },
   content: { padding: 16, gap: 12 },
-  section: { color: p.text, fontSize: 20, fontWeight: "900", marginTop: 6 },
+  section: { color: p.text, fontSize: 22, fontWeight: "800", fontFamily: fonts.title, marginTop: 6 },
   card: { gap: 8, padding: 16, borderRadius: 22, backgroundColor: p.card, borderWidth: 1, borderColor: p.line },
   cardHead: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
-  cardTitle: { flexShrink: 1, color: p.text, fontSize: 17, fontWeight: "900" },
-  badge: { color: p.success, fontSize: 12, fontWeight: "900" },
+  cardTitle: { flexShrink: 1, color: p.text, fontSize: 18, fontWeight: "800", fontFamily: fonts.title },
+  badge: { color: p.success, fontSize: 12, fontWeight: "800" },
   hook: { color: p.text, fontSize: 14, fontWeight: "700" },
-  note: { color: p.textMuted, fontSize: 13, lineHeight: 18 },
+  note: { color: p.textMuted, fontSize: 14, lineHeight: 19 },
   track: { height: 8, borderRadius: 4, overflow: "hidden", backgroundColor: p.line },
   fill: { height: 8, borderRadius: 4, backgroundColor: p.xp },
   today: { gap: 2, padding: 12, borderRadius: 14, backgroundColor: p.activeTabBg },
-  eyebrow: { color: p.accent, fontSize: 11, fontWeight: "900", letterSpacing: 1.2 },
-  reading: { color: p.text, fontSize: 22, fontWeight: "900" },
+  eyebrow: { color: p.accent, fontSize: 12, fontWeight: "700", letterSpacing: 1.2 },
+  reading: { color: p.text, fontSize: 22, fontWeight: "800", fontFamily: fonts.title },
   row: { flexDirection: "row", gap: 8 },
   primary: { flex: 1.4, minHeight: 50, borderRadius: 14, flexDirection: "row", gap: 6, alignItems: "center", justifyContent: "center", backgroundColor: p.cta, borderBottomWidth: 4, borderBottomColor: p.ctaShadow },
-  primaryText: { color: p.ctaText, fontSize: 16, fontWeight: "900" },
+  primaryText: { color: p.ctaText, fontSize: 16, fontWeight: "800", fontFamily: fonts.title },
   ghost: { flex: 1, minHeight: 50, borderRadius: 14, flexDirection: "row", gap: 6, alignItems: "center", justifyContent: "center", borderWidth: 1.5, borderColor: p.accent, backgroundColor: p.card },
-  ghostText: { color: p.accent, fontSize: 15, fontWeight: "900" },
+  ghostText: { color: p.accent, fontSize: 16, fontWeight: "700" },
   start: { flex: 0, marginTop: 4 },
   disabled: { opacity: 0.5 },
   celebrate: { gap: 2, padding: 14, borderRadius: 18, backgroundColor: p.activeTabBg, borderWidth: 1.5, borderColor: p.xp },
-  celebrateTitle: { color: p.text, fontSize: 16, fontWeight: "900" },
-  celebrateNote: { color: p.textMuted, fontSize: 13 },
+  celebrateTitle: { color: p.text, fontSize: 16, fontWeight: "800", fontFamily: fonts.title },
+  celebrateNote: { color: p.textMuted, fontSize: 14 },
   shareLink: { minHeight: 44, flexDirection: "row", gap: 6, alignItems: "center", justifyContent: "center" },
-  shareLinkText: { color: p.accent, fontSize: 14, fontWeight: "900" },
+  shareLinkText: { color: p.accent, fontSize: 14, fontWeight: "700" },
   pressed: { opacity: 0.85 }
 });

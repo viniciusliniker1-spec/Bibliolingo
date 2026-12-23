@@ -1,8 +1,10 @@
+import { fonts } from "../theme/fonts";
 import { useCallback, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { Stack, useFocusEffect } from "expo-router";
 import * as Clipboard from "expo-clipboard";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { StartupReportCard } from "../components/StartupReportCard";
 import { Icon } from "../components/navigation/Icons";
 import { EMPTY_FUNNEL, funnelReport, funnelStages, type FunnelState } from "../domain/funnel";
 import { usePalette, useThemedStyles } from "../providers/ThemeProvider";
@@ -21,7 +23,7 @@ export default function DiagnosticsScreen() {
 
   return (
     <ScrollView style={styles.root} contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 40 }]}>
-      <Stack.Screen options={{ title: "Funil de uso" }} />
+      <Stack.Screen options={{ title: "Diagnóstico" }} />
       <Text style={styles.note}>Estes marcos ficam só neste aparelho. Eles mostram até onde a jornada chegou, para entender onde as pessoas avançam ou desistem.</Text>
       <View style={styles.card}>
         <Text style={styles.days}>{state.openDays.length} {state.openDays.length === 1 ? "dia" : "dias"} com o app aberto</Text>
@@ -39,6 +41,7 @@ export default function DiagnosticsScreen() {
         <Icon name="copy" size={18} color={palette.accent} />
         <Text style={styles.buttonText}>{copied ? "Relatório copiado!" : "Copiar relatório"}</Text>
       </Pressable>
+      <StartupReportCard />
     </ScrollView>
   );
 }
@@ -46,14 +49,14 @@ export default function DiagnosticsScreen() {
 const makeStyles = (p: Palette) => StyleSheet.create({
   root: { flex: 1, backgroundColor: p.ground },
   content: { padding: 16, gap: 14 },
-  note: { color: p.textMuted, fontSize: 13, lineHeight: 18 },
+  note: { color: p.textMuted, fontSize: 14, lineHeight: 19 },
   card: { gap: 12, padding: 16, borderRadius: 22, backgroundColor: p.card, borderWidth: 1, borderColor: p.line },
-  days: { color: p.text, fontSize: 16, fontWeight: "900" },
+  days: { color: p.text, fontSize: 16, fontWeight: "700" },
   row: { flexDirection: "row", alignItems: "center", gap: 12 },
-  mark: { width: 24, textAlign: "center", color: p.textMuted, fontSize: 18, fontWeight: "900" },
+  mark: { width: 24, textAlign: "center", color: p.textMuted, fontSize: 18, fontWeight: "800" },
   markDone: { color: p.success },
   copy: { flex: 1 },
-  label: { color: p.text, fontSize: 15, fontWeight: "800" },
+  label: { color: p.text, fontSize: 16, fontWeight: "700" },
   button: { minHeight: 52, borderRadius: 16, flexDirection: "row", gap: 8, alignItems: "center", justifyContent: "center", borderWidth: 1.5, borderColor: p.accent, backgroundColor: p.card },
-  buttonText: { color: p.accent, fontSize: 16, fontWeight: "900" }
+  buttonText: { color: p.accent, fontSize: 16, fontWeight: "800", fontFamily: fonts.title }
 });

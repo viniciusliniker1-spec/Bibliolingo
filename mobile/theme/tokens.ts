@@ -42,6 +42,8 @@ export const darkPalette = {
   text: "#f4f8fb",
   textMuted: "#a9bdd1",
   accent: "#7fe3d5",
+  /** Texto e ícone sobre a cor de destaque. */
+  onAccent: "#06231f",
   activeTabBg: "#123f44",
   node: "#1c3653",
   nodeShadow: "#0a1828",
@@ -79,6 +81,7 @@ export const lightPalette: Palette = {
   text: "#10243e",
   textMuted: "#55667a",
   accent: "#0b7f75",
+  onAccent: "#ffffff",
   activeTabBg: "#dcefeb",
   node: "#e3eaf1",
   nodeShadow: "#c3cfdb",
@@ -105,3 +108,38 @@ export const lightPalette: Palette = {
 
 /** Compatibilidade: telas que ainda não usam o tema seguem a paleta escura. */
 export const trail = darkPalette;
+
+/** Nomes antigos de cor ligados ao tema ativo (telas que nasceram antes do modo escuro). */
+export function legacyColors(p: Palette) {
+  return {
+    navy: p.text, teal: p.cta, tealDark: p.accent, background: p.ground, surface: p.card, gold: p.xp, goldDark: p.xp,
+    rose: p.heart, success: p.success, error: p.error, text: p.text, muted: p.textMuted, border: p.line, disabled: p.lockIcon
+  };
+}
+
+/** Cores de apoio pensadas para o fundo escuro, com a versão legível sobre fundo claro. */
+const LIGHT_TINTS: Record<string, string> = {
+  "#c9a7ff": "#7046c4", "#ffb35c": "#a65200", "#f2b84b": "#8a5a00", "#7fe3d5": "#0b7f75",
+  "#8fb8ff": "#2c5fc0", "#ff9fb4": "#b83255", "#8fe388": "#2b7a2f"
+};
+export function tintFor(p: Pick<Palette, "isDark">, tint: string) {
+  return p.isDark ? tint : LIGHT_TINTS[tint] ?? tint;
+}
+
+/** Cores fixas da marca, iguais nos dois temas (texto sobre arte, folhas claras, medalhas). */
+export const brand = {
+  white: "#ffffff",
+  ink: "#10243e",
+  gold: "#f2b84b",
+  mint: "#7fe3d5",
+  goldSoft: "#ffd98f",
+  tealDark: "#0b7f75",
+  goldDark: "#9a6410",
+  teal: "#18a999",
+  tealInk: "#06231f",
+  night: "#0b1a2c",
+  slate: "#3b4f64",
+  slateSoft: "#5d6b7a",
+  mist: "#d3e0ec",
+  mistDeep: "#b9cbe0"
+};

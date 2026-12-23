@@ -1,3 +1,5 @@
+import { fonts } from "../../theme/fonts";
+import { brand } from "../../theme/tokens";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { GrowBar } from "../motion";
 import { Image } from "expo-image";
@@ -31,12 +33,12 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   card: { flexDirection: "row", alignItems: "center", gap: 10, marginTop: 14, padding: 12, borderRadius: 20, backgroundColor: p.card, borderWidth: 1.5, borderColor: p.line },
   flex: { flex: 1 },
   lumi: { width: 70, height: 70 },
-  eyebrow: { color: p.accent, fontSize: 11, fontWeight: "900", letterSpacing: 1.2 },
-  title: { color: p.text, fontSize: 16, fontWeight: "900" },
+  eyebrow: { color: p.accent, fontSize: 12, fontWeight: "700", letterSpacing: 1.2 },
+  title: { color: p.text, fontSize: 16, fontWeight: "800", fontFamily: fonts.title },
   bars: { flexDirection: "row", gap: 4, marginVertical: 5 },
   bar: { flex: 1, height: 8, borderRadius: 4, backgroundColor: p.ground, overflow: "hidden" },
-  fill: { height: 8, borderRadius: 4, backgroundColor: "#f2b84b" },
-  note: { color: p.textMuted, fontSize: 12, fontWeight: "700" },
+  fill: { height: 8, borderRadius: 4, backgroundColor: brand.gold },
+  note: { color: p.textMuted, fontSize: 12, fontWeight: "600" },
   badge: { position: "absolute", top: -6, right: -6, minWidth: 24, height: 24, paddingHorizontal: 6, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: p.heart },
-  badgeText: { color: "#ffffff", fontSize: 12, fontWeight: "900" }
+  badgeText: { color: brand.white, fontSize: 12, fontWeight: "800" }
 });

@@ -1,3 +1,4 @@
+import { fonts } from "../../theme/fonts";
 import { useMemo, useRef, useState } from "react";
 import { Animated, PanResponder, Pressable, StyleSheet, Text, View } from "react-native";
 import type { ScrambleLetter, SpotToken, SwipeCard } from "../../domain/lessonPlan";
@@ -180,17 +181,17 @@ export function SwipeExercise({ cards, onDone }: { cards: SwipeCard[]; onDone: (
 
 const makeStyles = (p: Palette) => StyleSheet.create({
   wrap: { gap: 18 },
-  sentence: { color: p.text, fontSize: 20, lineHeight: 30, fontWeight: "800" },
-  blank: { fontWeight: "900", textDecorationLine: "underline" },
+  sentence: { color: p.text, fontSize: 22, lineHeight: 30, fontWeight: "800", fontFamily: fonts.title },
+  blank: { fontWeight: "700", textDecorationLine: "underline" },
   slots: { flexDirection: "row", flexWrap: "wrap", gap: 8, justifyContent: "center" },
   slot: { width: 42, height: 50, borderRadius: 12, borderWidth: 2, borderBottomWidth: 4, alignItems: "center", justifyContent: "center", backgroundColor: p.card },
-  letter: { fontSize: 22, fontWeight: "900" },
+  letter: { fontSize: 22, fontWeight: "800" },
   tiles: { flexDirection: "row", flexWrap: "wrap", gap: 10, justifyContent: "center", paddingTop: 6 },
   tile: { width: 50, height: 54, borderRadius: 14, borderWidth: 2, borderBottomWidth: 5, borderColor: p.line, alignItems: "center", justifyContent: "center", backgroundColor: p.card },
   tileUsed: { opacity: 0.25 },
-  tileText: { color: p.text, fontSize: 24, fontWeight: "900" },
-  note: { fontSize: 15, fontWeight: "800", textAlign: "center" },
-  hint: { color: p.textMuted, fontSize: 13, fontWeight: "700", textAlign: "center" },
+  tileText: { color: p.text, fontSize: 22, fontWeight: "800", fontFamily: fonts.title },
+  note: { fontSize: 16, fontWeight: "700", textAlign: "center" },
+  hint: { color: p.textMuted, fontSize: 14, fontWeight: "600", textAlign: "center" },
   words: { flexDirection: "row", flexWrap: "wrap", gap: 8, justifyContent: "center" },
   word: { minHeight: 46, paddingHorizontal: 12, borderRadius: 14, borderWidth: 2, borderBottomWidth: 4, borderColor: p.line, alignItems: "center", justifyContent: "center", backgroundColor: p.card },
   wordText: { color: p.text, fontSize: 18, fontWeight: "800" },
@@ -198,16 +199,16 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   card: { width: "100%", minHeight: 230, padding: 22, borderRadius: 26, borderWidth: 2, borderBottomWidth: 6, borderColor: p.line, backgroundColor: p.card, justifyContent: "center", gap: 14 },
   cardQuestion: { color: p.textMuted, fontSize: 16, lineHeight: 22, fontWeight: "700", textAlign: "center" },
   cardDivider: { height: 2, borderRadius: 1, backgroundColor: p.line, alignSelf: "center", width: 48 },
-  cardClaim: { color: p.text, fontSize: 24, lineHeight: 30, fontWeight: "900", textAlign: "center" },
+  cardClaim: { color: p.text, fontSize: 22, lineHeight: 30, fontWeight: "800", fontFamily: fonts.title, textAlign: "center" },
   stamp: { position: "absolute", top: 14, borderWidth: 3, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 2 },
   stampRight: { left: 14, transform: [{ rotate: "-10deg" }] },
   stampLeft: { right: 14, transform: [{ rotate: "10deg" }] },
-  stampText: { fontSize: 18, fontWeight: "900", letterSpacing: 1 },
+  stampText: { fontSize: 18, fontWeight: "800", fontFamily: fonts.title, letterSpacing: 1 },
   swipeButtons: { flexDirection: "row", gap: 12 },
   swipeButton: { flex: 1, minHeight: 56, borderRadius: 18, borderWidth: 2, borderBottomWidth: 5, flexDirection: "row", gap: 8, alignItems: "center", justifyContent: "center" },
-  swipeLabel: { fontSize: 17, fontWeight: "900" },
-  summary: { fontSize: 28, fontWeight: "900", textAlign: "center" },
+  swipeLabel: { fontSize: 18, fontWeight: "800", fontFamily: fonts.title },
+  summary: { fontSize: 28, fontWeight: "800", fontFamily: fonts.title, textAlign: "center" },
   fix: { gap: 4, padding: 14, borderRadius: 16, borderWidth: 1.5, borderColor: p.line, backgroundColor: p.card },
-  fixQuestion: { color: p.textMuted, fontSize: 14, lineHeight: 19, fontWeight: "700" },
-  fixAnswer: { color: p.text, fontSize: 17, fontWeight: "900" }
+  fixQuestion: { color: p.textMuted, fontSize: 14, lineHeight: 19, fontWeight: "600" },
+  fixAnswer: { color: p.text, fontSize: 18, fontWeight: "800", fontFamily: fonts.title }
 });
