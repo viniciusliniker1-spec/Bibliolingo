@@ -1,0 +1,982 @@
+{
+"u01-l01-q01":{
+"a2":"Os sacerdotes serviram na dedicação.",
+"a3":"Foi em Jerusalém.",
+"a4":"A arca foi levada para o templo."
+},
+"u01-l01-e1":{
+"a2":"Riqueza veio de Deus, sem ele pedir.",
+"a3":"Ele não se compara ao Egito.",
+"a4":"Vingança não é pedida."
+},
+"u01-l01-e2":{
+"a2":"Ali ele ofereceu sacrifícios antes da obra.",
+"a3":"Siló é do tempo de Eli.",
+"a4":"Hebrom é da história de Davi."
+},
+"u01-l01-e3":{
+"a2":"Terremoto não é citado.",
+"a3":"Eles queriam servir, mas não puderam ficar.",
+"a4":"O sinal foi a nuvem."
+},
+"u01-l01-e4":{
+"a2":"O tamanho não é o ponto.",
+"a3":"Ela queria testá-lo de verdade.",
+"a4":"A idade delas não é o ponto."
+},
+"u01-l01-e5":{
+"a2":"Ele pensa no povo.",
+"a3":"A riqueza veio depois.",
+"a4":"Ele pediu mesmo assim."
+},
+"u01-l02-q01":{
+"a2":"Asa e Josafá precisaram reformar.",
+"a3":"Ele não conseguiu reuni-los.",
+"a4":"Asa tirou os ídolos."
+},
+"u01-l02-e1":{
+"a2":"Sacerdotes não são a causa.",
+"a3":"A divisão foi por dentro.",
+"a4":"Batalha não decidiu isso."
+},
+"u01-l02-e2":{
+"a2":"Tributo não é citado.",
+"a3":"Ele saiu para enfrentá-lo.",
+"a4":"Isso ele fez anos depois, e foi repreendido."
+},
+"u01-l02-e3":{
+"a2":"Ele primeiro orou.",
+"a3":"Presentes não são citados.",
+"a4":"A ajuda pedida foi a Deus."
+},
+"u01-l02-e4":{
+"a2":"Montanhas não são citadas.",
+"a3":"O povo já morava em cidades.",
+"a4":"O ensino foi por dentro do país."
+},
+"u01-l02-e5":{
+"a2":"Ele venceu e depois caiu.",
+"a3":"A aliança com a Síria lhe custou guerras.",
+"a4":"Hanani tinha razão."
+},
+"u01-l03-q01":{
+"a2":"Acaz fechou o templo.",
+"a3":"Ela quase acabou com ela.",
+"a4":"Ele atacou Judá."
+},
+"u01-l03-e1":{
+"a2":"Egito não é citado.",
+"a3":"Ele ficou em Jerusalém.",
+"a4":"Ela queria matar todos."
+},
+"u01-l03-e2":{
+"a2":"Egito não é citado.",
+"a3":"Ele até reforçou os muros depois.",
+"a4":"Sucessor não é o assunto."
+},
+"u01-l03-e3":{
+"a2":"Eles buscavam a Deus de coração.",
+"a3":"Gente do norte também veio.",
+"a4":"Ele orou, não mudou a lei."
+},
+"u01-l03-e4":{
+"a2":"O profeta Isaías orou, mas o enviado foi outro.",
+"a3":"Judá não precisou lutar.",
+"a4":"Vento não é citado."
+},
+"u01-l03-e5":{
+"a2":"Ele confiou, e depois se exaltou.",
+"a3":"Deus livrou a cidade.",
+"a4":"O orgulho era dele mesmo."
+},
+"u01-l04-q01":{
+"a2":"Josias reinou antes dele.",
+"a3":"Ela foi queimada.",
+"a4":"O fim fala de subir de volta."
+},
+"u01-l04-e1":{
+"a2":"Ele tirou os ídolos depois.",
+"a3":"Egito não é citado.",
+"a4":"Ele foi preso, não atacou."
+},
+"u01-l04-e2":{
+"a2":"Ele o leu para o povo.",
+"a3":"Ele o respeitou.",
+"a4":"Ele agiu às claras."
+},
+"u01-l04-e3":{
+"a2":"Quarenta é do deserto.",
+"a3":"O texto dá outro número.",
+"a4":"O sábado da terra se juntou por muitos anos."
+},
+"u01-l04-e4":{
+"a2":"Dario confirma a obra depois.",
+"a3":"Xerxes é do tempo de Ester.",
+"a4":"Artaxerxes é do tempo de Neemias."
+},
+"u01-l04-e5":{
+"a2":"O decreto abre a volta.",
+"a3":"O texto diz que Deus despertou Ciro.",
+"a4":"O convite é para subir e fazer a obra."
+},
+"u01-checkpoint-e1":{
+"a2":"A genealogia é de 1 Crônicas.",
+"a3":"Vitórias não bastam no livro.",
+"a4":"O livro mede cada rei pela fidelidade."
+},
+"u01-checkpoint-e2":{
+"a2":"Manassés voltou a Jerusalém.",
+"a3":"O povo seguiu com maus costumes.",
+"a4":"Os pecados dele foram enormes."
+},
+"u01-checkpoint-e3":{
+"a2":"Está em 7:12; a pergunta pede a que distorce.",
+"a3":"Está em 2:6; não é a distorção.",
+"a4":"Está em 5:14; a frase está certa."
+},
+"u01-checkpoint-e4":{
+"a2":"O exílio é o que acaba.",
+"a3":"Tributo não é o convite.",
+"a4":"O templo seria refeito; o verbo é voltar."
+},
+"u02-l01-q01":{
+"a2":"É a ênfase de 2 Crônicas 2–4.",
+"a3":"É a ênfase de 2 Crônicas 5.",
+"a4":"É a ênfase de 2 Crônicas 6–7."
+},
+"u02-l01-e1":{
+"a2":"Ele fez as peças do templo, depois.",
+"a3":"Davi preparou outra tenda, para a arca.",
+"a4":"Moisés mandou, mas quem fez foi outro."
+},
+"u02-l01-e2":{
+"a2":"Inimigos não são o motivo.",
+"a3":"Fama não é o motivo.",
+"a4":"Sacerdotes não são o motivo."
+},
+"u02-l01-e3":{
+"a2":"Vida longa ele não pediu nem ganhou aqui.",
+"a3":"Vitórias não são prometidas.",
+"a4":"Filho não é citado."
+},
+"u02-l01-e4":{
+"a2":"Folhas não é a comparação.",
+"a3":"Areia é imagem do povo numeroso.",
+"a4":"Água não é a comparação."
+},
+"u02-l01-e5":{
+"a2":"O aviso é contra juntar demais.",
+"a3":"Vizinhos não são o ponto.",
+"a4":"Ela ficou comum, não proibida."
+},
+"u02-l02-q01":{
+"a2":"É a ênfase de 2 Crônicas 1.",
+"a3":"É a ênfase de 2 Crônicas 5.",
+"a4":"É a ênfase de 2 Crônicas 6–7."
+},
+"u02-l02-e1":{
+"a2":"Bezalel é do tempo do tabernáculo.",
+"a3":"Aoliabe é do tempo de Moisés.",
+"a4":"Natã era profeta, não artesão."
+},
+"u02-l02-e2":{
+"a2":"Ele diz o contrário.",
+"a3":"Ele fala de incenso e ofertas ali.",
+"a4":"Ele ora muito no capítulo 6."
+},
+"u02-l02-e3":{
+"a2":"O Sinai é da Lei.",
+"a3":"O Carmelo é de Elias.",
+"a4":"O Hermom fica longe, ao norte."
+},
+"u02-l02-e4":{
+"a2":"Obede é avô de Davi.",
+"a3":"Salmom é pai de Boaz.",
+"a4":"Naassom é avô de Boaz."
+},
+"u02-l02-e5":{
+"a2":"Ele sabe que nada contém Deus.",
+"a3":"O templo tinha muitos detalhes bonitos.",
+"a4":"A Lei estava dentro da arca."
+},
+"u02-l03-q01":{
+"a2":"É a ênfase de 2 Crônicas 1.",
+"a3":"É a ênfase de 2 Crônicas 2–4.",
+"a4":"É a ênfase de 2 Crônicas 6–7."
+},
+"u02-l03-e1":{
+"a2":"O texto diz que só havia as tábuas.",
+"a3":"Leis de Davi não são citadas.",
+"a4":"O ouro ficou nos tesouros."
+},
+"u02-l03-e2":{
+"a2":"Sacerdotes também tocavam trombetas.",
+"a3":"Eles soavam juntos.",
+"a4":"O som era bem forte."
+},
+"u02-l03-e3":{
+"a2":"Essa frase não é o refrão.",
+"a3":"O refrão fala de bondade, não de guerra.",
+"a4":"Essa é de Isaías 6."
+},
+"u02-l03-e4":{
+"a2":"O fogo vem no capítulo 7.",
+"a3":"A palavra do texto é nuvem.",
+"a4":"A música veio antes."
+},
+"u02-l03-e5":{
+"a2":"Eles faziam o que era certo.",
+"a3":"Nada de errado é dito deles.",
+"a4":"Tudo estava pronto."
+},
+"u02-l04-q01":{
+"a2":"É a ênfase de 2 Crônicas 1.",
+"a3":"É a ênfase de 2 Crônicas 2–4.",
+"a4":"É a ênfase de 2 Crônicas 5."
+},
+"u02-l04-e1":{
+"a2":"Ele falou em voz alta.",
+"a3":"Ele estava de joelhos e falava.",
+"a4":"Texto escrito não é citado."
+},
+"u02-l04-e2":{
+"a2":"Trono não é o assunto.",
+"a3":"Ele pede que o estrangeiro seja ouvido.",
+"a4":"O pedido é sobre conhecer a Deus."
+},
+"u02-l04-e3":{
+"a2":"Ele fala de tempos difíceis.",
+"a3":"A divisão não é citada na oração.",
+"a4":"Ele pede que haja volta."
+},
+"u02-l04-e4":{
+"a2":"Cidade não é a palavra.",
+"a3":"Nação é próximo, mas o texto diz terra.",
+"a4":"Casa não é a palavra."
+},
+"u02-l04-e5":{
+"a2":"O povo é chamado a mudar.",
+"a3":"O convite é a todo o povo.",
+"a4":"O templo já estava pronto."
+},
+"u02-checkpoint-e1":{
+"a2":"Riqueza foi um extra.",
+"a3":"O estrangeiro é bem recebido na oração.",
+"a4":"O lugar é um templo, não palácio."
+},
+"u02-checkpoint-e2":{
+"a2":"Beleza não prende Deus.",
+"a3":"O templo era cheio de arte.",
+"a4":"Deus ouve dos céus."
+},
+"u02-checkpoint-e3":{
+"a2":"Está em 6:32-33; a pergunta pede a que distorce.",
+"a3":"Está em 6:36-39; não é a distorção.",
+"a4":"Está em 6:21; a frase está certa."
+},
+"u02-checkpoint-e4":{
+"a2":"O texto fala da casa de Deus.",
+"a3":"Terra não é a palavra daqui.",
+"a4":"A nuvem é o sinal, não o lugar."
+},
+"u03-l01-q01":{
+"a2":"É a ênfase de 2 Crônicas 10–12.",
+"a3":"É a ênfase de 2 Crônicas 13.",
+"a4":"É a ênfase de 2 Crônicas 14–16."
+},
+"u03-l01-e1":{
+"a2":"Israelitas serviram como soldados e chefes.",
+"a3":"Eram moradores antigos da terra.",
+"a4":"Hirão não mandou essa gente."
+},
+"u03-l01-e2":{
+"a2":"Festas não são citadas.",
+"a3":"Tamanho não é a razão.",
+"a4":"O faraó não pediu isso."
+},
+"u03-l01-e3":{
+"a2":"Ela disse que era tudo verdade.",
+"a3":"Ela não faz essa comparação.",
+"a4":"Ela viu a sabedoria dele mesmo."
+},
+"u03-l01-e4":{
+"a2":"Comércio não é o motivo.",
+"a3":"Sabedoria ele tinha, mas a palavra é justiça.",
+"a4":"Riqueza não é o motivo."
+},
+"u03-l01-e5":{
+"a2":"O reino era rico.",
+"a3":"Ele negociava com muitos povos.",
+"a4":"O trabalho forçado já aparece ali."
+},
+"u03-l02-q01":{
+"a2":"É a ênfase de 2 Crônicas 8–9.",
+"a3":"É a ênfase de 2 Crônicas 13.",
+"a4":"É a ênfase de 2 Crônicas 14–16."
+},
+"u03-l02-e1":{
+"a2":"Foi a linha dos jovens.",
+"a3":"O prazo dele era de três dias.",
+"a4":"Tropas não são o conselho."
+},
+"u03-l02-e2":{
+"a2":"Riqueza não é citada.",
+"a3":"Invasão no norte não é citada.",
+"a4":"Eles queriam continuar servindo."
+},
+"u03-l02-e3":{
+"a2":"A invasão era castigo.",
+"a3":"Fuga não é o recado.",
+"a4":"A causa é ter deixado a Deus."
+},
+"u03-l02-e4":{
+"a2":"Eles viram Deus bem perto.",
+"a3":"Eles viram a força dele.",
+"a4":"Lento não é a confissão."
+},
+"u03-l02-e5":{
+"a2":"Sisaque levou os tesouros.",
+"a3":"Os reinos já estavam divididos.",
+"a4":"Asa ainda reformou depois."
+},
+"u03-l03-q01":{
+"a2":"É a ênfase de 2 Crônicas 8–9.",
+"a3":"É a ênfase de 2 Crônicas 10–12.",
+"a4":"É a ênfase de 2 Crônicas 14–16."
+},
+"u03-l03-e1":{
+"a2":"Ela vale sempre.",
+"a3":"Tiro não tem relação.",
+"a4":"Ela não precisava de renovação."
+},
+"u03-l03-e2":{
+"a2":"Abias diz o contrário.",
+"a3":"Egito não é citado na fala.",
+"a4":"Quem deixou o templo foi Jeroboão."
+},
+"u03-l03-e3":{
+"a2":"Eles eram a metade.",
+"a3":"Ele até armou uma emboscada.",
+"a4":"Sacerdotes tocaram trombetas."
+},
+"u03-l03-e4":{
+"a2":"Harpas são do louvor, não daqui.",
+"a3":"Liras não são citadas.",
+"a4":"Pandeiros não são citados."
+},
+"u03-l03-e5":{
+"a2":"Judá tinha menos gente e venceu.",
+"a3":"Eles clamaram a Deus.",
+"a4":"1 Reis 15 mostra as falhas dele."
+},
+"u03-l04-q01":{
+"a2":"É a ênfase de 2 Crônicas 8–9.",
+"a3":"É a ênfase de 2 Crônicas 10–12.",
+"a4":"É a ênfase de 2 Crônicas 13."
+},
+"u03-l04-e1":{
+"a2":"Ele os tirou.",
+"a3":"O templo não recebeu ídolos dele.",
+"a4":"Hirão é do tempo de Salomão."
+},
+"u03-l04-e2":{
+"a2":"Ele foi para a batalha.",
+"a3":"Ele clamou.",
+"a4":"Oráculo não é citado."
+},
+"u03-l04-e3":{
+"a2":"Hanani disse que foi loucura.",
+"a3":"O recado era sobre Asa.",
+"a4":"O ouro mostrou em quem ele confiou."
+},
+"u03-l04-e4":{
+"a2":"Força do corpo não é o ponto.",
+"a3":"Riqueza não é o ponto.",
+"a4":"Calmo não é a palavra."
+},
+"u03-l04-e5":{
+"a2":"Ele se irou e prendeu Hanani.",
+"a3":"Hanani falou a verdade.",
+"a4":"Ele não mudou."
+},
+"u03-checkpoint-e1":{
+"a2":"Vitória vem da confiança, não é o tema.",
+"a3":"Judá tem momentos de volta.",
+"a4":"Muros não são o centro."
+},
+"u03-checkpoint-e2":{
+"a2":"Essa trouxe guerras a Asa.",
+"a3":"Asa prendeu o vidente e piorou.",
+"a4":"Asa orou na guerra e foi ouvido."
+},
+"u03-checkpoint-e3":{
+"a2":"Está no capítulo 10; a pergunta pede a que distorce.",
+"a3":"Está em 12:1-2; não é a distorção.",
+"a4":"Está em 12:7; a frase está certa."
+},
+"u03-checkpoint-e4":{
+"a2":"Reis não é a palavra.",
+"a3":"Filhos não é a palavra.",
+"a4":"Povos não é a palavra."
+},
+"u04-l01-q01":{
+"a2":"É a ênfase de 2 Crônicas 18.",
+"a3":"É a ênfase de 2 Crônicas 19.",
+"a4":"É a ênfase de 2 Crônicas 20."
+},
+"u04-l01-e1":{
+"a2":"Essa aliança foi o erro dele.",
+"a3":"Arameus não são citados aqui.",
+"a4":"Quem construiu foi Salomão."
+},
+"u04-l01-e2":{
+"a2":"Eram mestres, não soldados.",
+"a3":"Profetas não estão na lista.",
+"a4":"Eram gente de Judá."
+},
+"u04-l01-e3":{
+"a2":"Eles só deixaram de atacar.",
+"a3":"A coalizão só vem no capítulo 20.",
+"a4":"Tributo a Acabe não é citado."
+},
+"u04-l01-e4":{
+"a2":"Cativeiro não é do tempo dele.",
+"a3":"Cerco não é citado.",
+"a4":"Sonho não é citado."
+},
+"u04-l01-e5":{
+"a2":"O povo todo foi ensinado.",
+"a3":"A paz veio pelo temor de Deus.",
+"a4":"Foi em tempo de paz."
+},
+"u04-l02-q01":{
+"a2":"É a ênfase de 2 Crônicas 17.",
+"a3":"É a ênfase de 2 Crônicas 19.",
+"a4":"É a ênfase de 2 Crônicas 20."
+},
+"u04-l02-e1":{
+"a2":"O rei de Arã era o inimigo.",
+"a3":"Soldados não são a pergunta.",
+"a4":"Carros não são a pergunta."
+},
+"u04-l02-e2":{
+"a2":"Ele era profeta do SENHOR.",
+"a3":"Roboão é de outra época.",
+"a4":"Ele falava, e o rei não gostava."
+},
+"u04-l02-e3":{
+"a2":"Ele morreu, não foi preso.",
+"a3":"O disfarce não adiantou.",
+"a4":"Quem o feriu foi um arqueiro."
+},
+"u04-l02-e4":{
+"a2":"Ele foi à luta, só que com outra roupa.",
+"a3":"Ele não se rendeu.",
+"a4":"Ajoelhar não é citado."
+},
+"u04-l02-e5":{
+"a2":"Os quatrocentos erraram.",
+"a3":"Ele era o único certo.",
+"a4":"O rei errou e morreu."
+},
+"u04-l03-q01":{
+"a2":"É a ênfase de 2 Crônicas 17.",
+"a3":"É a ênfase de 2 Crônicas 18.",
+"a4":"É a ênfase de 2 Crônicas 20."
+},
+"u04-l03-e1":{
+"a2":"Ela foi reprovada.",
+"a3":"Acabe já tinha morrido.",
+"a4":"Jeú vê coisas boas nele."
+},
+"u04-l03-e2":{
+"a2":"O juiz responde a Deus.",
+"a3":"Eles foram nomeados, não eleitos.",
+"a4":"Eles prestam contas a Deus."
+},
+"u04-l03-e3":{
+"a2":"O ponto é a justiça, não a dureza.",
+"a3":"Deus não muda por conveniência.",
+"a4":"Deus não tem favoritos."
+},
+"u04-l03-e4":{
+"a2":"Coragem ele pede em 19:11, mas aqui é íntegro.",
+"a3":"Audácia não é o pedido.",
+"a4":"Livre não é a palavra."
+},
+"u04-l03-e5":{
+"a2":"O juiz também é julgado.",
+"a3":"Cada um responde por si.",
+"a4":"A Lei continua valendo."
+},
+"u04-l04-q01":{
+"a2":"É a ênfase de 2 Crônicas 17.",
+"a3":"É a ênfase de 2 Crônicas 18.",
+"a4":"É a ênfase de 2 Crônicas 19."
+},
+"u04-l04-e1":{
+"a2":"Ele orou antes de sair.",
+"a3":"Presentes não são citados.",
+"a4":"Ele ficou com o povo."
+},
+"u04-l04-e2":{
+"a2":"Ele diz que não têm força.",
+"a3":"Ele confia em Deus, não no prédio.",
+"a4":"Ele lembra a promessa feita a Abraão."
+},
+"u04-l04-e3":{
+"a2":"Eles nem precisariam lutar.",
+"a3":"Ele anunciou livramento.",
+"a4":"Entrega não é citada."
+},
+"u04-l04-e4":{
+"a2":"Eles não voltaram lutando.",
+"a3":"Tambores não são citados.",
+"a4":"Estandartes não são citados."
+},
+"u04-l04-e5":{
+"a2":"Judá tinha exército e marchou.",
+"a3":"Eles saíram ao encontro do inimigo.",
+"a4":"O louvor era fé, não truque."
+},
+"u04-checkpoint-e1":{
+"a2":"A aliança dele foi repreendida.",
+"a3":"A vitória veio sem luta.",
+"a4":"O rei mandou ensinar a Lei."
+},
+"u04-checkpoint-e2":{
+"a2":"Todos concordavam e estavam errados.",
+"a3":"Micaías foi preso injustamente.",
+"a4":"Acabe não sabia mais."
+},
+"u04-checkpoint-e3":{
+"a2":"Está em 19:6; a pergunta pede a que distorce.",
+"a3":"Está em 19:7; não é a distorção.",
+"a4":"Está em 19:9; a frase está certa."
+},
+"u04-checkpoint-e4":{
+"a2":"Josafá também esperou em Deus.",
+"a3":"Judá não venceria sozinho.",
+"a4":"Abraão é lembrado na oração."
+},
+"u05-l01-q01":{
+"a2":"É a ênfase de 2 Crônicas 24.",
+"a3":"É a ênfase de 2 Crônicas 25–26.",
+"a4":"É a ênfase de 2 Crônicas 27."
+},
+"u05-l01-e1":{
+"a2":"Natã é do tempo de Davi.",
+"a3":"Azarias ajudou depois, na coroação.",
+"a4":"Zacarias é morto pelo rei mais tarde."
+},
+"u05-l01-e2":{
+"a2":"Foi mais tempo.",
+"a3":"Foi menos tempo.",
+"a4":"Foi bem mais que dias."
+},
+"u05-l01-e3":{
+"a2":"Ele a enfrentou.",
+"a3":"O norte não é citado.",
+"a4":"Ele defendeu o templo."
+},
+"u05-l01-e4":{
+"a2":"Dagom é dos filisteus.",
+"a3":"Moloque não é o citado.",
+"a4":"Astarote não é o nome citado."
+},
+"u05-l01-e5":{
+"a2":"Uma criança escondida bastou.",
+"a3":"Os reis falharam, e ela ficou.",
+"a4":"Foi por coragem e cuidado de Deus."
+},
+"u05-l02-q01":{
+"a2":"É a ênfase de 2 Crônicas 21–23.",
+"a3":"É a ênfase de 2 Crônicas 25–26.",
+"a4":"É a ênfase de 2 Crônicas 27."
+},
+"u05-l02-e1":{
+"a2":"O povo deu com alegria.",
+"a3":"Nada foi vendido.",
+"a4":"Tiro não é citado."
+},
+"u05-l02-e2":{
+"a2":"Foi o contrário.",
+"a3":"Ele reinou até ser morto.",
+"a4":"A reforma foi antes."
+},
+"u05-l02-e3":{
+"a2":"Coroação não é o recado.",
+"a3":"O templo já estava em pé.",
+"a4":"Ele avisa de castigo."
+},
+"u05-l02-e4":{
+"a2":"A casa era de Deus, não do rei.",
+"a3":"Profeta não é a palavra.",
+"a4":"Povo não é a palavra."
+},
+"u05-l02-e5":{
+"a2":"Ele ensinou bem.",
+"a3":"A de Joás não durou.",
+"a4":"Os chefes é que o desviaram."
+},
+"u05-l03-q01":{
+"a2":"É a ênfase de 2 Crônicas 21–23.",
+"a3":"É a ênfase de 2 Crônicas 24.",
+"a4":"É a ênfase de 2 Crônicas 27."
+},
+"u05-l03-e1":{
+"a2":"Ele venceu sem eles.",
+"a3":"Reféns não são citados.",
+"a4":"Ele devia mandá-los embora."
+},
+"u05-l03-e2":{
+"a2":"Ele quis mais guerra.",
+"a3":"Ele seguiu reinando.",
+"a4":"Quem quebrou o muro foi o rei de Israel."
+},
+"u05-l03-e3":{
+"a2":"Tributo não é o motivo.",
+"a3":"Assírios não são citados.",
+"a4":"Roubo não é citado."
+},
+"u05-l03-e4":{
+"a2":"Foi o contrário: subiu.",
+"a3":"Dividido não é a palavra.",
+"a4":"Calado não é a palavra."
+},
+"u05-l03-e5":{
+"a2":"Os dois foram à guerra.",
+"a3":"As vitórias os deixaram orgulhosos.",
+"a4":"Profetas e sacerdotes os repreenderam."
+},
+"u05-l04-q01":{
+"a2":"É a ênfase de 2 Crônicas 21–23.",
+"a3":"É a ênfase de 2 Crônicas 24.",
+"a4":"É a ênfase de 2 Crônicas 25–26."
+},
+"u05-l04-e1":{
+"a2":"Ele construiu bastante.",
+"a3":"Ele venceu os amonitas.",
+"a4":"Ele reinou dezesseis anos."
+},
+"u05-l04-e2":{
+"a2":"Marfim é da casa de Acabe.",
+"a3":"Canal não é citado.",
+"a4":"Só havia um templo."
+},
+"u05-l04-e3":{
+"a2":"Esses são os presentes dos magos.",
+"a3":"Gado e vinho não são citados.",
+"a4":"Escravos e marfim não são citados."
+},
+"u05-l04-e4":{
+"a2":"Rei ele mesmo era.",
+"a3":"O pai dele não é o citado.",
+"a4":"Povo não é a palavra."
+},
+"u05-l04-e5":{
+"a2":"O texto o elogia.",
+"a3":"O texto diz que o povo se corrompia.",
+"a4":"Ele se fortaleceu por ela."
+},
+"u05-checkpoint-e1":{
+"a2":"Alguns perderam guerras.",
+"a3":"Uzias foi parado, mas não é o tema.",
+"a4":"Os profetas seguem falando."
+},
+"u05-checkpoint-e2":{
+"a2":"Joiada fez bem a ele.",
+"a3":"Jotão continuou firme.",
+"a4":"Joás aprendeu com Joiada."
+},
+"u05-checkpoint-e3":{
+"a2":"Está em 26:5; a pergunta pede a que distorce.",
+"a3":"Está em 26:16; não é a distorção.",
+"a4":"Está em 26:19; a frase está certa."
+},
+"u05-checkpoint-e4":{
+"a2":"Palácio não é a palavra.",
+"a3":"Exército não é a palavra.",
+"a4":"Sacerdote não é a palavra."
+},
+"u06-l01-q01":{
+"a2":"É a ênfase de 2 Crônicas 29.",
+"a3":"É a ênfase de 2 Crônicas 30–31.",
+"a4":"É a ênfase de 2 Crônicas 32."
+},
+"u06-l01-e1":{
+"a2":"O altar ali era para ídolos.",
+"a3":"Colheita não é citada.",
+"a4":"Enterro não é citado."
+},
+"u06-l01-e2":{
+"a2":"Aliança não é o pedido.",
+"a3":"Ele queria parar o mal.",
+"a4":"Damasco é a escolha de Acaz."
+},
+"u06-l01-e3":{
+"a2":"Eles os soltaram.",
+"a3":"Resgate não foi cobrado.",
+"a4":"Eles os levaram a Jericó, livres."
+},
+"u06-l01-e4":{
+"a2":"Ele não o protegeu.",
+"a3":"Acaz já era rei.",
+"a4":"Acaz é que pagou."
+},
+"u06-l01-e5":{
+"a2":"Com Acaz foi o contrário.",
+"a3":"A Assíria só o apertou.",
+"a4":"Eles foram a ruína dele."
+},
+"u06-l02-q01":{
+"a2":"É a ênfase de 2 Crônicas 28.",
+"a3":"É a ênfase de 2 Crônicas 30–31.",
+"a4":"É a ênfase de 2 Crônicas 32."
+},
+"u06-l02-e1":{
+"a2":"Senaqueribe só vem depois.",
+"a3":"Foi logo no começo.",
+"a4":"Isaías ainda vivia."
+},
+"u06-l02-e2":{
+"a2":"Ele diz que fizeram o mal.",
+"a3":"Ele diz que fecharam as portas.",
+"a4":"Ele fala de abandono, não de política."
+},
+"u06-l02-e3":{
+"a2":"O texto fala em sete de cada.",
+"a3":"Mil não é o número daqui.",
+"a4":"O texto fala em sete de cada."
+},
+"u06-l02-e4":{
+"a2":"Moisés não é o citado.",
+"a3":"Salomão não é o citado.",
+"a4":"Jedutum era cantor, mas o citado é Asafe."
+},
+"u06-l02-e5":{
+"a2":"A defesa ainda não era a prioridade.",
+"a3":"Outras obras vieram depois.",
+"a4":"Ele os chamou para ajudar."
+},
+"u06-l03-q01":{
+"a2":"É a ênfase de 2 Crônicas 28.",
+"a3":"É a ênfase de 2 Crônicas 29.",
+"a4":"É a ênfase de 2 Crônicas 32."
+},
+"u06-l03-e1":{
+"a2":"O convite foi muito mais amplo.",
+"a3":"O convite citado é às tribos do norte.",
+"a4":"Era para todo o Israel, não para outros reis."
+},
+"u06-l03-e2":{
+"a2":"Havia um motivo sério.",
+"a3":"Guerra não é o motivo.",
+"a4":"A limpeza acabou, mas faltavam sacerdotes."
+},
+"u06-l03-e3":{
+"a2":"Ele pediu perdão, não castigo.",
+"a3":"A festa aconteceu.",
+"a4":"Ele pede misericórdia, não reforço."
+},
+"u06-l03-e4":{
+"a2":"Tendas não são citadas.",
+"a3":"Cisternas não são citadas.",
+"a4":"Muralhas não são citadas."
+},
+"u06-l03-e5":{
+"a2":"Ezequias levou a ordem a sério.",
+"a3":"Deus ouviu e curou o povo.",
+"a4":"Ele orou, não inventou."
+},
+"u06-l04-q01":{
+"a2":"É a ênfase de 2 Crônicas 28.",
+"a3":"É a ênfase de 2 Crônicas 29.",
+"a4":"É a ênfase de 2 Crônicas 30–31."
+},
+"u06-l04-e1":{
+"a2":"Isso é contado em 2 Reis 18, não aqui.",
+"a3":"Egito não é citado.",
+"a4":"Ele ficou na cidade."
+},
+"u06-l04-e2":{
+"a2":"Ele diz que Deus é maior, não que eles são fracos.",
+"a3":"Quem pedia isso eram os assírios.",
+"a4":"Quem dizia isso eram os assírios."
+},
+"u06-l04-e3":{
+"a2":"Quem resolveu foi Deus.",
+"a3":"Judá não lutou.",
+"a4":"Ele voltou e foi morto pelos filhos."
+},
+"u06-l04-e4":{
+"a2":"Partido não é a palavra.",
+"a3":"Calado não é a palavra.",
+"a4":"Dividido não é a palavra."
+},
+"u06-l04-e5":{
+"a2":"Eles vieram perguntar do sinal.",
+"a3":"O sinal era sobre a cura dele.",
+"a4":"Exigência não é citada."
+},
+"u06-checkpoint-e1":{
+"a2":"Acaz perdeu, e Ezequias foi livrado.",
+"a3":"Muros foram obra de Ezequias.",
+"a4":"Acaz pediu ajuda à Assíria."
+},
+"u06-checkpoint-e2":{
+"a2":"Ezequias orou por eles.",
+"a3":"Ele deu o primeiro passo.",
+"a4":"Alguns zombaram, e ele convidou assim mesmo."
+},
+"u06-checkpoint-e3":{
+"a2":"Está em 32:3-5; a pergunta pede a que distorce.",
+"a3":"Está em 32:7-8; não é a distorção.",
+"a4":"Está em 32:20; a frase está certa."
+},
+"u06-checkpoint-e4":{
+"a2":"Foi o contrário.",
+"a3":"Dividido não é a palavra.",
+"a4":"Calado não é a palavra."
+},
+"u07-l01-q01":{
+"a2":"É a ênfase de 2 Crônicas 34.",
+"a3":"É a ênfase de 2 Crônicas 35.",
+"a4":"É a ênfase de 2 Crônicas 36."
+},
+"u07-l01-e1":{
+"a2":"Os altares eram para outros deuses.",
+"a3":"Estátua de Davi não é citada.",
+"a4":"A Lei só é achada com Josias."
+},
+"u07-l01-e2":{
+"a2":"Ele assumiu ali, ainda menino.",
+"a3":"Ele não ouviu os avisos.",
+"a4":"Laquis é do tempo de Ezequias."
+},
+"u07-l01-e3":{
+"a2":"Ele jogou fora os ídolos.",
+"a3":"Ele viu quem governa.",
+"a4":"Deus o ouviu."
+},
+"u07-l01-e4":{
+"a2":"Vales não são citados.",
+"a3":"Rios não são citados.",
+"a4":"Pátios não são citados."
+},
+"u07-l01-e5":{
+"a2":"O povo seguiu nos altos.",
+"a3":"Ele tinha desviado muita gente.",
+"a4":"Amom fez o que era mau."
+},
+"u07-l02-q01":{
+"a2":"É a ênfase de 2 Crônicas 33.",
+"a3":"É a ênfase de 2 Crônicas 35.",
+"a4":"É a ênfase de 2 Crônicas 36."
+},
+"u07-l02-e1":{
+"a2":"Ele assumiu aos oito anos.",
+"a3":"Muros não são citados.",
+"a4":"Assíria não é citada."
+},
+"u07-l02-e2":{
+"a2":"Palácio não é o lugar.",
+"a3":"Caverna não é o lugar.",
+"a4":"Hulda só foi consultada depois."
+},
+"u07-l02-e3":{
+"a2":"O juízo viria.",
+"a3":"Ela fala de paz para ele.",
+"a4":"Ela confirma o livro."
+},
+"u07-l02-e4":{
+"a2":"Genealogia não é o que ele renova.",
+"a3":"A festa vem no capítulo 35.",
+"a4":"Muralha não é o assunto."
+},
+"u07-l02-e5":{
+"a2":"Ele se espantou ao ouvir.",
+"a3":"Ele chorou.",
+"a4":"Ele mudou o país."
+},
+"u07-l03-q01":{
+"a2":"É a ênfase de 2 Crônicas 33.",
+"a3":"É a ênfase de 2 Crônicas 34.",
+"a4":"É a ênfase de 2 Crônicas 36."
+},
+"u07-l03-e1":{
+"a2":"Isso foi com Ezequias.",
+"a3":"O sétimo mês é de outra festa.",
+"a4":"Essa data não é a da Páscoa."
+},
+"u07-l03-e2":{
+"a2":"Gibeão ficou no passado.",
+"a3":"Ela devia ficar no templo.",
+"a4":"Procissão não é citada."
+},
+"u07-l03-e3":{
+"a2":"Ele não queria Jerusalém.",
+"a3":"Babilônia não é o aviso.",
+"a4":"Ele só pediu passagem."
+},
+"u07-l03-e4":{
+"a2":"Era para lá que Neco ia.",
+"a3":"Hebrom não é citada.",
+"a4":"Ali ele foi ferido."
+},
+"u07-l03-e5":{
+"a2":"Foi uma Páscoa como poucas.",
+"a3":"Ele foi muito fiel.",
+"a4":"Deus falou por ele, mas Neco não era profeta."
+},
+"u07-l04-q01":{
+"a2":"É a ênfase de 2 Crônicas 33.",
+"a3":"É a ênfase de 2 Crônicas 34.",
+"a4":"É a ênfase de 2 Crônicas 35."
+},
+"u07-l04-e1":{
+"a2":"Josias reinou antes.",
+"a3":"Jeoaquim reinou antes.",
+"a4":"Ezequias reinou bem antes."
+},
+"u07-l04-e2":{
+"a2":"O motivo era compaixão.",
+"a3":"Recompensa não é citada.",
+"a4":"O rei nem os ouvia."
+},
+"u07-l04-e3":{
+"a2":"Eles não obedeceram.",
+"a3":"Eles ouviram e zombaram.",
+"a4":"Pagamento não é citado."
+},
+"u07-l04-e4":{
+"a2":"Seria pouco demais.",
+"a3":"Seria pouco demais.",
+"a4":"Seria tempo demais."
+},
+"u07-l04-e5":{
+"a2":"O capítulo conta o exílio com dor.",
+"a3":"O exílio está no mesmo capítulo.",
+"a4":"O texto dá a honra a Deus."
+},
+"u07-checkpoint-e1":{
+"a2":"Os reis perderam a força.",
+"a3":"O Egito é que venceu Josias.",
+"a4":"O reino caiu."
+},
+"u07-checkpoint-e2":{
+"a2":"Ele agiu na hora.",
+"a3":"Ele assumiu o problema.",
+"a4":"Ele leu para todos."
+},
+"u07-checkpoint-e3":{
+"a2":"Está em 33:11-12; a pergunta pede a que distorce.",
+"a3":"Está em 33:15-16; não é a distorção.",
+"a4":"Está em 33:17; a frase está certa."
+},
+"u07-checkpoint-e4":{
+"a2":"É volta, não fuga.",
+"a3":"O convite é para agora.",
+"a4":"Calar não é o convite."
+}
+}

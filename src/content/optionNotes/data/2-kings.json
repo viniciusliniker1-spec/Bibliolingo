@@ -1,0 +1,842 @@
+{
+"u01-l01-q01":{
+"a2":"Eliseu recusou o pagamento.",
+"a3":"Ele era profeta, não rei.",
+"a4":"Ele foi levado ao céu."
+},
+"u01-l01-e1":{
+"a2":"O manto ele recebeu, mas o pedido foi outro.",
+"a3":"Betel era só parada no caminho.",
+"a4":"Ele não pede companhia, e sim o espírito."
+},
+"u01-l01-e2":{
+"a2":"Sacrifício não é a ordem.",
+"a3":"Eliseu não quis pagamento.",
+"a4":"Jejum não é a ordem."
+},
+"u01-l01-e3":{
+"a2":"Ele não pediu nada.",
+"a3":"Os servos foram quem o convenceu.",
+"a4":"Ele chegou com carros e cavalos, à vista de todos."
+},
+"u01-l01-e4":{
+"a2":"O lucro vinha da cura, não da pessoa.",
+"a3":"Templo não é citado.",
+"a4":"Caminho não faz sentido aqui."
+},
+"u01-l01-e5":{
+"a2":"Ela veio pela palavra de Deus.",
+"a3":"Ele recusou preço.",
+"a4":"Ele foi curado antes de confessar sua fé."
+},
+"u01-l02-q01":{
+"a2":"Roma vem séculos depois.",
+"a3":"Israel nunca tomou Nínive.",
+"a4":"Judá não tomou o Egito."
+},
+"u01-l02-e1":{
+"a2":"Hazael reinou na Síria.",
+"a3":"Jeroboão II é bisneto de Jeú.",
+"a4":"Menaém vem bem depois."
+},
+"u01-l02-e2":{
+"a2":"Houve sangue e troca de reis.",
+"a3":"Os reinos seguiram separados.",
+"a4":"O norte não voltou a Jerusalém."
+},
+"u01-l02-e3":{
+"a2":"A Babilônia tomou Jerusalém depois.",
+"a3":"O Egito não socorreu Samaria.",
+"a4":"A Pérsia vem depois da Babilônia."
+},
+"u01-l02-e4":{
+"a2":"A culpa citada é a idolatria.",
+"a3":"Eles serviram aos deuses dos povos.",
+"a4":"Mestres não é a palavra."
+},
+"u01-l02-e5":{
+"a2":"A Assíria foi o meio, não a única razão.",
+"a3":"O tributo faltou, mas a raiz é outra.",
+"a4":"O texto olha séculos, não só o último rei."
+},
+"u01-l03-q01":{
+"a2":"Ele não se rendeu.",
+"a3":"Isaías anunciou a derrota dela.",
+"a4":"Ele voltou para Nínive."
+},
+"u01-l03-e1":{
+"a2":"Ele a destruiu.",
+"a3":"O problema era o povo, não a Assíria.",
+"a4":"O texto só diz que ele a quebrou."
+},
+"u01-l03-e2":{
+"a2":"Ele queria que todos ouvissem.",
+"a3":"O alvo era o povo de Jerusalém.",
+"a4":"Ele zombou de Deus."
+},
+"u01-l03-e3":{
+"a2":"Ele não a rasgou.",
+"a3":"Ele foi a Deus com ela.",
+"a4":"Ele não a queimou."
+},
+"u01-l03-e4":{
+"a2":"Seria pouco demais.",
+"a3":"Pares não é o número.",
+"a4":"O texto conta homens, não dias."
+},
+"u01-l03-e5":{
+"a2":"Ele viu o perigo e agiu.",
+"a3":"Ele mandou chamar Isaías.",
+"a4":"Ele orou antes do livramento."
+},
+"u01-l04-q01":{
+"a2":"Quem queimou um rolo foi Jeoaquim, em Jeremias.",
+"a3":"Ele pôs ídolos no templo.",
+"a4":"Ele o destruiu."
+},
+"u01-l04-e1":{
+"a2":"Ele o leu para todo o povo.",
+"a3":"Nada foi feito em segredo.",
+"a4":"Guerra santa não é citada."
+},
+"u01-l04-e2":{
+"a2":"Ele era rei, não profeta.",
+"a3":"Quem achou o livro foi Hilquias.",
+"a4":"O cerco foi no tempo do pai dele."
+},
+"u01-l04-e3":{
+"a2":"O Egito dominou, mas não destruiu.",
+"a3":"A divisão foi com Roboão.",
+"a4":"Samaria já tinha caído."
+},
+"u01-l04-e4":{
+"a2":"A Babilônia ficava lá, mas o texto diz o reino.",
+"a3":"Samaria era de Israel.",
+"a4":"A Síria é outro reino."
+},
+"u01-l04-e5":{
+"a2":"O exílio ainda continuava.",
+"a3":"O texto não diz isso.",
+"a4":"Ele vivo mantém a esperança."
+},
+"u01-checkpoint-e1":{
+"a2":"O texto vai além das armas.",
+"a3":"O narrador não fala em sorte.",
+"a4":"A palavra deles se cumpriu."
+},
+"u01-checkpoint-e2":{
+"a2":"A graça não tem preço.",
+"a3":"Ele mentiu de propósito.",
+"a4":"O tema é cobiça, não anúncio."
+},
+"u01-checkpoint-e3":{
+"a2":"Está em 17:13-15; a pergunta pede a que distorce.",
+"a3":"Está em 17:18; não é a distorção.",
+"a4":"Judá também é citado em 17:19; está certa."
+},
+"u01-checkpoint-e4":{
+"a2":"Ele falou com Deus.",
+"a3":"Jejum não é o que o texto diz.",
+"a4":"Canto não é citado."
+},
+"u02-l01-q01":{
+"a2":"É a ênfase de 2 Reis 3–4.",
+"a3":"É a ênfase de 2 Reis 5.",
+"a4":"É a ênfase de 2 Reis 6."
+},
+"u02-l01-e1":{
+"a2":"Elias é quem o repreende por não buscar a Deus.",
+"a3":"Jerusalém não é procurada.",
+"a4":"Josafá não é consultado aí."
+},
+"u02-l01-e2":{
+"a2":"Isso foi com os dois primeiros.",
+"a3":"Elias foi por vontade de Deus.",
+"a4":"Ele ficou e pediu misericórdia."
+},
+"u02-l01-e3":{
+"a2":"Os discípulos de Jericó viram só de longe.",
+"a3":"Ele andava e conversava.",
+"a4":"O carro era de fogo."
+},
+"u02-l01-e4":{
+"a2":"Cajado lembra Moisés.",
+"a3":"Cinto não é citado aí.",
+"a4":"O bordão é de outra cena."
+},
+"u02-l01-e5":{
+"a2":"Ele chama por Deus, e as águas se abrem.",
+"a3":"A pergunta é para Deus.",
+"a4":"Ele sabia que Elias tinha partido."
+},
+"u02-l02-q01":{
+"a2":"É a ênfase de 2 Reis 1–2.",
+"a3":"É a ênfase de 2 Reis 5.",
+"a4":"É a ênfase de 2 Reis 6."
+},
+"u02-l02-e1":{
+"a2":"Armas não eram a falta.",
+"a3":"Divisão não é citada.",
+"a4":"Doença não é citada."
+},
+"u02-l02-e2":{
+"a2":"Era para pagar a dívida.",
+"a3":"Ela vendeu logo.",
+"a4":"O rei não é procurado."
+},
+"u02-l02-e3":{
+"a2":"Dívida é da outra mulher.",
+"a3":"O filho nem tinha nascido.",
+"a4":"Carta não é citada."
+},
+"u02-l02-e4":{
+"a2":"Gerizim é o monte das bênçãos.",
+"a3":"Sinai é de Moisés.",
+"a4":"Moriá é o monte do templo."
+},
+"u02-l02-e5":{
+"a2":"Uma delas era bem pobre.",
+"a3":"Ele ora e depende de Deus.",
+"a4":"A sunamita correu e falou da sua dor."
+},
+"u02-l03-q01":{
+"a2":"É a ênfase de 2 Reis 1–2.",
+"a3":"É a ênfase de 2 Reis 3–4.",
+"a4":"É a ênfase de 2 Reis 6."
+},
+"u02-l03-e1":{
+"a2":"Rimom era o deus da Síria.",
+"a3":"O rei de Israel até se assustou.",
+"a4":"Quem falou foi uma menina."
+},
+"u02-l03-e2":{
+"a2":"Ele esperava um gesto, não duvidava do cargo.",
+"a3":"Contaminação não é citada.",
+"a4":"Ele queria que o profeta saísse até ele."
+},
+"u02-l03-e3":{
+"a2":"Ele não ficou com nada.",
+"a3":"Jerusalém não é citada.",
+"a4":"Ele recusou tudo."
+},
+"u02-l03-e4":{
+"a2":"A Síria era a terra dele.",
+"a3":"A palavra do texto é Israel.",
+"a4":"Samaria é a cidade; o texto diz Israel."
+},
+"u02-l03-e5":{
+"a2":"Aqui o estrangeiro dá o exemplo.",
+"a3":"Os presentes foram recusados.",
+"a4":"Ele agiu por cobiça."
+},
+"u02-l04-q01":{
+"a2":"É a ênfase de 2 Reis 1–2.",
+"a3":"É a ênfase de 2 Reis 3–4.",
+"a4":"É a ênfase de 2 Reis 5."
+},
+"u02-l04-e1":{
+"a2":"O ferro é que subiu.",
+"a3":"Sacrifício não é citado.",
+"a4":"Corrente não é citada."
+},
+"u02-l04-e2":{
+"a2":"A visão era em Dotã, no monte.",
+"a3":"Os sírios ainda cercavam a cidade.",
+"a4":"Tendas queimando não é citado."
+},
+"u02-l04-e3":{
+"a2":"Ele impediu qualquer dano.",
+"a3":"Templo não é citado.",
+"a4":"Resgate não é citado."
+},
+"u02-l04-e4":{
+"a2":"Ele não era cego; faltava ver.",
+"a3":"Unção não é citada.",
+"a4":"Lavar é da história de Naamã."
+},
+"u02-l04-e5":{
+"a2":"Em número, os sírios eram mais.",
+"a3":"A frase é para acalmar, não ensinar isso.",
+"a4":"O ponto é Deus, não os profetas."
+},
+"u02-checkpoint-e1":{
+"a2":"O machado foi um milagre pequeno.",
+"a3":"Ele cuidou de uma viúva.",
+"a4":"Eliseu continuou."
+},
+"u02-checkpoint-e2":{
+"a2":"Essa cena fala de cuidado no dia a dia.",
+"a3":"Essa cena fala de bondade ao inimigo.",
+"a4":"Essa cena fala de humildade."
+},
+"u02-checkpoint-e3":{
+"a2":"Está em 5:13-14; a pergunta pede a que distorce.",
+"a3":"Está em 5:2-3; não é a distorção.",
+"a4":"Está em 5:15; a frase está certa."
+},
+"u02-checkpoint-e4":{
+"a2":"Cajado não é o que ele pegou.",
+"a3":"O carro levou embora, não ficou.",
+"a4":"Cinto não é o que ele pegou."
+},
+"u03-l01-q01":{
+"a2":"É a ênfase de 2 Reis 8.",
+"a3":"É a ênfase de 2 Reis 9.",
+"a4":"É a ênfase de 2 Reis 10."
+},
+"u03-l01-e1":{
+"a2":"Eles estavam presos no cerco.",
+"a3":"O rei só soube depois.",
+"a4":"Eles não foram lá."
+},
+"u03-l01-e2":{
+"a2":"Notícia de casa não é citada.",
+"a3":"Israel nem lutou.",
+"a4":"Praga não é citada."
+},
+"u03-l01-e3":{
+"a2":"Eles voltaram para a cidade.",
+"a3":"Recompensa não é citada.",
+"a4":"Eles não quiseram esperar a manhã."
+},
+"u03-l01-e4":{
+"a2":"Praça não é o lugar.",
+"a3":"Torre não é o lugar.",
+"a4":"Muralha não é o lugar."
+},
+"u03-l01-e5":{
+"a2":"Os excluídos é que tomaram a iniciativa.",
+"a3":"Eles acharam errado esperar.",
+"a4":"Deus já tinha feito os sírios fugirem."
+},
+"u03-l02-q01":{
+"a2":"É a ênfase de 2 Reis 7.",
+"a3":"É a ênfase de 2 Reis 9.",
+"a4":"É a ênfase de 2 Reis 10."
+},
+"u03-l02-e1":{
+"a2":"O filho já estava crescido.",
+"a3":"Eliseu não é o pedido.",
+"a4":"Geazi até ajudou, ao contar a história."
+},
+"u03-l02-e2":{
+"a2":"Cargo não é citado.",
+"a3":"Ele não era profeta.",
+"a4":"Ele só contava os feitos."
+},
+"u03-l02-e3":{
+"a2":"Quem estava doente era o rei.",
+"a3":"Elias não é a causa.",
+"a4":"Hazael é quem trouxe presentes."
+},
+"u03-l02-e4":{
+"a2":"Jorão era rei de Israel.",
+"a3":"Acazias era rei de Judá.",
+"a4":"Jeú tornou-se rei de Israel."
+},
+"u03-l02-e5":{
+"a2":"Ele chora, mas não duvida.",
+"a3":"Ele chorou por Israel.",
+"a4":"Essa notícia era triste."
+},
+"u03-l03-q01":{
+"a2":"É a ênfase de 2 Reis 7.",
+"a3":"É a ênfase de 2 Reis 8.",
+"a4":"É a ênfase de 2 Reis 10."
+},
+"u03-l03-e1":{
+"a2":"Ele mandou outro no lugar.",
+"a3":"Josafá não tem parte nisso.",
+"a4":"O enviado era discípulo de profeta."
+},
+"u03-l03-e2":{
+"a2":"O Carmelo é de Elias.",
+"a3":"Samaria não é o lugar.",
+"a4":"Ali ele tinha sido ferido antes."
+},
+"u03-l03-e3":{
+"a2":"Pedras foram com Nabote.",
+"a3":"As flechas foram em Jorão.",
+"a4":"Ela ficou e se enfeitou na janela."
+},
+"u03-l03-e4":{
+"a2":"Vestes não são citadas.",
+"a3":"Joias não são citadas.",
+"a4":"Ela não foi queimada."
+},
+"u03-l03-e5":{
+"a2":"Devolução não é citada.",
+"a3":"Ele cita a palavra de Deus, não só o pecado.",
+"a4":"Ele não teve pena."
+},
+"u03-l04-q01":{
+"a2":"É a ênfase de 2 Reis 7.",
+"a3":"É a ênfase de 2 Reis 8.",
+"a4":"É a ênfase de 2 Reis 9."
+},
+"u03-l04-e1":{
+"a2":"Banquete não é o convite.",
+"a3":"Ele fingiu servir a Baal, sem fazer lei.",
+"a4":"Eles vieram por conta própria."
+},
+"u03-l04-e2":{
+"a2":"O lugar foi desonrado, não consagrado.",
+"a3":"O que ele queimou foram as colunas.",
+"a4":"Ele o derrubou."
+},
+"u03-l04-e3":{
+"a2":"Moloque não é citado aí.",
+"a3":"O exército do céu é de Manassés.",
+"a4":"O texto aponta os bezerros."
+},
+"u03-l04-e4":{
+"a2":"Jeroboão I já tinha morrido.",
+"a3":"Josafá era rei de Judá.",
+"a4":"Salmaneser vem depois, da Assíria."
+},
+"u03-l04-e5":{
+"a2":"Parte do que ele fez foi aprovada.",
+"a3":"O texto aponta sua falha.",
+"a4":"Israel perdeu terras no tempo dele."
+},
+"u03-checkpoint-e1":{
+"a2":"Ele agiu sem ser consultado.",
+"a3":"Ele falou até do futuro da Síria.",
+"a4":"O texto mostra Deus no controle."
+},
+"u03-checkpoint-e2":{
+"a2":"Ele duvidou da notícia.",
+"a3":"Ele se irritou com o profeta.",
+"a4":"Ele anunciou; o tema é não calar."
+},
+"u03-checkpoint-e3":{
+"a2":"Está em 10:28; a pergunta pede a que distorce.",
+"a3":"Está em 10:29; não é a distorção.",
+"a4":"Está em 10:30; a frase está certa."
+},
+"u03-checkpoint-e4":{
+"a2":"Menaém é do capítulo 15.",
+"a3":"Geazi era servo do profeta.",
+"a4":"Jorão era rei de Israel."
+},
+"u04-l01-q01":{
+"a2":"É a ênfase de 2 Reis 12.",
+"a3":"É a ênfase de 13:1-19.",
+"a4":"É a ênfase de 13:20-25."
+},
+"u04-l01-e1":{
+"a2":"Ela é do tempo de Salomão.",
+"a3":"Josafá já tinha morrido.",
+"a4":"Ela queria matá-lo."
+},
+"u04-l01-e2":{
+"a2":"Foi mais tempo.",
+"a3":"Foi menos tempo.",
+"a4":"Foi mais tempo."
+},
+"u04-l01-e3":{
+"a2":"A aliança incluía Deus e o povo.",
+"a3":"Os reinos seguiram separados.",
+"a4":"Profetas não são citados nela."
+},
+"u04-l01-e4":{
+"a2":"Ele era mais novo.",
+"a3":"Ele era bem mais novo.",
+"a4":"Ele era bem mais novo."
+},
+"u04-l01-e5":{
+"a2":"Uma mulher corajosa o salvou.",
+"a3":"Ela tentou acabar com a linhagem.",
+"a4":"O que valeu foi Deus, não os muros."
+},
+"u04-l02-q01":{
+"a2":"É a ênfase de 2 Reis 11.",
+"a3":"É a ênfase de 13:1-19.",
+"a4":"É a ênfase de 13:20-25."
+},
+"u04-l02-e1":{
+"a2":"Eliseu atuava no norte.",
+"a3":"Josafá já tinha morrido.",
+"a4":"Jeú era rei de Israel."
+},
+"u04-l02-e2":{
+"a2":"Tiro é da obra de Salomão.",
+"a3":"Eram ofertas, não imposto novo.",
+"a4":"Esses tesouros foram para Hazael."
+},
+"u04-l02-e3":{
+"a2":"A razão é a honestidade deles.",
+"a3":"O dinheiro passava pelas mãos deles.",
+"a4":"A lei não diz isso."
+},
+"u04-l02-e4":{
+"a2":"Tabernáculo já não era usado.",
+"a3":"Exército não é tesouro.",
+"a4":"A outra fonte era a casa do rei."
+},
+"u04-l02-e5":{
+"a2":"O templo foi mesmo consertado.",
+"a3":"Joiada foi muito honrado.",
+"a4":"A obra foi boa."
+},
+"u04-l03-q01":{
+"a2":"É a ênfase de 2 Reis 11.",
+"a3":"É a ênfase de 2 Reis 12.",
+"a4":"É a ênfase de 13:20-25."
+},
+"u04-l03-e1":{
+"a2":"A Assíria vem depois.",
+"a3":"Neco é do tempo de Josias.",
+"a4":"Mesa é do capítulo 3."
+},
+"u04-l03-e2":{
+"a2":"Oferta não é a ordem.",
+"a3":"Ele os usou, não quebrou.",
+"a4":"Era para atirar na hora."
+},
+"u04-l03-e3":{
+"a2":"Ele bateu, mas pouco.",
+"a3":"Elas não quebraram.",
+"a4":"O texto fala do número de vezes."
+},
+"u04-l03-e4":{
+"a2":"Ele diz meu, não nosso.",
+"a3":"Santo não é a palavra.",
+"a4":"Grande não é a palavra."
+},
+"u04-l03-e5":{
+"a2":"O profeta queria mais vitórias.",
+"a3":"O gesto mostrava disposição, não mágica.",
+"a4":"A resposta dele fez diferença."
+},
+"u04-l04-q01":{
+"a2":"É a ênfase de 2 Reis 11.",
+"a3":"É a ênfase de 2 Reis 12.",
+"a4":"É a ênfase de 13:1-19."
+},
+"u04-l04-e1":{
+"a2":"Sumiço não é citado.",
+"a3":"Terremoto não é citado.",
+"a4":"Ele voltou a viver."
+},
+"u04-l04-e2":{
+"a2":"Templo não é citado.",
+"a3":"Pedido não é citado.",
+"a4":"Ordem não é citada."
+},
+"u04-l04-e3":{
+"a2":"O povo não largou os pecados.",
+"a3":"Joacaz fez o que era mau.",
+"a4":"O motivo dado é a aliança."
+},
+"u04-l04-e4":{
+"a2":"Colheitas não são citadas.",
+"a3":"Muralhas não são citadas.",
+"a4":"Tendas não são citadas."
+},
+"u04-l04-e5":{
+"a2":"Culto aos ossos não é citado.",
+"a3":"Ele já estava morto.",
+"a4":"O milagre foi depois da morte dele."
+},
+"u04-checkpoint-e1":{
+"a2":"Joacaz era mau e foi ouvido.",
+"a3":"Uma mulher salvou o menino.",
+"a4":"Ela foi guardada."
+},
+"u04-checkpoint-e2":{
+"a2":"Ela tomou o trono à força.",
+"a3":"Esse é outro Joás, do norte.",
+"a4":"Ele orou, mas não cuidou do templo."
+},
+"u04-checkpoint-e3":{
+"a2":"Está em 13:19; a pergunta pede a que distorce.",
+"a3":"Está em 13:17; não é a distorção.",
+"a4":"Era a flecha da vitória do SENHOR; está certa."
+},
+"u04-checkpoint-e4":{
+"a2":"Davi não está nesse trio.",
+"a3":"Moisés não está nesse trio.",
+"a4":"Josué não está nesse trio."
+},
+"u05-l01-q01":{
+"a2":"É a ênfase de 2 Reis 17.",
+"a3":"É a ênfase de 2 Reis 18–19.",
+"a4":"É a ênfase de 2 Reis 20."
+},
+"u05-l01-e1":{
+"a2":"Jeú perdeu território.",
+"a3":"Joás era o pai dele.",
+"a4":"Menaém vem depois."
+},
+"u05-l01-e2":{
+"a2":"Judá não é citado nisso.",
+"a3":"O Egito foi com Oseias.",
+"a4":"Refém não é citado."
+},
+"u05-l01-e3":{
+"a2":"Ele gostou do altar.",
+"a3":"Ele ofereceu no altar novo, em Jerusalém.",
+"a4":"Ele mexeu no templo que já havia."
+},
+"u05-l01-e4":{
+"a2":"Samaria não é o modelo.",
+"a3":"Betel não é o modelo.",
+"a4":"Tiro não é o modelo."
+},
+"u05-l01-e5":{
+"a2":"O rei prosperou e fez o que era mau.",
+"a3":"O texto fala da compaixão de Deus.",
+"a4":"Não foi castigo ali."
+},
+"u05-l02-q01":{
+"a2":"É a ênfase de 2 Reis 14–16.",
+"a3":"É a ênfase de 2 Reis 18–19.",
+"a4":"É a ênfase de 2 Reis 20."
+},
+"u05-l02-e1":{
+"a2":"Foi menos tempo.",
+"a3":"Foi mais tempo.",
+"a4":"Foi menos tempo."
+},
+"u05-l02-e2":{
+"a2":"Tributo já não bastava.",
+"a3":"O destino foi a Assíria.",
+"a4":"Jerusalém não os recebeu assim."
+},
+"u05-l02-e3":{
+"a2":"O motivo dado é o pecado.",
+"a3":"O problema era a idolatria.",
+"a4":"Judá não é a causa."
+},
+"u05-l02-e4":{
+"a2":"Os reis ajudaram a desviar.",
+"a3":"O texto fala de profetas e videntes.",
+"a4":"Anciãos não são citados."
+},
+"u05-l02-e5":{
+"a2":"O trecho não fala de táticas.",
+"a3":"Judá é avisado, não convocado.",
+"a4":"A razão dada é a aliança."
+},
+"u05-l03-q01":{
+"a2":"É a ênfase de 2 Reis 14–16.",
+"a3":"É a ênfase de 2 Reis 17.",
+"a4":"É a ênfase de 2 Reis 20."
+},
+"u05-l03-e1":{
+"a2":"Ele gritou para todos.",
+"a3":"Ele falou antes de atacar.",
+"a4":"Casamento não é citado."
+},
+"u05-l03-e2":{
+"a2":"Ele não a rasgou.",
+"a3":"Ele foi direto ao templo.",
+"a4":"O Egito é zombado, não chamado."
+},
+"u05-l03-e3":{
+"a2":"Eliseu já tinha morrido.",
+"a3":"Jeremias vem um século depois.",
+"a4":"Miqueias é dessa época, mas não é o citado."
+},
+"u05-l03-e4":{
+"a2":"Verde seria cana viva.",
+"a3":"É parecido, mas o texto diz quebrada.",
+"a4":"Podre não é a palavra."
+},
+"u05-l03-e5":{
+"a2":"Ele agiu: orou e chamou o profeta.",
+"a3":"Ele confiou em Deus, não no Egito.",
+"a4":"Ele procurou Isaías."
+},
+"u05-l04-q01":{
+"a2":"É a ênfase de 2 Reis 14–16.",
+"a3":"É a ênfase de 2 Reis 17.",
+"a4":"É a ênfase de 2 Reis 18–19."
+},
+"u05-l04-e1":{
+"a2":"Deus mudou o anúncio.",
+"a3":"Ele continuou rei.",
+"a4":"A Assíria caiu depois dele."
+},
+"u05-l04-e2":{
+"a2":"Avançar seria fácil, ele disse.",
+"a3":"Sol parado é de Josué.",
+"a4":"Chuva não é citada."
+},
+"u05-l04-e3":{
+"a2":"Ele mostrou muito mais.",
+"a3":"Ele não escondeu nada.",
+"a4":"Mapas não são citados."
+},
+"u05-l04-e4":{
+"a2":"O texto diz o nome do reino.",
+"a3":"Samaria já tinha caído.",
+"a4":"Tiro não é o destino."
+},
+"u05-l04-e5":{
+"a2":"Ele disse que a palavra era boa.",
+"a3":"Isso só vem depois.",
+"a4":"Ele acreditou no que ouviu."
+},
+"u05-checkpoint-e1":{
+"a2":"Jerusalém escapou sem lutar.",
+"a3":"Samaria foi rica e caiu.",
+"a4":"Acaz fez isso e se deu mal."
+},
+"u05-checkpoint-e2":{
+"a2":"Ele buscou a Deus.",
+"a3":"Ele buscou ajuda, não copiou.",
+"a4":"Ele venceu guerras, não copiou."
+},
+"u05-checkpoint-e3":{
+"a2":"Está em 19:14-15; a pergunta pede a que distorce.",
+"a3":"Está em 19:20; não é a distorção.",
+"a4":"Está em 19:35; a frase está certa."
+},
+"u05-checkpoint-e4":{
+"a2":"É a região; o texto diz o reino.",
+"a3":"A Síria já tinha caído.",
+"a4":"A Pérsia vem depois."
+},
+"u06-l01-q01":{
+"a2":"É a ênfase de 2 Reis 22–23.",
+"a3":"É a ênfase de 2 Reis 24.",
+"a4":"É a ênfase de 2 Reis 25."
+},
+"u06-l01-e1":{
+"a2":"Esse é o tempo de Josias.",
+"a3":"Esse é o tempo de Ezequias.",
+"a4":"Esse é o tempo de Acaz."
+},
+"u06-l01-e2":{
+"a2":"Ele desfez tudo.",
+"a3":"Joiada é de outra época.",
+"a4":"O livro só aparece com Josias."
+},
+"u06-l01-e3":{
+"a2":"Acabe reinou no norte, antes.",
+"a3":"Ele é que foi violento.",
+"a4":"O texto fala de sangue de gente."
+},
+"u06-l01-e4":{
+"a2":"O texto fala da casa do SENHOR.",
+"a3":"Monte não é a palavra.",
+"a4":"Os pátios eram do templo; a palavra aqui é templo."
+},
+"u06-l01-e5":{
+"a2":"Ele é lembrado pelo mal.",
+"a3":"A divisão foi séculos antes.",
+"a4":"Ele encheu o templo de ídolos."
+},
+"u06-l02-q01":{
+"a2":"É a ênfase de 2 Reis 21.",
+"a3":"É a ênfase de 2 Reis 24.",
+"a4":"É a ênfase de 2 Reis 25."
+},
+"u06-l02-e1":{
+"a2":"Safã leu o livro ao rei.",
+"a3":"Hulda explicou a palavra.",
+"a4":"Ezequias já tinha morrido."
+},
+"u06-l02-e2":{
+"a2":"Ele levou o livro a sério.",
+"a3":"Ele agiu na hora.",
+"a4":"Ele o leu ao povo."
+},
+"u06-l02-e3":{
+"a2":"Tabernáculos não é a festa citada.",
+"a3":"Expiação não é o que ele celebra.",
+"a4":"Purim só vem no tempo de Ester."
+},
+"u06-l02-e4":{
+"a2":"Débora é do livro de Juízes.",
+"a3":"Miriã é do tempo de Moisés.",
+"a4":"Ana é mãe de Samuel."
+},
+"u06-l02-e5":{
+"a2":"Ele a cumpriu de todo o coração.",
+"a3":"Eles participaram.",
+"a4":"A reforma foi feita; a causa é outra."
+},
+"u06-l03-q01":{
+"a2":"É a ênfase de 2 Reis 21.",
+"a3":"É a ênfase de 2 Reis 22–23.",
+"a4":"É a ênfase de 2 Reis 25."
+},
+"u06-l03-e1":{
+"a2":"Ele foi só sepultado em Jerusalém.",
+"a3":"Neco ia para perto dali; Josias o enfrentou antes.",
+"a4":"Samaria não é o lugar."
+},
+"u06-l03-e2":{
+"a2":"A Assíria já tinha perdido a força.",
+"a3":"A Pérsia vem depois.",
+"a4":"A Grécia vem bem depois."
+},
+"u06-l03-e3":{
+"a2":"Jeoaquim é o pai de Joaquim.",
+"a3":"Amom reinou antes de Josias.",
+"a4":"Jeoacaz foi levado ao Egito."
+},
+"u06-l03-e4":{
+"a2":"Essa é a queda de Samaria.",
+"a3":"Esse é o ano da morte de Josias.",
+"a4":"Essa é a queda da Babilônia."
+},
+"u06-l03-e5":{
+"a2":"O texto diz que foi ordem do SENHOR.",
+"a3":"O narrador liga tudo à aliança.",
+"a4":"Ele cita também os pecados de Manassés."
+},
+"u06-l04-q01":{
+"a2":"É a ênfase de 2 Reis 21.",
+"a3":"É a ênfase de 2 Reis 22–23.",
+"a4":"É a ênfase de 2 Reis 24."
+},
+"u06-l04-e1":{
+"a2":"Ele foi levado vivo.",
+"a3":"Governador foi Gedalias.",
+"a4":"Ele tentou fugir e foi pego."
+},
+"u06-l04-e2":{
+"a2":"O texto cita o comandante dele.",
+"a3":"O Egito não destruiu o templo.",
+"a4":"Senaqueribe é do tempo de Ezequias."
+},
+"u06-l04-e3":{
+"a2":"Jeremias era profeta.",
+"a3":"Safã é o avô de Gedalias.",
+"a4":"Ele destruiu a cidade."
+},
+"u06-l04-e4":{
+"a2":"É a região; o texto diz o reino.",
+"a3":"A Pérsia vem depois.",
+"a4":"A Síria não é o lugar."
+},
+"u06-l04-e5":{
+"a2":"A volta só vem com Ciro.",
+"a3":"O texto não diz isso.",
+"a4":"Joaquim tinha se rendido."
+},
+"u06-checkpoint-e1":{
+"a2":"O texto olha também para o pecado.",
+"a3":"Judá caiu mesmo assim.",
+"a4":"O texto liga a queda a ela."
+},
+"u06-checkpoint-e2":{
+"a2":"Ele voltou aos ídolos.",
+"a3":"Ali não há livro achado.",
+"a4":"Ali é destruição, não mudança."
+},
+"u06-checkpoint-e3":{
+"a2":"Está em 25:29; a pergunta pede a que distorce.",
+"a3":"Está em 25:9-10; não é a distorção.",
+"a4":"Joaquim ainda vivia; a frase está certa."
+},
+"u06-checkpoint-e4":{
+"a2":"Colheita não é a festa.",
+"a3":"Coroação não é a festa.",
+"a4":"Guerra não combina com a festa."
+}
+}

@@ -4,6 +4,7 @@ import { exerciseAnswerDetails, type ExerciseAnswerDetails } from "../domain/noa
 import { playFeedbackSound } from "../services/feedbackSound";
 import { playHapticFeedback } from "../services/haptics";
 import { webVisualAssets } from "../assets/visualAssets";
+import { loadOptionNotes, optionFeedback } from "../content/optionNotes";
 import { displayOrderForOptions } from "../lib/shuffle";
 import type { Exercise } from "../types/content";
 
@@ -51,7 +52,7 @@ export function ExerciseView({
   const answered = typeof result === "boolean";
   const selectedFeedback =
     exercise.type !== "word-blocks" && selectedOption
-      ? exercise.optionExplanations?.[selectedOption]
+      ? optionFeedback(exercise, selectedOption)
       : undefined;
 
   // Ordem de exibição embaralhada de forma determinística pelo id da questão;
@@ -62,6 +63,7 @@ export function ExerciseView({
   );
 
   useEffect(() => {
+    void loadOptionNotes(exercise.id);
     setSelectedOption(undefined);
     setSelectedBlocks([]);
   }, [exercise.id]);

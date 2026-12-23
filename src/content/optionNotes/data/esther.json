@@ -1,0 +1,422 @@
+{
+"u01-l01-q01":{
+"a2":"Ela viveu na Pérsia, como rainha.",
+"a3":"Ele era um judeu de Susã.",
+"a4":"Purim veio depois dela."
+},
+"u01-l01-e1":{
+"a2":"Davi viveu séculos antes.",
+"a3":"O Egito ficou bem para trás.",
+"a4":"Quem governa já é a Pérsia."
+},
+"u01-l01-e2":{
+"a2":"Conspiração foi de dois eunucos.",
+"a3":"Casamento secreto não é citado.",
+"a4":"Deuses não são citados."
+},
+"u01-l01-e3":{
+"a2":"Irmã não é o que o texto diz.",
+"a3":"Ela era solteira.",
+"a4":"Ela era prima dele."
+},
+"u01-l01-e4":{
+"a2":"Foi o contrário.",
+"a3":"O segredo era sobre o povo dela.",
+"a4":"Ela foi viver no palácio."
+},
+"u01-l01-e5":{
+"a2":"O povo é salvo no fim.",
+"a3":"O livro mostra sinais de cuidado.",
+"a4":"Tudo se encaixa na história."
+},
+"u01-l02-q01":{
+"a2":"Ele morreu, e o decreto seguiu.",
+"a3":"Ele ficou perto e a aconselhou.",
+"a4":"Ele não sabia que atingia Ester."
+},
+"u01-l02-e1":{
+"a2":"Ele quis muito mais que isso.",
+"a3":"Ele queria vingança, não acordo.",
+"a4":"Ele mesmo agiu."
+},
+"u01-l02-e2":{
+"a2":"O rei não escolheu a data.",
+"a3":"Mardoqueu era o alvo.",
+"a4":"Acordo não é citado."
+},
+"u01-l02-e3":{
+"a2":"A frase usa outra palavra.",
+"a3":"A frase usa outra palavra.",
+"a4":"Povo ela já tinha."
+},
+"u01-l02-e4":{
+"a2":"O nome não é o motivo.",
+"a3":"Doença não é citada.",
+"a4":"Eram trinta dias, não anos."
+},
+"u01-l02-e5":{
+"a2":"Mardoqueu chama Ester a agir.",
+"a3":"Ele diz que ela tem um papel.",
+"a4":"Mardoqueu não era rei."
+},
+"u01-l03-q01":{
+"a2":"Ela os denunciou.",
+"a3":"Hamã é que morreu nela.",
+"a4":"Ela não volta mais na história."
+},
+"u01-l03-e1":{
+"a2":"O rei ofereceu, mas ela não quis isso.",
+"a3":"Viagem não é citada.",
+"a4":"Exílio não é o pedido."
+},
+"u01-l03-e2":{
+"a2":"Ele nem conseguiu dormir.",
+"a3":"Ester ainda não tinha pedido nada.",
+"a4":"Carta não é citada."
+},
+"u01-l03-e3":{
+"a2":"A praça foi onde ele honrou Mardoqueu.",
+"a3":"Torre não é citada.",
+"a4":"A história fala de uma forca."
+},
+"u01-l03-e4":{
+"a2":"Ele pediu roupa real e cavalo.",
+"a3":"Ele nem pensou em Mardoqueu.",
+"a4":"Deuses não são citados."
+},
+"u01-l03-e5":{
+"a2":"O orgulho derrubou Hamã.",
+"a3":"O livro mostra mais que acaso.",
+"a4":"Hamã sofreu a consequência."
+},
+"u01-l04-q01":{
+"a2":"O templo é outra história.",
+"a3":"A festa celebra a queda dele.",
+"a4":"O povo continua na Pérsia."
+},
+"u01-l04-e1":{
+"a2":"O Sinai é lembrado em outra festa.",
+"a3":"Isso é a festa da Dedicação.",
+"a4":"Isso é do tempo de Josué."
+},
+"u01-l04-e2":{
+"a2":"Hamã já tinha morrido.",
+"a3":"Ester chorou pedindo o fim dela.",
+"a4":"Mardoqueu queria salvar o povo."
+},
+"u01-l04-e3":{
+"a2":"O nome vem da sorte lançada.",
+"a3":"O nome vem da sorte lançada.",
+"a4":"O nome vem da sorte lançada."
+},
+"u01-l04-e4":{
+"a2":"Eles deram dos seus bens, não disso.",
+"a3":"O rei não os recebeu.",
+"a4":"O templo não é citado."
+},
+"u01-l04-e5":{
+"a2":"O jejum virou festa.",
+"a3":"A festa é nas casas, com todos.",
+"a4":"Todas as famílias participam."
+},
+"u01-checkpoint-e1":{
+"a2":"Foi o decreto do rei que os ameaçou.",
+"a3":"O rei foi enganado por Hamã.",
+"a4":"A sorte de Hamã falhou."
+},
+"u01-checkpoint-e2":{
+"a2":"Mardoqueu disse que era a hora dela.",
+"a3":"Ester pediu jejum a todos.",
+"a4":"Calar não a protegeria."
+},
+"u01-checkpoint-e3":{
+"a2":"Está em 7:10; a pergunta pede a que distorce.",
+"a3":"Está em 3:5-6; não é a distorção.",
+"a4":"Está em 6:1; a frase está certa."
+},
+"u01-checkpoint-e4":{
+"a2":"A Páscoa lembra a saída do Egito.",
+"a3":"Pentecostes é a festa da colheita.",
+"a4":"Tabernáculos lembra o deserto."
+},
+"u02-l01-q01":{
+"a2":"É a ênfase de Ester 3.",
+"a3":"É a ênfase de Ester 4.",
+"a4":"É a ênfase de Ester 5."
+},
+"u02-l01-e1":{
+"a2":"Ela era judia.",
+"a3":"Serva de Vasti ela não foi.",
+"a4":"Ela morava em Susã."
+},
+"u02-l01-e2":{
+"a2":"Hamã só aparece no capítulo 3.",
+"a3":"Carta não é citada.",
+"a4":"Contas não são citadas."
+},
+"u02-l01-e3":{
+"a2":"A Babilônia ficava no meio do império.",
+"a3":"A Grécia não é a citada.",
+"a4":"A Arábia não é a citada."
+},
+"u02-l01-e4":{
+"a2":"Ela volta no capítulo 6.",
+"a3":"O prêmio demorou muito.",
+"a4":"Carta não é citada."
+},
+"u02-l01-e5":{
+"a2":"O livro mostra exageros e injustiça.",
+"a3":"O povo foi salvo sendo judeu.",
+"a4":"O rei aceitou o plano de Hamã."
+},
+"u02-l02-q01":{
+"a2":"É a ênfase de Ester 1–2.",
+"a3":"É a ênfase de Ester 4.",
+"a4":"É a ênfase de Ester 5."
+},
+"u02-l02-e1":{
+"a2":"Prova ele não tinha.",
+"a3":"Ester nem sabia.",
+"a4":"Profecia não é citada."
+},
+"u02-l02-e2":{
+"a2":"Cavalos não são citados.",
+"a3":"Terras não são citadas.",
+"a4":"Palácio não é citado."
+},
+"u02-l02-e3":{
+"a2":"O cetro é o sinal de favor.",
+"a3":"Com manto não se sela.",
+"a4":"O trono é onde ele se senta."
+},
+"u02-l02-e4":{
+"a2":"A cidade ficou confusa, não alegre.",
+"a3":"O rei não estava irado.",
+"a4":"Não havia festa marcada."
+},
+"u02-l02-e5":{
+"a2":"Os judeus não fizeram mal a ninguém.",
+"a3":"A raiva começou em Hamã.",
+"a4":"A prata serviu ao preconceito."
+},
+"u02-l03-q01":{
+"a2":"É a ênfase de Ester 1–2.",
+"a3":"É a ênfase de Ester 3.",
+"a4":"É a ênfase de Ester 5."
+},
+"u02-l03-e1":{
+"a2":"Ele ficou à porta do palácio.",
+"a3":"Carta ao rei não é citada.",
+"a4":"Exército não é citado."
+},
+"u02-l03-e2":{
+"a2":"Esconder não é o pedido.",
+"a3":"Prata não é o pedido.",
+"a4":"Eles ficaram na cidade."
+},
+"u02-l03-e3":{
+"a2":"A frase dela fala de morrer.",
+"a3":"A frase dela fala de morrer.",
+"a4":"A frase dela fala de morrer."
+},
+"u02-l03-e4":{
+"a2":"Ela ainda era rainha.",
+"a3":"Vigia não é citada.",
+"a4":"Ele estava em Susã."
+},
+"u02-l03-e5":{
+"a2":"Ela sabia do perigo.",
+"a3":"Ela foi mesmo com risco.",
+"a4":"O povo também jejuou e se uniu."
+},
+"u02-l04-q01":{
+"a2":"É a ênfase de Ester 1–2.",
+"a3":"É a ênfase de Ester 3.",
+"a4":"É a ênfase de Ester 4."
+},
+"u02-l04-e1":{
+"a2":"Ele a recebeu bem.",
+"a3":"Mardoqueu não estava com ela.",
+"a4":"Hamã não decidiu nada."
+},
+"u02-l04-e2":{
+"a2":"Mardoqueu ficou à porta.",
+"a3":"Eram só dois convidados.",
+"a4":"O povo não foi convidado."
+},
+"u02-l04-e3":{
+"a2":"Era para matar, não para morar.",
+"a3":"Era para matar, não para morar.",
+"a4":"Coluna não é o que ele fez."
+},
+"u02-l04-e4":{
+"a2":"O rei o tratou bem.",
+"a3":"Presente não é citado.",
+"a4":"Zombaria não é citada."
+},
+"u02-l04-e5":{
+"a2":"Hamã era rico e vivia irritado.",
+"a3":"O cargo não o acalmou.",
+"a4":"Hamã era rico e invejoso."
+},
+"u02-checkpoint-e1":{
+"a2":"O decreto foi bem injusto.",
+"a3":"A volta não é o tema do livro.",
+"a4":"Ester entrou sem ser chamada."
+},
+"u02-checkpoint-e2":{
+"a2":"Mardoqueu era a vítima.",
+"a3":"Ester defendeu o povo.",
+"a4":"O rei só aceitou a ideia."
+},
+"u02-checkpoint-e3":{
+"a2":"Está em 4:14; a pergunta pede a que distorce.",
+"a3":"Está em 4:14; não é a distorção.",
+"a4":"Está em 4:13; a frase está certa."
+},
+"u02-checkpoint-e4":{
+"a2":"Ela já tinha sido afastada.",
+"a3":"Ele levava recados a Ester.",
+"a4":"Ele cuidava das mulheres."
+},
+"u03-l01-q01":{
+"a2":"É a ênfase de Ester 7.",
+"a3":"É a ênfase de 8:1–9:19.",
+"a4":"É a ênfase de 9:20–10:3."
+},
+"u03-l01-e1":{
+"a2":"Hamã só chegou depois.",
+"a3":"Ele não sabia da forca.",
+"a4":"Ester não é chamada nessa noite."
+},
+"u03-l01-e2":{
+"a2":"Desvio não é citado.",
+"a3":"Isso ele só soube no banquete.",
+"a4":"Invasão não é citada."
+},
+"u03-l01-e3":{
+"a2":"Ponte não é citada.",
+"a3":"Muralha não é citada.",
+"a4":"Era dentro da cidade."
+},
+"u03-l01-e4":{
+"a2":"Ester não passou pela cabeça dele.",
+"a3":"Ele só pensou em si mesmo.",
+"a4":"Teste não é citado."
+},
+"u03-l01-e5":{
+"a2":"Não há milagre visível nesse capítulo.",
+"a3":"Nenhum profeta aparece no livro.",
+"a4":"O rei nem sabia o que estava em jogo."
+},
+"u03-l02-q01":{
+"a2":"É a ênfase de Ester 6.",
+"a3":"É a ênfase de 8:1–9:19.",
+"a4":"É a ênfase de 9:20–10:3."
+},
+"u03-l02-e1":{
+"a2":"Ela fala do povo, não de oficiais.",
+"a3":"Roubo não é a acusação.",
+"a4":"O povo não queria rebelião."
+},
+"u03-l02-e2":{
+"a2":"Ela apontou um homem só.",
+"a3":"Hegai ajudou Ester.",
+"a4":"Eles não são acusados."
+},
+"u03-l02-e3":{
+"a2":"Ela é quem o denunciou.",
+"a3":"Conselheiro não era o alvo.",
+"a4":"Ele só contou ao rei da forca."
+},
+"u03-l02-e4":{
+"a2":"Isso não é o que ela diz.",
+"a3":"Conselheiro não é citado.",
+"a4":"Os eunucos não o enganaram aqui."
+},
+"u03-l02-e5":{
+"a2":"Ela usou para salvar outros.",
+"a3":"Ela falou, e isso ajudou o povo.",
+"a4":"Ela falou por eles."
+},
+"u03-l03-q01":{
+"a2":"É a ênfase de Ester 6.",
+"a3":"É a ênfase de Ester 7.",
+"a4":"É a ênfase de 9:20–10:3."
+},
+"u03-l03-e1":{
+"a2":"A casa foi dada a Ester.",
+"a3":"Exército não é citado.",
+"a4":"O cargo era no império."
+},
+"u03-l03-e2":{
+"a2":"Ele chegou a todo lugar.",
+"a3":"O rei tinha dado o anel a ele.",
+"a4":"Eles obedeceram."
+},
+"u03-l03-e3":{
+"a2":"Templos não são o que o texto repete.",
+"a3":"Plantações não são citadas.",
+"a4":"O texto repete outra coisa."
+},
+"u03-l03-e4":{
+"a2":"O perigo continuou.",
+"a3":"A data ficou a mesma.",
+"a4":"Escolta não é citada."
+},
+"u03-l03-e5":{
+"a2":"Eles podiam pegar e não quiseram.",
+"a3":"O texto não diz isso.",
+"a4":"A festa veio depois."
+},
+"u03-l04-q01":{
+"a2":"É a ênfase de Ester 6.",
+"a3":"É a ênfase de Ester 7.",
+"a4":"É a ênfase de 8:1–9:19."
+},
+"u03-l04-e1":{
+"a2":"Monumento não é citado.",
+"a3":"A festa era dos judeus.",
+"a4":"Ele escreveu cartas, não poema."
+},
+"u03-l04-e2":{
+"a2":"O templo não é citado.",
+"a3":"Soldados não são citados.",
+"a4":"Oficiais não são citados."
+},
+"u03-l04-e3":{
+"a2":"O cuidado é com quem tem pouco.",
+"a3":"O cuidado é com quem tem pouco.",
+"a4":"O cuidado é com quem tem pouco."
+},
+"u03-l04-e4":{
+"a2":"O rei continuou sendo Assuero.",
+"a3":"Sacerdote ele não era.",
+"a4":"Profeta ele não era."
+},
+"u03-l04-e5":{
+"a2":"A festa passa de pais para filhos.",
+"a3":"Ela lembra a salvação do povo.",
+"a4":"Ela pede presentes e comida."
+},
+"u03-checkpoint-e1":{
+"a2":"Eles só se defenderam.",
+"a3":"Muitos povos ficaram em paz.",
+"a4":"Isso não é contado."
+},
+"u03-checkpoint-e2":{
+"a2":"Ela arriscou o que tinha.",
+"a3":"Ela agiu a tempo.",
+"a4":"Ela falou por eles."
+},
+"u03-checkpoint-e3":{
+"a2":"Está em 8:11; a pergunta pede a que distorce.",
+"a3":"Está em 9:10; não é a distorção.",
+"a4":"Está em 8:17; a frase está certa."
+},
+"u03-checkpoint-e4":{
+"a2":"Tributo se paga ao rei.",
+"a3":"Sacrifício é no templo.",
+"a4":"Juramento não é citado."
+}
+}

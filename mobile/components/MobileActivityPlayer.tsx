@@ -8,6 +8,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Image } from "expo-image";
 import { getBookForActivity, getUnitForActivity } from "../../src/content/catalog";
+import { loadOptionNotes, optionFeedback } from "../../src/content/optionNotes";
 import { contentLayerLabel } from "../../src/domain/contentLayer";
 import { nextBookActivityId } from "../../src/domain/unlocks";
 import type { Exercise, LessonStep } from "../../src/types/content";
@@ -86,6 +87,9 @@ export function MobileActivityPlayer({ fixedKind }: { fixedKind?: MobileActivity
   const comboAnim = useRef(new Animated.Value(1)).current;
   const scrollRef = useRef<ScrollView>(null);
 
+  // Motivos por alternativa: só o livro da pergunta atual, depois que a lição já está na tela.
+  const currentExerciseId = plan[planIndex]?.kind === "exercise" ? (plan[planIndex] as Extract<PlayStep, { kind: "exercise" }>).step.id : activityId;
+  useEffect(() => { if (kind === "bible" && currentExerciseId) void loadOptionNotes(currentExerciseId); }, [kind, currentExerciseId]);
   useEffect(() => { void AccessibilityInfo.isReduceMotionEnabled().then(setReduceMotion); }, []);
   const still = reduceMotion || Boolean(progress.settings.reduceMotionEnabled);
 
@@ -183,13 +187,13 @@ export function MobileActivityPlayer({ fixedKind }: { fixedKind?: MobileActivity
     let explanation: string;
     if (play.presentation === "true-false" && play.trueFalse) {
       correct = (ids[0] === "true") === play.trueFalse.isTrue;
-      explanation = (play.trueFalse.isTrue ? "" : `A resposta certa é “${rightAnswer}”. `) + (exercise.optionExplanations?.[play.trueFalse.optionId] ?? exercise.explanation);
+      explanation = (play.trueFalse.isTrue ? "" : `A resposta certa é “${rightAnswer}”. `) + (optionFeedback(exercise, play.trueFalse.optionId) ?? exercise.explanation);
     } else if (play.presentation === "type") {
       correct = typedAnswerMatches(typed, rightAnswer);
       explanation = exercise.explanation;
     } else {
       correct = isExerciseAnswerCorrect(exercise, ids);
-      explanation = exercise.type !== "word-blocks" && ids[0] ? exercise.optionExplanations?.[ids[0]] ?? exercise.explanation : exercise.explanation;
+      explanation = (ids[0] ? optionFeedback(exercise, ids[0]) : undefined) ?? exercise.explanation;
     }
     if (correct) setCorrectCount((value) => value + 1); else setIncorrectCount((value) => value + 1);
     answerQuestion(exercise.id, correct, { conceptId: exercise.conceptId, lessonId: activity.id, mode: kind === "bible" ? (activity.checkpoint ? "checkpoint" : "lesson") : kind, difficulty: exercise.difficulty });

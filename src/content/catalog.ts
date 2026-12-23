@@ -1,4 +1,3 @@
-import { genesisOptionNotes } from "./optionNotes/genesis";
 import type {
   BibleReference,
   Book,
@@ -82,9 +81,6 @@ function addTeachingBeforeEveryQuestion(lesson: Lesson): Lesson {
   };
 }
 
-/** Livros com motivo próprio por alternativa. Os demais usam só a explicação da pergunta. */
-const optionNotes: Record<string, string> = genesisOptionNotes;
-
 /** Motivo da resposta certa + convite para conferir no texto (só quando a explicação ainda não cita capítulo e versículo). */
 export function wrongAnswerNote(explanation: string, referenceLabel: string) {
   const text = explanation.trim();
@@ -99,8 +95,8 @@ function addSpecificOptionFeedback(exercise: Exercise): Exercise {
       option.id,
       option.id === exercise.correctOptionId
         ? exercise.explanation
-        // Errou: mostra o motivo escrito para esta pergunta e onde conferir, sem frase pronta.
-        : [optionNotes[option.id], wrongAnswerNote(exercise.explanation, exercise.reference.label)].filter(Boolean).join(" ")
+        // Errou: mostra o motivo escrito para esta pergunta e onde conferir. O motivo de cada alternativa vem de ./optionNotes.
+        : wrongAnswerNote(exercise.explanation, exercise.reference.label)
     ]))
   };
 }
