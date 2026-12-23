@@ -43,5 +43,14 @@ export const optionNoteLoaders: Record<string, () => Promise<unknown>> = {
   "mark": () => import("./data/mark.json"),
   "luke": () => import("./data/luke.json"),
   "john": () => import("./data/john.json"),
-  "acts": () => import("./data/acts.json")
+  "acts": () => import("./data/acts.json"),
+  "romans": () => import("./data/romans.json"),
+  "1-corinthians": () => import("./data/1-corinthians.json"),
+  "2-corinthians": () => import("./data/2-corinthians.json"),
+  "galatians": () => import("./data/galatians.json"),
+  "ephesians": () => import("./data/ephesians.json"),
+  "philippians": () => import("./data/philippians.json"),
+  "colossians": () => import("./data/colossians.json"),
+  "1-thessalonians": () => import("./data/1-thessalonians.json"),
+  "2-thessalonians": () => import("./data/2-thessalonians.json")
 };
