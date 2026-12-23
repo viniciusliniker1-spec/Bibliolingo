@@ -16,5 +16,17 @@ export const optionNoteLoaders: Record<string, () => Promise<unknown>> = {
   "2-chronicles": () => import("./data/2-chronicles.json"),
   "ezra": () => import("./data/ezra.json"),
   "nehemiah": () => import("./data/nehemiah.json"),
-  "job": () => import("./data/job.json")
+  "esther": () => import("./data/esther.json"),
+  "job": () => import("./data/job.json"),
+  "psalms": () => import("./data/psalms.json"),
+  "proverbs": () => import("./data/proverbs.json"),
+  "ecclesiastes": () => import("./data/ecclesiastes.json"),
+  "song-of-songs": () => import("./data/song-of-songs.json"),
+  "isaiah": () => import("./data/isaiah.json"),
+  "jeremiah": () => import("./data/jeremiah.json"),
+  "lamentations": () => import("./data/lamentations.json"),
+  "ezekiel": () => import("./data/ezekiel.json"),
+  "daniel": () => import("./data/daniel.json"),
+  "hosea": () => import("./data/hosea.json"),
+  "joel": () => import("./data/joel.json")
 };
