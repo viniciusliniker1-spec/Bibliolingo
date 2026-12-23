@@ -136,7 +136,7 @@
 },
 "u01-checkpoint-e4":{
 "a2":"3:19 não fala de fome.",
-"a3":"3:19 não fala de doença.",
+"a3":"3:19 fala de não crer, não de se perder.",
 "a4":"3:19 fala de fé, não de distância."
 },
 "u02-l01-q01":{
@@ -246,7 +246,7 @@
 },
 "u02-l04-e3":{
 "a2":"Nuvem passa; 6:19 fala de algo firme.",
-"a3":"Onda balança; 6:19 fala de algo firme.",
+"a3":"Tempestade balança; 6:19 fala de algo firme.",
 "a4":"Pena voa; 6:19 fala de algo firme."
 },
 "u02-l04-e4":{
@@ -326,7 +326,7 @@
 },
 "u03-l02-e3":{
 "a2":"8:10 diz que não é em livro.",
-"a3":"8:10 não fala de muro.",
+"a3":"8:10 fala do coração.",
 "a4":"8:10 não fala de templo."
 },
 "u03-l02-e4":{
@@ -416,7 +416,7 @@
 },
 "u03-checkpoint-e4":{
 "a2":"9:22 não fala de guerra.",
-"a3":"9:22 fala de perdão, não de festa.",
+"a3":"9:22 fala de perdão, não de colheita.",
 "a4":"9:22 não fala de fome."
 },
 "u04-l01-q01":{
@@ -465,7 +465,7 @@
 "a4":"12:2 diz que ele abriu o caminho da fé."
 },
 "u04-l02-e3":{
-"a2":"12:2 diz que a fé começa nele.",
+"a2":"12:2 diz que ele completa a fé.",
 "a3":"12:2 fala de quem completa a fé.",
 "a4":"12:2 fala de quem completa, não de juiz."
 },

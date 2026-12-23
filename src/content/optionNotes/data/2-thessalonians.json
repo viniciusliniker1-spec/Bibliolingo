@@ -46,7 +46,7 @@
 },
 "u01-l02-e3":{
 "a2":"2:3 fala de abandono da fé.",
-"a3":"2:3 fala de rebelião, não de festa.",
+"a3":"2:3 fala de abandonar a fé.",
 "a4":"2:3 não fala de riqueza."
 },
 "u01-l02-e4":{
@@ -76,7 +76,7 @@
 },
 "u01-l03-e3":{
 "a2":"2:16 fala de graça, não de conta.",
-"a3":"2:15 pede firmeza, não fuga.",
+"a3":"2:16 fala de consolo, que traz confiança.",
 "a4":"2:17 fala de boa obra, não de preguiça."
 },
 "u01-l03-e4":{
@@ -146,7 +146,7 @@
 },
 "u01-checkpoint-e6":{
 "a2":"1:3 mostra amor que cresce.",
-"a3":"2:2 pede calma.",
+"a3":"2:16 fala de boa esperança.",
 "a4":"3:15 fala de tratar como irmão."
 }
 }
