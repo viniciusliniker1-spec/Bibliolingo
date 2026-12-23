@@ -1,4 +1,5 @@
 import { getMobileAuthConfig, type MobileAuthSession } from "./auth";
+import { HttpStatusError } from "../../src/sync/errors";
 import type { RemoteProgressProjection, SyncEvent } from "../../src/sync/types";
 import type { PersonalGoal, PlanChangeEvent, PlanCompletionEvent, PlanEnrollment } from "../../src/domain/studyPlans";
 import type { MissionAssignment, MissionEvent } from "../../src/domain/missions";
@@ -19,8 +20,11 @@ function headers(session: MobileAuthSession) {
 }
 
 async function parse<T>(response: Response): Promise<T> {
-  const data = await response.json().catch(() => undefined) as T | { message?: string } | undefined;
-  if (!response.ok) throw new Error((data as { message?: string } | undefined)?.message ?? "Falha na sincronização.");
+  const data = await response.json().catch(() => undefined) as T | { message?: string; code?: string } | undefined;
+  if (!response.ok) {
+    const failure = data as { message?: string; code?: string } | undefined;
+    throw new HttpStatusError(failure?.message ?? "Falha na sincronização.", response.status, failure?.code);
+  }
   return data as T;
 }
 

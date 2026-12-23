@@ -5,6 +5,7 @@ import {
   AccessibilityInfo,
   Animated,
   Easing,
+  Keyboard,
   KeyboardAvoidingView,
   Modal,
   Platform,
@@ -24,6 +25,7 @@ import { useFeedbackEffects } from "../hooks/useFeedbackEffects";
 import { useMobileProgress } from "../providers/MobileProgressProvider";
 import { usePalette, useThemedStyles } from "../providers/ThemeProvider";
 import { askRemoteNoah } from "../services/noahRemote";
+import { loadNoahConsent, NOAH_AI_NOTICE, NOAH_CONSENT_PARAGRAPHS, NOAH_CRISIS_LINE, revokeNoahConsent, saveNoahConsent } from "../services/noahConsent";
 import { clearNoahThread, loadNoahThread, saveNoahThread, type SavedNoahMessage } from "../services/noahHistory";
 import type { Palette } from "../theme/tokens";
 import { Icon } from "./navigation/Icons";
@@ -60,6 +62,9 @@ export function ProfessorNoahModal({ visible, context, contextKey, autoQuestion,
   const [lastFailed, setLastFailed] = useState<{ question: string; mode: NoahMode }>();
   const [contextOpen, setContextOpen] = useState(false);
   const [reduced, setReduced] = useState(false);
+  /** undefined = ainda lendo. Nada sai do aparelho sem consentimento. */
+  const [consented, setConsented] = useState<boolean>();
+  const [typing, setTyping] = useState(false);
   const scrollRef = useRef<ScrollView>(null);
   const sessionIdRef = useRef(createId());
   const autoSentRef = useRef<string | undefined>(undefined);
@@ -68,6 +73,23 @@ export function ProfessorNoahModal({ visible, context, contextKey, autoQuestion,
   const still = reduced || Boolean(progress.settings.reduceMotionEnabled);
 
   useEffect(() => { void AccessibilityInfo.isReduceMotionEnabled().then(setReduced); }, []);
+
+  useEffect(() => {
+    if (!visible) return;
+    let active = true;
+    void loadNoahConsent().then((value) => { if (active) setConsented(value); });
+    return () => { active = false; };
+  }, [visible]);
+
+  // Pelo teclado, não pelo foco: tocar em Enviar tira o foco e mudaria o botão de lugar no meio do toque.
+  useEffect(() => {
+    const shown = Keyboard.addListener("keyboardDidShow", () => setTyping(true));
+    const hidden = Keyboard.addListener("keyboardDidHide", () => setTyping(false));
+    return () => { shown.remove(); hidden.remove(); };
+  }, []);
+
+  const acceptConsent = () => { setConsented(true); void saveNoahConsent(); };
+  const withdrawConsent = () => { setConsented(false); void revokeNoahConsent(); };
 
   useEffect(() => {
     let active = true;
@@ -90,7 +112,7 @@ export function ProfessorNoahModal({ visible, context, contextKey, autoQuestion,
 
   const send = useCallback(async (rawQuestion: string, mode: NoahMode = "ask", retry = false) => {
     const question = rawQuestion.trim();
-    if (!question || sending) return;
+    if (!question || sending || consented !== true) return;
     const historySource = retry && messages[messages.length - 1]?.role === "user" ? messages.slice(0, -1) : messages;
     const history = historySource.map(({ role, content }) => ({ role, content }));
     if (!retry) {
@@ -110,17 +132,17 @@ export function ProfessorNoahModal({ visible, context, contextKey, autoQuestion,
     } finally {
       setSending(false);
     }
-  }, [context, messages, sending, playFeedback]);
+  }, [consented, context, messages, sending, playFeedback]);
 
   useEffect(() => {
-    if (!visible || !autoQuestion || autoSentRef.current === contextKey) return;
+    if (!visible || consented !== true || !autoQuestion || autoSentRef.current === contextKey) return;
     autoSentRef.current = contextKey;
     void send(autoQuestion, autoMode);
-  }, [autoMode, autoQuestion, contextKey, send, visible]);
+  }, [autoMode, autoQuestion, consented, contextKey, send, visible]);
 
   const ask = (suggestion: NoahSuggestion) => void send(suggestion.question, suggestion.mode);
   const reset = () => { void clearNoahThread(contextKey); setMessages([]); setError(undefined); setLastFailed(undefined); };
-  const canSend = !sending && Boolean(draft.trim());
+  const canSend = consented === true && !sending && Boolean(draft.trim());
   const empty = messages.length === 0 && !sending;
 
   return (
@@ -168,9 +190,22 @@ export function ProfessorNoahModal({ visible, context, contextKey, autoQuestion,
           contentContainerStyle={styles.history}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode={Platform.OS === "ios" ? "interactive" : "on-drag"}
-          onContentSizeChange={() => scrollRef.current?.scrollToEnd({ animated: !still })}
+          onContentSizeChange={() => { if (messages.length) scrollRef.current?.scrollToEnd({ animated: !still }); }}
         >
-          {empty ? (
+          {consented === false ? (
+            <View style={styles.consent}>
+              <Text style={styles.consentTitle} accessibilityRole="header">Antes da primeira pergunta</Text>
+              {NOAH_CONSENT_PARAGRAPHS.map((paragraph) => <Text key={paragraph} style={styles.consentText}>{paragraph}</Text>)}
+              <Pressable onPress={acceptConsent} accessibilityRole="button" style={({ pressed }) => [styles.consentAccept, pressed && styles.pressed]}>
+                <Text style={styles.consentAcceptText}>Concordo e quero usar o Noah</Text>
+              </Pressable>
+              <Pressable onPress={onClose} accessibilityRole="button" style={styles.consentDecline}>
+                <Text style={styles.consentDeclineText}>Agora não</Text>
+              </Pressable>
+            </View>
+          ) : null}
+
+          {consented && empty ? (
             <View style={styles.empty}>
               <Image source={noahPortrait} style={styles.emptyPortrait} contentFit="cover" accessibilityLabel="Professor Noah" />
               <Text style={styles.emptyTitle}>Shalom! Como posso ajudar?</Text>
@@ -214,7 +249,7 @@ export function ProfessorNoahModal({ visible, context, contextKey, autoQuestion,
               <Text style={styles.errorText}>{error}</Text>
               <Text style={styles.errorHint}>Sua pergunta foi guardada. Tente de novo ou continue a lição.</Text>
               {lastFailed ? (
-                <Pressable accessibilityRole="button" disabled={sending} onPress={() => void send(lastFailed.question, lastFailed.mode, true)} style={styles.retry}>
+                <Pressable accessibilityRole="button" disabled={sending || !consented} onPress={() => void send(lastFailed.question, lastFailed.mode, true)} style={styles.retry}>
                   <Icon name="refresh" size={16} color={palette.error} /><Text style={styles.retryText}>Tentar novamente</Text>
                 </Pressable>
               ) : null}
@@ -224,7 +259,7 @@ export function ProfessorNoahModal({ visible, context, contextKey, autoQuestion,
 
         {/* Atalhos + campo de pergunta */}
         <View style={[styles.composerArea, { paddingBottom: Math.max(insets.bottom, 10) + 6 }]}>
-          {!empty && suggestions.length ? (
+          {consented && !empty && suggestions.length ? (
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips} keyboardShouldPersistTaps="handled">
               {suggestions.map((suggestion) => (
                 <Pressable key={suggestion.id} disabled={sending} onPress={() => ask(suggestion)} accessibilityRole="button" style={({ pressed }) => [styles.chip, sending && styles.disabled, pressed && styles.pressed]}>
@@ -234,7 +269,7 @@ export function ProfessorNoahModal({ visible, context, contextKey, autoQuestion,
               ))}
             </ScrollView>
           ) : null}
-          <View style={styles.composer}>
+          {consented ? <View style={styles.composer}>
             <TextInput
               value={draft}
               onChangeText={setDraft}
@@ -245,11 +280,21 @@ export function ProfessorNoahModal({ visible, context, contextKey, autoQuestion,
               placeholderTextColor={palette.textMuted}
               style={styles.input}
               accessibilityLabel="Pergunta para o Professor Noah"
-              onFocus={() => setTimeout(() => scrollRef.current?.scrollToEnd({ animated: true }), 220)}
+              onFocus={() => { if (messages.length) setTimeout(() => scrollRef.current?.scrollToEnd({ animated: true }), 220); }}
             />
             <Pressable onPress={() => void send(draft)} disabled={!canSend} accessibilityRole="button" accessibilityLabel="Enviar pergunta" style={[styles.send, !canSend && styles.sendDisabled]}>
               <Icon name="send" size={22} color={canSend ? palette.ctaText : palette.textMuted} strokeWidth={2.8} />
             </Pressable>
+          </View> : null}
+          <View style={styles.notice}>
+            {/* Com o teclado aberto sobra pouco espaço: fica a versão curta. */}
+            <Text style={styles.noticeText}>{typing ? "O Professor Noah é uma inteligência artificial e pode errar." : NOAH_AI_NOTICE}</Text>
+            <Text style={styles.noticeText}>{NOAH_CRISIS_LINE}</Text>
+            {consented && !typing ? (
+              <Pressable onPress={withdrawConsent} disabled={sending} hitSlop={8} accessibilityRole="button" style={styles.withdraw}>
+                <Text style={styles.withdrawText}>Retirar consentimento</Text>
+              </Pressable>
+            ) : null}
           </View>
           {draft.length > MAX_LENGTH - 200 ? <Text style={styles.counter}>{draft.length}/{MAX_LENGTH}</Text> : null}
         </View>
@@ -333,6 +378,17 @@ const makeStyles = (p: Palette) => StyleSheet.create({
   send: { width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center", backgroundColor: p.cta },
   sendDisabled: { backgroundColor: p.divider },
   counter: { color: p.textMuted, fontSize: 12, textAlign: "right", paddingHorizontal: 18 },
+  notice: { gap: 2, paddingHorizontal: 16 },
+  noticeText: { color: p.textMuted, fontSize: 12, lineHeight: 16 },
+  withdraw: { alignSelf: "flex-start", minHeight: 28, justifyContent: "center" },
+  withdrawText: { color: p.accent, fontSize: 12, fontWeight: "700", textDecorationLine: "underline" },
+  consent: { gap: 12, padding: 18, borderRadius: 20, backgroundColor: p.card, borderWidth: 1, borderColor: p.line },
+  consentTitle: { color: p.text, fontSize: 20, fontWeight: "800", fontFamily: fonts.title },
+  consentText: { color: p.text, fontSize: 15, lineHeight: 22 },
+  consentAccept: { minHeight: 52, borderRadius: 16, alignItems: "center", justifyContent: "center", paddingHorizontal: 16, backgroundColor: p.cta },
+  consentAcceptText: { color: p.ctaText, fontSize: 16, fontWeight: "800", textAlign: "center" },
+  consentDecline: { minHeight: 44, alignItems: "center", justifyContent: "center" },
+  consentDeclineText: { color: p.textMuted, fontSize: 15, fontWeight: "700" },
   pressed: { opacity: 0.8 },
   disabled: { opacity: 0.5 }
 });

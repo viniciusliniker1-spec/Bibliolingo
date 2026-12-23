@@ -28,10 +28,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Optimize approved visual assets
-        run: |
-          npm install --no-save --no-audit --no-fund sharp@0.34.4
-          node scripts/optimize-web-assets.mjs
+      # As imagens do app Web já são versionadas em WebP (src/assets/web/),
+      # geradas por scripts/optimize-web-assets.py; não há otimização no deploy.
       - run: npm test
       - name: Build production PWA
         run: npm run build

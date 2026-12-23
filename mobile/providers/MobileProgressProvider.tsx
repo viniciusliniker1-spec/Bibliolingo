@@ -13,6 +13,7 @@ import { finishActivity, createLessonSession, recordProgressAnswer } from "../do
 import { mergeReviewItems, registerReviewResult } from "../../src/domain/review";
 import { flushProgressSave, loadProgress, scheduleProgressSave } from "../services/progressStorage";
 import { probeInfo, probeMark, probeTime } from "../services/startupProbe";
+import type { MobileAuthSession } from "../services/auth";
 import { useMobileAuth } from "./MobileAuthProvider";
 import { useMobileLumi } from "./MobileLumiProvider";
 import {
@@ -38,7 +39,9 @@ import {
   flushPendingMobileAccountState,
   queueMobileAccountState
 } from "../services/accountStateRemote";
-import { classifySyncFailure, compactPendingEvents, syncFailureMessage } from "../services/syncCore";
+import { classifySyncFailure, compactPendingEvents, needsLegacyImport, syncFailureMessage } from "../services/syncCore";
+import { classifySyncFailure as classifyServerFailure } from "../../src/sync/errors";
+import { moveToDeadLetter, SyncAuthError } from "../../src/sync/queue";
 
 import { equipSkin, grantBookSkins, grantShield, grantSticker, importAccountSkins, mergeWallets, purchaseSkin, type PurchaseResult } from "../domain/lumiWallet";
 import type { ChestReward } from "../domain/chestRewards";
@@ -210,7 +213,7 @@ function localDate() {
 }
 
 export function MobileProgressProvider({ children }: PropsWithChildren) {
-  const { session, configured, loading: authLoading } = useMobileAuth();
+  const { session, configured, loading: authLoading, refreshSession } = useMobileAuth();
   const accountOwner = session?.user.id;
   // A conta ainda informa as skins compradas antes da carteira local.
   const lumiAccount = useMobileLumi();
@@ -384,21 +387,42 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
     setSyncStatus("syncing");
     try {
       await queueChainRef.current;
-      await flushPendingMobileAccountState(session);
       const owner = session.user.id;
+      let activeSession: MobileAuthSession = session;
+      // Login expirado no meio do envio: renova uma vez e repete; se a renovação for recusada, pede para entrar de novo.
+      const withFreshLogin = async <T,>(operation: (current: MobileAuthSession) => Promise<T>): Promise<T> => {
+        try {
+          return await operation(activeSession);
+        } catch (error) {
+          if (classifyServerFailure(error) !== "auth") throw error;
+          const renewed = await refreshSession();
+          if (!renewed || renewed.user.id !== owner) throw new SyncAuthError();
+          activeSession = renewed;
+          return operation(renewed);
+        }
+      };
+      await withFreshLogin(flushPendingMobileAccountState);
       probeMark("sincronização começou");
       let nextMetadata = await loadMobileSyncMetadata(owner);
       for (const event of nextMetadata.pendingEvents) {
         probeTime("eventos enviados", () => undefined);
-        const result = await submitMobileSyncEvent(session, event);
+        let result: { server_sequence?: number | null } | undefined;
+        let refusal: string | undefined;
+        try {
+          result = await withFreshLogin((current) => submitMobileSyncEvent(current, event));
+        } catch (error) {
+          // Recusado de vez (dado inválido): guarda à parte. Antes, um evento assim travava todos os seguintes.
+          if (classifyServerFailure(error) !== "rejected") throw error;
+          refusal = error instanceof Error ? error.message : "Evento recusado pelo servidor.";
+        }
         // Serialize acknowledgement with enqueues and read the latest snapshot:
         // never replace events created while the network request was in flight.
         const acknowledgement = queueChainRef.current.then(async () => {
           const latest = await loadMobileSyncMetadata(owner);
-          const acknowledged = {
+          const acknowledged: MobileSyncMetadata = refusal !== undefined ? moveToDeadLetter(latest, event, refusal) : {
             ...latest,
             pendingEvents: latest.pendingEvents.filter((item) => item.eventId !== event.eventId),
-            lastServerSequence: Math.max(latest.lastServerSequence, Number(result.server_sequence ?? 0)),
+            lastServerSequence: Math.max(latest.lastServerSequence, Number(result?.server_sequence ?? 0)),
             lastSyncedAt: new Date().toISOString()
           };
           await saveMobileSyncMetadata(acknowledged, owner);
@@ -409,7 +433,8 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
         queueChainRef.current = acknowledgement.then(() => undefined, () => undefined);
         nextMetadata = await acknowledgement;
       }
-      const remote = await fetchMobileRemoteProgress(session);
+      const remote = await withFreshLogin(fetchMobileRemoteProgress);
+      if (storageOwnerRef.current !== owner) return false;
       probeMark("sincronização: progresso do servidor");
       const local = projection(progressRef.current);
       remoteXpRef.current = remote.totalXp;
@@ -444,7 +469,7 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
       }
       setMigrationRequired(
         hasMeaningfulLocalProgress(local)
-        && (local.xp > remote.totalXp || result.localOnlyCount > 0)
+        && needsLegacyImport({ localXp: local.xp, remoteXp: remote.totalXp, localOnlyCount: result.localOnlyCount, importedOn: nextMetadata.legacyImportedOn, today: localDate() })
       );
       metadataRef.current = nextMetadata;
       setMetadata(nextMetadata);
@@ -453,7 +478,7 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
       return true;
     } catch (error) {
       setSyncError(syncFailureMessage(error));
-      setSyncStatus(classifySyncFailure(error));
+      setSyncStatus(error instanceof SyncAuthError ? "auth-required" : classifySyncFailure(error));
       console.warn("[BibliolingoSync] progress_sync_failed", error);
       return false;
     }
@@ -463,7 +488,7 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
     });
     syncing.current = shared;
     return shared;
-  }, [configured, metadataReady, session]);
+  }, [configured, metadataReady, refreshSession, session]);
 
   useEffect(() => {
     if (!session || !metadataReady) {
@@ -590,7 +615,8 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
       await queueEvent(checkpoint ? "checkpoint.completed" : "lesson.completed", {
         activity_id: activityId,
         total,
-        correct
+        correct,
+        ...(checkpoint && typeof passAccuracy === "number" ? { pass_accuracy: passAccuracy } : {})
       });
       for (const achievementId of newlyUnlocked) {
         await queueEvent("achievement.unlocked", { achievement_id: achievementId });
@@ -656,6 +682,14 @@ export function MobileProgressProvider({ children }: PropsWithChildren) {
       completed_checkpoint_ids: local.completedCheckpointIds,
       achievement_ids: local.earnedAchievementIds
     });
+    const marked = queueChainRef.current.then(async () => {
+      const owner = storageOwnerRef.current;
+      const next = { ...await loadMobileSyncMetadata(owner), legacyImportedOn: localDate() };
+      await saveMobileSyncMetadata(next, owner);
+      if (storageOwnerRef.current === owner) metadataRef.current = next;
+    });
+    queueChainRef.current = marked.catch(() => undefined);
+    await queueChainRef.current;
     setMigrationRequired(false);
   }, [queueEvent]);
 

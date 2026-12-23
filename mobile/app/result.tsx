@@ -31,7 +31,7 @@ import type { Palette } from "../theme/tokens";
 
 export default function ResultScreen() {
   useLightStatusBar();
-  const params = useLocalSearchParams<{ activityId: string; activityTitle?: string; kind?: MobileActivityKind; nextId?: string; journeyMode?: "canonical" | "individual"; journeyBookId?: string; correct: string; incorrect: string; total: string; xpEarned: string; passed: string; maxCombo?: string }>();
+  const params = useLocalSearchParams<{ activityId: string; activityTitle?: string; kind?: MobileActivityKind; nextId?: string; journeyMode?: "canonical" | "individual"; journeyBookId?: string; correct: string; incorrect: string; total: string; xpEarned: string; first?: string; passed: string; maxCombo?: string }>();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const palette = usePalette();
@@ -55,7 +55,7 @@ export default function ResultScreen() {
   const nextId = params.nextId || params.activityId;
   const nextRoute = mobileActivityRoute(kind, nextId);
   const hasNext = passed && nextId !== params.activityId;
-  const coins = passed && xp > 0 ? (checkpoint ? 25 : 5) : 0;
+  const coins = passed && params.first !== "false" && xp > 0 ? (checkpoint ? 25 : 5) : 0;
   const today = progress.activity[toLocalDateKey(new Date())];
   const lessonsToday = today?.lessons ?? 0;
   const xpToday = today?.xp ?? 0;

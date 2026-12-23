@@ -45,3 +45,12 @@ export function compactPendingEvents(events: SyncEvent[]): SyncEvent[] {
   }
   return kept;
 }
+
+/**
+ * O progresso local só é enviado como "importação" uma vez por dia. Baús e devocional somam XP que o
+ * servidor não conhece, então comparar só o XP faria o app importar de novo a cada sincronização, sem parar.
+ */
+export function needsLegacyImport(input: { localXp: number; remoteXp: number; localOnlyCount: number; importedOn?: string; today: string }) {
+  if (input.importedOn === input.today) return false;
+  return input.localXp > input.remoteXp || input.localOnlyCount > 0;
+}

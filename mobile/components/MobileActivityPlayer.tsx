@@ -86,6 +86,9 @@ export function MobileActivityPlayer({ fixedKind }: { fixedKind?: MobileActivity
   const sheetAnim = useRef(new Animated.Value(0)).current;
   const comboAnim = useRef(new Animated.Value(1)).current;
   const scrollRef = useRef<ScrollView>(null);
+  // Toque duplo rápido: a tela ainda não redesenhou, então a trava não pode depender do estado.
+  const answeredStep = useRef(-1);
+  const finished = useRef(false);
 
   // Motivos por alternativa: só o livro da pergunta atual, depois que a lição já está na tela.
   const currentExerciseId = plan[planIndex]?.kind === "exercise" ? (plan[planIndex] as Extract<PlayStep, { kind: "exercise" }>).step.id : activityId;
@@ -95,6 +98,8 @@ export function MobileActivityPlayer({ fixedKind }: { fixedKind?: MobileActivity
 
   useEffect(() => {
     if (!hydrated || !activityId || !activity) return;
+    answeredStep.current = -1;
+    finished.current = false;
     const session = startActivity(activityId, params.journeyMode, params.journeyBookId);
     const resumed = Math.max(0, plan.findIndex((item) => "sourceIndex" in item && item.sourceIndex === session.stepIndex));
     setPlanIndex(resumed);
@@ -178,9 +183,10 @@ export function MobileActivityPlayer({ fixedKind }: { fixedKind?: MobileActivity
   };
 
   const submit = (forced?: string[]) => {
-    if (play.kind !== "exercise" || feedback) return;
+    if (play.kind !== "exercise" || feedback || answeredStep.current === planIndex) return;
     const ids = forced ?? selectedIds;
     if (!ids.length) return;
+    answeredStep.current = planIndex;
     const exercise = play.step;
     const rightAnswer = exerciseCorrectAnswerText(exercise);
     let correct: boolean;
@@ -209,6 +215,8 @@ export function MobileActivityPlayer({ fixedKind }: { fixedKind?: MobileActivity
   };
 
   const finish = () => {
+    if (finished.current) return;
+    finished.current = true;
     const result = completeActivity(activity.id, exerciseTotal, correctCount, activity.checkpoint, activity.passAccuracy);
     const nextId = result.passed
       ? kind === "bible" && params.journeyMode === "individual"
@@ -217,7 +225,7 @@ export function MobileActivityPlayer({ fixedKind }: { fixedKind?: MobileActivity
       : activity.id;
     router.replace({
       pathname: "/result",
-      params: { activityId: activity.id, activityTitle: activity.title, kind, nextId, journeyMode: params.journeyMode, journeyBookId: params.journeyBookId, correct: String(correctCount), incorrect: String(incorrectCount), total: String(exerciseTotal), xpEarned: String(result.xpEarned), passed: String(result.passed), maxCombo: String(maxCombo) }
+      params: { activityId: activity.id, activityTitle: activity.title, kind, nextId, journeyMode: params.journeyMode, journeyBookId: params.journeyBookId, correct: String(correctCount), incorrect: String(incorrectCount), total: String(exerciseTotal), xpEarned: String(result.xpEarned), first: String(result.firstCompletion), passed: String(result.passed), maxCombo: String(maxCombo) }
     });
   };
 
@@ -231,6 +239,7 @@ export function MobileActivityPlayer({ fixedKind }: { fixedKind?: MobileActivity
     const next = plan[nextIndex];
     setPlanIndex(nextIndex);
     if ("sourceIndex" in next) persistStepIndex(next.sourceIndex);
+    answeredStep.current = -1;
     setSelectedIds([]); setTyped(""); setFeedback(null); setMatchDone(false);
   };
 

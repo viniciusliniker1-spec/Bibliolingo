@@ -25,8 +25,7 @@ import { useApp } from "../../state/AppContext";
 import type {
   BibleReference,
   Checkpoint,
-  Exercise,
-  Lesson
+  Exercise
 } from "../../types/content";
 import type { LessonSummary } from "../../types/progress";
 

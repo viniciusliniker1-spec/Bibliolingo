@@ -320,8 +320,9 @@ export async function updateMobileProfile(
   const body: Record<string, unknown> = {};
   if (values.password) body.password = values.password;
   if (values.displayName !== undefined || values.username !== undefined || values.avatarUrl !== undefined) {
+    // Só as chaves alteradas: o servidor junta com o resto, e reenviar a cópia local
+    // (talvez antiga) apagaria a foto trocada em outro aparelho.
     body.data = {
-      ...session.user.user_metadata,
       ...(values.displayName !== undefined ? { display_name: values.displayName.trim() } : {}),
       ...(values.username !== undefined ? { username: normalizeAccountUsername(values.username) } : {}),
       ...(values.avatarUrl !== undefined ? { avatar_url: values.avatarUrl.trim() } : {})

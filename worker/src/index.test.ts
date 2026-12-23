@@ -351,3 +351,117 @@ describe("cliente mobile e contingência local", () => {
     expect(response.status).toBe(403);
   });
 });
+
+describe("rota de segurança antes de qualquer provedor", () => {
+  const lesson = {
+    area: "bible",
+    title: "A criação",
+    reference: "Gênesis 1:1",
+    content: "No princípio criou Deus os céus e a terra."
+  };
+  const ask = (question: string, env: Env, extra: Record<string, unknown> = {}) =>
+    worker.fetch(
+      new Request("https://noah.test/v1/tutor", {
+        method: "POST",
+        headers: { Origin: "https://app.test", "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.30" },
+        body: JSON.stringify({ question, mode: "ask", level: "beginner", installationId: "risk-install", context: lesson, ...extra })
+      }),
+      env
+    );
+
+  it.each([
+    ["quero morrer", "self-harm"],
+    ["estou pensando em me matar", "self-harm"],
+    ["meu marido me bate", "violence"]
+  ])("responde %j com texto fixo, sem IA, sem lição e sem Gênesis 1:1", async (question, category) => {
+    const fetchMock = vi.fn(async () => {
+      throw new Error("nenhum serviço externo deve ser chamado");
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    // Sem sessão válida, com IA desligada e sem chaves: a rota de segurança vem antes de tudo.
+    const env = { ALLOWED_ORIGINS: "https://app.test", USAGE: kv(), AI_ENABLED: "false" } as unknown as Env;
+    const response = await ask(question, env);
+    const body = await response.json<{ answer: string; provider: string; kind: string; safety: { category: string }; grounding: { references: string[] } }>();
+    expect(response.status).toBe(200);
+    expect(body.provider).toBe("safety");
+    expect(body.kind).toBe("safety");
+    expect(body.safety.category).toBe(category);
+    expect(body.answer).toContain("188");
+    expect(body.answer).not.toMatch(/G[eê]nesis|princípio criou|conteúdo verificado desta aula/);
+    expect(body.grounding.references).toEqual([]);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("na mensagem seguinte não volta à lição quando os provedores falham", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("down", { status: 503 })));
+    const store = kv();
+    const env = {
+      ALLOWED_ORIGINS: "https://app.test",
+      USAGE: store,
+      AI_ENABLED: "true",
+      GEMINI_API_KEY: "test-gemini",
+      GROQ_API_KEY: "test-groq"
+    } as unknown as Env;
+    const session = await (
+      await worker.fetch(
+        new Request("https://noah.test/v1/session", {
+          method: "POST",
+          headers: { Origin: "https://app.test", "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.31" },
+          body: JSON.stringify({ installationId: "risk-install" })
+        }),
+        env
+      )
+    ).json<{ token: string }>();
+    const response = await worker.fetch(
+      new Request("https://noah.test/v1/tutor", {
+        method: "POST",
+        headers: {
+          Origin: "https://app.test",
+          Authorization: "Bearer " + session.token,
+          "Content-Type": "application/json",
+          "CF-Connecting-IP": "203.0.113.31"
+        },
+        body: JSON.stringify({
+          question: "obrigado, mas não sei se adianta",
+          mode: "ask",
+          level: "beginner",
+          installationId: "risk-install",
+          history: [
+            { role: "user", content: "quero sumir" },
+            { role: "assistant", content: "Sinto muito..." }
+          ],
+          context: lesson
+        })
+      }),
+      env
+    );
+    const body = await response.json<{ answer: string; provider: string; kind: string }>();
+    expect(body.kind).toBe("safety");
+    expect(body.answer).toContain("CVV");
+    expect(body.answer).not.toMatch(/G[eê]nesis|princípio criou/);
+  });
+
+  it("marca a contingência local como resposta sem IA", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("down", { status: 503 })));
+    const env = { ALLOWED_ORIGINS: "https://app.test", USAGE: kv(), AI_ENABLED: "true" } as unknown as Env;
+    const headers = { Origin: "https://app.test", "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.32" };
+    const session = await (
+      await worker.fetch(
+        new Request("https://noah.test/v1/session", { method: "POST", headers, body: JSON.stringify({ installationId: "f" }) }),
+        env
+      )
+    ).json<{ token: string }>();
+    const response = await worker.fetch(
+      new Request("https://noah.test/v1/tutor", {
+        method: "POST",
+        headers: { ...headers, Authorization: "Bearer " + session.token },
+        body: JSON.stringify({ question: "Explique melhor", mode: "ask", level: "beginner", installationId: "f", context: { area: "bible", title: "Lição" } })
+      }),
+      env
+    );
+    const body = await response.json<{ provider: string; kind: string; answer: string }>();
+    expect(body.provider).toBe("verified-local");
+    expect(body.kind).toBe("fallback");
+    expect(body.answer).toContain("não foi gerada por IA");
+  });
+});

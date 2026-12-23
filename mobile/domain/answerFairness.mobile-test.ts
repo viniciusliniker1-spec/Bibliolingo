@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { activityIdsForKind, resolveMobileActivity, type MobileActivityKind } from "./activityCatalog";
 import { arrangeOptions } from "./lessonPlan";
-import { createInitialProgress, createLessonSession, recordProgressAnswer } from "./progress";
+import { createInitialProgress, createLessonSession, finishActivity, recordProgressAnswer } from "./progress";
 import type { MobileProgress } from "../types/progress";
 
 describe("alternativas embaralhadas", () => {
@@ -51,5 +51,31 @@ describe("corações", () => {
     expect(recordProgressAnswer(base, { questionId: "q1", correct: false, lessonId: "review", mode: "review" }).hearts).toBe(5);
     const off = { ...base, settings: { ...base.settings, heartsEnabled: false } };
     expect(recordProgressAnswer(off, { questionId: "q1", correct: false, lessonId: "L1", mode: "lesson" }).hearts).toBe(5);
+  });
+});
+
+describe("XP com a mesma regra do servidor", () => {
+  const answer = (progress: MobileProgress, questionId: string, correct: boolean) =>
+    recordProgressAnswer(progress, { questionId, correct, lessonId: "L1", mode: "lesson" });
+
+  it("erro não rende XP; acerto rende 5", () => {
+    const base = { ...createInitialProgress(), activeLesson: createLessonSession("L1") };
+    expect(answer(base, "q1", false).xp).toBe(base.xp);
+    expect(answer(base, "q1", true).xp).toBe(base.xp + 5);
+  });
+
+  it("soma por completo o que a tela de resultado mostra, sem contar em dobro", () => {
+    let progress: MobileProgress = { ...createInitialProgress(), activeLesson: createLessonSession("L1") };
+    const before = progress.xp;
+    progress = answer(answer(progress, "q1", true), "q2", false);
+    const result = finishActivity(progress, "L1", 2, 1, false);
+    expect(result.xpEarned).toBe(5 + 20);
+    expect(result.progress.xp - before).toBe(result.xpEarned);
+    expect(result.firstCompletion).toBe(true);
+
+    const again = finishActivity(answer({ ...result.progress, activeLesson: createLessonSession("L1") }, "q1", true), "L1", 2, 1, false);
+    expect(again.xpEarned).toBe(5);
+    expect(again.progress.xp).toBe(result.progress.xp + 5);
+    expect(again.firstCompletion).toBe(false);
   });
 });

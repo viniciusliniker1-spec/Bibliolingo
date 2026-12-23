@@ -23,4 +23,4 @@ export interface MobileProgress {
  /** Carteira da Lumi calculada no aparelho (compras e skin equipada). */
  lumiWallet?:import("../domain/lumiWallet").LumiWalletState;
 }
-export interface CompletionResult {progress:MobileProgress;xpEarned:number;accuracy:number;passed:boolean;}
+export interface CompletionResult {progress:MobileProgress;xpEarned:number;/** Primeira vez que a atividade é aprovada (só ela dá bônus e moedas). */firstCompletion:boolean;accuracy:number;passed:boolean;}

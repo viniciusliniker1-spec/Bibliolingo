@@ -6,7 +6,7 @@ import { scopedStorageKey, storageClaimKey } from "./accountScope";
 import { probeInfo, probeTime } from "./startupProbe";
 const STORAGE_KEY="@bibliolingo/mobile-progress/v1";
 const progressWrites=new Map<string,LatestWriteQueue<MobileProgress>>();
-function writesFor(userId?:string){const key=scopedStorageKey(STORAGE_KEY,userId);let queue=progressWrites.get(key);if(!queue){queue=new LatestWriteQueue<MobileProgress>((progress)=>AsyncStorage.setItem(key,probeTime("gravar progresso",()=>JSON.stringify(progress))));progressWrites.set(key,queue);}return queue;}
+function writesFor(userId?:string){const key=scopedStorageKey(STORAGE_KEY,userId);let queue=progressWrites.get(key);if(!queue){queue=new LatestWriteQueue<MobileProgress>(async(progress)=>deletedOwners.has(key)?undefined:AsyncStorage.setItem(key,probeTime("gravar progresso",()=>JSON.stringify(progress))));progressWrites.set(key,queue);}return queue;}
 async function readOwnedRaw(userId?:string){const key=scopedStorageKey(STORAGE_KEY,userId);const owned=await AsyncStorage.getItem(key);if(owned||!userId)return owned;const claimedBy=await AsyncStorage.getItem(storageClaimKey(STORAGE_KEY));if(claimedBy&&claimedBy!==userId)return null;const legacy=await AsyncStorage.getItem(STORAGE_KEY);if(!legacy)return null;await AsyncStorage.setItem(key,legacy);await AsyncStorage.setItem(storageClaimKey(STORAGE_KEY),userId);return legacy;}
 const strings=(value:unknown):value is string[]=>Array.isArray(value)&&value.every(item=>typeof item==="string");
 function active(value:unknown):ActiveLessonSession|undefined{if(!value||typeof value!=="object")return;const s=value as Partial<ActiveLessonSession>;
@@ -30,3 +30,6 @@ export function scheduleProgressSave(progress:MobileProgress,userId?:string){wri
 export function flushProgressSave(userId?:string){return writesFor(userId).flush();}
 export async function saveProgress(progress:MobileProgress,userId?:string){await writesFor(userId).writeNow(progress);}
 export async function replaceProgress(progress:MobileProgress,userId?:string){await saveProgress(normalizeProgress(progress),userId);}
+const deletedOwners=new Set<string>();
+/** Exclusão de conta: descarta a gravação pendente e apaga o progresso dessa conta neste aparelho. */
+export async function deleteOwnedProgress(userId:string){const key=scopedStorageKey(STORAGE_KEY,userId);deletedOwners.add(key);await flushProgressSave(userId).catch(()=>undefined);await AsyncStorage.removeItem(key);}

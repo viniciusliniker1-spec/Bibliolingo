@@ -5,7 +5,7 @@ import { ProgressBar } from "../../components/ProgressBar";
 import { greekActivityById, greekActivityIds, greekUnitByActivityId } from "../../content/greek/catalog";
 import { checkpointPassed } from "../../domain/checkpoint";
 import { useApp } from "../../state/AppContext";
-import type { Checkpoint, Exercise, LearningStep, Lesson } from "../../types/content";
+import type { Checkpoint, Exercise, Lesson } from "../../types/content";
 import { NoahTutor } from "../noah/NoahTutor";
 
 export function GreekPlayer(){
