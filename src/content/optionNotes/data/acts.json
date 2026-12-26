@@ -1,0 +1,982 @@
+{
+"u01-l01-q01":{
+"a2":"É a ênfase de Atos 2.",
+"a3":"É a ênfase de Atos 3.",
+"a4":"É a ênfase de Atos 4."
+},
+"u01-l01-e1":{
+"a2":"Ele não dá lei nova; dá uma missão (1:8).",
+"a3":"O traidor é assunto de Pedro, em 1:16-20.",
+"a4":"Ele os envia, não os manda descansar."
+},
+"u01-l01-e2":{
+"a2":"O roteiro de 1:8 começa em Jerusalém.",
+"a3":"1:8 fala dos confins da terra, não só de Roma.",
+"a4":"1:8 não cita Egito nem Etiópia."
+},
+"u01-l01-e3":{
+"a2":"O Espírito prometido é Santo, o contrário de mau.",
+"a3":"O nome é Espírito Santo (1:8).",
+"a4":"O poder vem de Deus, não das pessoas."
+},
+"u01-l01-e4":{
+"a2":"A pregação só começa no capítulo 2.",
+"a3":"1:14 fala de oração, não de estudo.",
+"a4":"A partilha de bens aparece em 2:45."
+},
+"u01-l01-e5":{
+"a2":"Ele não diz isso; só não revela o tempo (1:7).",
+"a3":"O Espírito veio logo, em Pentecostes.",
+"a4":"Eles deviam mesmo esperar a promessa (1:4)."
+},
+"u01-l02-q01":{
+"a2":"É a ênfase de Atos 1.",
+"a3":"É a ênfase de Atos 3.",
+"a4":"É a ênfase de Atos 4."
+},
+"u01-l02-e1":{
+"a2":"Isaías 53 aparece em 8:32.",
+"a3":"Os ossos secos não são citados em Atos 2.",
+"a4":"Pedro cita Joel (2:16), não Jeremias."
+},
+"u01-l02-e2":{
+"a2":"Cada um ouvia na sua própria língua (2:8).",
+"a3":"Foi o Espírito que os fez falar (2:4).",
+"a4":"A promessa é também para os de longe (2:39)."
+},
+"u01-l02-e3":{
+"a2":"2:36 não fala de cargo militar.",
+"a3":"Escriba copiava a Lei; Pedro diz muito mais.",
+"a4":"Pastor é imagem de João 10; aqui é outro título."
+},
+"u01-l02-e4":{
+"a2":"2:38 não fala de sacrifícios.",
+"a3":"A promessa já valia para eles ali (2:39).",
+"a4":"Pedro aponta para Jesus, não para os fariseus."
+},
+"u01-l02-e5":{
+"a2":"Sacrifícios e vigílias não estão em 2:42.",
+"a3":"Tributos e festas não estão em 2:42.",
+"a4":"As viagens começam em Atos 13."
+},
+"u01-l03-q01":{
+"a2":"É a ênfase de Atos 1.",
+"a3":"É a ênfase de Atos 2.",
+"a4":"É a ênfase de Atos 4."
+},
+"u01-l03-e1":{
+"a2":"Pedro nega isso em 3:12.",
+"a3":"O homem ficava ali sem ser curado (3:2).",
+"a4":"Ele pedia esmola; o texto não fala de mérito (3:3)."
+},
+"u01-l03-e2":{
+"a2":"Pedro era pescador, mas a frase fala de prata e ouro.",
+"a3":"Barco não é o par de prata em 3:6.",
+"a4":"3:6 fala de riqueza, não de sono."
+},
+"u01-l03-e3":{
+"a2":"3:19 chama a voltar para Deus: há esperança.",
+"a3":"Pedro fala com o povo sobre a parte dele (3:13-15).",
+"a4":"Ele inclui o povo e os líderes (3:17)."
+},
+"u01-l03-e4":{
+"a2":"3:19 não fala dos romanos.",
+"a3":"3:19 fala de perdão, não de bens.",
+"a4":"3:19 não trata de festas."
+},
+"u01-l03-e5":{
+"a2":"3:25 não cita a circuncisão.",
+"a3":"A bênção é para todas as famílias da terra.",
+"a4":"3:26 liga a bênção a Jesus."
+},
+"u01-l04-q01":{
+"a2":"É a ênfase de Atos 1.",
+"a3":"É a ênfase de Atos 2.",
+"a4":"É a ênfase de Atos 3."
+},
+"u01-l04-e1":{
+"a2":"4:12 aponta para o nome de Jesus.",
+"a3":"4:12 fala de uma pessoa, não de um lugar.",
+"a4":"Pedro testemunha; não julga o conselho."
+},
+"u01-l04-e2":{
+"a2":"4:13 diz que não tinham estudo.",
+"a3":"Eles eram pescadores, não sacerdotes.",
+"a4":"Os romanos não aparecem em 4:13."
+},
+"u01-l04-e3":{
+"a2":"O par de “ouvido” é o que eles viram.",
+"a3":"Era fato vivido, não sonho.",
+"a4":"4:20 fala de testemunho, não de comércio."
+},
+"u01-l04-e4":{
+"a2":"Eles não pedem segurança (4:29).",
+"a3":"Eles deixam as ameaças com Deus.",
+"a4":"Eles pedem para falar, não para calar."
+},
+"u01-l04-e5":{
+"a2":"Eles respondem com respeito ao conselho.",
+"a3":"O ponto é obedecer a Deus acima deles (4:19).",
+"a4":"Eles só não aceitam calar sobre Jesus."
+},
+"u01-checkpoint-e1":{
+"a2":"A igreja não busca governar.",
+"a3":"1:7-8 troca essa ideia pelo testemunho.",
+"a4":"O centro é Jesus (4:12)."
+},
+"u01-checkpoint-e2":{
+"a2":"Eles continuaram falando (4:31).",
+"a3":"Eles ficaram na cidade e oraram.",
+"a4":"Pedro falou logo em Pentecostes."
+},
+"u01-checkpoint-e3":{
+"a2":"A circuncisão só vira debate em Atos 15.",
+"a3":"Os dois pedem resposta já.",
+"a4":"Os dois anunciam a ressurreição (2:32; 3:15)."
+},
+"u01-checkpoint-e4":{
+"a2":"O poder é para testemunhar, não para lutar.",
+"a3":"Eles são enviados, não mandados fugir.",
+"a4":"O Espírito os põe em movimento."
+},
+"u02-l01-q01":{
+"a2":"É a ênfase de Atos 6.",
+"a3":"É a ênfase de Atos 7.",
+"a4":"É a ênfase de Atos 8."
+},
+"u02-l01-e1":{
+"a2":"A terra era deles; podiam vender (5:4).",
+"a3":"5:4 mostra que ninguém os obrigava.",
+"a4":"O dinheiro foi levado aos apóstolos (5:2)."
+},
+"u02-l01-e2":{
+"a2":"5:11 fala de temor, não de revolta.",
+"a3":"5:14 diz que mais gente cria.",
+"a4":"Todos ficaram muito impressionados (5:11)."
+},
+"u02-l01-e3":{
+"a2":"A resposta fala do conselho, não de sonhos.",
+"a3":"O contraste é Deus e gente.",
+"a4":"Astros não dão ordens em Atos 5."
+},
+"u02-l01-e4":{
+"a2":"Ele acalmou os que queriam matá-los (5:33).",
+"a3":"Ele propõe esperar, não pedir sinais.",
+"a4":"O imperador não aparece no conselho dele."
+},
+"u02-l01-e5":{
+"a2":"5:42 diz que não paravam de ensinar.",
+"a3":"Eles continuaram no templo (5:42).",
+"a4":"Eles não procuram os romanos."
+},
+"u02-l02-q01":{
+"a2":"É a ênfase de Atos 5.",
+"a3":"É a ênfase de Atos 7.",
+"a4":"É a ênfase de Atos 8."
+},
+"u02-l02-e1":{
+"a2":"A queixa era sobre comida, não sobre ensino.",
+"a3":"Impostos não aparecem em 6:1.",
+"a4":"6:1 fala das viúvas, não de cultos."
+},
+"u02-l02-e2":{
+"a2":"6:3 não fala de dinheiro.",
+"a3":"A tribo não conta em 6:3.",
+"a4":"6:3 não fala de idade."
+},
+"u02-l02-e3":{
+"a2":"6:4 fala da palavra, não da lei.",
+"a3":"Eles não cuidam de governo.",
+"a4":"O templo não é o ministério deles."
+},
+"u02-l02-e4":{
+"a2":"A igreja uniu os dois grupos.",
+"a3":"Eles ficaram em Jerusalém (8:1).",
+"a4":"A comunidade os escolheu (6:5)."
+},
+"u02-l02-e5":{
+"a2":"Ele cuidava das viúvas; ninguém o acusou disso.",
+"a3":"Os prodígios eram pela graça de Deus (6:8).",
+"a4":"Essa foi a acusação contra Jesus (Jo 19:12)."
+},
+"u02-l03-q01":{
+"a2":"É a ênfase de Atos 5.",
+"a3":"É a ênfase de Atos 6.",
+"a4":"É a ênfase de Atos 8."
+},
+"u02-l03-e1":{
+"a2":"7:2 fala da Mesopotâmia.",
+"a3":"Quem recebeu a lei foi Moisés (7:38).",
+"a4":"Moisés veio muito depois de Abraão."
+},
+"u02-l03-e2":{
+"a2":"Deus livrou os hebreus do Egito (7:34).",
+"a3":"José sofreu mesmo sem culpa (7:9-10).",
+"a4":"7:52 diz que os profetas foram perseguidos."
+},
+"u02-l03-e3":{
+"a2":"O pescoço duro é a imagem de quem não se curva.",
+"a3":"7:51 fala do pescoço, não dos pés.",
+"a4":"7:51 fala de pescoço duro, isto é, teimosia."
+},
+"u02-l03-e4":{
+"a2":"A citação não pede reconstrução.",
+"a3":"Os levitas não são citados ali.",
+"a4":"Ele fala da grandeza de Deus, não de castigo."
+},
+"u02-l03-e5":{
+"a2":"Os dois pedem perdão, não castigo.",
+"a3":"O templo não aparece nessas palavras.",
+"a4":"Os dois falam com Deus antes de morrer."
+},
+"u02-l04-q01":{
+"a2":"É a ênfase de Atos 5.",
+"a3":"É a ênfase de Atos 6.",
+"a4":"É a ênfase de Atos 7."
+},
+"u02-l04-e1":{
+"a2":"Os apóstolos ficaram em Jerusalém (8:1).",
+"a3":"8:4 diz que saíram anunciando.",
+"a4":"A perseguição foi forte (8:3)."
+},
+"u02-l04-e2":{
+"a2":"Atos 1:8 soma os lugares, não troca.",
+"a3":"Eles viviam separados dos judeus.",
+"a4":"A capital do império era Roma."
+},
+"u02-l04-e3":{
+"a2":"Simão ofereceu dinheiro, não pão (8:18).",
+"a3":"8:20 não fala de colheita.",
+"a4":"8:20 fala de dinheiro."
+},
+"u02-l04-e4":{
+"a2":"8:32 cita Isaías, não o Salmo 22.",
+"a3":"A Páscoa não é o texto lido.",
+"a4":"O texto lido é de Isaías (8:30)."
+},
+"u02-l04-e5":{
+"a2":"O etíope vinha de muito longe.",
+"a3":"Ele foi batizado ali na estrada (8:36-38).",
+"a4":"Ele pediu que alguém explicasse (8:31)."
+},
+"u02-checkpoint-e1":{
+"a2":"Os primeiros cristãos eram judeus.",
+"a3":"Os apóstolos servem, não governam.",
+"a4":"A palavra se espalha (8:4)."
+},
+"u02-checkpoint-e2":{
+"a2":"Ali o tema é coragem, não ajuda aos pobres.",
+"a3":"Ali o tema é a história de Israel.",
+"a4":"Ali o tema é levar a mensagem longe."
+},
+"u02-checkpoint-e3":{
+"a2":"8:1 diz que os apóstolos ficaram.",
+"a3":"Os samaritanos receberam a palavra (8:14).",
+"a4":"8:4 mostra o contrário: a palavra correu."
+},
+"u02-checkpoint-e4":{
+"a2":"Está em 7:51; a pergunta pede a que distorce.",
+"a3":"Está em 7:48; não é a distorção.",
+"a4":"Está em 7:9,35; a frase está certa."
+},
+"u03-l01-q01":{
+"a2":"É a ênfase de Atos 10.",
+"a3":"É a ênfase de Atos 11.",
+"a4":"É a ênfase de Atos 12."
+},
+"u03-l01-e1":{
+"a2":"Jesus não elogia esse zelo.",
+"a3":"Jesus o faz parar na estrada.",
+"a4":"Ele é chamado a parar de perseguir."
+},
+"u03-l01-e2":{
+"a2":"9:15 fala de levar o nome, não de governar.",
+"a3":"9:15 não fala de escrever.",
+"a4":"A missão é sobre Jesus, não sobre a lei."
+},
+"u03-l01-e3":{
+"a2":"Ele tinha sido inimigo, mas é acolhido.",
+"a3":"Ananias não o acusa.",
+"a4":"Ananias não usa título de rei."
+},
+"u03-l01-e4":{
+"a2":"Ele foi no mesmo dia da visão.",
+"a3":"Ele teve medo, mas foi (9:13-17).",
+"a4":"Ele obedeceu ao Senhor, sem esperar os apóstolos."
+},
+"u03-l01-e5":{
+"a2":"Saulo já conhecia bem a lei.",
+"a3":"Barnabé o defendeu (9:27).",
+"a4":"A viagem a Roma só vem no fim do livro."
+},
+"u03-l02-q01":{
+"a2":"É a ênfase de Atos 9.",
+"a3":"É a ênfase de Atos 11.",
+"a4":"É a ênfase de Atos 12."
+},
+"u03-l02-e1":{
+"a2":"10:1 diz que era centurião.",
+"a3":"Ele era romano, não fariseu.",
+"a4":"Ele morava em Cesareia e respeitava a Deus."
+},
+"u03-l02-e2":{
+"a2":"O ponto é sobre pessoas (10:28).",
+"a3":"A visão não fala de sacrifício.",
+"a4":"Pedro aprende a receber outros, não a deixar de ser judeu."
+},
+"u03-l02-e3":{
+"a2":"O assunto é gente, não cidades.",
+"a3":"10:34 não fala de roupas.",
+"a4":"O tema não é calendário."
+},
+"u03-l02-e4":{
+"a2":"Tudo aconteceu enquanto Pedro falava.",
+"a3":"Todos ouviam juntos.",
+"a4":"Herodes só aparece no capítulo 12."
+},
+"u03-l02-e5":{
+"a2":"Pedro manda batizar (10:48).",
+"a3":"Cornélio não era circuncidado e recebeu.",
+"a4":"O Espírito é o mesmo para os dois (10:47)."
+},
+"u03-l03-q01":{
+"a2":"É a ênfase de Atos 9.",
+"a3":"É a ênfase de Atos 10.",
+"a4":"É a ênfase de Atos 12."
+},
+"u03-l03-e1":{
+"a2":"Ele explica com calma, não manda calar.",
+"a3":"Ele não se arrepende de ter ido.",
+"a4":"Todos veem que vale para os gentios (11:18)."
+},
+"u03-l03-e2":{
+"a2":"11:18 fala de mudança de vida.",
+"a3":"11:18 fala de vida, não de castigo.",
+"a4":"O orgulho afasta de Deus."
+},
+"u03-l03-e3":{
+"a2":"11:22 diz que foi a igreja.",
+"a3":"Roma não envia Barnabé.",
+"a4":"Ele veio de Jerusalém (11:22)."
+},
+"u03-l03-e4":{
+"a2":"Antioquia não fica em Jerusalém.",
+"a3":"11:26 fala de um nome, não de um prédio.",
+"a4":"11:26 não fala de livros."
+},
+"u03-l03-e5":{
+"a2":"A ajuda foi por causa da fome (11:28).",
+"a3":"Cada um deu conforme podia (11:29).",
+"a4":"Eles socorrem, não mandam."
+},
+"u03-l04-q01":{
+"a2":"É a ênfase de Atos 9.",
+"a3":"É a ênfase de Atos 10.",
+"a4":"É a ênfase de Atos 11."
+},
+"u03-l04-e1":{
+"a2":"Está invertido: Pedro é que foi solto.",
+"a3":"Tiago morreu à espada (12:2).",
+"a4":"Pedro foi solto pelo anjo (12:7)."
+},
+"u03-l04-e2":{
+"a2":"12:5 fala de oração, não de resgate.",
+"a3":"Ninguém fala com Herodes por ele.",
+"a4":"Quem o tira de lá é o anjo (12:7-10)."
+},
+"u03-l04-e3":{
+"a2":"Lídia aparece em Filipos (16:14).",
+"a3":"Dorcas aparece em Jope (9:36).",
+"a4":"Safira aparece em 5:1."
+},
+"u03-l04-e4":{
+"a2":"Eles disseram que Rode estava fora de si (12:15).",
+"a3":"O texto fala de espanto, não de fuga.",
+"a4":"Eles abriram a porta (12:16)."
+},
+"u03-l04-e5":{
+"a2":"Herodes morre em 12:23.",
+"a3":"A igreja estava unida em oração.",
+"a4":"O ensino continuou crescendo."
+},
+"u03-checkpoint-e1":{
+"a2":"Não há votação; Deus age primeiro.",
+"a3":"Ananias era pouco conhecido.",
+"a4":"A palavra vai aos gentios."
+},
+"u03-checkpoint-e2":{
+"a2":"Eles o ajudaram a escapar (9:25).",
+"a3":"Os apóstolos não o prenderam.",
+"a4":"Os líderes judeus queriam matá-lo (9:23)."
+},
+"u03-checkpoint-e3":{
+"a2":"Eles ouviram e louvaram a Deus (11:18).",
+"a3":"Eles foram batizados na hora (10:48).",
+"a4":"Nada disso acontece no texto."
+},
+"u03-checkpoint-e4":{
+"a2":"12:24 diz que ela crescia.",
+"a3":"A palavra não foi calada.",
+"a4":"12:24 fala de crescer, não de rachar."
+},
+"u04-l01-q01":{
+"a2":"É a ênfase de Atos 14.",
+"a3":"É a ênfase de Atos 15.",
+"a4":"É a ênfase de Atos 16."
+},
+"u04-l01-e1":{
+"a2":"O concílio é em Atos 15.",
+"a3":"Foi o Espírito que o chamou (13:2).",
+"a4":"O governo não participa do envio."
+},
+"u04-l01-e2":{
+"a2":"13:1 cita gente de vários lugares.",
+"a3":"13:1 cita profetas e mestres.",
+"a4":"13:2 os mostra em culto juntos."
+},
+"u04-l01-e3":{
+"a2":"Pedro não está em Chipre nesse relato.",
+"a3":"Tito não é citado em Atos 13:7.",
+"a4":"Lúcio era de Antioquia (13:1)."
+},
+"u04-l01-e4":{
+"a2":"13:39 diz que a lei não podia justificar.",
+"a3":"Ele prega usando as Escrituras (13:16-41).",
+"a4":"Ele fala de perdão, não de armas."
+},
+"u04-l01-e5":{
+"a2":"Ele começa pelas sinagogas (13:5,14).",
+"a3":"Ele discursa longamente (13:16-41).",
+"a4":"Líderes o expulsam em 13:50."
+},
+"u04-l02-q01":{
+"a2":"É a ênfase de Atos 13.",
+"a3":"É a ênfase de Atos 15.",
+"a4":"É a ênfase de Atos 16."
+},
+"u04-l02-e1":{
+"a2":"Eles recusam na hora (14:15).",
+"a3":"Eles gritam e explicam (14:14-15).",
+"a4":"Eles mesmos explicam ao povo."
+},
+"u04-l02-e2":{
+"a2":"Está invertido: primeiro quiseram adorá-lo.",
+"a3":"O povo acabou apedrejando Paulo (14:19).",
+"a4":"Eles viram a cura e se animaram (14:11)."
+},
+"u04-l02-e3":{
+"a2":"14:22 fala de dificuldades, não de dinheiro.",
+"a3":"14:22 fala de sofrimento.",
+"a4":"14:22 prepara para a dor, não para a festa."
+},
+"u04-l02-e4":{
+"a2":"14:23 não fala de ofertas.",
+"a3":"Cartas aparecem em Atos 15.",
+"a4":"Eles cuidam das igrejas, não das sinagogas."
+},
+"u04-l02-e5":{
+"a2":"14:27 diz que Deus abriu a porta.",
+"a3":"Atos soma os povos, não troca.",
+"a4":"As autoridades não são citadas ali."
+},
+"u04-l03-q01":{
+"a2":"É a ênfase de Atos 13.",
+"a3":"É a ênfase de Atos 14.",
+"a4":"É a ênfase de Atos 16."
+},
+"u04-l03-e1":{
+"a2":"Os presbíteros são assunto de 14:23.",
+"a3":"A ceia não está em 15:1-5.",
+"a4":"15:1 fala de circuncisão, não de sustento."
+},
+"u04-l03-e2":{
+"a2":"Pedro não aponta para Moisés como salvador.",
+"a3":"Davi é citado em 15:16, não aqui.",
+"a4":"Tiago fala depois, em 15:13."
+},
+"u04-l03-e3":{
+"a2":"Joel é citado por Pedro em 2:16.",
+"a3":"Isaías 6 aparece em 28:26-27, não aqui.",
+"a4":"Daniel não é citado em Atos 15."
+},
+"u04-l03-e4":{
+"a2":"15:11 firma a salvação pela graça.",
+"a3":"A carta não condena os judeus.",
+"a4":"A ideia é que possam conviver."
+},
+"u04-l03-e5":{
+"a2":"15:16 fala de restaurar a tenda de Davi.",
+"a3":"O concílio não pede isso aos judeus.",
+"a4":"Tiago diz que Amós está se cumprindo (15:15)."
+},
+"u04-l04-q01":{
+"a2":"É a ênfase de Atos 13.",
+"a3":"É a ênfase de Atos 14.",
+"a4":"É a ênfase de Atos 15."
+},
+"u04-l04-e1":{
+"a2":"O pedido foi: passa à Macedônia (16:9).",
+"a3":"Eles partem logo (16:10-11).",
+"a4":"Roma só vem no fim do livro."
+},
+"u04-l04-e2":{
+"a2":"Diana é assunto de Atos 19.",
+"a3":"Ela era comerciante, com casa própria (16:15).",
+"a4":"A escrava é outra pessoa (16:16)."
+},
+"u04-l04-e3":{
+"a2":"16:31 fala de gente, não de terras.",
+"a3":"A espada ele quase usou contra si (16:27).",
+"a4":"A promessa é para a família, não para o prédio."
+},
+"u04-l04-e4":{
+"a2":"A acusação veio de quem perdeu dinheiro.",
+"a3":"Imposto não aparece em Atos 16.",
+"a4":"Quem acusou foram os senhores dela."
+},
+"u04-l04-e5":{
+"a2":"Ele pede justiça, não castigo.",
+"a3":"Ele usa a própria lei romana.",
+"a4":"Ele protege a igreja, não a sua fama."
+},
+"u04-checkpoint-e1":{
+"a2":"15:28 diz: pareceu bem ao Espírito.",
+"a3":"Eles sofrem oposição em várias cidades.",
+"a4":"As igrejas têm presbíteros próprios (14:23)."
+},
+"u04-checkpoint-e2":{
+"a2":"Ali o tema é recusar adoração.",
+"a3":"Ali o tema é um mago que se opõe.",
+"a4":"Ali o tema é uma família que crê."
+},
+"u04-checkpoint-e3":{
+"a2":"14:22 diz que haverá tribulações.",
+"a3":"14:23 mostra que precisavam de líderes.",
+"a4":"Quem os escolheu foram Paulo e Barnabé."
+},
+"u04-checkpoint-e4":{
+"a2":"O convite foi às pessoas, não às coisas.",
+"a3":"A prisão foi o lugar, não quem ouviu.",
+"a4":"A espada não recebe salvação; a família sim."
+},
+"u05-l01-q01":{
+"a2":"É a ênfase de Atos 18.",
+"a3":"É a ênfase de Atos 19.",
+"a4":"É a ênfase de Atos 20."
+},
+"u05-l01-e1":{
+"a2":"Eles conferiam tudo (17:11).",
+"a3":"Quem agitou foram os de Tessalônica (17:13).",
+"a4":"Os filósofos estão em Atenas (17:18)."
+},
+"u05-l01-e2":{
+"a2":"17:3 fala do Cristo, não do sábado.",
+"a3":"O templo não é citado ali.",
+"a4":"Ele aponta para Jesus, não para Moisés."
+},
+"u05-l01-e3":{
+"a2":"17:23 fala de um deus que não conheciam.",
+"a3":"A inscrição não fala de derrota.",
+"a4":"A inscrição não fala de tamanho."
+},
+"u05-l01-e4":{
+"a2":"Ele os chama a mudar (17:30).",
+"a3":"Ele fala do homem que Deus ressuscitou (17:31).",
+"a4":"Ele cita os poetas com respeito (17:28)."
+},
+"u05-l01-e5":{
+"a2":"Essa parte está em 17:24, sem zombaria.",
+"a3":"O altar foi o começo da conversa (17:23).",
+"a4":"O comércio é tema de Éfeso (19:25)."
+},
+"u05-l02-q01":{
+"a2":"É a ênfase de Atos 17.",
+"a3":"É a ênfase de Atos 19.",
+"a4":"É a ênfase de Atos 20."
+},
+"u05-l02-e1":{
+"a2":"18:3 fala de tendas.",
+"a3":"18:3 não fala de copiar livros.",
+"a4":"Paulo não cobrava impostos."
+},
+"u05-l02-e2":{
+"a2":"Ele ficou mais um ano e meio (18:11).",
+"a3":"O Senhor o anima a ficar.",
+"a4":"O Senhor diz: fala e não te cales (18:9)."
+},
+"u05-l02-e3":{
+"a2":"Sóstenes foi espancado em 18:17.",
+"a3":"Tício Justo morava ao lado (18:7).",
+"a4":"Gálio era o procônsul (18:12)."
+},
+"u05-l02-e4":{
+"a2":"Eles o levam à parte (18:26).",
+"a3":"Ele segue viagem com apoio (18:27).",
+"a4":"Eles mesmos o ajudam."
+},
+"u05-l02-e5":{
+"a2":"Apolo conhecia bem e ainda aprendeu.",
+"a3":"Priscila e Áquila não eram apóstolos.",
+"a4":"Ele era eloquente, mas faltava algo (18:24-25)."
+},
+"u05-l03-q01":{
+"a2":"É a ênfase de Atos 17.",
+"a3":"É a ênfase de Atos 18.",
+"a4":"É a ênfase de Atos 20."
+},
+"u05-l03-e1":{
+"a2":"Pedro não é citado em Éfeso.",
+"a3":"Eles queriam aprender (19:5).",
+"a4":"A circuncisão não aparece ali."
+},
+"u05-l03-e2":{
+"a2":"Eles saem feridos (19:16).",
+"a3":"A cegueira de Elimas está em 13:11.",
+"a4":"O texto só conta a fuga deles."
+},
+"u05-l03-e3":{
+"a2":"19:19 fala de livros de magia.",
+"a3":"Eles não queimaram plantações.",
+"a4":"19:19 não fala de roupas."
+},
+"u05-l03-e4":{
+"a2":"O texto não conta isso.",
+"a3":"Imposto não aparece em Atos 19.",
+"a4":"O problema era com os artesãos."
+},
+"u05-l03-e5":{
+"a2":"A cidade inteira sentiu a mudança.",
+"a3":"Houve tumulto por causa dela (19:23).",
+"a4":"O dinheiro foi a causa do tumulto (19:25)."
+},
+"u05-l04-q01":{
+"a2":"É a ênfase de Atos 17.",
+"a3":"É a ênfase de Atos 18.",
+"a4":"É a ênfase de Atos 19."
+},
+"u05-l04-e1":{
+"a2":"O anjo que solta preso está em Atos 12.",
+"a3":"Ele adormece, mas ninguém o repreende.",
+"a4":"O texto não diz que ele viajou."
+},
+"u05-l04-e2":{
+"a2":"Ele fala de lágrimas, não de fama.",
+"a3":"Ele não deixou de anunciar nada (20:20).",
+"a4":"Ele fala de servir, não de agradar."
+},
+"u05-l04-e3":{
+"a2":"O contraste de dar é receber.",
+"a3":"20:35 não fala de descanso.",
+"a4":"20:35 fala de dar e receber."
+},
+"u05-l04-e4":{
+"a2":"20:29 fala de lobos, não de fome.",
+"a3":"O perigo é o ensino torcido (20:30).",
+"a4":"Dinheiro não é o perigo citado."
+},
+"u05-l04-e5":{
+"a2":"Ele dá exemplo, não uma proibição.",
+"a3":"Ele fala de ajudar os fracos (20:35).",
+"a4":"Ele estava indo a Jerusalém (20:22)."
+},
+"u05-checkpoint-e1":{
+"a2":"Paulo chama ao arrependimento (17:30).",
+"a3":"Muitos creram nessas cidades (18:8).",
+"a4":"Ele também falou no Areópago (17:22)."
+},
+"u05-checkpoint-e2":{
+"a2":"Ele cita poetas deles (17:28).",
+"a3":"Ele fala da ressurreição (17:31).",
+"a4":"Em Atenas ele muda o jeito de começar."
+},
+"u05-checkpoint-e3":{
+"a2":"Paulo trabalhou com as mãos (20:34).",
+"a3":"20:19 fala de humildade.",
+"a4":"Paulo fazia e vendia tendas (18:3)."
+},
+"u05-checkpoint-e4":{
+"a2":"19:19 fala de artes mágicas.",
+"a3":"Eles calcularam o valor, mas os livros eram de magia.",
+"a4":"Os livros da lei não foram queimados."
+},
+"u06-l01-q01":{
+"a2":"É a ênfase de Atos 22.",
+"a3":"É a ênfase de Atos 23.",
+"a4":"É a ênfase de Atos 24."
+},
+"u06-l01-e1":{
+"a2":"21:11 fala do cinto.",
+"a3":"Ágabo faz um gesto, não entrega carta.",
+"a4":"Quem pede que ele não suba são os irmãos (21:12)."
+},
+"u06-l01-e2":{
+"a2":"Ele quer seguir viagem.",
+"a3":"Ele não pede para adiar.",
+"a4":"Ele aceita o que pode acontecer."
+},
+"u06-l01-e3":{
+"a2":"Os soldados aparecem depois (21:32).",
+"a3":"Eles eram judeus com voto (21:23).",
+"a4":"Filipe tinha quatro filhas (21:9); aqui é outro grupo."
+},
+"u06-l01-e4":{
+"a2":"O motivo eram os boatos (21:21).",
+"a3":"Os gentios não entram nesse rito.",
+"a4":"Tiago não fala de Roma."
+},
+"u06-l01-e5":{
+"a2":"Roubo não está em 21:28.",
+"a3":"Essa acusação foi contra Jesus.",
+"a4":"Magia não é citada em 21:28."
+},
+"u06-l02-q01":{
+"a2":"É a ênfase de Atos 21.",
+"a3":"É a ênfase de Atos 23.",
+"a4":"É a ênfase de Atos 24."
+},
+"u06-l02-e1":{
+"a2":"Ele começa com “irmãos e pais” (22:1).",
+"a3":"Ele só pediu licença para falar (21:39).",
+"a4":"Ele conta que foi ensinado na lei (22:3)."
+},
+"u06-l02-e2":{
+"a2":"Esse Ananias é outro, em 23:2.",
+"a3":"Ele o chamou de irmão (22:13).",
+"a4":"O comandante aparece em Jerusalém."
+},
+"u06-l02-e3":{
+"a2":"A reação foi contra os de fora do povo.",
+"a3":"22:21 não cita reis.",
+"a4":"22:21 fala de gente de longe."
+},
+"u06-l02-e4":{
+"a2":"Ele fala do seu direito, não da ordem.",
+"a3":"Ele não pergunta por testemunhas.",
+"a4":"Ele não pede presbíteros."
+},
+"u06-l02-e5":{
+"a2":"Paulo usou o direito dele.",
+"a3":"Paulo não troca a fé por isso.",
+"a4":"Ele estava pronto a sofrer (21:13)."
+},
+"u06-l03-q01":{
+"a2":"É a ênfase de Atos 21.",
+"a3":"É a ênfase de Atos 22.",
+"a4":"É a ênfase de Atos 24."
+},
+"u06-l03-e1":{
+"a2":"23:6 fala dos mortos, não de Davi.",
+"a3":"Roma não é o assunto em 23:6.",
+"a4":"Os sacrifícios não são citados."
+},
+"u06-l03-e2":{
+"a2":"23:8 fala de ressurreição e anjos.",
+"a3":"O sábado não é a diferença ali.",
+"a4":"Política não é a diferença em 23:8."
+},
+"u06-l03-e3":{
+"a2":"O Senhor quer tirar o medo dele.",
+"a3":"Ele deve falar, sem se envergonhar.",
+"a4":"A palavra é de ânimo, não de correria."
+},
+"u06-l03-e4":{
+"a2":"O centurião só o leva ao comandante (23:17).",
+"a3":"O sumo sacerdote estava com os inimigos (23:14-15).",
+"a4":"Quem ouviu foi alguém da família (23:16)."
+},
+"u06-l03-e5":{
+"a2":"Aqui ele usa um sobrinho e soldados.",
+"a3":"Mais de quarenta fizeram o plano (23:13).",
+"a4":"Outros o protegeram (23:23)."
+},
+"u06-l04-q01":{
+"a2":"É a ênfase de Atos 21.",
+"a3":"É a ênfase de Atos 22.",
+"a4":"É a ênfase de Atos 23."
+},
+"u06-l04-e1":{
+"a2":"Ele o acusa, não o elogia.",
+"a3":"Remédio não aparece em 24:5.",
+"a4":"Dívida não aparece em 24:5."
+},
+"u06-l04-e2":{
+"a2":"24:15 não fala de guerra.",
+"a3":"O templo não é a esperança ali.",
+"a4":"Ele fala de Deus, não do tribunal."
+},
+"u06-l04-e3":{
+"a2":"24:16 fala do coração, não da roupa.",
+"a3":"Ele fala de si, não do lugar.",
+"a4":"24:16 fala do coração diante de Deus."
+},
+"u06-l04-e4":{
+"a2":"24:25 fala de justiça e juízo.",
+"a3":"Guerra não é o tema da conversa.",
+"a4":"O templo não é o tema em 24:25."
+},
+"u06-l04-e5":{
+"a2":"24:25 fala de medo, não de fé.",
+"a3":"Ele entendeu e se assustou.",
+"a4":"Ele esperava dinheiro (24:26)."
+},
+"u06-checkpoint-e1":{
+"a2":"Ele se apresenta e responde.",
+"a3":"Ele fala dos gentios em 22:21.",
+"a4":"Ele fala da ressurreição (24:15)."
+},
+"u06-checkpoint-e2":{
+"a2":"Ali o tema é evitar escândalo.",
+"a3":"Ali o tema é a promessa do Senhor.",
+"a4":"Ali o tema é o medo de Félix."
+},
+"u06-checkpoint-e3":{
+"a2":"A acusação era falsa (21:29).",
+"a3":"Paulo aceitou a proposta (21:26).",
+"a4":"Eles o atacaram no templo (21:27)."
+},
+"u06-checkpoint-e4":{
+"a2":"Ele fala do juízo de Deus, não do império.",
+"a3":"24:25 fala do que ainda virá.",
+"a4":"O juízo ali é de Deus."
+},
+"u07-l01-q01":{
+"a2":"É a ênfase de Atos 26.",
+"a3":"É a ênfase de Atos 27.",
+"a4":"É a ênfase de Atos 28."
+},
+"u07-l01-e1":{
+"a2":"25:4 diz que ele ficaria em Cesareia.",
+"a3":"Ele continuou preso.",
+"a4":"Ele não o entrega a eles."
+},
+"u07-l01-e2":{
+"a2":"Festo é quem fez a proposta (25:9).",
+"a3":"Agripa só chega depois (25:13).",
+"a4":"Herodes não é o juiz desse caso."
+},
+"u07-l01-e3":{
+"a2":"Ele diz que não foge da morte se for culpado (25:11).",
+"a3":"Ele não pede nada contra os judeus (28:19).",
+"a4":"Ele busca justiça para o seu caso."
+},
+"u07-l01-e4":{
+"a2":"25:18 diz que não eram os crimes que esperava.",
+"a3":"Dívida não aparece em 25:19.",
+"a4":"25:19 fala de fé, não de roubo."
+},
+"u07-l01-e5":{
+"a2":"Era o centro da pregação dele.",
+"a3":"Festo estava sem entender (25:20).",
+"a4":"Para Festo, Jesus era só um morto (25:19)."
+},
+"u07-l02-q01":{
+"a2":"É a ênfase de Atos 25.",
+"a3":"É a ênfase de Atos 27.",
+"a4":"É a ênfase de Atos 28."
+},
+"u07-l02-e1":{
+"a2":"26:16 fala de servir e testemunhar.",
+"a3":"O templo não é citado na missão.",
+"a4":"Ele é enviado aos gentios (26:17)."
+},
+"u07-l02-e2":{
+"a2":"Anjos não morrem; ele fala de gente.",
+"a3":"Ídolos nunca tiveram vida.",
+"a4":"Ele fala de pessoas, não de prédios."
+},
+"u07-l02-e3":{
+"a2":"26:22 diz que não fala nada além dos profetas.",
+"a3":"26:26 diz que não foi feito às escondidas.",
+"a4":"Ele não fala contra Roma."
+},
+"u07-l02-e4":{
+"a2":"Ele continua falando com Agripa.",
+"a3":"Ele nega estar louco (26:25).",
+"a4":"Ele responde com respeito a Festo."
+},
+"u07-l02-e5":{
+"a2":"Ele deseja que creiam, não isso.",
+"a3":"Ele pensa nos ouvintes primeiro.",
+"a4":"Ele não busca cargo."
+},
+"u07-l03-q01":{
+"a2":"É a ênfase de Atos 25.",
+"a3":"É a ênfase de Atos 26.",
+"a4":"É a ênfase de Atos 28."
+},
+"u07-l03-e1":{
+"a2":"O tempo perigoso já tinha chegado (27:9).",
+"a3":"Ele fala do perigo, não do piloto.",
+"a4":"Ele não pede para voltar ao governador."
+},
+"u07-l03-e2":{
+"a2":"A promessa é para todos (27:24).",
+"a3":"A mensagem não manda voltar.",
+"a4":"Ele pede que comam (27:34)."
+},
+"u07-l03-e3":{
+"a2":"No mar estava justamente o perigo.",
+"a3":"Eles não estavam no porto, e sim na tempestade.",
+"a4":"Era no bote que queriam fugir (27:30)."
+},
+"u07-l03-e4":{
+"a2":"Ele parte o pão à vista de todos.",
+"a3":"Ele come o pão, não o joga.",
+"a4":"Todos comeram (27:36)."
+},
+"u07-l03-e5":{
+"a2":"Paulo dá ordens práticas (27:31).",
+"a3":"A promessa do anjo se cumpre (27:44).",
+"a4":"Paulo tinha avisado do perigo (27:10)."
+},
+"u07-l04-q01":{
+"a2":"É a ênfase de Atos 25.",
+"a3":"É a ênfase de Atos 26.",
+"a4":"É a ênfase de Atos 27."
+},
+"u07-l04-e1":{
+"a2":"28:2 fala de bondade.",
+"a3":"Eles acenderam fogo para todos.",
+"a4":"Eles ajudaram, não roubaram."
+},
+"u07-l04-e2":{
+"a2":"28:4 fala de assassino.",
+"a3":"28:6 termina com “um deus”.",
+"a4":"Riqueza não é citada ali."
+},
+"u07-l04-e3":{
+"a2":"28:15 fala de encorajamento, não de bebida.",
+"a3":"Ele seguiu até Roma com eles.",
+"a4":"O caminho ele já tinha; ganhou ânimo."
+},
+"u07-l04-e4":{
+"a2":"Ele diz que nada fez de errado (28:17).",
+"a3":"Dívida não é o motivo.",
+"a4":"Ele diz que respeitou os costumes (28:17)."
+},
+"u07-l04-e5":{
+"a2":"Uns criam, outros não (28:24).",
+"a3":"Paulo ainda estava preso.",
+"a4":"O livro termina com ele em Roma."
+},
+"u07-checkpoint-e1":{
+"a2":"Ele passa por prisão e naufrágio.",
+"a3":"28:31 diz que ele pregava livre.",
+"a4":"A viagem é da Judeia a Roma."
+},
+"u07-checkpoint-e2":{
+"a2":"Ali o tema é o processo legal.",
+"a3":"Ali o tema é o que os profetas disseram.",
+"a4":"Ali o tema é uma cura."
+},
+"u07-checkpoint-e3":{
+"a2":"Ele usa as Escrituras (26:22).",
+"a3":"Ele pergunta: crês nos profetas? (26:27).",
+"a4":"Ele diz que falaram do Cristo (26:23)."
+},
+"u07-checkpoint-e4":{
+"a2":"28:31 fala de pregar sem barreira.",
+"a3":"Ele ensinava a verdade sobre Jesus.",
+"a4":"28:31 fala de ousadia; coragem ele tinha."
+}
+}

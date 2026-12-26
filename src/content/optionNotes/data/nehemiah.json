@@ -1,0 +1,562 @@
+{
+"u01-l01-q01":{
+"a2":"Ele servia ao rei persa.",
+"a3":"Esdras apoiou o povo.",
+"a4":"Os muros estavam quebrados."
+},
+"u01-l01-e1":{
+"a2":"Escriba era Esdras.",
+"a3":"Guarda não é o cargo dele.",
+"a4":"Isso ele só foi depois."
+},
+"u01-l01-e2":{
+"a2":"Primeiro ele orou, não escreveu.",
+"a3":"Ele esperou meses e pediu licença.",
+"a4":"Reunião não é citada."
+},
+"u01-l01-e3":{
+"a2":"Ele saiu escondido, no escuro.",
+"a3":"Ele saiu escondido, no escuro.",
+"a4":"Festa não é citada."
+},
+"u01-l01-e4":{
+"a2":"Ele não pediu exército para o povo.",
+"a3":"Sacerdote ele não era.",
+"a4":"Cobrar não era o plano."
+},
+"u01-l01-e5":{
+"a2":"Ele examinou tudo com cuidado.",
+"a3":"Ele orou antes de planejar.",
+"a4":"Ele chamou o povo logo depois."
+},
+"u01-l02-q01":{
+"a2":"Muitas famílias trabalharam.",
+"a3":"Eles reclamaram e foram ouvidos.",
+"a4":"Ele zombou e ameaçou."
+},
+"u01-l02-e1":{
+"a2":"Os sacerdotes eram só um dos grupos.",
+"a3":"Eram moradores da terra.",
+"a4":"Famílias inteiras participaram."
+},
+"u01-l02-e2":{
+"a2":"Soldados não foram pedidos.",
+"a3":"A obra continuou.",
+"a4":"Ele não fez acordo com eles."
+},
+"u01-l02-e3":{
+"a2":"Foi bem mais rápido.",
+"a3":"Foi bem mais rápido.",
+"a4":"Daria um ano inteiro."
+},
+"u01-l02-e4":{
+"a2":"A madeira o rei já tinha dado.",
+"a3":"Essa briga não é citada.",
+"a4":"O medo é do capítulo 4."
+},
+"u01-l02-e5":{
+"a2":"O capítulo cobra justiça.",
+"a3":"Neemias parou para resolver o problema.",
+"a4":"Ele resolveu durante a obra."
+},
+"u01-l03-q01":{
+"a2":"Ela foi lida na praça.",
+"a3":"Eles festejaram com alegria.",
+"a4":"Ele não escreveu salmos."
+},
+"u01-l03-e1":{
+"a2":"O pedido não partiu dele.",
+"a3":"O pedido não partiu deles.",
+"a4":"Eles explicaram, não pediram."
+},
+"u01-l03-e2":{
+"a2":"Canto não era a tarefa ali.",
+"a3":"Ordem não é a tarefa citada.",
+"a4":"Persa não é o que o texto diz."
+},
+"u01-l03-e3":{
+"a2":"A frase fala de outra coisa.",
+"a3":"A frase fala de outra coisa.",
+"a4":"Festa eles fizeram, mas não é a palavra."
+},
+"u01-l03-e4":{
+"a2":"Os persas não são o motivo.",
+"a3":"Exílio não dava saudade.",
+"a4":"Guerra não é o motivo."
+},
+"u01-l03-e5":{
+"a2":"Eles levaram a Palavra para casa.",
+"a3":"Eles assinaram um compromisso.",
+"a4":"O povo mesmo pediu a leitura."
+},
+"u01-l04-q01":{
+"a2":"O capítulo 13 mostra novos problemas.",
+"a3":"Ele defendeu o sábado.",
+"a4":"Ele foi posto para fora."
+},
+"u01-l04-e1":{
+"a2":"O rei persa não cuidou disso.",
+"a3":"O texto fala do povo, por sorte.",
+"a4":"Houve voluntários, mas eram de Judá."
+},
+"u01-l04-e2":{
+"a2":"O jejum foi no capítulo 9.",
+"a3":"Tratado não é citado.",
+"a4":"A alegria se ouviu de longe."
+},
+"u01-l04-e3":{
+"a2":"Palácio não é o lugar.",
+"a3":"Muro não é o lugar.",
+"a4":"Portão não é o lugar."
+},
+"u01-l04-e4":{
+"a2":"O muro estava pronto.",
+"a3":"Água não é o problema.",
+"a4":"A obra já tinha acabado."
+},
+"u01-l04-e5":{
+"a2":"O povo caiu de novo.",
+"a3":"O compromisso era de todos.",
+"a4":"O muro estava pronto, e o povo falhou."
+},
+"u01-checkpoint-e1":{
+"a2":"A oração vem primeiro.",
+"a3":"Depois da festa vieram novas falhas.",
+"a4":"O povo todo trabalhou."
+},
+"u01-checkpoint-e2":{
+"a2":"O capítulo 13 mostra que não.",
+"a3":"Neemias voltou para ajudar.",
+"a4":"A festa passou, e os erros voltaram."
+},
+"u01-checkpoint-e3":{
+"a2":"As duas se completam.",
+"a3":"São momentos diferentes.",
+"a4":"Sambalate queria atrapalhar."
+},
+"u01-checkpoint-e4":{
+"a2":"O povo se armou e ficou atento.",
+"a3":"Ele não negociou.",
+"a4":"Debate não é citado."
+},
+"u02-l01-q01":{
+"a2":"É a ênfase de Neemias 2.",
+"a3":"É a ênfase de Neemias 3.",
+"a4":"É a ênfase de Neemias 4."
+},
+"u02-l01-e1":{
+"a2":"Esdras já estava em Jerusalém.",
+"a3":"O rei não mandou notícia.",
+"a4":"Ele era adversário."
+},
+"u02-l01-e2":{
+"a2":"Só meses depois ele falou com o rei.",
+"a3":"Carta não é citada.",
+"a4":"Discurso não é citado."
+},
+"u02-l01-e3":{
+"a2":"Guarda não é o que ele cita.",
+"a3":"1:6 fala da casa do pai dele.",
+"a4":"A nação já é Israel."
+},
+"u02-l01-e4":{
+"a2":"Mérito não é citado.",
+"a3":"Salomão não é citado ali.",
+"a4":"Fama não é citada."
+},
+"u02-l01-e5":{
+"a2":"Ele chorou e orou antes do plano.",
+"a3":"Ele se emocionou muito.",
+"a4":"Ele começou pedindo a Deus."
+},
+"u02-l02-q01":{
+"a2":"É a ênfase de Neemias 1.",
+"a3":"É a ênfase de Neemias 3.",
+"a4":"É a ênfase de Neemias 4."
+},
+"u02-l02-e1":{
+"a2":"Desobediência não é citada.",
+"a3":"O rei foi bondoso.",
+"a4":"O vinho não tem culpa."
+},
+"u02-l02-e2":{
+"a2":"Exército não é pedido.",
+"a3":"Ouro não é pedido.",
+"a4":"Ele não queria ser rei."
+},
+"u02-l02-e3":{
+"a2":"O texto fala do íntimo dele.",
+"a3":"O texto fala do íntimo dele.",
+"a4":"O texto fala do íntimo dele."
+},
+"u02-l02-e4":{
+"a2":"O rei tinha autorizado.",
+"a3":"A obra nem tinha começado.",
+"a4":"Soldados persas foram com ele."
+},
+"u02-l02-e5":{
+"a2":"Ele planejou e confiou.",
+"a3":"Ele foi ver o muro de perto.",
+"a4":"Ele fez os dois."
+},
+"u02-l03-q01":{
+"a2":"É a ênfase de Neemias 1.",
+"a3":"É a ênfase de Neemias 2.",
+"a4":"É a ênfase de Neemias 4."
+},
+"u02-l03-e1":{
+"a2":"Ninguém ali era contratado do rei.",
+"a3":"Os levitas eram só uma parte.",
+"a4":"Soldados não são os construtores."
+},
+"u02-l03-e2":{
+"a2":"Essa parte foi de outro grupo.",
+"a3":"Essa parte foi de outro grupo.",
+"a4":"Essa parte foi de outro grupo."
+},
+"u02-l03-e3":{
+"a2":"Porta é dos grandes portões.",
+"a3":"Eles moravam em construções.",
+"a4":"A cidade era de todos."
+},
+"u02-l03-e4":{
+"a2":"Os levitas trabalharam.",
+"a3":"Eles até começaram a obra.",
+"a4":"Eles também construíram."
+},
+"u02-l03-e5":{
+"a2":"Todos puseram a mão na massa.",
+"a3":"Ourives e perfumistas também construíram.",
+"a4":"Ela juntou o povo."
+},
+"u02-l04-q01":{
+"a2":"É a ênfase de Neemias 1.",
+"a3":"É a ênfase de Neemias 2.",
+"a4":"É a ênfase de Neemias 3."
+},
+"u02-l04-e1":{
+"a2":"Ele falou com Deus, não com eles.",
+"a3":"O povo seguiu construindo.",
+"a4":"O rei não é procurado."
+},
+"u02-l04-e2":{
+"a2":"Eles ficaram de guarda em Jerusalém.",
+"a3":"Samaria era do lado contrário.",
+"a4":"A obra foi protegida."
+},
+"u02-l04-e3":{
+"a2":"Lança era de quem fazia guarda.",
+"a3":"Lanterna não é citada.",
+"a4":"Bandeira não é citada."
+},
+"u02-l04-e4":{
+"a2":"Ele aponta para Deus, não para o rei.",
+"a3":"Ele aponta para Deus, não para o muro.",
+"a4":"Número não é o argumento."
+},
+"u02-l04-e5":{
+"a2":"Eles oraram e puseram guardas.",
+"a3":"Eles foram prudentes por fé.",
+"a4":"Eles confiaram bem no meio da ameaça."
+},
+"u02-checkpoint-e1":{
+"a2":"Todos ajudaram.",
+"a3":"A lista mostra gente que se arriscou.",
+"a4":"As famílias cooperaram."
+},
+"u02-checkpoint-e2":{
+"a2":"Ele esperou três dias e olhou antes.",
+"a3":"Ele tomou a frente.",
+"a4":"Ele olhou primeiro, falou depois."
+},
+"u02-checkpoint-e3":{
+"a2":"Eram famílias, não soldados.",
+"a3":"A obra ainda estava no meio.",
+"a4":"A falta deles não parou nada."
+},
+"u02-checkpoint-e4":{
+"a2":"Ele fala da casa de seu pai.",
+"a3":"Ele fala da casa de seu pai.",
+"a4":"Ele fala da casa de seu pai."
+},
+"u03-l01-q01":{
+"a2":"É a ênfase de 6:1-14.",
+"a3":"É a ênfase de 6:15-19.",
+"a4":"É a ênfase de Neemias 7."
+},
+"u03-l01-e1":{
+"a2":"Madeira não era o problema.",
+"a3":"O medo é do capítulo 4.",
+"a4":"Cansaço é do capítulo 4."
+},
+"u03-l01-e2":{
+"a2":"Ele falou, e com firmeza.",
+"a3":"Jejum não é citado aqui.",
+"a4":"Ele resolveu ali mesmo."
+},
+"u03-l01-e3":{
+"a2":"Tributo era do rei.",
+"a3":"Serviço não é a acusação.",
+"a4":"Imposto era do rei."
+},
+"u03-l01-e4":{
+"a2":"Ele pediu tudo de volta.",
+"a3":"Morte não é citada.",
+"a4":"Ele mesmo decidiu."
+},
+"u03-l01-e5":{
+"a2":"Ele tratou o conflito de frente.",
+"a3":"Ele abriu mão deles.",
+"a4":"Ele entrou no problema das dívidas."
+},
+"u03-l02-q01":{
+"a2":"É a ênfase de Neemias 5.",
+"a3":"É a ênfase de 6:15-19.",
+"a4":"É a ênfase de Neemias 7."
+},
+"u03-l02-e1":{
+"a2":"A paz era fingida.",
+"a3":"Ajuda não era o que queriam.",
+"a4":"Eles eram contra o muro."
+},
+"u03-l02-e2":{
+"a2":"A licença continuava valendo.",
+"a3":"O muro não é citado assim.",
+"a4":"A carta era uma ameaça."
+},
+"u03-l02-e3":{
+"a2":"Portas não é o pedido dele.",
+"a3":"Defesas não é a palavra.",
+"a4":"Armas não é a palavra."
+},
+"u03-l02-e4":{
+"a2":"Reforma não é o motivo.",
+"a3":"Ele fugia dessas reuniões.",
+"a4":"Esdras não é citado nisso."
+},
+"u03-l02-e5":{
+"a2":"Eles usaram palavras, não exército.",
+"a3":"Ninguém queria ajudar.",
+"a4":"Vieram de fora também."
+},
+"u03-l03-q01":{
+"a2":"É a ênfase de Neemias 5.",
+"a3":"É a ênfase de 6:1-14.",
+"a4":"É a ênfase de Neemias 7."
+},
+"u03-l03-e1":{
+"a2":"Foi bem menos que isso.",
+"a3":"Foi bem menos que isso.",
+"a4":"Seriam 49 dias; foi um pouco mais."
+},
+"u03-l03-e2":{
+"a2":"Eles não ficaram felizes.",
+"a3":"Ataque não aconteceu.",
+"a4":"Tributo não é citado."
+},
+"u03-l03-e3":{
+"a2":"O texto dá a honra a Deus.",
+"a3":"O povo trabalhou, mas não é a palavra.",
+"a4":"Neemias não leva essa honra."
+},
+"u03-l03-e4":{
+"a2":"As portas foram postas depois.",
+"a3":"Sacerdotes havia.",
+"a4":"O rei tinha apoiado."
+},
+"u03-l03-e5":{
+"a2":"Tobias ainda mandava cartas.",
+"a3":"Eles ficaram com medo, não amigos.",
+"a4":"Neemias ainda pôs guardas."
+},
+"u03-l04-q01":{
+"a2":"É a ênfase de Neemias 5.",
+"a3":"É a ênfase de 6:1-14.",
+"a4":"É a ênfase de 6:15-19."
+},
+"u03-l04-e1":{
+"a2":"Eles cuidavam do culto.",
+"a3":"Eles eram adversários.",
+"a4":"Não são os nomes citados."
+},
+"u03-l04-e2":{
+"a2":"Ficavam fechadas à noite.",
+"a3":"Festa não é a regra.",
+"a4":"A regra é sobre o sol, já alto."
+},
+"u03-l04-e3":{
+"a2":"O texto fala do número de gente.",
+"a3":"O texto fala do número de gente.",
+"a4":"O texto fala do número de gente."
+},
+"u03-l04-e4":{
+"a2":"Moisés é de muito antes.",
+"a3":"Tributos não são citados.",
+"a4":"Soldados não são citados."
+},
+"u03-l04-e5":{
+"a2":"Faltava gente e organização.",
+"a3":"Ele cuidou das duas coisas.",
+"a4":"Ele deu grande valor à lista."
+},
+"u03-checkpoint-e1":{
+"a2":"O capítulo 5 trata de justiça em casa.",
+"a3":"Ainda faltava cuidar das pessoas.",
+"a4":"Os conflitos seguiam no meio da obra."
+},
+"u03-checkpoint-e2":{
+"a2":"Neemias recusou quatro vezes.",
+"a3":"Ele só respondeu com calma.",
+"a4":"Ele mesmo respondeu."
+},
+"u03-checkpoint-e3":{
+"a2":"As cartas com Tobias seguiram.",
+"a3":"O muro estava bem feito.",
+"a4":"Os laços vinham de casamentos."
+},
+"u03-checkpoint-e4":{
+"a2":"Sacerdote ele não era.",
+"a3":"Levita não é o cargo.",
+"a4":"O cargo dele era de comando."
+},
+"u04-l01-q01":{
+"a2":"É a ênfase de Neemias 9–10.",
+"a3":"É a ênfase de Neemias 11–12.",
+"a4":"É a ênfase de Neemias 13."
+},
+"u04-l01-e1":{
+"a2":"Foi numa praça, não no pátio.",
+"a3":"Ono é onde queriam pegar Neemias.",
+"a4":"Essa porta é do capítulo 3."
+},
+"u04-l01-e2":{
+"a2":"Canto não é citado aí.",
+"a3":"Eles falavam com o povo.",
+"a4":"A comida veio depois, e cada um repartiu."
+},
+"u04-l01-e3":{
+"a2":"O texto dá outra resposta.",
+"a3":"O texto dá outra resposta.",
+"a4":"O texto dá outra resposta."
+},
+"u04-l01-e4":{
+"a2":"Barulho não é o motivo.",
+"a3":"Os persas não são citados.",
+"a4":"O choro era sincero."
+},
+"u04-l01-e5":{
+"a2":"Ela trouxe também muita alegria.",
+"a3":"Todo o povo entendeu.",
+"a4":"Eles festejaram juntos."
+},
+"u04-l02-q01":{
+"a2":"É a ênfase de Neemias 8.",
+"a3":"É a ênfase de Neemias 11–12.",
+"a4":"É a ênfase de Neemias 13."
+},
+"u04-l02-e1":{
+"a2":"Era dia de tristeza.",
+"a3":"Eles confessaram em voz alta.",
+"a4":"Procissão não é citada."
+},
+"u04-l02-e2":{
+"a2":"A oração fala de Deus, não de força.",
+"a3":"A oração mostra as falhas do povo.",
+"a4":"Reis só aparecem de passagem."
+},
+"u04-l02-e3":{
+"a2":"A promessa é sobre o templo.",
+"a3":"A promessa é sobre o templo.",
+"a4":"A promessa é sobre o templo."
+},
+"u04-l02-e4":{
+"a2":"Casas não são citadas.",
+"a3":"Eleição não é citada.",
+"a4":"Missões não são citadas."
+},
+"u04-l02-e5":{
+"a2":"Eles puseram por escrito.",
+"a3":"Eles prometeram mudar.",
+"a4":"Bastou coração e compromisso."
+},
+"u04-l03-q01":{
+"a2":"É a ênfase de Neemias 8.",
+"a3":"É a ênfase de Neemias 9–10.",
+"a4":"É a ênfase de Neemias 13."
+},
+"u04-l03-e1":{
+"a2":"O rei não cuidou disso.",
+"a3":"Voto não é citado.",
+"a4":"Esdras não deu essa ordem."
+},
+"u04-l03-e2":{
+"a2":"Tributo não é citado.",
+"a3":"Terra não é citada.",
+"a4":"Cargo não é citado."
+},
+"u04-l03-e3":{
+"a2":"Eles eram grupos, mas de canto.",
+"a3":"Era festa, não guerra.",
+"a4":"Era festa, não guerra."
+},
+"u04-l03-e4":{
+"a2":"A lista não traz valores.",
+"a3":"Terras não são o assunto.",
+"a4":"Ninguém é proibido ali."
+},
+"u04-l03-e5":{
+"a2":"Teve canto e louvor, não só defesa.",
+"a3":"A alegria veio de Deus (12:43).",
+"a4":"Sacerdotes e cantores estavam lá."
+},
+"u04-l04-q01":{
+"a2":"É a ênfase de Neemias 8.",
+"a3":"É a ênfase de Neemias 9–10.",
+"a4":"É a ênfase de Neemias 11–12."
+},
+"u04-l04-e1":{
+"a2":"Altar estranho não é citado.",
+"a3":"Quem saiu foram levitas e cantores.",
+"a4":"Festa pagã não é citada."
+},
+"u04-l04-e2":{
+"a2":"O templo estava de pé.",
+"a3":"Neemias os trouxe de volta.",
+"a4":"Os persas não proibiram."
+},
+"u04-l04-e3":{
+"a2":"Domingo não era o dia santo deles.",
+"a3":"Festival não é o dia citado.",
+"a4":"Inverno não é o motivo."
+},
+"u04-l04-e4":{
+"a2":"Moisés não é citado aí.",
+"a3":"Samuel não é citado aí.",
+"a4":"Davi não é citado aí."
+},
+"u04-l04-e5":{
+"a2":"O povo voltou a falhar.",
+"a3":"Era compromisso de todos.",
+"a4":"Ele reformou de novo, e valeu."
+},
+"u04-checkpoint-e1":{
+"a2":"A Palavra é o centro, não o muro.",
+"a3":"O capítulo 13 vem depois da festa.",
+"a4":"Todo o povo participou."
+},
+"u04-checkpoint-e2":{
+"a2":"O choro mostrou que entenderam.",
+"a3":"O choro foi só o começo.",
+"a4":"A alegria veio no mesmo dia."
+},
+"u04-checkpoint-e3":{
+"a2":"O templo estava em desordem.",
+"a3":"Eles assinaram de vontade.",
+"a4":"A saída de Esdras não é citada."
+},
+"u04-checkpoint-e4":{
+"a2":"A ordem era sobre a entrada.",
+"a3":"A ordem era sobre a entrada.",
+"a4":"A ordem era sobre a entrada."
+}
+}

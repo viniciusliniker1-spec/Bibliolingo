@@ -1,3 +1,4 @@
+import { fonts } from "../theme/fonts";
 import { useEffect, useState } from "react";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import * as ImagePicker from "expo-image-picker";
@@ -102,16 +103,16 @@ const styles = StyleSheet.create({
   photoWrap: { width: 112, height: 112, borderRadius: 56, overflow: "hidden", borderWidth: 3, borderColor: "#f2c766", backgroundColor: "#dff4ee" },
   photo: { width: "100%", height: "100%" },
   fallback: { flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: colors.tealDark },
-  initial: { color: "#effaf4", fontSize: 42, fontWeight: "900" },
+  initial: { color: "#effaf4", fontSize: 42, fontWeight: "800", fontFamily: fonts.title },
   copy: { flex: 1, gap: spacing.sm },
-  title: { color: "#effaf4", fontSize: 20, fontWeight: "900" },
+  title: { color: "#effaf4", fontSize: 22, fontWeight: "800", fontFamily: fonts.title },
   help: { color: "#c8dbd7", fontSize: 12, lineHeight: 18 },
   actions: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
   action: { minHeight: 40, justifyContent: "center", paddingHorizontal: spacing.md, borderRadius: radius.full, borderWidth: 1, borderColor: "#88aaa4" },
   actionPrimary: { backgroundColor: "#f2c766", borderColor: "#f2c766" },
   actionPressed: { opacity: 0.65 },
-  actionText: { color: "#effaf4", fontSize: 12, fontWeight: "900" },
+  actionText: { color: "#effaf4", fontSize: 12, fontWeight: "700" },
   actionTextPrimary: { color: "#10272b" },
-  privacy: { color: "#9eb9b4", fontSize: 10, lineHeight: 15 },
-  notice: { color: "#f2c766", fontSize: 11, fontWeight: "700" }
+  privacy: { color: "#9eb9b4", fontSize: 12, lineHeight: 16 },
+  notice: { color: "#f2c766", fontSize: 12, fontWeight: "700" }
 });

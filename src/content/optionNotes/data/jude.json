@@ -1,0 +1,152 @@
+{
+"u01-l01-q01":{
+"a2":"É o tema dos versículos 5 a 16.",
+"a3":"É o tema dos versículos 17 a 21.",
+"a4":"É o tema dos versículos 22 a 25."
+},
+"u01-l01-e1":{
+"a2":"O verso 1 diz servo e irmão de Tiago.",
+"a3":"O verso 1 não cita Pedro.",
+"a4":"O verso 1 não cita Paulo."
+},
+"u01-l01-e2":{
+"a2":"O verso 3 fala da fé.",
+"a3":"O verso 3 não fala dos romanos.",
+"a4":"O verso 3 fala da fé entregue."
+},
+"u01-l01-e3":{
+"a2":"O verso 3 não fala de reis.",
+"a3":"O verso 3 não fala de soldados.",
+"a4":"O verso 3 não fala de anjos."
+},
+"u01-l01-e4":{
+"a2":"O verso 4 fala de gente infiltrada.",
+"a3":"O verso 4 não fala de falta de líderes.",
+"a4":"O verso 4 não fala disso."
+},
+"u01-l01-e5":{
+"a2":"O verso 3 fala da fé entregue, não de aulas.",
+"a3":"O verso 3 pede batalhar por ela.",
+"a4":"O verso 3 diz aos santos."
+},
+"u01-l02-q01":{
+"a2":"É o tema dos versículos 1 a 4.",
+"a3":"É o tema dos versículos 17 a 21.",
+"a4":"É o tema dos versículos 22 a 25."
+},
+"u01-l02-e1":{
+"a2":"Os versos 5 a 7 citam casos de juízo.",
+"a3":"Os versos 5 a 7 não citam esses nomes.",
+"a4":"Os versos 5 a 7 não citam Jacó nem José."
+},
+"u01-l02-e2":{
+"a2":"O verso 5 diz que foram destruídos.",
+"a3":"O verso 5 não fala de volta.",
+"a4":"O verso 5 fala de juízo."
+},
+"u01-l02-e3":{
+"a2":"O verso 7 fala do que não acaba.",
+"a3":"O verso 7 diz eterno.",
+"a4":"O verso 7 diz o contrário de breve."
+},
+"u01-l02-e4":{
+"a2":"O verso 9 não fala de exército.",
+"a3":"O verso 9 só cita o Senhor.",
+"a4":"O verso 9 fala da disputa, não de Nebo."
+},
+"u01-l02-e5":{
+"a2":"Os exemplos avisam; não dizem que tudo se repete.",
+"a3":"O verso 7 fala de exemplo, não de genealogia.",
+"a4":"O tema é o juízo, não a lei."
+},
+"u01-l03-q01":{
+"a2":"É o tema dos versículos 1 a 4.",
+"a3":"É o tema dos versículos 5 a 16.",
+"a4":"É o tema dos versículos 22 a 25."
+},
+"u01-l03-e1":{
+"a2":"Os versos 20-21 não falam de jejum.",
+"a3":"Os versos 20-21 não falam da lei.",
+"a4":"Os versos 20-21 falam de fé, oração e amor."
+},
+"u01-l03-e2":{
+"a2":"O verso 17 cita os apóstolos.",
+"a3":"O verso 17 não fala de anciãos.",
+"a4":"O verso 17 não fala de escribas."
+},
+"u01-l03-e3":{
+"a2":"O verso 21 fala de amor.",
+"a3":"O verso 21 fala de misericórdia.",
+"a4":"O verso 21 fala de amor."
+},
+"u01-l03-e4":{
+"a2":"Os versos 12-13 usam nuvens e ondas.",
+"a3":"O verso 12 fala de pastores, mas não de cães.",
+"a4":"O verso 12 fala de árvores sem fruto."
+},
+"u01-l03-e5":{
+"a2":"O verso 3 pede batalhar.",
+"a3":"O verso 21 pede ficar sempre no amor.",
+"a4":"O verso 22 pede compaixão."
+},
+"u01-l04-q01":{
+"a2":"É o tema dos versículos 1 a 4.",
+"a3":"É o tema dos versículos 5 a 16.",
+"a4":"É o tema dos versículos 17 a 21."
+},
+"u01-l04-e1":{
+"a2":"O verso 22 fala de compaixão.",
+"a3":"O verso 22 pede compaixão, não dureza.",
+"a4":"O verso 22 fala de compaixão, não de debate."
+},
+"u01-l04-e2":{
+"a2":"O verso 23 fala de salvar.",
+"a3":"O verso 23 fala de resgate, não de segredo.",
+"a4":"O verso 23 pede agir."
+},
+"u01-l04-e3":{
+"a2":"Misericórdia não combina com raiva.",
+"a3":"O verso 23 fala de cuidado, não de pressa.",
+"a4":"O verso 23 fala de temor."
+},
+"u01-l04-e4":{
+"a2":"Os versos 24-25 são um louvor.",
+"a3":"Os versos 24-25 não pedem isso.",
+"a4":"A paz está no verso 2; o fim é louvor."
+},
+"u01-l04-e5":{
+"a2":"O verso 23 manda ajudar.",
+"a3":"O verso 21 fala do amor de Deus.",
+"a4":"O verso 22 pede compaixão de quem duvida."
+},
+"u01-checkpoint-e1":{
+"a2":"O verso 22 pede compaixão.",
+"a3":"O verso 20 fala de oração, não de debate.",
+"a4":"O verso 21 fala de amor e espera."
+},
+"u01-checkpoint-e2":{
+"a2":"O verso 4 condena essa ideia.",
+"a3":"O problema é o mau uso, não a graça.",
+"a4":"O verso 24 diz que Deus nos guarda."
+},
+"u01-checkpoint-e3":{
+"a2":"O tema é o juízo, não a lei.",
+"a3":"Os exemplos mostram um motivo: não crer.",
+"a4":"O verso 22 pede compaixão."
+},
+"u01-checkpoint-e4":{
+"a2":"O verso 20 fala a todos: amados.",
+"a3":"O verso 22 pede chegar perto.",
+"a4":"O verso 20 fala de fé e oração."
+},
+"u01-checkpoint-e5":{
+"a2":"O verso 22 pede compaixão.",
+"a3":"O verso 23 pede agir.",
+"a4":"O verso 22 não fala de debate."
+},
+"u01-checkpoint-e6":{
+"a2":"O verso 24 fala de grande alegria no fim.",
+"a3":"O verso 24 fala de não cair.",
+"a4":"O verso 24 fala de não cair."
+}
+}

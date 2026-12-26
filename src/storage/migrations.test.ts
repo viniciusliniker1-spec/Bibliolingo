@@ -63,3 +63,10 @@ describe("migrations", () => {
     expect(migrateState({ schemaVersion: 99 })).toBeUndefined();
   });
 });
+
+describe("corações sempre ligados", () => {
+  it("estado antigo com corações desligados volta a usar corações", () => {
+    const migrated = migrateState({ ...initialState, settings: { ...initialState.settings, heartsEnabled: false } });
+    expect(migrated?.settings.heartsEnabled).toBe(true);
+  });
+});

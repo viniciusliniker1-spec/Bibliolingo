@@ -1,0 +1,302 @@
+{
+"u01-l01-q01":{
+"a2":"É o final de 1 Pedro 1.",
+"a3":"É a primeira parte de 1 Pedro 2.",
+"a4":"É o final de 1 Pedro 2."
+},
+"u01-l01-e1":{
+"a2":"1:1 fala de eleitos e peregrinos.",
+"a3":"1:1 fala de dispersos, não de reunidos.",
+"a4":"1:1 cita regiões longe de Jerusalém."
+},
+"u01-l01-e2":{
+"a2":"1:3 fala de misericórdia, não da lei.",
+"a3":"1:3 fala da ressurreição.",
+"a4":"1:3 fala da obra de Deus, não disso."
+},
+"u01-l01-e3":{
+"a2":"1:7 fala de algo provado no fogo.",
+"a3":"1:7 fala de metal, não de bebida.",
+"a4":"1:7 fala de metal, não de grão."
+},
+"u01-l01-e4":{
+"a2":"1:4 diz que está guardada nos céus.",
+"a3":"1:4 diz que não acaba.",
+"a4":"1:18 diz que a herança dos pais era vã."
+},
+"u01-l01-e5":{
+"a2":"1:6 fala de tristeza real nas provações.",
+"a3":"1:8 fala de crer nele.",
+"a4":"1:8 fala de crer sem ver."
+},
+"u01-l02-q01":{
+"a2":"É a primeira parte de 1 Pedro 1.",
+"a3":"É a primeira parte de 1 Pedro 2.",
+"a4":"É o final de 1 Pedro 2."
+},
+"u01-l02-e1":{
+"a2":"1:15 aponta para quem Deus é.",
+"a3":"O exemplo ajuda, mas 1:16 fala de Deus.",
+"a4":"1:16 cita a palavra de Deus."
+},
+"u01-l02-e2":{
+"a2":"1:19 fala do sangue de Cristo.",
+"a3":"1:18 diz: não com prata ou ouro.",
+"a4":"1:19 diz que o cordeiro é Cristo."
+},
+"u01-l02-e3":{
+"a2":"1:25 diz que não acaba.",
+"a3":"1:25 fala do futuro sem fim.",
+"a4":"1:25 diz que ela não acaba."
+},
+"u01-l02-e4":{
+"a2":"1:22 pede amor intenso.",
+"a3":"1:22 fala de coração, não de forma.",
+"a4":"1:22 pede amor ardente."
+},
+"u01-l02-e5":{
+"a2":"A flor cai; é imagem do que passa.",
+"a3":"1:24 não fala de plantar.",
+"a4":"1:24 não fala de festas."
+},
+"u01-l03-q01":{
+"a2":"É a primeira parte de 1 Pedro 1.",
+"a3":"É o final de 1 Pedro 1.",
+"a4":"É o final de 1 Pedro 2."
+},
+"u01-l03-e1":{
+"a2":"2:5 fala de pedras vivas.",
+"a3":"2:5 fala de casa, não de muro.",
+"a4":"2:5 fala de pedras que formam a casa."
+},
+"u01-l03-e2":{
+"a2":"2:9 fala de anunciar, não de governar.",
+"a3":"2:5 fala de sacrifícios espirituais.",
+"a4":"2:12 fala de viver entre os povos."
+},
+"u01-l03-e3":{
+"a2":"2:2 fala de leite puro.",
+"a3":"2:2 fala de leite puro, bom para crescer.",
+"a4":"2:3 fala de provar que o Senhor é bom."
+},
+"u01-l03-e4":{
+"a2":"Pedro escreve, mas a pedra é Cristo.",
+"a3":"2:4 fala de uma pessoa viva.",
+"a4":"2:4 fala de Cristo, não da lei."
+},
+"u01-l03-e5":{
+"a2":"Os títulos vêm de Israel; há vínculo.",
+"a3":"2:10 fala de misericórdia, não de costumes.",
+"a4":"2:9 não fala de perda."
+},
+"u01-l04-q01":{
+"a2":"É a primeira parte de 1 Pedro 1.",
+"a3":"É o final de 1 Pedro 1.",
+"a4":"É a primeira parte de 1 Pedro 2."
+},
+"u01-l04-e1":{
+"a2":"2:12 fala de dar glória a Deus.",
+"a3":"2:12 não fala de leis de Israel.",
+"a4":"2:12 mostra que já eram acusados."
+},
+"u01-l04-e2":{
+"a2":"2:13 pede respeito às autoridades.",
+"a3":"2:13 pede sujeição, não ficar acima.",
+"a4":"2:16 alerta contra usar mal a liberdade."
+},
+"u01-l04-e3":{
+"a2":"2:17 fala de amar irmãos, não bens.",
+"a3":"2:17 fala de amar pessoas.",
+"a4":"2:17 manda honrar a todos."
+},
+"u01-l04-e4":{
+"a2":"2:13 diz: por causa do Senhor.",
+"a3":"2:13 aponta para o Senhor, não para costumes.",
+"a4":"2:15 fala da vontade de Deus."
+},
+"u01-l04-e5":{
+"a2":"O texto não chama a injustiça de boa.",
+"a3":"2:23 fala de confiar em quem julga certo.",
+"a4":"2:20 fala de sofrer por fazer o bem."
+},
+"u01-checkpoint-e1":{
+"a2":"1:1 fala de peregrinos.",
+"a3":"2:12 fala de viver à vista de todos.",
+"a4":"2:9 fala de identidade, não de regras."
+},
+"u01-checkpoint-e2":{
+"a2":"1:6 fala de pouco tempo, sem marcar data.",
+"a3":"1:7 fala da fé provada, não disso.",
+"a4":"1:6 fala de tristeza de verdade."
+},
+"u01-checkpoint-e3":{
+"a2":"1:16 fala do caráter de Deus.",
+"a3":"1:3 fala de misericórdia primeiro.",
+"a4":"3:14 fala de sofrer mesmo fazendo o bem."
+},
+"u01-checkpoint-e4":{
+"a2":"2:9 fala de anunciar, não de mandar.",
+"a3":"2:5 fala de sacrifícios espirituais.",
+"a4":"2:12 fala de viver entre os povos."
+},
+"u01-checkpoint-e5":{
+"a2":"2:12 fala de glorificar a Deus.",
+"a3":"2:13 fala do Senhor, não de proteção.",
+"a4":"2:14 fala de punir quem faz o mal."
+},
+"u01-checkpoint-e6":{
+"a2":"2:11 fala de forasteiros, não de donos.",
+"a3":"2:11 fala de quem está de passagem.",
+"a4":"2:11 fala de forasteiros neste mundo."
+},
+"u02-l01-q01":{
+"a2":"É o tema de 1 Pedro 3–4.",
+"a3":"É a ênfase de 1 Pedro 4.",
+"a4":"É a ênfase de 1 Pedro 5."
+},
+"u02-l01-e1":{
+"a2":"3:1 diz sem palavra.",
+"a3":"3:1-2 fala do modo de viver.",
+"a4":"3:1-2 fala da conduta que eles veem."
+},
+"u02-l01-e2":{
+"a2":"3:7 diz impedidas.",
+"a3":"3:7 é mais forte que atraso.",
+"a4":"3:7 fala de barreira, não de repetir."
+},
+"u02-l01-e3":{
+"a2":"3:15 fala de respeito, não de pressa.",
+"a3":"3:15 fala de mansidão, não de força.",
+"a4":"3:15 fala de temor, isto é, respeito."
+},
+"u02-l01-e4":{
+"a2":"3:9 diz: não pagueis mal com mal.",
+"a3":"3:9 pede mais: bendizer.",
+"a4":"3:11 pede buscar a paz."
+},
+"u02-l01-e5":{
+"a2":"3:7 fala de herança da graça, não de tarefas.",
+"a3":"3:7 fala de valor diante de Deus.",
+"a4":"3:7 fala da graça da vida, não de bens."
+},
+"u02-l02-q01":{
+"a2":"É a primeira parte de 1 Pedro 3.",
+"a3":"É a ênfase de 1 Pedro 4.",
+"a4":"É a ênfase de 1 Pedro 5."
+},
+"u02-l02-e1":{
+"a2":"3:18 fala da morte de Cristo.",
+"a3":"3:18 fala de levar a Deus.",
+"a4":"3:18 fala do justo que sofreu."
+},
+"u02-l02-e2":{
+"a2":"3:20 diz oito.",
+"a3":"3:20 diz oito, não dez.",
+"a4":"3:20 diz oito, não doze."
+},
+"u02-l02-e3":{
+"a2":"Pedro é quem escreve.",
+"a3":"3:22 fala de Deus, não de Davi.",
+"a4":"3:20 cita Noé na arca."
+},
+"u02-l02-e4":{
+"a2":"3:21 diz: não a remoção da sujeira.",
+"a3":"3:21 fala de pedido a Deus, não de rito que garante.",
+"a4":"3:21 não fala de entrar em Israel."
+},
+"u02-l02-e5":{
+"a2":"3:17 fala de sofrer por fazer o bem.",
+"a3":"4:1 pede estar pronto como Cristo.",
+"a4":"3:18 diz que Cristo morreu por nós."
+},
+"u02-l03-q01":{
+"a2":"É a primeira parte de 1 Pedro 3.",
+"a3":"É o tema de 1 Pedro 3–4.",
+"a4":"É a ênfase de 1 Pedro 5."
+},
+"u02-l03-e1":{
+"a2":"A oração vem em 4:7; quem cobre é o amor.",
+"a3":"4:8 fala de amor, não de animais.",
+"a4":"4:8 fala de amor, não de lei."
+},
+"u02-l03-e2":{
+"a2":"4:10 diz que o dom vem de Deus.",
+"a3":"4:10 fala de servir já.",
+"a4":"4:10 fala de servir uns aos outros."
+},
+"u02-l03-e3":{
+"a2":"4:9 fala do jeito de receber.",
+"a3":"Hospedar inclui dar comida.",
+"a4":"Hospedar é justamente dar abrigo."
+},
+"u02-l03-e4":{
+"a2":"4:13 pede alegria, não medo.",
+"a3":"4:16 pede não se envergonhar.",
+"a4":"4:13 fala de alegria, não de destino."
+},
+"u02-l03-e5":{
+"a2":"4:14 fala do Espírito.",
+"a3":"4:14 fala do Espírito de Deus.",
+"a4":"4:14 não cita mártires."
+},
+"u02-l04-q01":{
+"a2":"É a primeira parte de 1 Pedro 3.",
+"a3":"É o tema de 1 Pedro 3–4.",
+"a4":"É a ênfase de 1 Pedro 4."
+},
+"u02-l04-e1":{
+"a2":"5:2 fala de boa vontade.",
+"a3":"5:2 diz: não por obrigação.",
+"a4":"5:2 diz: não por ganância."
+},
+"u02-l04-e2":{
+"a2":"5:3 fala de exemplo.",
+"a3":"5:3 fala de exemplo, não de vigia.",
+"a4":"O rebanho é de Deus (5:2)."
+},
+"u02-l04-e3":{
+"a2":"5:7 fala do que pesa em nós.",
+"a3":"5:7 fala do que preocupa.",
+"a4":"5:7 fala do que pesa em nós."
+},
+"u02-l04-e4":{
+"a2":"A serpente é de Gênesis 3.",
+"a3":"5:8 fala de leão, não de lobo.",
+"a4":"O ladrão é outra imagem; 5:8 fala de leão."
+},
+"u02-l04-e5":{
+"a2":"5:4 fala da coroa da glória.",
+"a3":"5:2 diz para não servir por ganância.",
+"a4":"5:4 fala de glória que não murcha."
+},
+"u02-checkpoint-e1":{
+"a2":"5:3 pede não dominar.",
+"a3":"3:15 pede mansidão.",
+"a4":"3:9 pede bendizer, que é agir."
+},
+"u02-checkpoint-e2":{
+"a2":"3:9 diz para não revidar.",
+"a3":"3:9 pede bendizer, não só calar.",
+"a4":"2:23 diz que Cristo não ameaçava."
+},
+"u02-checkpoint-e3":{
+"a2":"4:10 chama de despenseiro, não de dono.",
+"a3":"4:11 diz que a glória é de Deus.",
+"a4":"4:10 fala de graça, não de prêmio."
+},
+"u02-checkpoint-e4":{
+"a2":"5:2 pede que cuidem do rebanho.",
+"a3":"5:3 pede exemplo, não punição.",
+"a4":"5:4 não fala de número."
+},
+"u02-checkpoint-e5":{
+"a2":"5:9 fala de sofrimento real.",
+"a3":"5:9 pede resistir firmes.",
+"a4":"5:8 pede vigiar."
+},
+"u02-checkpoint-e6":{
+"a2":"3:20 cita Noé na arca, não como modelo de dor.",
+"a3":"Moisés não é o modelo da carta.",
+"a4":"Davi não é o modelo da carta."
+}
+}

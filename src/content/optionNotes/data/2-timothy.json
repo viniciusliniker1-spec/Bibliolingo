@@ -1,0 +1,152 @@
+{
+"u01-l01-q01":{
+"a2":"É a ênfase de 2 Timóteo 2.",
+"a3":"É a ênfase de 2 Timóteo 3.",
+"a4":"É a ênfase de 2 Timóteo 4."
+},
+"u01-l01-e1":{
+"a2":"1:5 fala da família de Timóteo.",
+"a3":"1:5 as chama de avó e mãe.",
+"a4":"1:5 fala de avó e mãe, não de visitas."
+},
+"u01-l01-e2":{
+"a2":"1:6 fala do dom; a coragem vem em 1:7.",
+"a3":"1:5 lembra a família, mas 1:6 fala do dom.",
+"a4":"1:6 fala do dom, não de um costume."
+},
+"u01-l01-e3":{
+"a2":"1:7 fala de amor, não de vingança.",
+"a3":"1:7 não fala de bens.",
+"a4":"1:8 pede que ele fale, não se cale."
+},
+"u01-l01-e4":{
+"a2":"1:8 pede que não se envergonhe.",
+"a3":"1:8 convida a sofrer junto, não a fugir.",
+"a4":"1:8 não pede soltura."
+},
+"u01-l01-e5":{
+"a2":"1:16 fala de visita, não de fiança.",
+"a3":"1:17 fala de procurar Paulo, não de cartas.",
+"a4":"1:17 fala de ir até a prisão."
+},
+"u01-l02-q01":{
+"a2":"É a ênfase de 2 Timóteo 1.",
+"a3":"É a ênfase de 2 Timóteo 3.",
+"a4":"É a ênfase de 2 Timóteo 4."
+},
+"u01-l02-e1":{
+"a2":"2:3-6 usa outras três imagens.",
+"a3":"2:3-6 fala de soldado, atleta e lavrador.",
+"a4":"2:3-6 não usa essas figuras."
+},
+"u01-l02-e2":{
+"a2":"2:2 pede passar adiante.",
+"a3":"2:2 fala de pessoas fiéis, não de Roma.",
+"a4":"2:2 pede ensinar outros."
+},
+"u01-l02-e3":{
+"a2":"Hebreus 4:12 diz que ela é viva.",
+"a3":"Ela age mesmo com Paulo preso (2:9).",
+"a4":"2:9 diz que ela segue livre."
+},
+"u01-l02-e4":{
+"a2":"2:14 diz que não serve para nada.",
+"a3":"2:14 fala com Timóteo, não de esperar.",
+"a4":"2:23 pede fugir dessas questões."
+},
+"u01-l02-e5":{
+"a2":"2:15 fala de manejar bem, não de decorar.",
+"a3":"2:24 diz para não brigar.",
+"a4":"2:2 pede ensinar outros."
+},
+"u01-l03-q01":{
+"a2":"É a ênfase de 2 Timóteo 1.",
+"a3":"É a ênfase de 2 Timóteo 2.",
+"a4":"É a ênfase de 2 Timóteo 4."
+},
+"u01-l03-e1":{
+"a2":"3:16 fala de ensinar a viver, não só de história.",
+"a3":"3:16 não compara com os antigos.",
+"a4":"3:17 fala de toda boa obra."
+},
+"u01-l03-e2":{
+"a2":"3:15 fala das sagradas letras.",
+"a3":"3:15 não fala de filósofos.",
+"a4":"As cartas vieram depois da infância dele."
+},
+"u01-l03-e3":{
+"a2":"3:16 diz que vem de Deus, não da imaginação.",
+"a3":"3:15 mostra que ela ensina ainda.",
+"a4":"3:16 diz que ela vem dele."
+},
+"u01-l03-e4":{
+"a2":"3:2 fala de amor ao dinheiro, mas 3:5 fala de aparência.",
+"a3":"3:5 fala de piedade fingida, não de estudo.",
+"a4":"3:5 fala de fingir, não de zelo."
+},
+"u01-l03-e5":{
+"a2":"3:12 fala de quem vive bem com Deus.",
+"a3":"3:12 diz o contrário.",
+"a4":"3:12 diz todos."
+},
+"u01-l04-q01":{
+"a2":"É a ênfase de 2 Timóteo 1.",
+"a3":"É a ênfase de 2 Timóteo 2.",
+"a4":"É a ênfase de 2 Timóteo 3."
+},
+"u01-l04-e1":{
+"a2":"4:2 pede falar a tempo e fora de tempo.",
+"a3":"4:2 fala de paciência, não de vencer.",
+"a4":"É bom, mas 4:2 fala de pregar."
+},
+"u01-l04-e2":{
+"a2":"4:7 fala de combate, carreira e fé.",
+"a3":"4:7 não fala de honras.",
+"a4":"4:7 não fala de descanso."
+},
+"u01-l04-e3":{
+"a2":"A coroa da glória está em 1 Pedro 5:4.",
+"a3":"4:8 não fala de bens.",
+"a4":"A coroa da vida está em Tiago 1:12."
+},
+"u01-l04-e4":{
+"a2":"4:11 pede que Marcos seja trazido.",
+"a3":"4:10 diz que Tito foi à Dalmácia.",
+"a4":"4:9 pede que Timóteo venha."
+},
+"u01-l04-e5":{
+"a2":"4:13 pede a capa, sem azeite.",
+"a3":"4:13 pede os pergaminhos dele.",
+"a4":"4:13 não pede dinheiro."
+},
+"u01-checkpoint-e1":{
+"a2":"2:3 fala de sofrer, não de prestígio.",
+"a3":"1:13 pede guardar as sãs palavras.",
+"a4":"2:24 pede mansidão."
+},
+"u01-checkpoint-e2":{
+"a2":"1:6 pede agir já.",
+"a3":"1:6 fala do dom que ele mesmo tem.",
+"a4":"4:5 pede que cumpra o seu serviço."
+},
+"u01-checkpoint-e3":{
+"a2":"2:5 fala de regras, não de rivais.",
+"a3":"2:6 fala do fruto do trabalho, não disso.",
+"a4":"2:2 fala de estar com pessoas."
+},
+"u01-checkpoint-e4":{
+"a2":"3:16 fala também de corrigir.",
+"a3":"4:2 pede que Timóteo pregue.",
+"a4":"3:15 fala de alguém que a conhecia desde criança."
+},
+"u01-checkpoint-e5":{
+"a2":"4:16 diz que todos o deixaram.",
+"a3":"4:8 diz que quem dá a coroa é o Senhor.",
+"a4":"4:17 diz que o Senhor lhe deu forças."
+},
+"u01-checkpoint-e6":{
+"a2":"1:8 pede não ter vergonha dele.",
+"a3":"O evangelho é passado, não vendido.",
+"a4":"2:2 pede entregar a outros."
+}
+}

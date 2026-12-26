@@ -15,8 +15,8 @@ const units:ExpansionUnit[]=[
 ]},
 {id:"2-kings-u04",title:"Reis, templo e palavra",subtitle:"Atalia, Joás e os últimos dias de Eliseu em 2 Reis 11–13",chapters:chapterRange(11,13),topics:[
 ["Atalia e o menino escondido","2 Reis 11",11,11,"Atalia tenta eliminar a linhagem real, mas Joás é preservado no templo e apresentado ao povo por Joiada.","A esperança pode sobreviver silenciosamente enquanto o poder parece absoluto."],
-["Joás repara o templo","2 Reis 12",12,12,"O rei organiza recursos para reparos e cria prestação de contas aos trabalhadores, embora seu reinado termine em conspiração.","Boa administração importa, mas uma obra concluída não garante fidelidade vitalícia."],
-["Eliseu e a flecha","2 Reis 13:1–19",13,13,"Em meio à opressão síria, Eliseu orienta Joás a disparar a flecha de vitória e o confronta por sua resposta limitada.","Esperança recebida pede perseverança, não participação hesitante."],
+["Joás repara o templo","2 Reis 12",12,12,"Joás de Judá, filho de Acazias, organiza recursos para reparos e cria prestação de contas aos trabalhadores, embora seu reinado termine em conspiração.","Boa administração importa, mas uma obra concluída não garante fidelidade vitalícia."],
+["Eliseu e a flecha","2 Reis 13:1–19",13,13,"Em meio à opressão síria, Eliseu orienta outro Joás, rei de Israel e filho de Jeoacaz (chamado Jeoás em algumas traduções), a disparar a flecha de vitória e o confronta por sua resposta limitada.","Esperança recebida pede perseverança, não participação hesitante."],
 ["Vida junto aos ossos","2 Reis 13:20–25",13,13,"Mesmo após a morte de Eliseu, um homem revive ao tocar seus ossos, e Israel recebe alívio por causa da aliança.","A fidelidade divina ultrapassa a vida de um líder e sustenta seu propósito."]
 ]},
 {id:"2-kings-u05",title:"Samaria cai, Judá permanece",subtitle:"Declínio do Norte e fé de Ezequias em 2 Reis 14–20",chapters:chapterRange(14,20),topics:[

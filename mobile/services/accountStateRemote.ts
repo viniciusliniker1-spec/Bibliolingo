@@ -1,6 +1,8 @@
+import { probeInfo, probeTime } from "./startupProbe";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import type { BibleAnnotation, BibleLocation, UserProfile, UserSettings } from "../../src/types/progress";
 import type { MobileProgress } from "../types/progress";
+import { HttpStatusError } from "../../src/sync/errors";
 import { getMobileAuthConfig, type MobileAuthSession } from "./auth";
 
 export interface MobileAccountState {
@@ -28,8 +30,11 @@ function headers(session: MobileAuthSession) {
 }
 
 async function parse<T>(response: Response): Promise<T> {
-  const data = await response.json().catch(() => undefined) as T | { message?: string } | undefined;
-  if (!response.ok) throw new Error((data as { message?: string } | undefined)?.message ?? "Não foi possível sincronizar os dados da conta.");
+  const data = await response.json().catch(() => undefined) as T | { message?: string; code?: string } | undefined;
+  if (!response.ok) {
+    const failure = data as { message?: string; code?: string } | undefined;
+    throw new HttpStatusError(failure?.message ?? "Não foi possível sincronizar os dados da conta.", response.status, failure?.code);
+  }
   return data as T;
 }
 
@@ -102,7 +107,9 @@ function pendingKey(userId: string) {
 }
 
 export async function queueMobileAccountState(userId: string, state: MobileAccountState) {
-  await AsyncStorage.setItem(pendingKey(userId), JSON.stringify(state));
+  const raw = probeTime("conta: gravar cópia", () => JSON.stringify(state));
+  probeInfo("cópia da conta KB", Math.round(raw.length / 1024));
+  await AsyncStorage.setItem(pendingKey(userId), raw);
 }
 
 export async function loadPendingMobileAccountState(userId: string) {
@@ -114,6 +121,11 @@ export async function loadPendingMobileAccountState(userId: string) {
     await AsyncStorage.removeItem(pendingKey(userId));
     return undefined;
   }
+}
+
+/** Exclusão de conta: apaga a cópia pendente dessa conta neste aparelho. */
+export async function deletePendingMobileAccountState(userId: string) {
+  await AsyncStorage.removeItem(pendingKey(userId));
 }
 
 export async function flushPendingMobileAccountState(session: MobileAuthSession) {

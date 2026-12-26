@@ -1,0 +1,422 @@
+{
+"u01-l01-q01":{
+"a2":"Quem destruiu foi a Babilônia.",
+"a3":"Moisés viveu muito antes.",
+"a4":"O império era o persa."
+},
+"u01-l01-e1":{
+"a2":"Esdras só chega décadas depois.",
+"a3":"Neemias só chega décadas depois.",
+"a4":"Zorobabel guia o povo, mas o citado aqui é outro."
+},
+"u01-l01-e2":{
+"a2":"Ameaça não é citada.",
+"a3":"Marduque não é citado no texto.",
+"a4":"Tributo não é citado."
+},
+"u01-l01-e3":{
+"a2":"Soldados não são citados.",
+"a3":"Terras não são citadas.",
+"a4":"Mapas não são citados."
+},
+"u01-l01-e4":{
+"a2":"Isso não é dito.",
+"a3":"Idade não é o motivo.",
+"a4":"Eles até voltaram."
+},
+"u01-l01-e5":{
+"a2":"Ciro era persa.",
+"a3":"O texto não fala de batalhas.",
+"a4":"A palavra de Jeremias se cumpriu."
+},
+"u01-l02-q01":{
+"a2":"A obra foi até parada.",
+"a3":"Ela permitiu a volta.",
+"a4":"Ele era de Judá."
+},
+"u01-l02-e1":{
+"a2":"Eles são de antes do exílio.",
+"a3":"Eles são de antes do exílio.",
+"a4":"Não são os citados em Esdras."
+},
+"u01-l02-e2":{
+"a2":"Isso vem com Neemias.",
+"a3":"Casas de sacerdotes não são citadas.",
+"a4":"O altar veio antes de tudo."
+},
+"u01-l02-e3":{
+"a2":"O riso não combina com a saudade deles.",
+"a3":"Quem cantava eram os levitas.",
+"a4":"Oração não é o que o texto diz."
+},
+"u01-l02-e4":{
+"a2":"Venda não é citada.",
+"a3":"Isso não é dito.",
+"a4":"Eles diziam buscar o mesmo Deus."
+},
+"u01-l02-e5":{
+"a2":"O templo veio logo depois.",
+"a3":"Eles trabalharam na obra.",
+"a4":"O motivo era a fé, não a facilidade."
+},
+"u01-l03-q01":{
+"a2":"Ele a ensinava.",
+"a3":"Neemias servia ao rei.",
+"a4":"Tudo foi pesado e anotado."
+},
+"u01-l03-e1":{
+"a2":"Governador foi Neemias.",
+"a3":"O muro foi com Neemias.",
+"a4":"Ele era escriba, não general."
+},
+"u01-l03-e2":{
+"a2":"Atraso não é o motivo.",
+"a3":"Sorteio não é citado.",
+"a4":"O jejum era pela viagem."
+},
+"u01-l03-e3":{
+"a2":"Profeta não é o título dele.",
+"a3":"Ele nomeou juízes, mas era escriba.",
+"a4":"Ele não lutava."
+},
+"u01-l03-e4":{
+"a2":"Nada foi escondido.",
+"a3":"Quem guardou foram sacerdotes.",
+"a4":"Os tesouros eram do templo."
+},
+"u01-l03-e5":{
+"a2":"Ele não quis nem escolta.",
+"a3":"Fama não é a marca dele.",
+"a4":"Ele aceitou a ajuda do rei."
+},
+"u01-l04-q01":{
+"a2":"Ele chorou por isso.",
+"a3":"Ciro mandou construir.",
+"a4":"Ele a ensinou."
+},
+"u01-l04-e1":{
+"a2":"Exército não é citado.",
+"a3":"Carta não é citada.",
+"a4":"Ele ficou diante do templo."
+},
+"u01-l04-e2":{
+"a2":"Ele não aponta só os outros.",
+"a3":"Ele diz que Deus é justo.",
+"a4":"Ele se põe junto na culpa."
+},
+"u01-l04-e3":{
+"a2":"O texto fala do outro sacrifício.",
+"a3":"Noite não é o horário.",
+"a4":"Festa não combina com luto."
+},
+"u01-l04-e4":{
+"a2":"Foi uma situação daquele tempo.",
+"a3":"O capítulo faz parte da Bíblia.",
+"a4":"Rute entrou no povo."
+},
+"u01-l04-e5":{
+"a2":"Ele se inclui.",
+"a3":"Ele confessou diante de todos.",
+"a4":"O problema era de todos."
+},
+"u01-checkpoint-e1":{
+"a2":"Não há guerras no livro.",
+"a3":"Adoração e Lei estão no centro.",
+"a4":"O templo foi terminado."
+},
+"u01-checkpoint-e2":{
+"a2":"Eles ergueram o altar com medo.",
+"a3":"Eles começaram pelo altar.",
+"a4":"O decreto já tinha saído."
+},
+"u01-checkpoint-e3":{
+"a2":"Está em 7:10; a pergunta pede a que distorce.",
+"a3":"Está em 8:21; não é a distorção.",
+"a4":"Está em 8:33-34; a frase está certa."
+},
+"u01-checkpoint-e4":{
+"a2":"Palácio não é o decreto.",
+"a3":"Mercado não é o decreto.",
+"a4":"Tribunal não é o decreto."
+},
+"u02-l01-q01":{
+"a2":"É a ênfase de Esdras 3.",
+"a3":"É a ênfase de Esdras 4.",
+"a4":"É a ênfase de Esdras 5–6."
+},
+"u02-l01-e1":{
+"a2":"Muitos ficaram por lá.",
+"a3":"Ninguém foi obrigado.",
+"a4":"O convite era para todos."
+},
+"u02-l01-e2":{
+"a2":"Eles vêm bem depois.",
+"a3":"Eles falam no capítulo 5.",
+"a4":"Daniel não está na lista."
+},
+"u02-l01-e3":{
+"a2":"Eles deram do que tinham.",
+"a3":"Tribo não é o critério.",
+"a4":"Votos não são o critério."
+},
+"u02-l01-e4":{
+"a2":"A lista mostra ordem.",
+"a3":"A lista tem gente de todo tipo.",
+"a4":"A lista só conta os que voltaram."
+},
+"u02-l01-e5":{
+"a2":"O povo também deu.",
+"a3":"Os vizinhos ajudaram, e eles aceitaram.",
+"a4":"O povo subiu e deu ofertas."
+},
+"u02-l02-q01":{
+"a2":"É a ênfase de Esdras 1–2.",
+"a3":"É a ênfase de Esdras 4.",
+"a4":"É a ênfase de Esdras 5–6."
+},
+"u02-l02-e1":{
+"a2":"Guerra não é citada.",
+"a3":"Pedido militar não é citado.",
+"a4":"Eles seguiram com a obra."
+},
+"u02-l02-e2":{
+"a2":"Egito não é citado.",
+"a3":"Galileia não é citada.",
+"a4":"Babilônia não é a origem."
+},
+"u02-l02-e3":{
+"a2":"Harpas não são citadas aí.",
+"a3":"Flautas não são citadas.",
+"a4":"Tambores não são citados."
+},
+"u02-l02-e4":{
+"a2":"O louvor fala de bondade.",
+"a3":"Trono de Davi não é citado.",
+"a4":"O louvor é a Deus, não ao rei."
+},
+"u02-l02-e5":{
+"a2":"Briga não é citada.",
+"a3":"O barulho era deles mesmos.",
+"a4":"Eles choravam de saudade."
+},
+"u02-l03-q01":{
+"a2":"É a ênfase de Esdras 1–2.",
+"a3":"É a ênfase de Esdras 3.",
+"a4":"É a ênfase de Esdras 5–6."
+},
+"u02-l03-e1":{
+"a2":"Eles insistiram por anos.",
+"a3":"Eles pagaram gente contra o povo.",
+"a4":"Eles escreveram contra o povo."
+},
+"u02-l03-e2":{
+"a2":"Religião não é a acusação.",
+"a3":"Roubo não é a acusação.",
+"a4":"Serviço militar não é a acusação."
+},
+"u02-l03-e3":{
+"a2":"Foi o contrário.",
+"a3":"Dividir não é a ordem.",
+"a4":"O rei não elogiou."
+},
+"u02-l03-e4":{
+"a2":"O autor juntou de propósito.",
+"a3":"Eles reinaram em épocas diferentes.",
+"a4":"O texto diz os nomes deles."
+},
+"u02-l03-e5":{
+"a2":"O capítulo é cheio de obstáculos.",
+"a3":"A obra foi retomada depois.",
+"a4":"Os profetas a fizeram voltar."
+},
+"u02-l04-q01":{
+"a2":"É a ênfase de Esdras 1–2.",
+"a3":"É a ênfase de Esdras 3.",
+"a4":"É a ênfase de Esdras 4."
+},
+"u02-l04-e1":{
+"a2":"Procuraram na Babilônia, mas acharam em outro lugar.",
+"a3":"Jerusalém não tinha esse arquivo.",
+"a4":"Susã não é o lugar citado."
+},
+"u02-l04-e2":{
+"a2":"Ele mandou deixar a obra em paz.",
+"a3":"Ele mandou ajudar com dinheiro.",
+"a4":"Ele mandou continuar."
+},
+"u02-l04-e3":{
+"a2":"Cidades não é a conta.",
+"a3":"Famílias eram muitas mais.",
+"a4":"Festas não é a conta."
+},
+"u02-l04-e4":{
+"a2":"Semanas não é a festa citada.",
+"a3":"Trombetas não é a festa citada.",
+"a4":"Expiação não é o que celebram ali."
+},
+"u02-l04-e5":{
+"a2":"Eles tinham o decreto de Ciro.",
+"a3":"Não houve luta.",
+"a4":"Ele veio perguntar quem autorizou."
+},
+"u02-checkpoint-e1":{
+"a2":"Não há conquista, e o templo é o centro.",
+"a3":"A obra foi concluída.",
+"a4":"Não há guerra nesses capítulos."
+},
+"u02-checkpoint-e2":{
+"a2":"Eles voltaram à obra.",
+"a3":"Eles não usaram violência.",
+"a4":"Eles trabalharam às claras."
+},
+"u02-checkpoint-e3":{
+"a2":"Está em 3:2-3; a pergunta pede a que distorce.",
+"a3":"Está em 3:12; não é a distorção.",
+"a4":"Está em 3:11; a frase está certa."
+},
+"u02-checkpoint-e4":{
+"a2":"O decreto não estava lá.",
+"a3":"Nínive já tinha caído.",
+"a4":"Mênfis é no Egito."
+},
+"u03-l01-q01":{
+"a2":"É a ênfase de Esdras 8.",
+"a3":"É a ênfase de Esdras 9.",
+"a4":"É a ênfase de Esdras 10."
+},
+"u03-l01-e1":{
+"a2":"Davi era de Judá.",
+"a3":"Ele era da tribo de Levi.",
+"a4":"Zadoque está na lista, mas ela vai mais longe."
+},
+"u03-l01-e2":{
+"a2":"Os persas seguiram com os seus.",
+"a3":"Era para a região além do rio.",
+"a4":"A carta prevê castigos."
+},
+"u03-l01-e3":{
+"a2":"Voz não é a expressão.",
+"a3":"Glória não é a expressão.",
+"a4":"Paz não é a expressão."
+},
+"u03-l01-e4":{
+"a2":"Ele não quis soldados.",
+"a3":"Cidade não é dada a ele.",
+"a4":"O rei deu, não mandou cobrar."
+},
+"u03-l01-e5":{
+"a2":"O texto destaca a Lei.",
+"a3":"O rei persa ajudou.",
+"a4":"Ele veio para ensinar."
+},
+"u03-l02-q01":{
+"a2":"É a ênfase de Esdras 7.",
+"a3":"É a ênfase de Esdras 9.",
+"a4":"É a ênfase de Esdras 10."
+},
+"u03-l02-e1":{
+"a2":"Ele nem quis soldados.",
+"a3":"Crianças estavam na viagem.",
+"a4":"Animais não são a falta citada."
+},
+"u03-l02-e2":{
+"a2":"O rei não recusou nada.",
+"a3":"Havia inimigos na estrada.",
+"a4":"A razão é o testemunho dele."
+},
+"u03-l02-e3":{
+"a2":"Carpinteiros não guardaram isso.",
+"a3":"Juízes não guardaram isso.",
+"a4":"Anciãos não são os citados."
+},
+"u03-l02-e4":{
+"a2":"Eram do templo.",
+"a3":"Foi tudo entregue logo.",
+"a4":"O rei tinha dado de presente."
+},
+"u03-l02-e5":{
+"a2":"Tudo foi pesado duas vezes.",
+"a3":"Ele recusou a escolta.",
+"a4":"Ele orou e também conferiu."
+},
+"u03-l03-q01":{
+"a2":"É a ênfase de Esdras 7.",
+"a3":"É a ênfase de Esdras 8.",
+"a4":"É a ênfase de Esdras 10."
+},
+"u03-l03-e1":{
+"a2":"Ele diz nós.",
+"a3":"A viagem já tinha passado.",
+"a4":"Ele não pede castigo."
+},
+"u03-l03-e2":{
+"a2":"Ele diz o contrário.",
+"a3":"Ele diz que Deus é justo.",
+"a4":"Ele lembra o cativeiro."
+},
+"u03-l03-e3":{
+"a2":"Ele fala de um grupo que ficou.",
+"a3":"O texto fala de um grupo, não de uma pessoa só.",
+"a4":"Rei não é o que ele cita."
+},
+"u03-l03-e4":{
+"a2":"Inimigos não são o sentido.",
+"a3":"Reis antigos não são o sentido.",
+"a4":"Ela fala de firmeza, não de divisão."
+},
+"u03-l03-e5":{
+"a2":"Ele se inclui na culpa.",
+"a3":"Ele chama o pecado pelo nome.",
+"a4":"Ele diz que ninguém fica de pé assim."
+},
+"u03-l04-q01":{
+"a2":"É a ênfase de Esdras 7.",
+"a3":"É a ênfase de Esdras 8.",
+"a4":"É a ênfase de Esdras 9."
+},
+"u03-l04-e1":{
+"a2":"A ideia veio de outro.",
+"a3":"O rei não é citado nisso.",
+"a4":"Votação de sacerdotes não é citada."
+},
+"u03-l04-e2":{
+"a2":"O texto fala de chuva forte.",
+"a3":"Neve não é citada.",
+"a4":"Festa não é citada."
+},
+"u03-l04-e3":{
+"a2":"Seria rápido demais.",
+"a3":"Não durou tanto.",
+"a4":"Foi mais que isso."
+},
+"u03-l04-e4":{
+"a2":"O texto fala daquele momento.",
+"a3":"Ele faz parte da Bíblia.",
+"a4":"O texto não aprova toda separação."
+},
+"u03-l04-e5":{
+"a2":"Obadias fala de Edom.",
+"a3":"Naum fala de Nínive.",
+"a4":"Ageu fala do templo."
+},
+"u03-checkpoint-e1":{
+"a2":"Não há conquista.",
+"a3":"Muralhas são de Neemias.",
+"a4":"O povo veio ouvir."
+},
+"u03-checkpoint-e2":{
+"a2":"Ele disse nós.",
+"a3":"Ele chorou por causa dele.",
+"a4":"Ele ficou com o povo."
+},
+"u03-checkpoint-e3":{
+"a2":"Está em 10:44; a pergunta pede a que distorce.",
+"a3":"Está em 10:15; não é a distorção.",
+"a4":"Rute mostra outra história de estrangeira; está certa."
+},
+"u03-checkpoint-e4":{
+"a2":"Dádivas foram as ofertas, não a expressão.",
+"a3":"Dívidas não é a expressão.",
+"a4":"Ordens não é a expressão."
+}
+}

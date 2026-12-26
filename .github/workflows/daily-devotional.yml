@@ -1,0 +1,96 @@
+name: Devocional diário
+
+# Gera o devocional do dia com o Gemini (plano gratuito) e publica o JSON em mobile/public/devotionals.
+# Atenção: o GitHub só executa agendamentos (schedule) a partir do branch padrão. Este arquivo precisa
+# estar no branch padrão (main) para rodar sozinho; o devocional é gravado em CONTENT_BRANCH.
+
+on:
+  schedule:
+    # 05:30 em Brasília (UTC-3, sem horário de verão). O GitHub costuma atrasar execuções agendadas por
+    # horas, então há duas tentativas extras: como o gerador ignora o dia que já existe, a primeira que rodar
+    # publica e as outras não fazem nada.
+    - cron: "30 8 * * *"  # 05:30
+    - cron: "30 9 * * *"  # 06:30 (reserva)
+    - cron: "30 11 * * *" # 08:30 (reserva)
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Data (AAAA-MM-DD). Vazio = hoje em Brasília."
+        required: false
+      branch:
+        description: "Branch onde gravar o devocional."
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-devotional
+  cancel-in-progress: false
+
+env:
+  # Branch que o site da Vercel publica. Mude aqui se a produção mudar de branch.
+  CONTENT_BRANCH: ${{ inputs.branch || vars.DEVOTIONAL_BRANCH || 'feature/bible-study-workspace-v1' }}
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CONTENT_BRANCH }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Gerar devocional de hoje
+        working-directory: mobile
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.DEVOTIONAL_GEMINI_MODEL }}
+          DEVOTIONAL_DATE: ${{ inputs.date }}
+        run: |
+          test -n "$GEMINI_API_KEY" || { echo "::error::Segredo GEMINI_API_KEY ausente"; exit 1; }
+          node scripts/generate-devotional.mjs "${DEVOTIONAL_DATE:-$(TZ=America/Sao_Paulo date +%F)}"
+
+      # Publica já o de hoje: o que vem depois é só um adiantamento e nunca pode impedir esta publicação.
+      - name: Publicar hoje
+        run: |
+          if [ -z "$(git status --porcelain mobile/public/devotionals)" ]; then
+            echo "Nada novo para publicar."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mobile/public/devotionals
+          git commit -m "chore: devocional do dia"
+          git push origin "HEAD:${CONTENT_BRANCH}"
+
+      # Adianta o de amanhã com um dia de folga, para o caso de o agendamento atrasar amanhã.
+      # Falha ou lentidão aqui só gera aviso: o de hoje já foi publicado.
+      - name: Adiantar o de amanhã
+        if: ${{ !inputs.date }}
+        continue-on-error: true
+        timeout-minutes: 12
+        working-directory: mobile
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.DEVOTIONAL_GEMINI_MODEL }}
+        run: node scripts/generate-devotional.mjs "$(TZ=America/Sao_Paulo date -d '+1 day' +%F)"
+
+      - name: Publicar amanhã
+        if: ${{ !inputs.date && always() }}
+        continue-on-error: true
+        run: |
+          if [ -z "$(git status --porcelain mobile/public/devotionals)" ]; then
+            echo "Nada novo para publicar."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mobile/public/devotionals
+          git commit -m "chore: devocional de amanhã"
+          git pull --rebase origin "${CONTENT_BRANCH}" || true
+          git push origin "HEAD:${CONTENT_BRANCH}"

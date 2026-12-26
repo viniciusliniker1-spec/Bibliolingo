@@ -1,0 +1,982 @@
+{
+"u01-l01-q01":{
+"a2":"É a ênfase de Apocalipse 2.",
+"a3":"É o tema de Apocalipse 2–3.",
+"a4":"É o final de Apocalipse 3."
+},
+"u01-l01-e1":{
+"a2":"1:3 chama o livro de profecia.",
+"a3":"1:4 mostra uma carta às igrejas.",
+"a4":"1:1 fala de revelação, não de tratado."
+},
+"u01-l01-e2":{
+"a2":"1:3 fala de guardar, não de calcular datas.",
+"a3":"1:4 envia às igrejas, não a governadores.",
+"a4":"1:3 fala do livro todo."
+},
+"u01-l01-e3":{
+"a2":"1:17 diz primeiro e último.",
+"a3":"Ele é eterno, mas 1:17 diz último.",
+"a4":"Ele é santo (3:7), mas 1:17 diz último."
+},
+"u01-l01-e4":{
+"a2":"Os anjos são as sete estrelas (1:20).",
+"a3":"1:20 fala de igrejas, não de dias.",
+"a4":"1:20 fala de igrejas, não de reis."
+},
+"u01-l01-e5":{
+"a2":"1:17 diz: não temas.",
+"a3":"1:11 manda escrever, não fugir.",
+"a4":"2:10 avisa que ainda haveria prisão."
+},
+"u01-l02-q01":{
+"a2":"É a ênfase de Apocalipse 1.",
+"a3":"É o tema de Apocalipse 2–3.",
+"a4":"É o final de Apocalipse 3."
+},
+"u01-l02-e1":{
+"a2":"2:2 diz que ela pôs os falsos à prova.",
+"a3":"2:2 elogia o trabalho dela.",
+"a4":"Isso é de Laodiceia (3:17)."
+},
+"u01-l02-e2":{
+"a2":"2:10 diz para não temer.",
+"a3":"2:9 fala de oposição que vinha dali.",
+"a4":"2:10 avisa que haveria prisão."
+},
+"u01-l02-e3":{
+"a2":"A coroa da glória está em 1 Pedro 5:4.",
+"a3":"2:10 não fala de paz.",
+"a4":"A coroa da justiça está em 2 Timóteo 4:8."
+},
+"u01-l02-e4":{
+"a2":"2:13 chama Antipas de testemunha fiel.",
+"a3":"2:14 não fala de bens.",
+"a4":"2:14 fala de ensino errado, não de oração."
+},
+"u01-l02-e5":{
+"a2":"O texto não diz isso.",
+"a3":"2:10 fala de prisão em Esmirna.",
+"a4":"2:10 consola quem sofre; não aprova o mal."
+},
+"u01-l03-q01":{
+"a2":"É a ênfase de Apocalipse 1.",
+"a3":"É a primeira parte de Apocalipse 2.",
+"a4":"É o final de Apocalipse 3."
+},
+"u01-l03-e1":{
+"a2":"2:19 fala de obras e amor, não de riqueza.",
+"a3":"2:20 mostra que ali havia ensino errado.",
+"a4":"2:19 não fala de pobreza."
+},
+"u01-l03-e2":{
+"a2":"2:20 a chama de profetisa, não de rainha.",
+"a3":"2:20 fala de alguém de dentro.",
+"a4":"2:20 diz que ela enganava."
+},
+"u01-l03-e3":{
+"a2":"3:1 fala de fama, não de perseguição.",
+"a3":"3:1-2 não fala de mestres.",
+"a4":"3:1-2 não fala de disputa."
+},
+"u01-l03-e4":{
+"a2":"3:3 fala de vir sem aviso.",
+"a3":"3:3 não fala de fogo.",
+"a4":"3:3 usa a imagem do ladrão."
+},
+"u01-l03-e5":{
+"a2":"3:8 fala de porta aberta, não de fuga.",
+"a3":"3:7 fala da chave de Davi, com Cristo.",
+"a4":"3:8 diz que tinham pouca força."
+},
+"u01-l04-q01":{
+"a2":"É a ênfase de Apocalipse 1.",
+"a3":"É a ênfase de Apocalipse 2.",
+"a4":"É o tema de Apocalipse 2–3."
+},
+"u01-l04-e1":{
+"a2":"3:16 fala de água morna, não de seca.",
+"a3":"3:16 diz que ela não é fria nem quente.",
+"a4":"3:16 não fala de poço."
+},
+"u01-l04-e2":{
+"a2":"3:17 diz que se achavam ricos.",
+"a3":"O alvo é o orgulho da igreja, não os médicos.",
+"a4":"3:18 manda buscar vestes brancas."
+},
+"u01-l04-e3":{
+"a2":"3:17 fala de não precisar de nada.",
+"a3":"3:17 fala de riqueza.",
+"a4":"3:17 fala de não faltar nada."
+},
+"u01-l04-e4":{
+"a2":"3:20 fala de ceia, não de juízo.",
+"a3":"3:20 fala de mesa, não de casa nova.",
+"a4":"3:20 fala de comunhão, não de cargo."
+},
+"u01-l04-e5":{
+"a2":"3:20 diz que ele está à porta.",
+"a3":"3:19 diz: arrepende-te.",
+"a4":"3:20 oferece comunhão."
+},
+"u01-checkpoint-e1":{
+"a2":"2:9 fala com a igreja pobre de Esmirna.",
+"a3":"2:7 promete vida a quem vencer.",
+"a4":"2:1 mostra Cristo falando com elas."
+},
+"u01-checkpoint-e2":{
+"a2":"Esmirna é elogiada (2:9).",
+"a3":"Filadélfia guardou a palavra (3:8).",
+"a4":"Éfeso foi firme; perdeu o primeiro amor (2:4)."
+},
+"u01-checkpoint-e3":{
+"a2":"2:13 fala do trono de Satanás ali.",
+"a3":"As cartas não dizem isso.",
+"a4":"2:13 mostra a igreja vivendo na cidade."
+},
+"u01-checkpoint-e4":{
+"a2":"3:17 diz pobre, cega e nua.",
+"a3":"Morta é o que se diz de Sardes (3:1).",
+"a4":"3:17 fala de cega, não de surda."
+},
+"u02-l01-q01":{
+"a2":"É a ênfase de Apocalipse 5.",
+"a3":"É a ênfase de Apocalipse 6.",
+"a4":"É a ênfase de Apocalipse 7."
+},
+"u02-l01-e1":{
+"a2":"4:2 fala de um trono.",
+"a3":"4:8 mostra adoração, não batalha.",
+"a4":"4:10 mostra os anciãos adorando."
+},
+"u02-l01-e2":{
+"a2":"O livro fala das igrejas e de seus problemas.",
+"a3":"4:8 é adoração, não fórmula para copiar.",
+"a4":"4:8 fala de quem Deus é."
+},
+"u02-l01-e3":{
+"a2":"4:10 não fala de armas.",
+"a3":"4:4 diz que usam vestes brancas.",
+"a4":"Tábuas lembram Moisés."
+},
+"u02-l01-e4":{
+"a2":"4:11 fala da criação.",
+"a3":"4:11 não fala da lei.",
+"a4":"4:11 fala de criar, não do Egito."
+},
+"u02-l01-e5":{
+"a2":"O gesto é de adoração, não de sair do cargo.",
+"a3":"5:13 mostra toda criatura adorando.",
+"a4":"4:11 diz que só Deus é digno."
+},
+"u02-l02-q01":{
+"a2":"É a ênfase de Apocalipse 4.",
+"a3":"É a ênfase de Apocalipse 6.",
+"a4":"É a ênfase de Apocalipse 7."
+},
+"u02-l02-e1":{
+"a2":"5:3 fala de não ser digno, não de recusa.",
+"a3":"5:7 diz que o Cordeiro pega o livro.",
+"a4":"5:5 diz que um ancião o consola."
+},
+"u02-l02-e2":{
+"a2":"Está invertido (5:5-6).",
+"a3":"Lavar os pés é de João 13.",
+"a4":"5:5-6 fala de leão e cordeiro."
+},
+"u02-l02-e3":{
+"a2":"5:9 fala de sangue, não de dinheiro.",
+"a3":"5:9 fala do preço pago.",
+"a4":"5:9 fala de sangue, não de ouro."
+},
+"u02-l02-e4":{
+"a2":"5:9 fala do sacrifício dele.",
+"a3":"5:9 fala de morte por nós, não de combate.",
+"a4":"5:9 dá outro motivo: ele foi morto."
+},
+"u02-l02-e5":{
+"a2":"5:13 mostra os anjos adorando, não ajudando.",
+"a3":"5:9 diz que venceu dando a vida.",
+"a4":"5:5-6 mantém as duas imagens."
+},
+"u02-l03-q01":{
+"a2":"É a ênfase de Apocalipse 4.",
+"a3":"É a ênfase de Apocalipse 5.",
+"a4":"É a ênfase de Apocalipse 7."
+},
+"u02-l03-e1":{
+"a2":"6:1-8 não dá nome a reinos.",
+"a3":"Os quatro anjos estão em 7:1.",
+"a4":"As igrejas são sete (1:11)."
+},
+"u02-l03-e2":{
+"a2":"A balança pesa comida, não pessoas.",
+"a3":"6:6 mostra comida cara.",
+"a4":"6:6 mostra trigo e cevada à venda."
+},
+"u02-l03-e3":{
+"a2":"Eles chamam Deus de santo, não de cruel.",
+"a3":"6:11 mostra Deus respondendo.",
+"a4":"6:10 o chama de Soberano."
+},
+"u02-l03-e4":{
+"a2":"É bom lembrar disso; a pergunta pede o que evitar.",
+"a3":"Está em 6:11; a pergunta pede o que evitar.",
+"a4":"É certo; a pergunta pede o que evitar."
+},
+"u02-l03-e5":{
+"a2":"6:11 os consola, não condena.",
+"a3":"6:10 mostra que clamam em alta voz.",
+"a4":"6:10 pede que Deus faça justiça."
+},
+"u02-l04-q01":{
+"a2":"É a ênfase de Apocalipse 4.",
+"a3":"É a ênfase de Apocalipse 5.",
+"a4":"É a ênfase de Apocalipse 6."
+},
+"u02-l04-e1":{
+"a2":"7:14 diz que passaram pela tribulação.",
+"a3":"7:3 fala de servos, não só de sacerdotes.",
+"a4":"7:3 fala de proteção, não de cargo."
+},
+"u02-l04-e2":{
+"a2":"7:4 e 7:9 mostram duas imagens.",
+"a3":"7:9 fala de gente de toda nação, não de mapa.",
+"a4":"7:14 traz uma explicação."
+},
+"u02-l04-e3":{
+"a2":"7:9 fala do Cordeiro.",
+"a3":"7:15 fala do santuário; 7:9 diz Cordeiro.",
+"a4":"7:9 não fala de altar."
+},
+"u02-l04-e4":{
+"a2":"7:9 fala de todas as nações.",
+"a3":"7:14 fala de grande tribulação.",
+"a4":"7:11 separa anjos e multidão."
+},
+"u02-l04-e5":{
+"a2":"7:14 diz que passaram por dor.",
+"a3":"7:14 diz que vieram da tribulação.",
+"a4":"7:17 fala de cuidado, não de troca de poder."
+},
+"u02-checkpoint-e1":{
+"a2":"4:2 põe Deus no centro.",
+"a3":"5:12 diz que ele é digno de todo poder.",
+"a4":"4:11 fala da vontade de Deus."
+},
+"u02-checkpoint-e2":{
+"a2":"6:9 mostra o mal que a violência faz.",
+"a3":"6:10 mostra Deus ouvindo o clamor.",
+"a4":"6:9 fala de quem sofreu por ser fiel."
+},
+"u02-checkpoint-e3":{
+"a2":"7:9 mostra uma multidão de pé.",
+"a3":"6:15 mostra que nem os poderosos escapam.",
+"a4":"7:9-10 é a resposta."
+},
+"u02-checkpoint-e4":{
+"a2":"5:9 fala de povos, não de festa.",
+"a3":"5:9 não fala de guerra.",
+"a4":"5:9 fala de tribo, língua e povo."
+},
+"u03-l01-q01":{
+"a2":"É a ênfase de Apocalipse 9.",
+"a3":"É a ênfase de Apocalipse 10.",
+"a4":"É a ênfase de Apocalipse 11."
+},
+"u03-l01-e1":{
+"a2":"8:4 diz que sobem a Deus.",
+"a3":"8:4 diz que chegam diante de Deus.",
+"a4":"8:4 fala de subir, não de descer às igrejas."
+},
+"u03-l01-e2":{
+"a2":"8:2 mostra os anjos prontos.",
+"a3":"O dragão só aparece no capítulo 12.",
+"a4":"8:3 fala de orações logo depois."
+},
+"u03-l01-e3":{
+"a2":"8:7-12 diz terça parte.",
+"a3":"8:7-12 fala de parte, não de hora.",
+"a4":"8:7-12 fala de parte, não de noite."
+},
+"u03-l01-e4":{
+"a2":"8:2 diz que Deus deu as trombetas.",
+"a3":"8:7 fala da terra e das árvores.",
+"a4":"8:7 diz que só um terço é atingido."
+},
+"u03-l01-e5":{
+"a2":"O dilúvio não teve granizo nem sangue.",
+"a3":"Lá também há trombetas, mas 8:7-12 lembra as pragas.",
+"a4":"8:7-12 lembra sangue e trevas do Egito."
+},
+"u03-l02-q01":{
+"a2":"É a ênfase de Apocalipse 8.",
+"a3":"É a ênfase de Apocalipse 10.",
+"a4":"É a ênfase de Apocalipse 11."
+},
+"u03-l02-e1":{
+"a2":"O mar de vidro está em 4:6.",
+"a3":"Isso lembra João Batista, outro João.",
+"a4":"9:2 fala do poço do abismo."
+},
+"u03-l02-e2":{
+"a2":"9:4 diz para não ferir a erva.",
+"a3":"9:4 fala de quem não tem o selo.",
+"a4":"9:5 fala de cinco meses."
+},
+"u03-l02-e3":{
+"a2":"9:20 fala de não mudar.",
+"a3":"9:20 diz que continuaram a adorar ídolos.",
+"a4":"9:20 fala de não se arrepender."
+},
+"u03-l02-e4":{
+"a2":"9:20 diz que não quiseram mudar.",
+"a3":"O capítulo 11 mostra nova perseguição.",
+"a4":"9:20 fala de homens em geral."
+},
+"u03-l02-e5":{
+"a2":"É um número simbólico, como outros do livro.",
+"a3":"9:16 não traz lista de reinos.",
+"a4":"9:18 mostra que eles matam."
+},
+"u03-l03-q01":{
+"a2":"É a ênfase de Apocalipse 8.",
+"a3":"É a ênfase de Apocalipse 9.",
+"a4":"É a ênfase de Apocalipse 11."
+},
+"u03-l03-e1":{
+"a2":"10:4 manda selar os trovões, não o livrinho.",
+"a3":"É o anjo que entrega a João (10:9).",
+"a4":"10:9 manda comer."
+},
+"u03-l03-e2":{
+"a2":"Está invertido (10:4).",
+"a3":"10:4 não conta o que os trovões disseram.",
+"a4":"10:4 diz que não foi escrito."
+},
+"u03-l03-e3":{
+"a2":"10:6 fala de tempo, não de chuva.",
+"a3":"10:6 não fala de guerra.",
+"a4":"10:6 não fala de trevas."
+},
+"u03-l03-e4":{
+"a2":"10:7 fala do mistério de Deus.",
+"a3":"11:7 mostra nova perseguição.",
+"a4":"10:7 não dá data."
+},
+"u03-l03-e5":{
+"a2":"10:10 diz que ficou amargo.",
+"a3":"10:11 manda profetizar de novo.",
+"a4":"10:10 fala do sabor, não de mudança."
+},
+"u03-l04-q01":{
+"a2":"É a ênfase de Apocalipse 8.",
+"a3":"É a ênfase de Apocalipse 9.",
+"a4":"É a ênfase de Apocalipse 10."
+},
+"u03-l04-e1":{
+"a2":"11:1 é imagem de cuidado, não planta de obra.",
+"a3":"11:1 não fala de tributo.",
+"a4":"11:1 fala de medir, não de tirar."
+},
+"u03-l04-e2":{
+"a2":"11:4 fala de oliveiras e candeeiros.",
+"a3":"11:4 não fala de altares.",
+"a4":"11:4 não fala de torres."
+},
+"u03-l04-e3":{
+"a2":"11:15 fala do seu Cristo.",
+"a3":"11:15 não fala de anjo como rei.",
+"a4":"O dragão é o inimigo (12:9)."
+},
+"u03-l04-e4":{
+"a2":"11:11 diz que ficam de pé.",
+"a3":"11:12 diz que sobem ao céu.",
+"a4":"11:7 diz que completaram o testemunho."
+},
+"u03-l04-e5":{
+"a2":"11:7 diz que foram mortas.",
+"a3":"11:3 fala de profetizar em público.",
+"a4":"O testemunho é de todo o povo (12:11)."
+},
+"u03-checkpoint-e1":{
+"a2":"8:7 fala de um terço.",
+"a3":"11:7 mostra oposição forte.",
+"a4":"11:15 fala do reino de Deus."
+},
+"u03-checkpoint-e2":{
+"a2":"Esse trecho não fala de oração.",
+"a3":"Esse trecho fala da palavra, não de oração.",
+"a4":"Esse trecho fala de proteção."
+},
+"u03-checkpoint-e3":{
+"a2":"9:20 diz que não se arrependeram.",
+"a3":"9:4 fala dos que não têm o selo.",
+"a4":"9:18 conta que muitos morreram."
+},
+"u03-checkpoint-e4":{
+"a2":"10:9 diz amargo.",
+"a3":"10:9 fala de sabor, não de calor.",
+"a4":"10:9 fala de amargo, não de vazio."
+},
+"u04-l01-q01":{
+"a2":"É a ênfase de Apocalipse 13.",
+"a3":"É a primeira parte de Apocalipse 14.",
+"a4":"É o final de Apocalipse 14."
+},
+"u04-l01-e1":{
+"a2":"12:5 diz que dela nasce quem rege as nações.",
+"a3":"Roma lembra a mulher do capítulo 17.",
+"a4":"12:2 fala de uma mulher grávida, não de anjo."
+},
+"u04-l01-e2":{
+"a2":"12:4 fala de devorar.",
+"a3":"12:4 mostra que ele quer o mal do filho.",
+"a4":"12:6 diz que ela foge para o deserto."
+},
+"u04-l01-e3":{
+"a2":"Faraó foi rei do Egito.",
+"a3":"Golias foi um guerreiro filisteu.",
+"a4":"Nabucodonosor foi rei da Babilônia."
+},
+"u04-l01-e4":{
+"a2":"12:11 não fala de armas.",
+"a3":"12:11 fala do Cordeiro, não da lei.",
+"a4":"12:11 fala de testemunho, não de fuga."
+},
+"u04-l01-e5":{
+"a2":"12:8 diz que ele não venceu.",
+"a3":"12:6 mostra Deus cuidando.",
+"a4":"12:9 fala do diabo, não só de política."
+},
+"u04-l02-q01":{
+"a2":"É a ênfase de Apocalipse 12.",
+"a3":"É a primeira parte de Apocalipse 14.",
+"a4":"É o final de Apocalipse 14."
+},
+"u04-l02-e1":{
+"a2":"As feras de 13:2 vêm de Daniel 7.",
+"a3":"A serpente aparece em 12:9.",
+"a4":"13:2 fala de leopardo, urso e leão."
+},
+"u04-l02-e2":{
+"a2":"13:12 diz que serve à primeira.",
+"a3":"13:14 diz que ela engana.",
+"a4":"13:11 diz que ela sobe da terra."
+},
+"u04-l02-e3":{
+"a2":"O leopardo descreve a primeira besta (13:2).",
+"a3":"Pastor cuida; 13:14 diz que ela engana.",
+"a4":"13:11 diz dragão."
+},
+"u04-l02-e4":{
+"a2":"13:17 fala de pressão, não de proteção.",
+"a3":"13:16 diz que é para todos.",
+"a4":"13:16 diz que vem da besta."
+},
+"u04-l02-e5":{
+"a2":"13:10 fala de perseverar, não de datas.",
+"a3":"O tema é a lealdade, não uma lista de reis.",
+"a4":"13:4 fala de adorar, não de imposto."
+},
+"u04-l03-q01":{
+"a2":"É a ênfase de Apocalipse 12.",
+"a3":"É a ênfase de Apocalipse 13.",
+"a4":"É o final de Apocalipse 14."
+},
+"u04-l03-e1":{
+"a2":"14:1 fala do nome do Cordeiro e do Pai.",
+"a3":"A marca da besta está em 13:16.",
+"a4":"14:1 fala do nome de Deus, não de tribo."
+},
+"u04-l03-e2":{
+"a2":"14:7 fala de adorar, não de fugir.",
+"a3":"14:7 não fala de templo.",
+"a4":"14:7 manda adorar a Deus."
+},
+"u04-l03-e3":{
+"a2":"14:13 diz que elas vão junto.",
+"a3":"14:13 fala de descanso, não de engano.",
+"a4":"14:13 é um consolo."
+},
+"u04-l03-e4":{
+"a2":"14:8 fala de queda.",
+"a3":"14:8 fala de Babilônia.",
+"a4":"14:8 fala de Babilônia, não da Ásia."
+},
+"u04-l03-e5":{
+"a2":"14:12 fala de ser firme, não de calar.",
+"a3":"14:12 não fala de armas.",
+"a4":"14:12 fala de ficar firme."
+},
+"u04-l04-q01":{
+"a2":"É a ênfase de Apocalipse 12.",
+"a3":"É a ênfase de Apocalipse 13.",
+"a4":"É a primeira parte de Apocalipse 14."
+},
+"u04-l04-e1":{
+"a2":"14:15 diz que a hora chegou.",
+"a3":"14:16 fala da terra toda.",
+"a4":"14:15 mostra a ordem que vem do santuário."
+},
+"u04-l04-e2":{
+"a2":"Rute fala de cevada, não de uvas pisadas.",
+"a3":"Ester não fala de lagar.",
+"a4":"Cantares fala de amor, não de juízo."
+},
+"u04-l04-e3":{
+"a2":"14:19 fala de uvas, não de praia.",
+"a3":"14:20 cita a cidade, mas não é ela que se colhe.",
+"a4":"14:19 fala de uvas."
+},
+"u04-l04-e4":{
+"a2":"É imagem poética, não relato.",
+"a3":"14:19 fala de juízo contra o mal.",
+"a4":"A visão fala do juízo, não de Davi."
+},
+"u04-l04-e5":{
+"a2":"14:19 diz que quem age é o anjo de Deus.",
+"a3":"14:7 anuncia o juízo de Deus.",
+"a4":"14:7 aponta para Deus como juiz."
+},
+"u04-checkpoint-e1":{
+"a2":"12:11 diz que os fiéis vencem.",
+"a3":"13:7 diz que a besta faz guerra a eles.",
+"a4":"12:9 fala do diabo por trás."
+},
+"u04-checkpoint-e2":{
+"a2":"Fala de cuidado no deserto, não de comércio.",
+"a3":"Fala de juízo, não de comércio.",
+"a4":"Fala de luta no céu, não de comércio."
+},
+"u04-checkpoint-e3":{
+"a2":"12:17 diz que ele foi fazer guerra.",
+"a3":"13:2 diz que o dragão deu poder à besta.",
+"a4":"13:2 mostra que são aliados."
+},
+"u04-checkpoint-e4":{
+"a2":"14:1 fala do nome do Pai.",
+"a3":"14:1 não fala de reino.",
+"a4":"14:1 fala do Pai, não do trono."
+},
+"u05-l01-q01":{
+"a2":"É a ênfase de Apocalipse 16.",
+"a3":"É a ênfase de Apocalipse 17.",
+"a4":"É a ênfase de Apocalipse 18."
+},
+"u05-l01-e1":{
+"a2":"Está em Juízes 5; 15:3 cita Moisés.",
+"a3":"Está em 1 Samuel 2; 15:3 cita Moisés.",
+"a4":"15:3 cita Moisés, não Davi."
+},
+"u05-l01-e2":{
+"a2":"15:2 fala do mar de vidro.",
+"a3":"15:2 não fala do deserto.",
+"a4":"A sarça é de Êxodo 3."
+},
+"u05-l01-e3":{
+"a2":"15:3 fala de caminhos justos.",
+"a3":"15:3 fala do que é verdadeiro.",
+"a4":"15:3 diz que são justos."
+},
+"u05-l01-e4":{
+"a2":"15:4 diz que virão adorar.",
+"a3":"15:4 não fala de Roma.",
+"a4":"15:4 fala de temer o nome de Deus."
+},
+"u05-l01-e5":{
+"a2":"15:1 diz que as pragas ainda viriam.",
+"a3":"15:7 diz que os anjos recebem as taças.",
+"a4":"16:1 mostra as taças derramadas."
+},
+"u05-l02-q01":{
+"a2":"É a ênfase de Apocalipse 15.",
+"a3":"É a ênfase de Apocalipse 17.",
+"a4":"É a ênfase de Apocalipse 18."
+},
+"u05-l02-e1":{
+"a2":"Está invertido (8:7 e 16:3).",
+"a3":"16:1 fala da ira de Deus.",
+"a4":"16:14 fala do mundo inteiro."
+},
+"u05-l02-e2":{
+"a2":"16:6 fala de sangue derramado, não de sujeira.",
+"a3":"16:4 não fala de batismo.",
+"a4":"16:3 fala do mar como sangue."
+},
+"u05-l02-e3":{
+"a2":"16:9 diz o contrário.",
+"a3":"16:11 mostra revolta, não louvor.",
+"a4":"16:9 diz que não lhe deram glória."
+},
+"u05-l02-e4":{
+"a2":"16:14 fala de batalha, não de coroa.",
+"a3":"Esse monte é o Sinai.",
+"a4":"16:16 fala de reunião de reis."
+},
+"u05-l02-e5":{
+"a2":"16:17 fala do fim das taças.",
+"a3":"O dragão é preso em 20:2.",
+"a4":"A nova criação vem no capítulo 21."
+},
+"u05-l03-q01":{
+"a2":"É a ênfase de Apocalipse 15.",
+"a3":"É a ênfase de Apocalipse 16.",
+"a4":"É a ênfase de Apocalipse 18."
+},
+"u05-l03-e1":{
+"a2":"17:4 fala de ouro e pérolas.",
+"a3":"17:6 fala de sangue dos santos.",
+"a4":"17:3 fala da besta, não de fenícios."
+},
+"u05-l03-e2":{
+"a2":"17:18 fala da cidade que domina os reis.",
+"a3":"As igrejas são os candeeiros (1:20).",
+"a4":"17:9 não fala do Sinai."
+},
+"u05-l03-e3":{
+"a2":"17:14 diz Rei dos reis.",
+"a3":"17:14 fala de quem governa.",
+"a4":"17:14 fala dos que reinam."
+},
+"u05-l03-e4":{
+"a2":"17:15 explica: são povos.",
+"a3":"17:15 fala de gente, não de um mar.",
+"a4":"17:15 não fala de batismo."
+},
+"u05-l03-e5":{
+"a2":"17:16 mostra a queda.",
+"a3":"17:16 diz que os reis a destroem.",
+"a4":"17:17 mostra Deus agindo."
+},
+"u05-l04-q01":{
+"a2":"É a ênfase de Apocalipse 15.",
+"a3":"É a ênfase de Apocalipse 16.",
+"a4":"É a ênfase de Apocalipse 17."
+},
+"u05-l04-e1":{
+"a2":"18:3 fala de luxo, não de muros.",
+"a3":"18:11 mostra que o comércio era enorme.",
+"a4":"18:3 não fala de tributo."
+},
+"u05-l04-e2":{
+"a2":"18:4 diz: saí dela.",
+"a3":"18:21 diz que não será mais achada.",
+"a4":"18:4 fala de sair, não de juntar."
+},
+"u05-l04-e3":{
+"a2":"18:12 cita tecidos, mas 18:13 termina com pessoas.",
+"a3":"18:13 fala de pessoas, não de armas.",
+"a4":"18:13 fala de gente."
+},
+"u05-l04-e4":{
+"a2":"18:11 mostra comércio livre e rico.",
+"a3":"18:13 fala de vender gente.",
+"a4":"18:11 fala de mercadores, não de templos."
+},
+"u05-l04-e5":{
+"a2":"18:4 fala de não ser cúmplice, não de se isolar.",
+"a3":"18:4 fala ao povo de Deus.",
+"a4":"18:5 diz que Deus se lembra das injustiças."
+},
+"u05-checkpoint-e1":{
+"a2":"15:3 diz que ele é justo.",
+"a3":"18:8 diz que ela é julgada.",
+"a4":"16:9 mostra gente que blasfema o nome dele."
+},
+"u05-checkpoint-e2":{
+"a2":"Fala de louvor, não de comércio injusto.",
+"a3":"Fala da reunião dos reis, não de trabalho.",
+"a4":"Fala do poder da besta; o comércio está no 18."
+},
+"u05-checkpoint-e3":{
+"a2":"15:2 mostra que eles estão diante de Deus.",
+"a3":"15:3 fala de justiça.",
+"a4":"Um lembra o outro; não o troca."
+},
+"u05-checkpoint-e4":{
+"a2":"16:9 diz o contrário.",
+"a3":"16:11 diz que não mudaram.",
+"a4":"16:9 diz que não lhe deram glória."
+},
+"u06-l01-q01":{
+"a2":"É o final de Apocalipse 19.",
+"a3":"É a primeira parte de Apocalipse 20.",
+"a4":"É o final de Apocalipse 20."
+},
+"u06-l01-e1":{
+"a2":"19:2 fala de juízo, não de templo.",
+"a3":"19:2 diz que quem julgou foi Deus.",
+"a4":"19:2 não fala de riquezas."
+},
+"u06-l01-e2":{
+"a2":"É a roupa da prostituta (17:4).",
+"a3":"Isso lembra João Batista.",
+"a4":"19:8 fala de linho fino."
+},
+"u06-l01-e3":{
+"a2":"João é quem estava ajoelhado.",
+"a3":"César exigia culto, mas só Deus merece.",
+"a4":"19:10 manda adorar a Deus."
+},
+"u06-l01-e4":{
+"a2":"O contraste é de fidelidade, não de capital.",
+"a3":"A prostituta cai (18:2) e a noiva casa (19:7).",
+"a4":"As imagens vão além de duas igrejas."
+},
+"u06-l01-e5":{
+"a2":"19:10 não fala de batismo.",
+"a3":"19:10 manda adorar a Deus.",
+"a4":"19:10 não fala de lugar."
+},
+"u06-l02-q01":{
+"a2":"É a primeira parte de Apocalipse 19.",
+"a3":"É a primeira parte de Apocalipse 20.",
+"a4":"É o final de Apocalipse 20."
+},
+"u06-l02-e1":{
+"a2":"Esse nome está em 5:5.",
+"a3":"Essa imagem está em 5:6.",
+"a4":"19:11 diz Fiel e Verdadeiro."
+},
+"u06-l02-e2":{
+"a2":"19:15 fala de espada; o fogo está nos olhos (19:12).",
+"a3":"19:15 fala de espada, não de música.",
+"a4":"19:13 o chama de Palavra de Deus."
+},
+"u06-l02-e3":{
+"a2":"19:14 diz o contrário.",
+"a3":"19:14 fala de roupa limpa e bonita.",
+"a4":"19:14 fala de linho branco e puro."
+},
+"u06-l02-e4":{
+"a2":"19:15 fala da espada da boca.",
+"a3":"19:11 diz que ele peleja.",
+"a4":"19:16 diz Rei dos reis."
+},
+"u06-l02-e5":{
+"a2":"19:20 diz que a besta é que foi presa.",
+"a3":"19:19 diz que se reuniram para lutar.",
+"a4":"19:20 mostra o fim da besta."
+},
+"u06-l03-q01":{
+"a2":"É a primeira parte de Apocalipse 19.",
+"a3":"É o final de Apocalipse 19.",
+"a4":"É o final de Apocalipse 20."
+},
+"u06-l03-e1":{
+"a2":"20:1 mostra um anjo com a chave.",
+"a3":"20:4 fala de reinar com Cristo.",
+"a4":"20:7-8 diz que ele ainda quer enganar."
+},
+"u06-l03-e2":{
+"a2":"Essa é a leitura pré-milenista.",
+"a3":"Essa é a leitura pós-milenista.",
+"a4":"As três leituras levam o texto a sério."
+},
+"u06-l03-e3":{
+"a2":"19:11 diz que ele julga com justiça.",
+"a3":"Deus julga com justiça, sem crueldade.",
+"a4":"Deus julga com justiça, sem inveja."
+},
+"u06-l03-e4":{
+"a2":"20:4 fala dos que não adoraram a besta.",
+"a3":"20:4 fala de pessoas fiéis, não de anjos.",
+"a4":"20:4 não fala de templo."
+},
+"u06-l03-e5":{
+"a2":"1:3 abençoa quem lê o livro.",
+"a3":"Todo leitor pode estudar o texto.",
+"a4":"As leituras é que diferem, não a Bíblia."
+},
+"u06-l04-q01":{
+"a2":"É a primeira parte de Apocalipse 19.",
+"a3":"É o final de Apocalipse 19.",
+"a4":"É a primeira parte de Apocalipse 20."
+},
+"u06-l04-e1":{
+"a2":"20:10 fala de juízo, não de perdão.",
+"a3":"O abismo é de 20:3; aqui é o fim.",
+"a4":"20:10 fala do lago de fogo."
+},
+"u06-l04-e2":{
+"a2":"20:12 fala de obras, não de tribo.",
+"a3":"20:12 diz grandes e pequenos.",
+"a4":"20:12 não fala de ofertas."
+},
+"u06-l04-e3":{
+"a2":"O mar de vidro está em 15:2.",
+"a3":"20:14 diz fogo.",
+"a4":"20:14 não fala de sal."
+},
+"u06-l04-e4":{
+"a2":"20:12 diz: segundo as obras.",
+"a3":"20:12 mostra que há julgamento.",
+"a4":"20:12 diz que quem julga é Deus."
+},
+"u06-l04-e5":{
+"a2":"21:4 diz que ela não existirá mais.",
+"a3":"20:13 diz que foram julgados.",
+"a4":"21:4 diz que ela acaba."
+},
+"u06-checkpoint-e1":{
+"a2":"19:11 diz que ele julga com justiça.",
+"a3":"20:10 mostra o mal vencido.",
+"a4":"20:14 mostra o fim dela."
+},
+"u06-checkpoint-e2":{
+"a2":"São irmãos com a mesma esperança.",
+"a3":"O ponto central é claro: Cristo vence.",
+"a4":"1:3 pede ouvir e guardar, não seguir a maioria."
+},
+"u06-checkpoint-e3":{
+"a2":"Está invertido: a rica é a prostituta (17:4).",
+"a3":"17:9 liga a prostituta aos sete montes de Roma.",
+"a4":"19:7 e 17:1 mostram opostos."
+},
+"u06-checkpoint-e4":{
+"a2":"A cidade santa desce do céu (21:2).",
+"a3":"A noiva é o povo de Deus (19:7).",
+"a4":"A árvore da vida dá cura (22:2)."
+},
+"u07-l01-q01":{
+"a2":"É o final de Apocalipse 21.",
+"a3":"É a primeira parte de Apocalipse 22.",
+"a4":"É o final de Apocalipse 22."
+},
+"u07-l01-e1":{
+"a2":"É símbolo do caos, não previsão de seca.",
+"a3":"21:24 fala das nações juntas.",
+"a4":"21:2 diz que a cidade desce."
+},
+"u07-l01-e2":{
+"a2":"21:3 fala de Deus morando com eles.",
+"a3":"21:3 diz que o próprio Deus estará com eles.",
+"a4":"21:2 diz que a cidade desce à terra."
+},
+"u07-l01-e3":{
+"a2":"A alegria fica; o choro acaba (21:4).",
+"a3":"21:4 fala de choro, não de mancha.",
+"a4":"A esperança se cumpre ali."
+},
+"u07-l01-e4":{
+"a2":"21:5 fala de fazer novas as coisas.",
+"a3":"21:3 mostra Deus vindo morar com os homens.",
+"a4":"Gênesis 1:31 diz que tudo era muito bom."
+},
+"u07-l01-e5":{
+"a2":"21:6 diz Alfa e Ômega.",
+"a3":"21:6 fala do começo e do fim.",
+"a4":"21:8 fala de juízo."
+},
+"u07-l02-q01":{
+"a2":"É a primeira parte de Apocalipse 21.",
+"a3":"É a primeira parte de Apocalipse 22.",
+"a4":"É o final de Apocalipse 22."
+},
+"u07-l02-e1":{
+"a2":"São imagens do capítulo 12.",
+"a3":"São imagens do capítulo 14.",
+"a4":"São imagens dos capítulos 5 e 10."
+},
+"u07-l02-e2":{
+"a2":"21:24 fala das nações na cidade.",
+"a3":"21:12-14 põe os dois juntos.",
+"a4":"21:14 fala de base, não de domínio."
+},
+"u07-l02-e3":{
+"a2":"O dragão foi vencido (20:10).",
+"a3":"21:22 fala de Deus e do Cordeiro.",
+"a4":"21:22 não fala de altar."
+},
+"u07-l02-e4":{
+"a2":"21:25 fala de paz, não de descuido.",
+"a3":"21:24 fala de nações andando ali.",
+"a4":"21:26 fala de honra trazida, não de exclusão."
+},
+"u07-l02-e5":{
+"a2":"21:2 diz que ela vem de Deus.",
+"a3":"Está invertido (21:24-26).",
+"a4":"21:5 diz que as palavras são fiéis."
+},
+"u07-l03-q01":{
+"a2":"É a primeira parte de Apocalipse 21.",
+"a3":"É o final de Apocalipse 21.",
+"a4":"É o final de Apocalipse 22."
+},
+"u07-l03-e1":{
+"a2":"22:1 fala do trono.",
+"a3":"21:22 diz que não há templo ali.",
+"a4":"O mar de vidro está em 15:2."
+},
+"u07-l03-e2":{
+"a2":"Ela aponta para a volta da vida, não para a perda.",
+"a3":"22:3 diz que não há mais maldição.",
+"a4":"22:2 fala de cura, não de divisão."
+},
+"u07-l03-e3":{
+"a2":"22:2 fala de povos, não de pedras.",
+"a3":"22:2 fala de gente, não de feras.",
+"a4":"22:2 não fala de nuvens."
+},
+"u07-l03-e4":{
+"a2":"22:4 fala de ver a Deus, não de aparência.",
+"a3":"22:3 diz que os servos o servirão.",
+"a4":"22:3 ainda os chama de servos."
+},
+"u07-l03-e5":{
+"a2":"22:3 fala de servir.",
+"a3":"22:2 fala da praça da cidade.",
+"a4":"22:17 fala de graça."
+},
+"u07-l04-q01":{
+"a2":"É a primeira parte de Apocalipse 21.",
+"a3":"É o final de Apocalipse 21.",
+"a4":"É a primeira parte de Apocalipse 22."
+},
+"u07-l04-e1":{
+"a2":"22:7 fala de guardar, não de calcular.",
+"a3":"22:7 fala de viver fiel, não de fugir.",
+"a4":"22:16 diz que é para as igrejas."
+},
+"u07-l04-e2":{
+"a2":"22:17 diz de graça.",
+"a3":"22:14 fala de lavar as vestes.",
+"a4":"7:9 fala de gente de toda tribo."
+},
+"u07-l04-e3":{
+"a2":"22:17 diz o contrário.",
+"a3":"A água da rocha é de Êxodo 17.",
+"a4":"22:17 não fala de chuva."
+},
+"u07-l04-e4":{
+"a2":"22:18 fala de mudar a mensagem, não de traduzir.",
+"a3":"1:3 pede ler em voz alta.",
+"a4":"1:3 abençoa quem lê e quem ouve."
+},
+"u07-l04-e5":{
+"a2":"22:20 fala de encontrar Jesus, não de fugir.",
+"a3":"22:11 pede continuar na prática do bem.",
+"a4":"22:20 diz: certamente venho."
+},
+"u07-checkpoint-e1":{
+"a2":"21:2 diz que a cidade desce.",
+"a3":"22:17 oferece a água de graça.",
+"a4":"22:17 faz um convite."
+},
+"u07-checkpoint-e2":{
+"a2":"Fala das igrejas, não do futuro da terra.",
+"a3":"Fala do Cordeiro digno, não da nova terra.",
+"a4":"Fala de alerta, não da nova terra."
+},
+"u07-checkpoint-e3":{
+"a2":"22:2 traz de volta a árvore da vida.",
+"a3":"22:1 fala de rio, não de deserto.",
+"a4":"Isso é Gênesis 3:24; 22:14 dá acesso."
+},
+"u07-checkpoint-e4":{
+"a2":"22:17 fala de presente.",
+"a3":"22:17 fala de convite, não de castigo.",
+"a4":"22:17 diz que não se paga."
+}
+}

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bibliolingo — Aprenda a Bíblia no seu ritmo</title>
+<meta name="description" content="Trilha de estudo bíblico, Bíblia offline, memorização de versículos e léxico grego e hebraico, com a Lumi como guia. Para Android.">
+<meta property="og:title" content="Bibliolingo — Aprenda a Bíblia no seu ritmo">
+<meta property="og:description" content="Estude, memorize e entenda a Palavra todos os dias, com a Lumi.">
+<meta property="og:image" content="img/lumi-sorriso.png">
+<link rel="icon" href="img/icon.png" type="image/png">
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--text:#10243e;--muted:#55667a;--line:#d9e3ec;--accent:#0b7f75;--cta:#18a999;--ctatext:#06231f;--soft:#e3f1ee;--hero:#0f2238;--herotext:#eaf3f8;--mint:#7fe3d5}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1a2b;--card:#12263d;--text:#eaf3f8;--muted:#9fb3c5;--line:#233a54;--accent:#7fe3d5;--soft:#16324a}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:19px}
+.brand img{width:36px;height:36px;border-radius:10px}
+nav .links{display:flex;gap:18px;font-size:15px}nav .links a{text-decoration:none;color:var(--herotext);opacity:.85}
+.hero{background:var(--hero);color:var(--herotext)}
+.hero .brand{color:#fff}
+.heroGrid{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:36px 0 64px}
+.tag{display:inline-block;background:rgba(127,227,213,.14);color:var(--mint);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:700}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.08;margin:16px 0;letter-spacing:-.02em}
+.lead{font-size:19px;color:#c4d6e3;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:14px;font-weight:800;text-decoration:none;font-size:16px}
+.btn.primary{background:var(--cta);color:var(--ctatext);box-shadow:0 4px 0 #0b7f75}
+.btn.ghost{border:1.5px solid rgba(255,255,255,.35);color:#fff}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.note{font-size:14px;color:#9fb3c5;margin-top:14px}
+.heroImg{display:flex;justify-content:center}.heroImg img{width:min(340px,80%);filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+section{padding:68px 0}
+h2{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:0 0 12px;letter-spacing:-.01em}
+.sub{color:var(--muted);max-width:38em;margin:0 0 34px}
+.quote{text-align:center;background:var(--soft)}
+.quote blockquote{margin:0 auto;max-width:30em;font-size:clamp(20px,3vw,27px);font-weight:700;line-height:1.35}
+.quote cite{display:block;margin-top:10px;color:var(--muted);font-size:15px;font-style:normal}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--cta);color:var(--ctatext);font-weight:800;margin-bottom:12px}
+.step h3{margin:0 0 6px;font-size:18px}.step p{margin:0;color:var(--muted);font-size:15px}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:15px}
+.split{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:center}
+.split img{width:min(300px,100%);justify-self:center}
+.list{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.list li{padding-left:28px;position:relative}.list li:before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:900}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}details p{color:var(--muted);margin:10px 0 0;font-size:15px}
+.final{background:var(--hero);color:var(--herotext);text-align:center}
+.final img{width:150px;margin-bottom:6px}.final .cta{justify-content:center}.final .lead{margin:0 auto}
+footer{padding:28px 0;color:var(--muted);font-size:14px;text-align:center}footer a{margin:0 8px}
+@media(max-width:820px){.heroGrid,.split{grid-template-columns:1fr}.heroImg{order:-1}.steps,.feat{grid-template-columns:1fr 1fr}nav .links{display:none}}
+@media(max-width:520px){.steps,.feat{grid-template-columns:1fr}section{padding:48px 0}.btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav aria-label="Principal">
+      <a class="brand" href="#"><img src="img/icon.png" alt="">Bibliolingo</a>
+      <div class="links"><a href="#como">Como funciona</a><a href="#recursos">Recursos</a><a href="#memorizar">Memorizar</a><a href="#duvidas">Dúvidas</a></div>
+    </nav>
+    <div class="heroGrid">
+      <div>
+        <span class="tag">Sem anúncios · feito para o seu dia a dia</span>
+        <h1>A Bíblia, um passo por vez.</h1>
+        <p class="lead">Trilha de estudo, Bíblia no celular, memorização de versículos e palavras do grego e do hebraico. A Lumi te acompanha todos os dias.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/viniciusliniker1-spec/Bibliolingo/releases/download/bibliolingo-lumi-store-281/Bibliolingo-release.apk">Baixar para Android</a>
+          <a class="btn ghost" href="#como">Ver como funciona</a>
+        </div>
+        <p class="note">Instalação direta (APK). Na Google Play: em breve.</p>
+      </div>
+      <div class="heroImg"><img src="img/lumi-sorriso.png" alt="Lumi, a mascote do Bibliolingo, sorrindo"></div>
+    </div>
+  </div>
+</header>
+
+<section class="quote">
+  <div class="wrap"><blockquote>“Lâmpada para os meus pés é a tua palavra, e luz para o meu caminho.”<cite>Salmos 119:105</cite></blockquote></div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <h2>Estudar vira hábito.</h2>
+    <p class="sub">Poucos minutos por dia, num caminho que leva você de livro em livro.</p>
+    <div class="steps">
+      <div class="step"><h3>Abra a trilha</h3><p>Siga os livros da Bíblia em lições curtas, na ordem.</p></div>
+      <div class="step"><h3>Leia e responda</h3><p>Exercícios sobre o texto ajudam a fixar o que você leu.</p></div>
+      <div class="step"><h3>Guarde de cor</h3><p>Memorize versículos com degraus de treino que respeitam o seu ritmo.</p></div>
+      <div class="step"><h3>Volte no dia certo</h3><p>O app agenda a revisão para o momento em que você ia esquecer.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="recursos" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>Tudo no mesmo app.</h2>
+    <p class="sub">Menos abas abertas, mais tempo na Palavra.</p>
+    <div class="feat">
+      <div class="card"><h3>Trilha de estudo</h3><p>Lições por livro bíblico, com a Lumi comemorando cada passo.</p></div>
+      <div class="card"><h3>Bíblia no celular</h3><p>Leia e anote versículos direto no app.</p></div>
+      <div class="card"><h3>Grego e hebraico</h3><p>Léxicos para tocar numa palavra, ouvir e praticar o vocabulário.</p></div>
+      <div class="card"><h3>Memorizar</h3><p>Coleções temáticas, treino em 5 degraus e calendário das próximas revisões.</p></div>
+      <div class="card"><h3>Sequência diária</h3><p>Corações, metas e conquistas para manter a constância.</p></div>
+      <div class="card"><h3>Seus dados com você</h3><p>Sem anúncios. O progresso fica guardado no seu aparelho.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="memorizar">
+  <div class="wrap split">
+    <img src="img/lumi-estrela.png" alt="Lumi com olhos de estrela">
+    <div>
+      <h2>Memorize sem decoreba.</h2>
+      <p class="sub" style="margin-bottom:0">Escolha uma coleção como Romanos 8, Fruto do Espírito ou Armadura de Deus, e deixe o app cuidar do resto.</p>
+      <ul class="list">
+        <li>12 coleções temáticas para começar de uma vez</li>
+        <li>5 degraus: ouvir, completar, montar, iniciais e digitar de cor</li>
+        <li>Revisão agendada pelo algoritmo FSRS, que ajusta o intervalo ao seu desempenho</li>
+        <li>Sessões de 5, 10, 20, 50 ou todos os versículos, com ordem embaralhada</li>
+        <li>Treino livre: pratique o modo que quiser sem mexer no seu agendamento</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="duvidas" style="background:var(--soft)">
+  <div class="wrap" style="max-width:760px">
+    <h2>Dúvidas.</h2>
+    <p class="sub">O essencial antes de baixar.</p>
+    <details><summary>Preciso pagar?</summary><p>Não há anúncios no app. Veja as condições atuais na hora de instalar.</p></details>
+    <details><summary>Funciona no iPhone?</summary><p>Por enquanto o app é para Android. Uma versão para iPhone ainda não está disponível.</p></details>
+    <details><summary>Está na Google Play?</summary><p>Ainda não: por enquanto a instalação é direta pelo APK. O Android pode pedir para permitir a instalação de fontes externas.</p></details>
+    <details><summary>Onde ficam meus dados?</summary><p>O progresso e os versículos guardados ficam no seu aparelho. Leia a <a href="https://github.com/viniciusliniker1-spec/Bibliolingo/blob/main/public/privacidade.html">política de privacidade</a>.</p></details>
+    <details><summary>Quem é a Lumi?</summary><p>A mascote que guia o estudo, comemora seus acertos e lembra você de voltar.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <img src="img/lumi-trofeu.png" alt="Lumi segurando um troféu">
+    <h2>Comece hoje. Um versículo basta.</h2>
+    <p class="lead">Instale, abra a trilha e dê o primeiro passo.</p>
+    <div class="cta"><a class="btn primary" href="https://github.com/viniciusliniker1-spec/Bibliolingo/releases/download/bibliolingo-lumi-store-281/Bibliolingo-release.apk">Baixar para Android</a></div>
+  </div>
+</section>
+
+<footer><div class="wrap">© Bibliolingo · <a href="https://github.com/viniciusliniker1-spec/Bibliolingo/blob/main/public/privacidade.html">Privacidade</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,702 @@
+{
+"u01-l01-q01":{
+"a2":"O Egito não ensina o caminho de Josué.",
+"a3":"A terra é dom, não objeto de meditação.",
+"a4":"O foco é a palavra de Deus, não ele mesmo."
+},
+"u01-l01-e1":{
+"a2":"Jericó só cai no capítulo 6.",
+"a3":"O mar Vermelho já tinha ficado para trás.",
+"a4":"Moisés já tinha morrido (1:2)."
+},
+"u01-l01-e2":{
+"a2":"Deus não manda contar soldados.",
+"a3":"Alianças com esses povos eram proibidas.",
+"a4":"Fortalezas não são citadas."
+},
+"u01-l01-e3":{
+"a2":"Perto do sentido, mas a palavra é desampararei.",
+"a3":"Castigo não é o tema da promessa.",
+"a4":"Trocar não é a palavra do texto."
+},
+"u01-l01-e4":{
+"a2":"As famílias ficam; os homens de guerra vão.",
+"a3":"O acordo é lutar, não pagar.",
+"a4":"Eles prometem obedecer a Josué."
+},
+"u01-l01-e5":{
+"a2":"Deus não cita treino nem armas.",
+"a3":"A base é a companhia de Deus, não o passado.",
+"a4":"Ele é chamado a atravessar, não a evitar."
+},
+"u01-l02-q01":{
+"a2":"A amendoeira lembra o cajado de Arão.",
+"a3":"Lâmpada não é o sinal combinado.",
+"a4":"A cor combinada era outra."
+},
+"u01-l02-e1":{
+"a2":"Ela arrisca a vida para protegê-los.",
+"a3":"Eles descem pela janela, com corda.",
+"a4":"Ela não conta ao rei que eles estão ali."
+},
+"u01-l02-e2":{
+"a2":"Dinheiro não é citado.",
+"a3":"Ela pede proteção para a família, na cidade.",
+"a4":"O pai não lhe deu ordem alguma."
+},
+"u01-l02-e3":{
+"a2":"Dourado não é a cor do texto.",
+"a3":"Azul lembra as franjas de Números 15.",
+"a4":"A palavra do texto é a cor do cordão."
+},
+"u01-l02-e4":{
+"a2":"Ela passa a viver em Israel, sem ser rainha.",
+"a3":"O texto não a mostra liderando.",
+"a4":"A lei não traz o nome dela."
+},
+"u01-l02-e5":{
+"a2":"A cidade teve medo, mas não creu.",
+"a3":"Ela ouviu o mesmo que todos.",
+"a4":"Toda a cidade já sabia, segundo ela."
+},
+"u01-l03-q01":{
+"a2":"Josué não ergue palácio.",
+"a3":"Não havia sepultura ali.",
+"a4":"A arca não foi pesada."
+},
+"u01-l03-e1":{
+"a2":"Os guerreiros vieram depois.",
+"a3":"Josué não vai sozinho.",
+"a4":"Elas foram com os demais, atrás da arca."
+},
+"u01-l03-e2":{
+"a2":"O motivo dado é ver o caminho.",
+"a3":"Não havia ataque naquele momento.",
+"a4":"Animais não são citados."
+},
+"u01-l03-e3":{
+"a2":"Não serviam para defesa.",
+"a3":"Não eram para sacrifício.",
+"a4":"Não marcavam divisa."
+},
+"u01-l03-e4":{
+"a2":"As pedras ficaram juntas, em Gilgal.",
+"a3":"Genealogia não é o que se conta.",
+"a4":"Sacrifício anual não é pedido."
+},
+"u01-l03-e5":{
+"a2":"A força mostrada é a de Deus.",
+"a3":"Os reis tiveram medo, mas vieram as batalhas.",
+"a4":"Josué foi honrado, mas o alvo maior é o Senhor."
+},
+"u01-l04-q01":{
+"a2":"Pentecostes é outra festa, semanas depois.",
+"a3":"Purim surge no tempo de Ester.",
+"a4":"O templo seria construído séculos depois."
+},
+"u01-l04-e1":{
+"a2":"O altar aparece em 8:30, no monte Ebal.",
+"a3":"Não há contagem nesse momento.",
+"a4":"Os espias já tinham ido, no capítulo 2."
+},
+"u01-l04-e2":{
+"a2":"Ele parou logo no dia seguinte.",
+"a3":"A porção guardada era a de Êxodo 16.",
+"a4":"Ele não mudou: parou."
+},
+"u01-l04-e3":{
+"a2":"Ele não servia a Jericó.",
+"a3":"Ele não é de uma tribo.",
+"a4":"Ele não é inimigo de Israel."
+},
+"u01-l04-e4":{
+"a2":"A luta contra Jericó logo viria.",
+"a3":"O texto não manda voltar.",
+"a4":"O pedido é tirar as sandálias, não sacrificar."
+},
+"u01-l04-e5":{
+"a2":"Não era regra militar.",
+"a3":"O repouso veio da circuncisão, mas o sentido é a aliança.",
+"a4":"O alvo era Deus, não impressionar reis."
+},
+"u01-checkpoint-e1":{
+"a2":"Deus não pede exército maior.",
+"a3":"A promessa foi dada antes das batalhas.",
+"a4":"Deus marca a hora e o modo."
+},
+"u01-checkpoint-e2":{
+"a2":"Josué foi antes de se sentir pronto.",
+"a3":"Ele teve de atravessar o Jordão.",
+"a4":"Ele segue a palavra, não um estilo."
+},
+"u01-checkpoint-e3":{
+"a2":"Está em 4:6-7; a pergunta pede a que distorce.",
+"a3":"Está em 4:8; não é a distorção.",
+"a4":"Está em 4:23; a frase está certa."
+},
+"u01-checkpoint-e4":{
+"a2":"O que se renova ali é um compromisso com Deus.",
+"a3":"Aparência não é o tema.",
+"a4":"Tecnologia não tem relação."
+},
+"u02-l01-q01":{
+"a2":"O rei foi vencido.",
+"a3":"Acã é israelita e aparece no capítulo 7.",
+"a4":"Amalequitas não estavam em Jericó."
+},
+"u02-l01-e1":{
+"a2":"Uma volta era nos seis primeiros dias.",
+"a3":"Os portões já estavam fechados.",
+"a4":"Eles marchavam, não acampavam em oração."
+},
+"u02-l01-e2":{
+"a2":"Os guerreiros iam à frente.",
+"a3":"Merari cuidava da estrutura da tenda.",
+"a4":"Josué dava as ordens, sem levar a arca."
+},
+"u02-l01-e3":{
+"a2":"Não foi só a porta.",
+"a3":"Torre não é citada.",
+"a4":"O texto fala da muralha."
+},
+"u02-l01-e4":{
+"a2":"Havia prata, ouro e bronze.",
+"a3":"Nada devia ir para o exército.",
+"a4":"Nada ficaria para vizinhos."
+},
+"u02-l01-e5":{
+"a2":"Quem buscou refúgio foi poupado.",
+"a3":"A promessa foi cumprida à risca.",
+"a4":"Ela era cananeia."
+},
+"u02-l02-q01":{
+"a2":"A arca não foi tocada por ele.",
+"a3":"As trombetas eram dos sacerdotes.",
+"a4":"Não há mapa no relato."
+},
+"u02-l02-e1":{
+"a2":"Ele não confessa gado.",
+"a3":"Ele não confessa armas.",
+"a4":"O ouro e a prata ele escondeu na própria tenda."
+},
+"u02-l02-e2":{
+"a2":"Ai era pequena, segundo os espias.",
+"a3":"O texto aponta o pecado, não a tática.",
+"a4":"Eles tinham armas."
+},
+"u02-l02-e3":{
+"a2":"Elá é o vale de Davi e Golias.",
+"a3":"Jezreel é outro vale, ao norte.",
+"a4":"Hinom fica junto de Jerusalém."
+},
+"u02-l02-e4":{
+"a2":"Ele se prostra e continua liderando.",
+"a3":"O novo ataque só vem depois de tratar o pecado.",
+"a4":"Ele lamenta, mas busca a Deus."
+},
+"u02-l02-e5":{
+"a2":"Deus viu o que estava escondido.",
+"a3":"Acã não era líder.",
+"a4":"A falta dele era secreta."
+},
+"u02-l03-q01":{
+"a2":"As sete voltas foram em Jericó.",
+"a3":"Não houve casamento.",
+"a4":"A fuga foi fingida, e não para o Egito."
+},
+"u02-l03-e1":{
+"a2":"A cidade foi destruída.",
+"a3":"Desta vez eles lutaram.",
+"a4":"Isso valeu para Jericó."
+},
+"u02-l03-e2":{
+"a2":"Sete dias foi em Jericó.",
+"a3":"As trombetas foram em Jericó.",
+"a4":"Não houve pedido de rendição."
+},
+"u02-l03-e3":{
+"a2":"Espada não é a arma citada.",
+"a3":"Trombeta lembra Jericó.",
+"a4":"Bandeira não é citada."
+},
+"u02-l03-e4":{
+"a2":"O plano veio de Deus.",
+"a3":"O pecado foi tratado, não esquecido.",
+"a4":"O texto liga a derrota ao pecado."
+},
+"u02-l03-e5":{
+"a2":"A ordem da emboscada veio de Deus.",
+"a3":"A promessa é o que sustenta o plano.",
+"a4":"A derrota já era conhecida de todos."
+},
+"u02-l04-q01":{
+"a2":"Não só guerreiros.",
+"a3":"A leitura foi pública.",
+"a4":"O povo inteiro estava lá."
+},
+"u02-l04-e1":{
+"a2":"O Sinai ficou no deserto.",
+"a3":"O Carmelo é o monte de Elias.",
+"a4":"O Hermom fica no extremo norte."
+},
+"u02-l04-e2":{
+"a2":"A lei proibia lavrar as pedras.",
+"a3":"Bronze era o do tabernáculo.",
+"a4":"Barro não é citado."
+},
+"u02-l04-e3":{
+"a2":"Genealogia não foi lida.",
+"a3":"Israel não tinha reis.",
+"a4":"Não eram visões."
+},
+"u02-l04-e4":{
+"a2":"A lista vai além deles.",
+"a3":"Mulheres e crianças também ouviram.",
+"a4":"Reis aliados não são citados."
+},
+"u02-l04-e5":{
+"a2":"A ordem tem sentido: aliança no centro.",
+"a3":"O motivo não é descanso.",
+"a4":"A lei foi lida a todos, não só a soldados."
+},
+"u02-checkpoint-e1":{
+"a2":"Ai era pequena e venceu Israel uma vez.",
+"a3":"O pecado de um atingiu todos.",
+"a4":"A lei é lida no meio da conquista."
+},
+"u02-checkpoint-e2":{
+"a2":"O problema foi enfrentado.",
+"a3":"Esperar não resolveu nada.",
+"a4":"O responsável foi achado com cuidado."
+},
+"u02-checkpoint-e3":{
+"a2":"Está em 6:17; a pergunta pede a que distorce.",
+"a3":"Está em 6:25; não é a distorção.",
+"a4":"É o sentido da marcha; a frase está certa."
+},
+"u02-checkpoint-e4":{
+"a2":"O texto diz que ninguém faltou.",
+"a3":"Apenas não combina com a frase.",
+"a4":"Foi o povo inteiro, não metade."
+},
+"u03-l01-q01":{
+"a2":"Eles olharam os pães.",
+"a3":"A conversa com Josué aconteceu.",
+"a4":"Eles os ouviram e acreditaram."
+},
+"u03-l01-e1":{
+"a2":"Não oferecem ouro.",
+"a3":"Não prometem lutar.",
+"a4":"Não há casamento no relato."
+},
+"u03-l01-e2":{
+"a2":"O número de homens não é a falha.",
+"a3":"Não havia mensageiro de Josué.",
+"a4":"Os líderes participaram e juraram."
+},
+"u03-l01-e3":{
+"a2":"Pedras não são citadas.",
+"a3":"A lenha já está na frase.",
+"a4":"Azeite não é citado."
+},
+"u03-l01-e4":{
+"a2":"O motivo é o juramento, não a força deles.",
+"a3":"O povo reclamou dos líderes.",
+"a4":"Não houve ordem nova."
+},
+"u03-l01-e5":{
+"a2":"O problema não foi ouvi-los, foi não consultar a Deus.",
+"a3":"Foi a pressa que causou o erro.",
+"a4":"Eles cumpriram a palavra dada."
+},
+"u03-l02-q01":{
+"a2":"Os gibeonitas eram heveus.",
+"a3":"A arca estava com Israel.",
+"a4":"Saul viria muito depois."
+},
+"u03-l02-e1":{
+"a2":"Impostos não são citados.",
+"a3":"Não houve disputa de terra.",
+"a4":"O que os irritou foi o pacto com Israel."
+},
+"u03-l02-e2":{
+"a2":"O texto não cita flechas.",
+"a3":"Não houve cerco longo.",
+"a4":"Não houve enchente."
+},
+"u03-l02-e3":{
+"a2":"Jericó já tinha caído.",
+"a3":"Hebrom era um dos reis atacantes.",
+"a4":"Silo só aparece no capítulo 18."
+},
+"u03-l02-e4":{
+"a2":"O texto dá a glória a Deus.",
+"a3":"Eles foram socorridos.",
+"a4":"A força decisiva foi do Senhor."
+},
+"u03-l02-e5":{
+"a2":"Há mais de uma leitura.",
+"a3":"O texto o liga a uma batalha.",
+"a4":"O sol obedece ao Senhor no relato."
+},
+"u03-l03-q01":{
+"a2":"A arca estava com Israel.",
+"a3":"Levitas eram de Israel.",
+"a4":"O cordão era sinal na casa dela."
+},
+"u03-l03-e1":{
+"a2":"Ele liderou os reis do sul.",
+"a3":"Ogue foi vencido no tempo de Moisés.",
+"a4":"Sísera aparece em Juízes 4."
+},
+"u03-l03-e2":{
+"a2":"Deus não quis cavalaria em Israel.",
+"a3":"Nada foi vendido.",
+"a4":"Eles foram queimados."
+},
+"u03-l03-e3":{
+"a2":"Debir fica no sul.",
+"a3":"Gibeão tinha pacto com Israel.",
+"a4":"Laquis fica no sul."
+},
+"u03-l03-e4":{
+"a2":"Hazor liderou a guerra.",
+"a3":"O rei de Jerusalém lutou contra Israel.",
+"a4":"Hebrom foi tomada."
+},
+"u03-l03-e5":{
+"a2":"O material não é a razão.",
+"a3":"Foi ordem de Deus, não falta de prática.",
+"a4":"Não é ligado à partilha."
+},
+"u03-l04-q01":{
+"a2":"Abraão e Davi são de outras épocas.",
+"a3":"São reis de séculos depois.",
+"a4":"São profetas de séculos depois."
+},
+"u03-l04-e1":{
+"a2":"Eles reinavam a oeste do Jordão.",
+"a3":"Moabe não entra nessa lista.",
+"a4":"Eles aparecem em Juízes."
+},
+"u03-l04-e2":{
+"a2":"O capítulo 13 diz que ainda restava terra.",
+"a3":"A lista é de vencidos, não de sucessão.",
+"a4":"Tributo não é o tema."
+},
+"u03-l04-e3":{
+"a2":"Calebe não liderou essas guerras.",
+"a3":"Samuel é de outra época.",
+"a4":"Gideão é de outra época."
+},
+"u03-l04-e4":{
+"a2":"As batalhas foram diferentes.",
+"a3":"O texto não compara assim.",
+"a4":"Josué dá continuidade, não corrige."
+},
+"u03-l04-e5":{
+"a2":"O capítulo 13 diz que falta muito.",
+"a3":"Rei só viria com Saul.",
+"a4":"A divisão é para todas as tribos."
+},
+"u03-checkpoint-e1":{
+"a2":"Israel nem tinha carros.",
+"a3":"O pacto trouxe uma batalha vencida.",
+"a4":"A maioria dos reis lutou."
+},
+"u03-checkpoint-e2":{
+"a2":"A pressa causou o engano.",
+"a3":"Os líderes concordaram e erraram juntos.",
+"a4":"O texto pede consulta, não isolamento."
+},
+"u03-checkpoint-e3":{
+"a2":"Está em 10:14; a pergunta pede a que distorce.",
+"a3":"Está em 11:15; não é a distorção.",
+"a4":"Está em 11:9; a frase está certa."
+},
+"u03-checkpoint-e4":{
+"a2":"Não é um acordo.",
+"a3":"Não marca datas.",
+"a4":"Nada tem a ver com comércio."
+},
+"u04-l01-q01":{
+"a2":"Ainda havia muito a fazer.",
+"a3":"Ninguém volta ao Egito.",
+"a4":"O templo viria com Salomão."
+},
+"u04-l01-e1":{
+"a2":"Deus diz que ainda faltava.",
+"a3":"Calebe não recebe a liderança.",
+"a4":"O deserto ficou para trás."
+},
+"u04-l01-e2":{
+"a2":"Não era pela força.",
+"a3":"Reis vencidos não decidiam.",
+"a4":"A terra não foi vendida."
+},
+"u04-l01-e3":{
+"a2":"Levi não vivia de ouro.",
+"a3":"Eles viviam das ofertas, mas a herança é o Senhor.",
+"a4":"Tinham pastos, mas a herança é o Senhor."
+},
+"u04-l01-e4":{
+"a2":"Elas ficaram a oeste.",
+"a3":"Elas ficaram a oeste.",
+"a4":"Elas ficaram ao norte, a oeste do rio."
+},
+"u04-l01-e5":{
+"a2":"O texto diz que Deus ainda agiria.",
+"a3":"O povo é chamado a repartir e ocupar.",
+"a4":"Todas as tribos participam."
+},
+"u04-l02-q01":{
+"a2":"Jericó ficou em ruínas.",
+"a3":"Siló recebeu o tabernáculo.",
+"a4":"Gibeão era dos gibeonitas."
+},
+"u04-l02-e1":{
+"a2":"O sucessor foi Josué.",
+"a3":"Jericó não foi prometida a ele.",
+"a4":"O tabernáculo ficou em Silo."
+},
+"u04-l02-e2":{
+"a2":"Lá viviam gigantes.",
+"a3":"Hebrom fica nas montanhas.",
+"a4":"Moisés foi sepultado em Moabe."
+},
+"u04-l02-e3":{
+"a2":"Josué é o líder, não o sobrinho.",
+"a3":"Baraque aparece em Juízes 4.",
+"a4":"Eúde aparece em Juízes 3."
+},
+"u04-l02-e4":{
+"a2":"Ele se disse forte como antes.",
+"a3":"Ele mesmo quis ir.",
+"a4":"Ele pediu a montanha."
+},
+"u04-l02-e5":{
+"a2":"A fé dele continuou por quarenta e cinco anos.",
+"a3":"Ele se apoia em Deus, não no vigor.",
+"a4":"Ele se apoia na promessa."
+},
+"u04-l03-q01":{
+"a2":"O número é maior que dois.",
+"a3":"Algumas já tinham recebido.",
+"a4":"O número é maior que um."
+},
+"u04-l03-e1":{
+"a2":"A queixa é o tamanho, não a seca.",
+"a3":"Judá não é citada na queixa.",
+"a4":"Eles não acusam Josué disso."
+},
+"u04-l03-e2":{
+"a2":"Ele não refaz o sorteio.",
+"a3":"Ele manda ocupar o que já têm.",
+"a4":"O tabernáculo não entra na resposta."
+},
+"u04-l03-e3":{
+"a2":"Betel é outra cidade.",
+"a3":"Siquém é o lugar do capítulo 24.",
+"a4":"Gilgal foi o acampamento antes."
+},
+"u04-l03-e4":{
+"a2":"Não houve pacto quebrado.",
+"a3":"Eles já estavam em Silo.",
+"a4":"A queixa de terra maior é dos filhos de José."
+},
+"u04-l03-e5":{
+"a2":"Ele ficou para o fim.",
+"a3":"Ele recebeu uma cidade só.",
+"a4":"Foi numa região montanhosa, pedida por ele."
+},
+"u04-l04-q01":{
+"a2":"Não era para invasores.",
+"a3":"Não era só para reis.",
+"a4":"Não era só para sacerdotes."
+},
+"u04-l04-e1":{
+"a2":"Não eram hospitais.",
+"a3":"Não guardavam tesouro.",
+"a4":"Estrangeiros também podiam usá-las, mas para refúgio."
+},
+"u04-l04-e2":{
+"a2":"Não era uma por tribo.",
+"a3":"O total é um pouco maior.",
+"a4":"O número não vem da semana."
+},
+"u04-l04-e3":{
+"a2":"Sacerdotes eles tinham.",
+"a3":"Estandarte não é o motivo.",
+"a4":"Exército não é o motivo."
+},
+"u04-l04-e4":{
+"a2":"Não havia prazo em anos.",
+"a3":"Resgate não era aceito (Nm 35).",
+"a4":"O lugar do tabernáculo não contava."
+},
+"u04-l04-e5":{
+"a2":"O texto diz que nenhuma falhou.",
+"a3":"A terra é dada pelo Senhor.",
+"a4":"O texto fala de cumprimento, não de recomeço."
+},
+"u04-checkpoint-e1":{
+"a2":"A terra é promessa e herança.",
+"a3":"O povo é chamado a ocupar.",
+"a4":"Não é prêmio por mérito."
+},
+"u04-checkpoint-e2":{
+"a2":"Ainda havia terra a tomar.",
+"a3":"Calebe é exemplo para todos.",
+"a4":"A promessa alcança os descendentes dele."
+},
+"u04-checkpoint-e3":{
+"a2":"Está em 20:3-6; a pergunta pede a que distorce.",
+"a3":"É o sentido da lei; não é a distorção.",
+"a4":"Está em 20:7-8; a frase está certa."
+},
+"u04-checkpoint-e4":{
+"a2":"O texto não fala de armas.",
+"a3":"Cidades não são o assunto do verso.",
+"a4":"Fortalezas não são o assunto do verso."
+},
+"u05-l01-q01":{
+"a2":"Não houve tempestade.",
+"a3":"Eles ficaram e explicaram.",
+"a4":"O Egito não participa."
+},
+"u05-l01-e1":{
+"a2":"A razão era fé, não terra.",
+"a3":"Elas voltaram com a bênção de Josué.",
+"a4":"Aliança com cananeus não é a acusação."
+},
+"u05-l01-e2":{
+"a2":"Josué não foi com o grupo.",
+"a3":"Calebe não é citado.",
+"a4":"A arca não foi levada."
+},
+"u05-l01-e3":{
+"a2":"Não lembrava guerra.",
+"a3":"Não era lugar de fuga.",
+"a4":"Não era marco de terra nova."
+},
+"u05-l01-e4":{
+"a2":"Ataque não é o medo citado.",
+"a3":"O tabernáculo não é o receio.",
+"a4":"O medo é serem excluídos, não esquecerem a lei."
+},
+"u05-l01-e5":{
+"a2":"A guerra foi evitada.",
+"a3":"O altar queria manter a união.",
+"a4":"A suspeita quase causou uma guerra."
+},
+"u05-l02-q01":{
+"a2":"Josué não confia em carros.",
+"a3":"Jericó ficou no passado.",
+"a4":"Ele alerta contra esses deuses."
+},
+"u05-l02-e1":{
+"a2":"Não é uma fala só aos sacerdotes.",
+"a3":"Ele fala a Israel.",
+"a4":"Ele fala aos líderes do povo."
+},
+"u05-l02-e2":{
+"a2":"O centro é apegar-se a Deus.",
+"a3":"Fortaleza não é pedida.",
+"a4":"Ninguém volta ao deserto."
+},
+"u05-l02-e3":{
+"a2":"O verbo do texto é falhar.",
+"a3":"O texto fala de cumprimento.",
+"a4":"Nada ficou por cumprir, diz ele."
+},
+"u05-l02-e4":{
+"a2":"O alerta é que Israel é que seria desviado.",
+"a3":"O resultado seria perda, não prêmio.",
+"a4":"O texto fala de perder a terra."
+},
+"u05-l02-e5":{
+"a2":"Ele diz que se cumpririam.",
+"a3":"A resposta do povo importa.",
+"a4":"Ele também adverte."
+},
+"u05-l03-q01":{
+"a2":"Jericó estava em ruínas.",
+"a3":"Belém não é citada.",
+"a4":"Hebrom era de Calebe."
+},
+"u05-l03-e1":{
+"a2":"Ele começa pela história, não pela lei.",
+"a3":"Ele começa pela graça.",
+"a4":"Sucessor não é anunciado."
+},
+"u05-l03-e2":{
+"a2":"A escolha é de Deus, não de líder.",
+"a3":"O tabernáculo não é a questão.",
+"a4":"O culto não é entregue a uma tribo aqui."
+},
+"u05-l03-e3":{
+"a2":"A frase diz simplesmente: ao Senhor.",
+"a3":"Ele não serve ao povo como a um deus.",
+"a4":"Não havia rei."
+},
+"u05-l03-e4":{
+"a2":"O povo acabava de dizer que serviria.",
+"a3":"Ele quer seriedade, não desistência.",
+"a4":"Ele quer firmar a decisão."
+},
+"u05-l03-e5":{
+"a2":"Josué foi sepultado em Timnate-Sera.",
+"a3":"Não era divisa.",
+"a4":"Não era altar."
+},
+"u05-l04-q01":{
+"a2":"Ninguém sabe onde Moisés foi sepultado.",
+"a3":"Arão foi sepultado no monte Hor.",
+"a4":"Acã foi julgado no vale de Acor."
+},
+"u05-l04-e1":{
+"a2":"Esse título não aparece.",
+"a3":"Josué nunca foi rei.",
+"a4":"Juízes vêm no livro seguinte."
+},
+"u05-l04-e2":{
+"a2":"No tempo dos juízes o povo caiu muitas vezes.",
+"a3":"O texto fala dos dias de Josué.",
+"a4":"O rei só viria muito depois."
+},
+"u05-l04-e3":{
+"a2":"Hebrom guardava os patriarcas.",
+"a3":"Betel é outro lugar.",
+"a4":"Em Silo ficava o tabernáculo."
+},
+"u05-l04-e4":{
+"a2":"As guerras não acabaram ali.",
+"a3":"Templo não é citado.",
+"a4":"Gezer continuou com cananeus."
+},
+"u05-l04-e5":{
+"a2":"Em Juízes 2 a nova geração se desvia.",
+"a3":"Muitos líderes falhariam.",
+"a4":"O povo pecou, e muito."
+},
+"u05-checkpoint-e1":{
+"a2":"Juízes mostra que não.",
+"a3":"Elas precisavam ficar unidas.",
+"a4":"A assembleia foi de todo o povo."
+},
+"u05-checkpoint-e2":{
+"a2":"Quase houve guerra por isso.",
+"a3":"O problema foi tratado.",
+"a4":"Os envolvidos foram ouvidos."
+},
+"u05-checkpoint-e3":{
+"a2":"O povo servia ao Senhor nesse tempo.",
+"a3":"O texto diz que Israel serviu nos dias dele.",
+"a4":"Nenhum sucessor é apontado."
+},
+"u05-checkpoint-e4":{
+"a2":"Israel não tinha rei.",
+"a3":"Ninguém serve ao exército.",
+"a4":"O sacerdote também servia a Deus."
+}
+}

@@ -4,6 +4,7 @@ import { ExerciseView } from "../../components/ExerciseView";
 import { ProgressBar } from "../../components/ProgressBar";
 import { NoahTutor } from "../noah/NoahTutor";
 import { GAMIFICATION } from "../../config/gamification";
+import { completionBonusXp } from "../../domain/gamification";
 import {
   formationActivityTitle,
   formationContent,
@@ -149,11 +150,15 @@ export function FormationPlayer() {
       ? new Date(state.activeSession.startedAt).getTime()
       : Date.now();
     const durationSeconds = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
-    const bonus = passed
-      ? isExam
-        ? GAMIFICATION.xp.checkpoint
-        : GAMIFICATION.xp.lesson + (accuracy === 1 ? GAMIFICATION.xp.perfectLesson : 0)
-      : 0;
+    // Bônus só na primeira aprovação da atividade (mesma regra do servidor).
+    const bonus = completionBonusXp({
+      checkpoint: isExam,
+      passed,
+      perfect: accuracy === 1,
+      alreadyPassed: isExam
+        ? state.completedCheckpointIds.includes(activityId)
+        : state.completedLessonIds.includes(activityId)
+    });
 
     setEarnedBeforeFinish(state.earnedAchievementIds);
     dispatch({
@@ -162,7 +167,8 @@ export function FormationPlayer() {
       checkpoint: isExam,
       perfect: accuracy === 1,
       passed,
-      durationSeconds
+      durationSeconds,
+      passAccuracy: isExam ? formationContent.passAccuracy : undefined
     });
     if (passed && state.settings.soundEnabled) void playFeedbackSound("achievement");
     setSummary({
@@ -170,7 +176,7 @@ export function FormationPlayer() {
       accuracy,
       correct,
       total,
-      xpEarned: total * GAMIFICATION.xp.exercise + bonus,
+      xpEarned: correct * GAMIFICATION.xp.exercise + bonus,
       durationSeconds,
       isCheckpoint: isExam,
       masteredConceptIds: correct ? [lesson?.id ?? subject?.id ?? "formacao"] : [],

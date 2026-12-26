@@ -229,17 +229,6 @@ export function Profile() {
       <section className="settings-card">
         <div className="section-title"><h2>Preferências</h2></div>
         <label className="switch-row">
-          <span><strong id="hearts-toggle-title">Usar corações</strong><small id="hearts-toggle-description">Erros incentivam revisão, nunca compra.</small></span>
-          <input
-            type="checkbox"
-            aria-labelledby="hearts-toggle-title"
-            aria-describedby="hearts-toggle-description"
-            checked={state.settings.heartsEnabled}
-            onChange={(event) => dispatch({ type: "TOGGLE_HEARTS", enabled: event.target.checked })}
-          />
-          <span className="switch-control" aria-hidden="true" />
-        </label>
-        <label className="switch-row">
           <span><strong id="sound-toggle-title">Sons de resposta</strong><small id="sound-toggle-description">Efeitos originais de acerto e erro durante os exercícios.</small></span>
           <input
             type="checkbox"

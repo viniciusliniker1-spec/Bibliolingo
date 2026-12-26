@@ -4,6 +4,7 @@ import {
   estimateRetention,
   getReviewQueue,
   mergeReviewItems,
+  needsFocusedReview,
   registerReviewResult,
   reviewReason,
   summarizeReviewQueue
@@ -22,14 +23,44 @@ describe("revisão adaptativa por conceito", () => {
     expect(getReviewQueue([item], now)).toHaveLength(1);
   });
 
-  it("agenda também o acerto inicial, sem colocá-lo na fila antes do vencimento", () => {
+  it("quem acerta de primeira não entra na fila de revisão, nem depois do vencimento", () => {
     const item = registerReviewResult(undefined, {
       questionId: "q2", conceptId: "faith", correct: true, difficulty: "medium", mode: "lesson", now
     });
     expect(item.dueDate).toBe("2026-10-05");
     expect(item.stabilityDays).toBe(2);
     expect(getReviewQueue([item], now)).toEqual([]);
-    expect(getReviewQueue([item], new Date(2026, 9, 5, 12))).toHaveLength(1);
+    expect(getReviewQueue([item], new Date(2026, 9, 5, 12))).toEqual([]);
+  });
+
+  it("o que foi errado entra na fila e sai quando a lembrança firma", () => {
+    let item = registerReviewResult(undefined, { questionId: "q3", conceptId: "grace", correct: false, now });
+    expect(needsFocusedReview(item)).toBe(true);
+    expect(getReviewQueue([item], now)).toHaveLength(1);
+    // acerta na revisão: volta uma vez mais, alguns dias depois, e então sai da fila (2 acertos seguidos)
+    let when = now;
+    let rounds = 0;
+    while (needsFocusedReview(item) && rounds < 10) {
+      when = new Date(when.getTime() + 4 * 86_400_000);
+      item = registerReviewResult(item, { questionId: "q3", conceptId: "grace", correct: true, mode: "review", now: when });
+      rounds += 1;
+    }
+    expect(rounds).toBeGreaterThan(0);
+    expect(rounds).toBe(2);
+    expect(getReviewQueue([item], new Date(when.getTime() + 30 * 86_400_000))).toEqual([]);
+  });
+
+  it("dificuldade recorrente (2+ erros) pede mais acertos para sair da fila", () => {
+    let item = registerReviewResult(undefined, { questionId: "q4", conceptId: "law", correct: false, now });
+    item = registerReviewResult(item, { questionId: "q4", conceptId: "law", correct: false, mode: "review", now });
+    item = registerReviewResult(item, { questionId: "q4", conceptId: "law", correct: true, mode: "review", now: new Date(now.getTime() + 86_400_000) });
+    expect(item.lapses).toBe(2);
+    expect(needsFocusedReview(item)).toBe(true);
+    // 2 acertos seguidos já bastariam para um erro simples, mas aqui são necessários 3
+    item = registerReviewResult(item, { questionId: "q4", conceptId: "law", correct: true, mode: "review", now: new Date(now.getTime() + 3 * 86_400_000) });
+    expect(needsFocusedReview(item)).toBe(true);
+    item = registerReviewResult(item, { questionId: "q4", conceptId: "law", correct: true, mode: "review", now: new Date(now.getTime() + 8 * 86_400_000) });
+    expect(needsFocusedReview(item)).toBe(false);
   });
 
   it("deduplica questões equivalentes pelo conceito estável", () => {

@@ -1,0 +1,562 @@
+{
+"u01-l01-q01":{
+"a2":"É a ênfase de Marcos 2.",
+"a3":"É a ênfase de Marcos 3.",
+"a4":"É a ênfase de Marcos 4."
+},
+"u01-l01-e1":{
+"a2":"Filho do Homem aparece depois, em 2:10.",
+"a3":"1:1 diz Cristo e Filho de Deus.",
+"a4":"1:1 não usa esses dois títulos."
+},
+"u01-l01-e2":{
+"a2":"A voz fala a ele como Filho, não anuncia ao povo.",
+"a3":"A voz não fala de pecado em 1:11.",
+"a4":"A voz não cita Moisés."
+},
+"u01-l01-e3":{
+"a2":"1:15 diz que está perto, não longe.",
+"a3":"Está chegando, não terminou.",
+"a4":"Jesus anuncia em voz alta; não esconde."
+},
+"u01-l01-e4":{
+"a2":"1:18 diz que foi na hora.",
+"a3":"Eles deixaram as redes.",
+"a4":"Eles não perguntam nada; só seguem."
+},
+"u01-l01-e5":{
+"a2":"Ela mostra o Filho enfrentando o adversário.",
+"a3":"1:13 diz que ele foi tentado por Satanás.",
+"a4":"O texto não diz isso; o estilo dele é breve."
+},
+"u01-l02-q01":{
+"a2":"É a ênfase de Marcos 1.",
+"a3":"É a ênfase de Marcos 3.",
+"a4":"É a ênfase de Marcos 4."
+},
+"u01-l02-e1":{
+"a2":"Essa ordem vem depois, em 2:11.",
+"a3":"Essa frase é para a mulher, em 5:34.",
+"a4":"A pergunta parecida está em João 5:6."
+},
+"u01-l02-e2":{
+"a2":"A queixa é sobre perdoar, não sobre toque.",
+"a3":"O sábado vem em 2:23.",
+"a4":"Falar com ele não era o problema."
+},
+"u01-l02-e3":{
+"a2":"2:27 fala do sábado, não do templo.",
+"a3":"A frase repete o mesmo assunto: o sábado.",
+"a4":"O sacerdote não é citado em 2:27."
+},
+"u01-l02-e4":{
+"a2":"Ele diz que são como doentes que precisam de médico.",
+"a3":"Era refeição em casa de Levi, não rito.",
+"a4":"Ele explica a missão, não faz convite a eles."
+},
+"u01-l02-e5":{
+"a2":"Falar é fácil; o que importa é ter autoridade.",
+"a3":"O ponto é a autoridade de perdoar (2:10).",
+"a4":"2:10-11 liga as duas coisas."
+},
+"u01-l03-q01":{
+"a2":"É a ênfase de Marcos 1.",
+"a3":"É a ênfase de Marcos 2.",
+"a4":"É a ênfase de Marcos 4."
+},
+"u01-l03-e1":{
+"a2":"Ele pergunta sobre fazer o bem, não sobre saber.",
+"a3":"Ele não procura testemunhas.",
+"a4":"Sacrifício não é citado em 3:4."
+},
+"u01-l03-e2":{
+"a2":"3:14-15 fala de pregar, não de governar.",
+"a3":"O envio é para todos, não só escribas.",
+"a4":"Eles não são guarda-costas."
+},
+"u01-l03-e3":{
+"a2":"O verso fala de família: irmão, irmã e mãe.",
+"a3":"Luz não é parente.",
+"a4":"Voz não combina com irmão e irmã."
+},
+"u01-l03-e4":{
+"a2":"A imagem responde aos escribas, não à família.",
+"a3":"Ele fala do reino de Satanás, não das tribos.",
+"a4":"3:6 mostra os dois grupos juntos."
+},
+"u01-l03-e5":{
+"a2":"Eles vieram para acusar, não atrasados.",
+"a3":"3:5 fala do coração duro dos observadores.",
+"a4":"A espiga colhida está em 2:23; aqui é a cura."
+},
+"u01-l04-q01":{
+"a2":"É a ênfase de Marcos 1.",
+"a3":"É a ênfase de Marcos 2.",
+"a4":"É a ênfase de Marcos 3."
+},
+"u01-l04-e1":{
+"a2":"O joio está em Mateus 13:25, e é obra do inimigo.",
+"a3":"4:14 fala da palavra, não da lei.",
+"a4":"4:14 diz “a palavra”."
+},
+"u01-l04-e2":{
+"a2":"Ele não pede esforço deles.",
+"a3":"Ele mesmo dá a ordem ao vento.",
+"a4":"Ele resolve com a palavra (4:39)."
+},
+"u01-l04-e3":{
+"a2":"O vento parou na hora; não resistiu.",
+"a3":"Vento e mar não mentem; eles atenderam.",
+"a4":"Eles recebem ordem; não ensinam."
+},
+"u01-l04-e4":{
+"a2":"O homem dorme, e a semente cresce (4:27).",
+"a3":"Primeiro vem a erva, depois a espiga (4:28).",
+"a4":"Isso é da parábola do semeador."
+},
+"u01-l04-e5":{
+"a2":"Ele fala de medo e fé, não de oração.",
+"a3":"A pergunta é sobre fé, não sobre pesca.",
+"a4":"Ele pergunta sobre fé, não sobre a parábola."
+},
+"u01-checkpoint-e1":{
+"a2":"Ele discute com os que defendem regras (2:27).",
+"a3":"Ele ensina multidões (4:1).",
+"a4":"Ele cura e acalma o mar."
+},
+"u01-checkpoint-e2":{
+"a2":"Ele chama Levi, um publicano (2:14).",
+"a3":"Ele come com eles (2:15).",
+"a4":"Ele os recebe antes da mudança."
+},
+"u01-checkpoint-e3":{
+"a2":"Está em 3:14; a pergunta pede a que distorce.",
+"a3":"Está em 3:35; não é a distorção.",
+"a4":"Está em 3:4; a frase está certa."
+},
+"u01-checkpoint-e4":{
+"a2":"O mar se acalmou; não resistiu.",
+"a3":"Quem ensina ali é Jesus.",
+"a4":"O vento atendeu a ordem; não faltou."
+},
+"u02-l01-q01":{
+"a2":"É a ênfase de Marcos 6.",
+"a3":"É a ênfase de Marcos 7–8.",
+"a4":"É a ênfase da confissão em Marcos 8."
+},
+"u02-l01-e1":{
+"a2":"Antes ele vivia nos túmulos (5:3).",
+"a3":"Ele pediu para ir, mas isso vem depois (5:18).",
+"a4":"Quem ficou com medo foi o povo (5:15)."
+},
+"u02-l01-e2":{
+"a2":"Ele a chama de filha, sem bronca.",
+"a3":"Ele não pede sacrifício.",
+"a4":"Ela contou a verdade diante de todos (5:33)."
+},
+"u02-l01-e3":{
+"a2":"Jesus não a culpa; ele a levanta.",
+"a3":"Ele segura a mão dela.",
+"a4":"Não há venda; é uma ordem de vida."
+},
+"u02-l01-e4":{
+"a2":"Ele pediu isso, e Jesus não deixou (5:18-19).",
+"a3":"Jesus manda contar, não calar.",
+"a4":"Ele é enviado aos seus, não ao templo."
+},
+"u02-l01-e5":{
+"a2":"5:26 fala do caso dela, não de todos os médicos.",
+"a3":"Jesus lhe diz: “crê somente” (5:36).",
+"a4":"A menina é levantada em casa (5:40)."
+},
+"u02-l02-q01":{
+"a2":"É a ênfase de Marcos 5.",
+"a3":"É a ênfase de Marcos 7–8.",
+"a4":"É a ênfase da confissão em Marcos 8."
+},
+"u02-l02-e1":{
+"a2":"Eles se incomodam com quem ele é, não com licença.",
+"a3":"O sábado não é a queixa em 6:2-3.",
+"a4":"Ele curou alguns ali (6:5)."
+},
+"u02-l02-e2":{
+"a2":"6:9 diz que não levem duas túnicas.",
+"a3":"6:8 diz sem dinheiro.",
+"a4":"6:8 diz sem pão."
+},
+"u02-l02-e3":{
+"a2":"Espírito santo não precisa ser expulso.",
+"a3":"Eles faziam mal às pessoas.",
+"a4":"Eles traziam sofrimento, não alegria."
+},
+"u02-l02-e4":{
+"a2":"Quem o odiava era Herodias (6:19).",
+"a3":"Herodes gostava de ouvi-lo (6:20).",
+"a4":"Não há plano de exílio no texto."
+},
+"u02-l02-e5":{
+"a2":"O descanso é oferecido depois (6:31).",
+"a3":"6:14-29 fala de João, não de perseguir os Doze.",
+"a4":"O texto não liga as duas coisas assim."
+},
+"u02-l03-q01":{
+"a2":"É a ênfase de Marcos 5.",
+"a3":"É a ênfase de Marcos 6.",
+"a4":"É a ênfase da confissão em Marcos 8."
+},
+"u02-l03-e1":{
+"a2":"Eles cobravam a lavagem, não a ensinavam mal.",
+"a3":"Eles seguiam a tradição até demais.",
+"a4":"O problema é trocar o mandamento por tradição."
+},
+"u02-l03-e2":{
+"a2":"Isso é tratado em 1 Coríntios 8.",
+"a3":"7:19 não fala de jejum.",
+"a4":"7:19 diz o contrário: todos são puros."
+},
+"u02-l03-e3":{
+"a2":"Cães debaixo da mesa comem migalhas, não roupas.",
+"a3":"O assunto é comida.",
+"a4":"Moedas não caem do prato dos filhos."
+},
+"u02-l03-e4":{
+"a2":"Ele gosta da resposta e atende (7:29).",
+"a3":"O texto não fala de conhecimento das Escrituras.",
+"a4":"Não há ameaça; há confiança."
+},
+"u02-l03-e5":{
+"a2":"Jesus os alimenta sem essa exigência.",
+"a3":"É outra multidão, em outro lugar.",
+"a4":"Ele continua ensinando em Israel."
+},
+"u02-l04-q01":{
+"a2":"É a ênfase de Marcos 5.",
+"a3":"É a ênfase de Marcos 6.",
+"a4":"É a ênfase de Marcos 7–8."
+},
+"u02-l04-e1":{
+"a2":"Isso era o que o povo dizia (8:28).",
+"a3":"Pedro vai além de mestre.",
+"a4":"Quem usa esse título é Bartimeu (10:47)."
+},
+"u02-l04-e2":{
+"a2":"Ele fala de sofrer, não de armas.",
+"a3":"O silêncio era por um tempo (8:30).",
+"a4":"As chaves são citadas em Mateus 16:19, e são do reino."
+},
+"u02-l04-e3":{
+"a2":"O verbo pede caminhar, não esperar.",
+"a3":"O discípulo segue; não julga o Mestre.",
+"a4":"Seguir é lembrar dele a cada passo."
+},
+"u02-l04-e4":{
+"a2":"Pedro não o traiu ali; ele o repreendeu.",
+"a3":"Pedro o chamou à parte (8:32).",
+"a4":"O erro foi rejeitar o sofrimento."
+},
+"u02-l04-e5":{
+"a2":"8:35 fala de fidelidade, não de buscar a morte.",
+"a3":"8:36-37 mostra quanto a vida vale.",
+"a4":"O texto fala da vida, não de bens."
+},
+"u02-checkpoint-e1":{
+"a2":"Em Nazaré ele foi rejeitado (6:3).",
+"a3":"Os discípulos demoram a entender (8:17-21).",
+"a4":"Ele fala do sofrimento abertamente (8:32)."
+},
+"u02-checkpoint-e2":{
+"a2":"6:8 manda ir sem provisões.",
+"a3":"6:11 prevê lugares que não recebem.",
+"a4":"João foi morto, e a missão seguiu."
+},
+"u02-checkpoint-e3":{
+"a2":"Está em 7:20-23; a pergunta pede a que distorce.",
+"a3":"Está em 7:24-30 e 8:1-9; não é a distorção.",
+"a4":"Está em 7:8-9; a frase está certa."
+},
+"u02-checkpoint-e4":{
+"a2":"Batista era João; o povo os confundia (8:28).",
+"a3":"Isso era o que outros diziam (8:28).",
+"a4":"Pedro diz mais que mestre: Cristo."
+},
+"u03-l01-q01":{
+"a2":"É a ênfase de Marcos 10.",
+"a3":"É a ênfase de Marcos 11.",
+"a4":"É a ênfase de Marcos 12."
+},
+"u03-l01-e1":{
+"a2":"9:4 cita Elias e Moisés.",
+"a3":"Davi e Samuel não aparecem ali.",
+"a4":"Josué e Daniel não aparecem ali."
+},
+"u03-l01-e2":{
+"a2":"A voz diz “Filho”, não servo.",
+"a3":"A ordem é ouvir.",
+"a4":"A voz o chama de Filho, mais que profeta."
+},
+"u03-l01-e3":{
+"a2":"9:24 fala da falta de fé.",
+"a3":"Esperança ele tinha; faltava firmeza na fé.",
+"a4":"Colheita não é o assunto do pai."
+},
+"u03-l01-e4":{
+"a2":"Ele crê e duvida ao mesmo tempo (9:24).",
+"a3":"O menino foi curado (9:25-27).",
+"a4":"Ele pede ajuda direto a Jesus."
+},
+"u03-l01-e5":{
+"a2":"Eles desceram e acharam sofrimento (9:14).",
+"a3":"Pedro quis ficar, mas eles desceram.",
+"a4":"No vale havia gente pedindo ajuda."
+},
+"u03-l02-q01":{
+"a2":"É a ênfase de Marcos 9.",
+"a3":"É a ênfase de Marcos 11.",
+"a4":"É a ênfase de Marcos 12."
+},
+"u03-l02-e1":{
+"a2":"9:35 fala de servir, não de estudar.",
+"a3":"9:35 fala do último lugar, não de honra.",
+"a4":"Ninguém precisa esperar para servir."
+},
+"u03-l02-e2":{
+"a2":"Ele ficou indignado com os discípulos.",
+"a3":"Ele as abraça ali mesmo (10:16).",
+"a4":"Ele chama as próprias crianças."
+},
+"u03-l02-e3":{
+"a2":"O resgate liberta gente; ele não veio atrás de dinheiro.",
+"a3":"Ele fala abertamente da sua entrega.",
+"a4":"O alcance é grande: muitos."
+},
+"u03-l02-e4":{
+"a2":"Ele responde com amor, não com bronca.",
+"a3":"Ele fala com ele na hora.",
+"a4":"Só depois ele fala aos discípulos (10:23)."
+},
+"u03-l02-e5":{
+"a2":"O reino não se compra.",
+"a3":"10:27 diz que para os homens é impossível.",
+"a4":"É dom, não prêmio."
+},
+"u03-l03-q01":{
+"a2":"É a ênfase de Marcos 9.",
+"a3":"É a ênfase de Marcos 10.",
+"a4":"É a ênfase de Marcos 12."
+},
+"u03-l03-e1":{
+"a2":"É um jumentinho, sinal de paz.",
+"a3":"A cruz vem no capítulo 15.",
+"a4":"Cavalo branco é de Apocalipse 19."
+},
+"u03-l03-e2":{
+"a2":"Essa acusação aparece em 14:58.",
+"a3":"Ele diz “todas as nações”.",
+"a4":"Ele fala de oração, não de pedras."
+},
+"u03-l03-e3":{
+"a2":"O par de perdoar é ser perdoado.",
+"a3":"O verso fala de perdão, não de mostrar.",
+"a4":"Contar as ofensas não é o assunto."
+},
+"u03-l03-e4":{
+"a2":"11:13 cita a estação, mas o sinal é sobre o templo.",
+"a3":"Não há agricultor no texto.",
+"a4":"Não é aula de plantio."
+},
+"u03-l03-e5":{
+"a2":"Eles conheciam João muito bem.",
+"a3":"Roma não é citada nesse debate.",
+"a4":"Eles nem quiseram responder (11:33)."
+},
+"u03-l04-q01":{
+"a2":"É a ênfase de Marcos 9.",
+"a3":"É a ênfase de Marcos 10.",
+"a4":"É a ênfase de Marcos 11."
+},
+"u03-l04-e1":{
+"a2":"Ele não põe essa condição.",
+"a3":"Ele não manda recusar.",
+"a4":"A moeda tinha a imagem de César (12:16)."
+},
+"u03-l04-e2":{
+"a2":"Ele cita Deuteronômio 6, não a lista dos dez.",
+"a3":"Levítico 19:18 entra no segundo mandamento.",
+"a4":"O Salmo 23 não é citado aqui."
+},
+"u03-l04-e3":{
+"a2":"A frase bíblica fecha com “mesmo”.",
+"a3":"“Sempre” não completa a comparação.",
+"a4":"“Então” não completa a comparação."
+},
+"u03-l04-e4":{
+"a2":"12:42 fala de duas moedinhas.",
+"a3":"Foi tudo, não parte (12:44).",
+"a4":"Não há anel no texto."
+},
+"u03-l04-e5":{
+"a2":"A dúvida vem do contexto, não do valor.",
+"a3":"Ele fala dela em 12:43-44.",
+"a4":"12:40 denuncia que viúvas eram exploradas."
+},
+"u03-checkpoint-e1":{
+"a2":"Ele fala de servir e sofrer (10:45).",
+"a3":"Ele não busca governo (12:17).",
+"a4":"Ele discute com os líderes no templo."
+},
+"u03-checkpoint-e2":{
+"a2":"A viúva está em Marcos 12, não no 10.",
+"a3":"Bartimeu voltou a ver, não ficou rico (10:52).",
+"a4":"O texto não fala desse dinheiro."
+},
+"u03-checkpoint-e3":{
+"a2":"Está em 11:17; a pergunta pede a que distorce.",
+"a3":"Está em 11:12-21; não é a distorção.",
+"a4":"Está em 11:7-10; a frase está certa."
+},
+"u03-checkpoint-e4":{
+"a2":"12:31 fala de pessoas, não de dinheiro.",
+"a3":"O amor pedido é a gente, não a tarefas.",
+"a4":"O templo não é o segundo mandamento."
+},
+"u04-l01-q01":{
+"a2":"É a ênfase de Marcos 14.",
+"a3":"É a ênfase de Marcos 15.",
+"a4":"É a ênfase de Marcos 16."
+},
+"u04-l01-e1":{
+"a2":"Ele fala em destruição, não em obra maior.",
+"a3":"Ele não promete proteção ao prédio.",
+"a4":"No monte ele só se senta para ensinar (13:3)."
+},
+"u04-l01-e2":{
+"a2":"13:7 diz que ainda não é o fim.",
+"a3":"13:32 diz que ninguém sabe.",
+"a4":"Ele pede calma, não luta."
+},
+"u04-l01-e3":{
+"a2":"É o contrário: ele não quer achá-los dormindo (13:36).",
+"a3":"A ordem é ficar atento, não correr.",
+"a4":"13:37 pede ficar atento."
+},
+"u04-l01-e4":{
+"a2":"Nem os discípulos sabem a hora.",
+"a3":"13:32 diz que nem os anjos sabem.",
+"a4":"13:32 diz que só o Pai sabe."
+},
+"u04-l01-e5":{
+"a2":"Cada servo recebe seu trabalho (13:34).",
+"a3":"O porteiro espera o dono, não luta.",
+"a4":"13:35 cita várias horas; é sempre."
+},
+"u04-l02-q01":{
+"a2":"É a ênfase de Marcos 13.",
+"a3":"É a ênfase de Marcos 15.",
+"a4":"É a ênfase de Marcos 16."
+},
+"u04-l02-e1":{
+"a2":"Essa foi a queixa de alguns, não de Jesus (14:4-5).",
+"a3":"Ele fala de sepultura, não de coroa.",
+"a4":"Ele fala do seu corpo, não de um pedido dela."
+},
+"u04-l02-e2":{
+"a2":"Ele diz “meu sangue”, não o dos cordeiros.",
+"a3":"Ele dá outro sentido: aliança.",
+"a4":"Ele fala da nova entrega, não do Sinai."
+},
+"u04-l02-e3":{
+"a2":"O pão é da ceia; aqui é o cálice.",
+"a3":"O jardim é onde ele ora.",
+"a4":"Quem tinha sono eram os discípulos (14:37)."
+},
+"u04-l02-e4":{
+"a2":"É palavra de casa, não de cerimônia.",
+"a3":"Aba quer dizer Pai; não é segredo.",
+"a4":"Ele fala com o Pai, não com anjos."
+},
+"u04-l02-e5":{
+"a2":"14:38 diz que o espírito está pronto; a carne é fraca.",
+"a3":"Ele pediu que ficassem com ele (14:34).",
+"a4":"Ele aceitou a vontade do Pai e foi preso."
+},
+"u04-l03-q01":{
+"a2":"É a ênfase de Marcos 13.",
+"a3":"É a ênfase de Marcos 14.",
+"a4":"É a ênfase de Marcos 16."
+},
+"u04-l03-e1":{
+"a2":"Essa resposta está em João 18:36.",
+"a3":"Ele não nega o título.",
+"a4":"Ele não faz ameaça a Roma."
+},
+"u04-l03-e2":{
+"a2":"O letreiro fala de rei, não de profeta.",
+"a3":"Não é o título escrito em 15:26.",
+"a4":"Isso diziam em Nazaré (6:3)."
+},
+"u04-l03-e3":{
+"a2":"Filho de Davi é o que gritou Bartimeu (10:47).",
+"a3":"José não é citado em Marcos 15:39.",
+"a4":"O soldado romano fala de Deus."
+},
+"u04-l03-e4":{
+"a2":"O véu abre caminho; não fala de obra nova.",
+"a3":"O texto não fala de conserto.",
+"a4":"O terremoto está em Mateus 27:51."
+},
+"u04-l03-e5":{
+"a2":"Eles zombavam (15:18); a confissão vem no fim.",
+"a3":"Ele o entregou para agradar o povo (15:15).",
+"a4":"Os discípulos tinham fugido (14:50)."
+},
+"u04-l04-q01":{
+"a2":"É a ênfase de Marcos 13.",
+"a3":"É a ênfase de Marcos 14.",
+"a4":"É a ênfase de Marcos 15."
+},
+"u04-l04-e1":{
+"a2":"A preocupação era a pedra, não a cidade.",
+"a3":"Elas tinham visto onde o puseram (15:47).",
+"a4":"Elas já iam juntas."
+},
+"u04-l04-e2":{
+"a2":"Ele já saiu do túmulo (16:6).",
+"a3":"Essa ordem está em Lucas 24:49.",
+"a4":"A mensagem é de encontro, não de cargo."
+},
+"u04-l04-e3":{
+"a2":"Ele está vivo; o túmulo é que ficou vazio.",
+"a3":"O anúncio é sobre onde ele está.",
+"a4":"O jovem fala do lugar vazio."
+},
+"u04-l04-e4":{
+"a2":"Vários discípulos eram da Galileia.",
+"a3":"16:1-5 mostra as mulheres chegando primeiro.",
+"a4":"A mensagem fala de reencontro, não de política."
+},
+"u04-l04-e5":{
+"a2":"É uma hipótese, mas a lição fala do convite ao leitor.",
+"a3":"O medo delas não explica um livro interrompido.",
+"a4":"16:6 anuncia: ele ressuscitou."
+},
+"u04-checkpoint-e1":{
+"a2":"O fim é a ressurreição, não a derrota.",
+"a3":"Ele pede vigilância (13:37).",
+"a4":"O evangelho deve ser pregado a todos (13:10)."
+},
+"u04-checkpoint-e2":{
+"a2":"13:32 diz que ninguém sabe.",
+"a3":"Os servos têm seu trabalho (13:34).",
+"a4":"13:7 diz que ainda não é o fim."
+},
+"u04-checkpoint-e3":{
+"a2":"Está em 15:26-32; a pergunta pede a que distorce.",
+"a3":"Está em 15:39; não é a distorção.",
+"a4":"Está em 15:38; a frase está certa."
+},
+"u04-checkpoint-e4":{
+"a2":"Eles já estavam na Judeia.",
+"a3":"Cesareia não é citada em 16:7.",
+"a4":"Betânia foi o lugar da unção (14:3)."
+}
+}

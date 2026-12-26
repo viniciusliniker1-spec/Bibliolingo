@@ -10,7 +10,7 @@ import {
 } from "react";
 import { AppState } from "react-native";
 import * as Linking from "expo-linking";
-import * as SecureStore from "expo-secure-store";
+import * as SecureStore from "../services/secureStore";
 import {
   authenticateWithBiometrics,
   canUseBiometrics,
@@ -34,6 +34,9 @@ import {
   type MobileOAuthProvider
 } from "../services/auth";
 
+import { deletePendingMobileAccountState } from "../services/accountStateRemote";
+import { deleteOwnedProgress } from "../services/progressStorage";
+import { deleteMobileSyncMetadata } from "../services/syncStorage";
 import { authCallbackInbox, type AuthCallbackEntry } from "../services/authCallbackInbox";
 
 const GUEST_MODE_KEY = "bibliolingo.auth.guest.v1";
@@ -60,6 +63,11 @@ interface MobileAuthValue {
   enableBiometrics: () => Promise<void>;
   disableBiometrics: () => Promise<void>;
   signOut: () => Promise<void>;
+  /**
+   * Renova o token que o servidor recusou. Devolve a sessão nova, ou undefined (saindo da conta)
+   * só quando a renovação é recusada de vez; falha de rede é lançada e a conta continua aberta.
+   */
+  refreshSession: () => Promise<MobileAuthSession | undefined>;
   updateProfile: (values: { displayName?: string; username?: string; avatarUrl?: string; password?: string }) => Promise<void>;
   deleteAccount: () => Promise<void>;
 }
@@ -148,6 +156,32 @@ export function MobileAuthProvider({ children }: PropsWithChildren) {
     }
   }, []);
 
+  const sessionRef = useRef<MobileAuthSession | undefined>(undefined);
+  useEffect(() => { sessionRef.current = session; }, [session]);
+  const forcedRefresh = useRef<Promise<MobileAuthSession | undefined> | undefined>(undefined);
+  const refreshSession = useCallback(() => {
+    if (forcedRefresh.current) return forcedRefresh.current;
+    const current = sessionRef.current;
+    if (!current) return Promise.resolve(undefined);
+    const version = sessionVersion.current;
+    const task = (async () => {
+      let next: MobileAuthSession | undefined;
+      try {
+        next = await refreshMobileSession(current.refresh_token);
+      } catch (error) {
+        if (!isSessionRejected(error)) throw error;
+      }
+      // Entrou, saiu ou já renovou enquanto isso: vale a sessão mais nova.
+      if (version !== sessionVersion.current) return sessionRef.current;
+      sessionRef.current = next;
+      await setSession(next);
+      return next;
+    })();
+    const shared = task.finally(() => { if (forcedRefresh.current === shared) forcedRefresh.current = undefined; });
+    forcedRefresh.current = shared;
+    return shared;
+  }, [setSession]);
+
   const unlockWithBiometrics = useCallback(async () => {
     const stored = pendingSession.current ?? await loadSecureSession();
     if (!stored) {
@@ -193,10 +227,17 @@ export function MobileAuthProvider({ children }: PropsWithChildren) {
           pendingSession.current = undefined;
           setBiometricLocked(false);
         }
-      } else {
+      } else if (stored) {
+        // O app abre com a sessão guardada, sem esperar a rede: a conferência com o servidor
+        // (até 20 s em conexão ruim) deixava a trilha em "Preparando…". Ela roda logo depois,
+        // e uma sessão recusada pelo servidor continua sendo encerrada, só que sem travar a abertura.
+        setSessionState(stored);
+        setGuestModeState(false);
+        setLoading(false);
         const next = await refreshIfNeeded(stored);
         if (!active || sessionVersion.current !== restoringVersion) return;
         await setSession(next);
+        return;
       }
       setGuestModeState(!stored && storedGuest === "true");
       setLoading(false);
@@ -278,21 +319,29 @@ export function MobileAuthProvider({ children }: PropsWithChildren) {
       await setSession(undefined);
       await setGuestMode(false);
     },
+    refreshSession,
     updateProfile: async (values) => {
       if (!session) throw new Error("Entre na conta para editar o perfil.");
       await setSession(await updateMobileProfile(session, values));
     },
     deleteAccount: async () => {
       if (!session) throw new Error("Entre na conta para excluir a conta.");
+      const userId = session.user.id;
       await deleteMobileAccount(session);
       authCallbackInbox.clear();
       await disableBiometrics();
       await setSession(undefined);
+      // Apaga também o que esta conta guardava neste aparelho.
+      await Promise.all([
+        deleteOwnedProgress(userId),
+        deleteMobileSyncMetadata(userId),
+        deletePendingMobileAccountState(userId)
+      ].map((task) => task.catch(() => undefined)));
       await setGuestMode(false);
     }
   }), [
     config, loading, guestMode, session, biometricAvailable, biometricEnabled, biometricLocked,
-    setGuestMode, setSession, completeAuthCallback, unlockWithBiometrics, disableBiometrics
+    setGuestMode, setSession, completeAuthCallback, unlockWithBiometrics, disableBiometrics, refreshSession
   ]);
 
   return <MobileAuthContext.Provider value={value}>{children}</MobileAuthContext.Provider>;

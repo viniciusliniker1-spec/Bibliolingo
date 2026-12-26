@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { classifySyncFailure, isRewardableSyncEvent, syncFailureMessage } from "./syncCore";
+import { classifySyncFailure, isRewardableSyncEvent, needsLegacyImport, syncFailureMessage } from "./syncCore";
 
 describe("mobile sync classification", () => {
   it("distinguishes network failures from backend failures", () => {
@@ -13,5 +13,14 @@ describe("mobile sync classification", () => {
     expect(isRewardableSyncEvent("checkpoint.completed")).toBe(true);
     expect(isRewardableSyncEvent("achievement.unlocked")).toBe(true);
     expect(isRewardableSyncEvent("answer.recorded")).toBe(false);
+  });
+
+  it("importa o progresso local no máximo uma vez por dia", () => {
+    const base = { localXp: 120, remoteXp: 100, localOnlyCount: 0, today: "2026-12-23" };
+    expect(needsLegacyImport(base)).toBe(true);
+    expect(needsLegacyImport({ ...base, importedOn: "2026-12-23" })).toBe(false);
+    expect(needsLegacyImport({ ...base, importedOn: "2026-12-22" })).toBe(true);
+    expect(needsLegacyImport({ ...base, localXp: 100 })).toBe(false);
+    expect(needsLegacyImport({ ...base, localXp: 100, localOnlyCount: 2 })).toBe(true);
   });
 });
